@@ -12,6 +12,11 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    // Só teste (roteiro que joga sozinho); nunca entra no jar
+    dev
+}
+
 neoForge {
     version = project.neo_version
 
@@ -23,17 +28,20 @@ neoForge {
     runs {
         client {
             client()
+            gameDirectory = project.file('run/client')
             // gradlew runClient -Pmundo=Teste: abre direto nesse mundo
             if (project.hasProperty('mundo')) {
                 programArguments.addAll '--quickPlaySingleplayer', project.property('mundo').toString()
             }
-            // -Pteste=true: liga o roteiro de teste (client/Roteiro)
+            // -Pteste=tudo (ou o tick de onde começar): entra no servidor local (runServer) e joga o roteiro sozinho (src/dev, Roteiro)
             if (project.hasProperty('teste')) {
+                programArguments.addAll '--quickPlayMultiplayer', 'localhost:25565', '--username', 'Dev'
                 systemProperty 'poderes.teste', project.property('teste').toString()
             }
         }
         server {
             server()
+            gameDirectory = project.file('run/server')
             programArgument '--nogui'
         }
         configureEach {
@@ -45,7 +53,16 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+        poderesdev {
+            sourceSet(sourceSets.dev)
+        }
     }
+}
+
+neoForge.addModdingDependenciesTo(sourceSets.dev)
+
+dependencies {
+    devImplementation sourceSets.main.output
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

@@ -37,7 +37,7 @@ public final class FxWorld {
     }
 
     private static boolean active() {
-        return PunchFxRenderer.active();
+        return PunchFxRenderer.active() || FxPieces.active();
     }
 
     public static void onRenderLevel(RenderLevelStageEvent event) {
@@ -76,6 +76,7 @@ public final class FxWorld {
             double now = ScreenFx.now() + partial;
             FxDraw.begin(source, event.getCamera(), flat);
             PunchFxRenderer.render(camera, now, partial);
+            FxPieces.render(camera, now);
             source.endBatch(FxRenderTypes.SOLID);
             if (flat) {
                 source.endBatch(FxRenderTypes.FLAT_ALPHA);

@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 // When off, the visual effects, sounds and damage stay the same; only the blocks are left alone.
 public final class BlockRules {
     public static final GameRules.Key<GameRules.BooleanValue> SOULS_BLOCK_DESTRUCTION =
-            GameRules.register("soulsBlockDestruction", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
+            GameRules.register("poderesQuebrarBlocos", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
 
     private BlockRules() {
     }

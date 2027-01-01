@@ -71,6 +71,7 @@ public final class SkillEffects {
 
     public static void clear() {
         PENDING.clear();
+        FxPieces.clear();
         SkillAudio.clear();
     }
 
@@ -148,7 +149,12 @@ public final class SkillEffects {
                 ScreenFx.warp(at, (float) FxWorld.d(e.raio(), 6), forca, (float) FxWorld.d(e.velocidade(), 8), warpMode(e.modo()), dir, cor,
                         (float) FxWorld.d(e.tinta(), 0), life, entity, e.seguir(), (float) FxWorld.d(e.altura(), 0));
             }
-            // The kinds drawn in the world come with the powers that use them.
+            case "clarao", "anel", "estrela", "faiscas" -> {
+                if (near > 0) {
+                    FxPieces.add(e, pos, dir, life);
+                }
+            }
+            // The other kinds drawn in the world come with the powers that use them.
             default -> PoderesMod.LOGGER.warn("Unknown effect {} in {}", e.tipo(), skill);
         }
     }

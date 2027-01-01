@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 // and never where the skills may not break blocks (BlockRules).
 public final class Hurl {
     public static final GameRules.Key<GameRules.BooleanValue> RULE =
-            GameRules.register("soulsArremessoDestrutivo", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
+            GameRules.register("poderesArremessoDestrutivo", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
 
     // r: the ball the body plows (blocks, at the middle of the body); perTick: most blocks it breaks a tick; slow: what
     // is left of the speed per block broken; budget: most blocks in one throw; stop: the hitstop when it first hits a

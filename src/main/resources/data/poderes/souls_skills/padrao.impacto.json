@@ -1,0 +1,51 @@
+{
+  "formato": "souls-skill/1",
+  "skill": "padrao.impacto",
+  "nome": "Impactos",
+  "observacoes": "Efeitos de tela do soco final carregado (forte) e de quem é arremessado contra a parede (parede1 a parede3, conforme a força).",
+  "vfx": [
+    {
+      "momento": "forte",
+      "tipo": "impactFrame",
+      "inicio": 0,
+      "sequencia": [
+        "mangaInvertido",
+        "manga"
+      ],
+      "ticksPorQuadro": 1,
+      "alcance": 32
+    },
+    {
+      "momento": "forte",
+      "tipo": "tremor",
+      "inicio": 0,
+      "forca": 0.7,
+      "vidaTicks": 10,
+      "alcance": 32
+    },
+    {
+      "momento": "parede1",
+      "tipo": "tremor",
+      "inicio": 0,
+      "forca": 0.3,
+      "vidaTicks": 4,
+      "alcance": 32
+    },
+    {
+      "momento": "parede2",
+      "tipo": "tremor",
+      "inicio": 0,
+      "forca": 0.5,
+      "vidaTicks": 7,
+      "alcance": 40
+    },
+    {
+      "momento": "parede3",
+      "tipo": "tremor",
+      "inicio": 0,
+      "forca": 0.85,
+      "vidaTicks": 10,
+      "alcance": 48
+    }
+  ]
+}

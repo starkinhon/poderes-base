@@ -19,6 +19,7 @@ public class MovementData {
     public long superJumpReadyAt = 0;
     public long superJumpAt = Long.MIN_VALUE / 2;
     public boolean superJumpAirborne = false;
+    public long superJumpLandedAt = Long.MIN_VALUE;
     public double superJumpPeak = 0;
     // The shaft the super jump tears through the ceiling (server): the Y it is aimed at and the next layer to carve.
     public double superJumpTop = 0;

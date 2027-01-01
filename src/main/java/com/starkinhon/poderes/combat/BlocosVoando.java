@@ -39,7 +39,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 // still throws only a few dozen; the rest of the ground goes as before (BlockBreakFx, Ruin).
 public final class BlocosVoando {
     public static final GameRules.Key<GameRules.BooleanValue> RULE =
-            GameRules.register("soulsBlocosVoando", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
+            GameRules.register("poderesBlocosVoando", GameRules.Category.MISC, GameRules.BooleanValue.create(true));
 
     // new flying blocks per tick per level, and how many may be in the air at once per level
     private static final int PER_TICK = 70, LIVE_MAX = 360;
