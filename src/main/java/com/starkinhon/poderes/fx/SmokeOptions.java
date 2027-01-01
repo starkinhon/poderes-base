@@ -10,7 +10,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
 // Settings of one procedural smoke particle (client/fx/SmokeParticle + shaders/core/souls_smoke), the look of the
-// Fumaça Nova preview approved by Stark on 2026-11-08 (/mnt/project-files/forja/fumaca-nova).
+// Fumaça Nova preview approved by Stark on 2026-11-08.
 // style: one of the constants below. color 0xRRGGBB (ink: the rim). alpha: how strong (additive ones too).
 // size: half the width in blocks. grow: how much it keeps spreading over its life (decals: size at the end / size).
 // flat: 1 = round, less squashes it flat (dust rolling on the ground). stretch: speed lines, length / width.

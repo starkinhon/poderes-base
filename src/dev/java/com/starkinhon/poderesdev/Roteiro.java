@@ -105,6 +105,15 @@ public final class Roteiro {
             case 900 -> cmd("poderes tier 0");
             case 905 -> cmd("poderes semrecarga true");
             case 910 -> { say("tier 0"); click(o.keyAttack); }
+            // -Pteste=1000: the example addon (exemplo-addon), its jar in run/client/mods and run/server/mods
+            case 1005 -> { cmd("poderes escolher exemplo"); cmd("poderes tier 3"); cmd("tp @s 0.5 -60 0.5 0 5"); cmd("tp @e[type=poderes:dummy,limit=1] 0.5 -60 4.5 180 0"); }
+            case 1010 -> o.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            case 1020 -> { say("addon: antes do Z"); click(Keybinds.ABILITIES.get(0)); }
+            case 1023 -> shot("addon1");
+            case 1025 -> shot("addon2");
+            case 1028 -> shot("addon3");
+            case 1030 -> say("addon: depois do Z");
+            case 1040 -> { LOG.info("[ROTEIRO] FIM"); mc.stop(); }
             case 915 -> { LOG.info("[ROTEIRO] FIM"); mc.stop(); }
             default -> {
             }

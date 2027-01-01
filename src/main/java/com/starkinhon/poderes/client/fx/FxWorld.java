@@ -17,13 +17,29 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 // Draws the effects that live in the world, at the end of the level: first what has a body, then what only glows (into
-// a layer of its own, which gets the bloom), then the screen passes (ScreenFx). A new power's renderer goes in active()
-// and draw(): left out of active() it disappears whenever nothing else is on screen.
+// a layer of its own, which gets the bloom), then the screen passes (ScreenFx). A new power's renderer comes in with
+// add(); a small piece of light is easier as a new "tipo" (FxPieces.register).
 public final class FxWorld {
     private static final Object2ObjectLinkedOpenHashMap<RenderType, ByteBufferBuilder> FIXED = new Object2ObjectLinkedOpenHashMap<>();
     private static MultiBufferSource.BufferSource buffers;
 
+    private static final List<WorldFx> EXTRA = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    // Something of a power drawn in the world (this mod's or an addon's).
+    public interface WorldFx {
+        // True while there is anything to draw. Wrong here = the effect freezes and vanishes when nothing else is on screen.
+        boolean active();
+
+        // camera: take it off every position. now: client ticks with the partial, for smooth motion. Draw with FxDraw.
+        void render(Vec3 camera, double now, float partial);
+    }
+
     private FxWorld() {
+    }
+
+    // Call it once, when the client starts.
+    public static void add(WorldFx fx) {
+        EXTRA.add(fx);
     }
 
     static MultiBufferSource.BufferSource buffers() {
@@ -37,7 +53,15 @@ public final class FxWorld {
     }
 
     private static boolean active() {
-        return PunchFxRenderer.active() || FxPieces.active();
+        if (PunchFxRenderer.active() || FxPieces.active()) {
+            return true;
+        }
+        for (WorldFx fx : EXTRA) {
+            if (fx.active()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void onRenderLevel(RenderLevelStageEvent event) {
@@ -77,6 +101,11 @@ public final class FxWorld {
             FxDraw.begin(source, event.getCamera(), flat);
             PunchFxRenderer.render(camera, now, partial);
             FxPieces.render(camera, now);
+            for (WorldFx fx : EXTRA) {
+                if (fx.active()) {
+                    fx.render(camera, now, partial);
+                }
+            }
             source.endBatch(FxRenderTypes.SOLID);
             if (flat) {
                 source.endBatch(FxRenderTypes.FLAT_ALPHA);
@@ -98,25 +127,25 @@ public final class FxWorld {
     }
 
     // Fixed random direction for part k (golden spiral jittered by the hash).
-    static Vector3f sphere(int seed, int k) {
+    public static Vector3f sphere(int seed, int k) {
         float y = hash(seed, k, 20) * 2 - 1;
         float a = hash(seed, k, 21) * Mth.TWO_PI;
         float r = Mth.sqrt(Math.max(0, 1 - y * y));
         return new Vector3f(Mth.cos(a) * r, y, Mth.sin(a) * r);
     }
 
-    static float hash(int seed, int k, int salt) {
+    public static float hash(int seed, int k, int salt) {
         int h = seed * 374761393 + k * 668265263 + salt * 1274126177;
         h = (h ^ (h >>> 13)) * 1103515245;
         h ^= h >>> 16;
         return (h & 0xFFFFFF) / (float) 0x1000000;
     }
 
-    static double d(Double value, double fallback) {
+    public static double d(Double value, double fallback) {
         return value == null ? fallback : value;
     }
 
-    static int i(Integer value, int fallback) {
+    public static int i(Integer value, int fallback) {
         return value == null ? fallback : value;
     }
 }

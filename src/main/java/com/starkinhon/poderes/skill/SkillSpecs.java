@@ -1,7 +1,5 @@
 package com.starkinhon.poderes.skill;
 
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,7 +14,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.starkinhon.poderes.PoderesMod;
 
-// Loads skill specs bundled in the mod jar. Both sides read the same file, so the client knows the animation timing.
+// Loads skill specs bundled in the mod jar or in an addon's. Both sides read the same file, so the client knows the animation timing.
 // A skill can have a "despertado" block with only the values that change in awakened mode; it is laid over the rest.
 public final class SkillSpecs {
     private static final Gson GSON = new Gson();
@@ -83,7 +81,7 @@ public final class SkillSpecs {
 
     // Whether the skill has a spec file (some poses are only keyframe animations, like gojo.dominio_relampago).
     public static boolean exists(String id) {
-        return SkillSpecs.class.getResource("/data/" + PoderesMod.MODID + "/souls_skills/" + id + ".json") != null;
+        return file(id) != null;
     }
 
     private static JsonObject read(String id) {
@@ -92,15 +90,35 @@ public final class SkillSpecs {
     }
 
     private static JsonObject load(String id) {
-        String path = "/data/" + PoderesMod.MODID + "/souls_skills/" + id + ".json";
-        try (InputStream in = SkillSpecs.class.getResourceAsStream(path)) {
-            if (in == null) {
-                throw new IllegalStateException("Missing skill file " + path);
+        Path file = file(id);
+        try {
+            if (file == null) {
+                throw new IllegalStateException("No data/" + PoderesMod.MODID + "/souls_skills/" + id + ".json in this mod or in any other");
             }
-            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
         } catch (Exception e) {
             PoderesMod.LOGGER.error("Could not load skill {}", id, e);
             throw new IllegalStateException("Could not load skill " + id, e);
         }
+    }
+
+    // data/poderes/souls_skills/<id>.json: this mod's own, else any addon's (same folder inside the addon's jar).
+    private static Path file(String id) {
+        Path own = in(net.neoforged.fml.ModList.get().getModFileById(PoderesMod.MODID), id);
+        if (own != null) {
+            return own;
+        }
+        for (var mod : net.neoforged.fml.ModList.get().getModFiles()) {
+            Path found = in(mod, id);
+            if (found != null) {
+                return found;
+            }
+        }
+        return null;
+    }
+
+    private static Path in(net.neoforged.neoforgespi.language.IModFileInfo mod, String id) {
+        Path path = mod.getFile().findResource("data", PoderesMod.MODID, "souls_skills", id + ".json");
+        return Files.exists(path) ? path : null;
     }
 }

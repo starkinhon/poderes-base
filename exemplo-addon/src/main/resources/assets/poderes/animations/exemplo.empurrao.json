@@ -1,0 +1,185 @@
+{
+ "length": 0.7,
+ "animations": [
+  {
+   "bone": "Right Arm",
+   "target": "rotation",
+   "keyframes": [
+    {
+     "timestamp": 0,
+     "target": [
+      -25,
+      0,
+      10
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.05,
+     "target": [
+      96,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.1,
+     "target": [
+      100,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.15,
+     "target": [
+      90,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.4,
+     "target": [
+      90,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.7,
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    }
+   ]
+  },
+  {
+   "bone": "Left Arm",
+   "target": "rotation",
+   "keyframes": [
+    {
+     "timestamp": 0,
+     "target": [
+      -25,
+      0,
+      -10
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.05,
+     "target": [
+      96,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.1,
+     "target": [
+      100,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.15,
+     "target": [
+      90,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.4,
+     "target": [
+      90,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.7,
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    }
+   ]
+  },
+  {
+   "bone": "Body",
+   "target": "rotation",
+   "keyframes": [
+    {
+     "timestamp": 0,
+     "target": [
+      6,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.05,
+     "target": [
+      -10,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.1,
+     "target": [
+      -13,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.15,
+     "target": [
+      -9,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.4,
+     "target": [
+      -9,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    },
+    {
+     "timestamp": 0.7,
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "interpolation": "linear"
+    }
+   ]
+  }
+ ]
+}

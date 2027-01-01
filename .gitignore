@@ -43,3 +43,5 @@ repo/
 ### Temp / Dev ###
 javac.*.args
 __pycache__/
+exemplo-addon/libs/*.jar
+run-srv/

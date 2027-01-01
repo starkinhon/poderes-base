@@ -78,5 +78,8 @@
   "subtitles.poderes.combate_golpe": "Soco acerta",
   "subtitles.poderes.combate_parry": "Parry",
   "subtitles.poderes.combate_quebra": "Guarda quebra",
-  "subtitles.poderes.voo_boom": "Boom do voo"
+  "subtitles.poderes.voo_boom": "Boom do voo",
+  "message.poderes.power": "Poder: %s",
+  "message.poderes.power_none": "Sem poder",
+  "message.poderes.unknown_power": "Não existe o poder \"%s\""
 }

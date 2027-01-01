@@ -154,8 +154,14 @@ public final class SkillEffects {
                     FxPieces.add(e, pos, dir, life);
                 }
             }
-            // The other kinds drawn in the world come with the powers that use them.
-            default -> PoderesMod.LOGGER.warn("Unknown effect {} in {}", e.tipo(), skill);
+            // What an addon or a new power registered (FxPieces.register).
+            default -> {
+                if (!FxPieces.knows(e.tipo())) {
+                    PoderesMod.LOGGER.warn("Unknown effect {} in {}", e.tipo(), skill);
+                } else if (near > 0) {
+                    FxPieces.add(e, pos, dir, life);
+                }
+            }
         }
     }
 

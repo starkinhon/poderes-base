@@ -78,5 +78,8 @@
   "subtitles.poderes.combate_golpe": "Punch lands",
   "subtitles.poderes.combate_parry": "Parry",
   "subtitles.poderes.combate_quebra": "Guard breaks",
-  "subtitles.poderes.voo_boom": "Flight boost booms"
+  "subtitles.poderes.voo_boom": "Flight boost booms",
+  "message.poderes.power": "Power: %s",
+  "message.poderes.power_none": "No power",
+  "message.poderes.unknown_power": "There is no power \"%s\""
 }

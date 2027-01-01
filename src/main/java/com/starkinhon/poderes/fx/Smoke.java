@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 // The smoke of each context, built from the procedural smoke (SmokeOptions / SmokeParticle). A copy of the emitters
-// of the Fumaça Nova preview Stark approved on 2026-11-08 (/mnt/project-files/forja/fumaca-nova/tpl.html): same counts,
+// of the Fumaça Nova preview Stark approved on 2026-11-08: same counts,
 // speeds, sizes and lifetimes. Server side; every particle goes out with Fx.moving.
 public final class Smoke {
     // Thread safe: bosses and skills call this from the server thread while the client runs in single player.

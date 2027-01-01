@@ -2,6 +2,8 @@ package com.starkinhon.poderes.client.fx;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.joml.Vector3f;
 
@@ -13,14 +15,31 @@ import net.minecraft.world.phys.Vec3;
 // The light pieces of the base's moments (parry, blocked hit, guard break, throw, teleport), by the "tipo" of the
 // skill's JSON: clarao (a burst of light), anel (a shock ring across the move), estrela (thin rays shot
 // out of a point) and faiscas (sparks thrown out).
-final class FxPieces {
+public final class FxPieces {
     private record Piece(Efeito e, Vec3 pos, Vector3f dir, long start, int life, int seed) {
     }
 
+    // Draws one piece. at: where it is, already relative to the camera (yours to change). dir: the move's direction (don't
+    // change it). age: ticks since it was born, smooth. t: age / life, 0 to 1. seed: for FxWorld.hash and sphere.
+    @FunctionalInterface
+    public interface Drawing {
+        void draw(Efeito e, Vector3f at, Vector3f dir, float age, float t, int seed);
+    }
+
+    private static final Map<String, Drawing> EXTRA = new ConcurrentHashMap<>();
     private static final List<Piece> PIECES = new ArrayList<>();
     private static int seeds;
 
     private FxPieces() {
+    }
+
+    // A new "tipo" for the "vfx" list of the skill files. Call it once, when the client starts.
+    public static void register(String tipo, Drawing drawing) {
+        EXTRA.put(tipo, drawing);
+    }
+
+    static boolean knows(String tipo) {
+        return EXTRA.containsKey(tipo);
     }
 
     static void add(Efeito e, Vec3 pos, Vec3 dir, int life) {
@@ -92,6 +111,10 @@ final class FxPieces {
                 }
             }
             default -> {
+                Drawing drawing = EXTRA.get(e.tipo());
+                if (drawing != null) {
+                    drawing.draw(e, at, p.dir(), age, t, p.seed());
+                }
             }
         }
     }

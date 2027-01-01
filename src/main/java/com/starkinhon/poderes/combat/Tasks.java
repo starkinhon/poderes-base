@@ -6,9 +6,12 @@ import java.util.List;
 import java.util.function.IntConsumer;
 import java.util.function.Predicate;
 
+import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.PoderesMod;
+import com.starkinhon.poderes.power.PowerData;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 // Server-side scheduler for moves that play out over several ticks (wind-ups, barrages, projectiles).
 public final class Tasks {
@@ -66,6 +69,15 @@ public final class Tasks {
 
     public static void add(Task task) {
         PENDING.add(new Entry(task, false));
+    }
+
+    // The steps of a caster's move: body runs every tick until it returns true, and the move ends by itself if the caster
+    // is stunned for real (Stun.INTERRUPT_TICKS or more), dies or leaves. busy: for how many ticks no other move can start.
+    public static void move(LivingEntity caster, int busy, Task body) {
+        PowerData data = caster.getData(ModAttachments.POWER);
+        int interrupts = data.interrupts;
+        data.busyTicks = Math.max(data.busyTicks, busy);
+        add(age -> data.interrupts != interrupts || !caster.isAlive() || caster.isRemoved() || body.tick(age));
     }
 
     // Like add, and onCancel runs if the task is cut off before it finishes (the Izanami, VazioRelampago): a move that

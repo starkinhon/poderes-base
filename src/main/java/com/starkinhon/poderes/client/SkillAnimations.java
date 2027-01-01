@@ -94,6 +94,11 @@ public final class SkillAnimations {
         }
     }
 
+    // The skill's file says how long its parts last ("tempo"). Many have only effects and sounds, or there is no file.
+    private static boolean timed(String skill) {
+        return SkillSpecs.exists(skill) && SkillSpecs.get(skill, AnimationSpec.class, false).tempo() != null;
+    }
+
     // "skill#part" plays one part of a move with several steps, timed by the server.
     // An empty skill stops whatever is playing (the move was cut off).
     public static void play(int entityId, String skill, boolean awakened) {
@@ -137,7 +142,7 @@ public final class SkillAnimations {
                 SQUARE.add(entityId);
                 return;
             }
-            if (!SkillSpecs.exists(skill)) {
+            if (!timed(skill)) {
                 // Only the keyframes (gojo.dominio_relampago): nothing more to read.
                 return;
             }
@@ -311,7 +316,7 @@ public final class SkillAnimations {
         if (skill.startsWith(SWORD_PREFIX) || skill.startsWith(FIST_PREFIX)) {
             return KeyframeAnimation.of(skill).map(a -> (int) Math.ceil(a.length() * 20)).orElse(0);
         }
-        if (!SkillSpecs.exists(skill)) {
+        if (!timed(skill)) {
             // Only a keyframe animation (no spec file): it runs to its own end.
             return KeyframeAnimation.of(skill).map(a -> (int) Math.ceil(a.length() * 20)).orElse(0);
         }

@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="exemploaddon"
+version="0.1.0"
+displayName="Exemplo de addon"
+description="Um poder de exemplo em cima da base."
+
+[[dependencies.exemploaddon]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.264,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Precisa da base, e carrega depois dela
+[[dependencies.exemploaddon]]
+    modId="poderes"
+    type="required"
+    versionRange="[0.1.1,)"
+    ordering="AFTER"
+    side="BOTH"

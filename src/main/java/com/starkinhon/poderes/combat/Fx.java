@@ -65,6 +65,11 @@ public final class Fx {
         }
     }
 
+    // Plays a pose animation (assets/poderes/animations/<animation>.json) on someone, for everyone who sees them.
+    public static void animation(LivingEntity entity, String animation) {
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new ModPayloads.PlaySkillAnimation(entity.getId(), animation, false));
+    }
+
     // Plays the skill file's "vfx" for this moment on every client close enough to see it (screen effects
     // like impact frames and bending, and the shader-drawn world effects).
     public static void effects(ServerLevel level, String skill, boolean awakened, String momento, Vec3 pos, Vec3 dir) {

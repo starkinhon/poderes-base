@@ -1,0 +1,9 @@
+{
+  "skill": "exemplo.empurrao",
+  "nome": "Empurrão",
+  "vfx": [
+    { "momento": "acerto", "tipo": "onda", "raio": 4, "tamanho": 0.5, "cor": "#66ccff", "vidaTicks": 12, "alcance": 48 },
+    { "momento": "acerto", "tipo": "clarao", "tamanho": 1.4, "cor": "#66ccff", "cor2": "#ffffff", "vidaTicks": 7, "alcance": 48 },
+    { "momento": "acerto", "tipo": "tremor", "forca": 0.35, "vidaTicks": 6, "alcance": 24 }
+  ]
+}

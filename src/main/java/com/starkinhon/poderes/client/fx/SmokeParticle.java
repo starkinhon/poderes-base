@@ -27,7 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 // The procedural smoke (Fumaça Nova, approved by Stark on 2026-11-08): no texture, the whole look is drawn by
 // shaders/core/souls_smoke from a few numbers packed in each vertex (see souls_smoke.vsh). Billows, ground dust and
 // shadow smoke face the camera; wind lines and energy stretch along their movement; rings, glows and shadows lie on
-// the ground. Same numbers and curves as the preview page (/mnt/project-files/forja/fumaca-nova/tpl.html).
+// the ground. Same numbers and curves as the preview page.
 public class SmokeParticle extends Particle {
     // Blended, not writing depth, so soft clouds don't cut holes in each other.
     static final ParticleRenderType ALPHA = renderType(false);
