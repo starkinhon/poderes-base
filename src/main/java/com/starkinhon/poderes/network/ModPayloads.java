@@ -32,6 +32,12 @@ public final class ModPayloads {
     private ModPayloads() {
     }
 
+    private static final StreamCodec<ByteBuf, Vec3> VEC3 = StreamCodec.composite(
+            ByteBufCodecs.DOUBLE, Vec3::x,
+            ByteBufCodecs.DOUBLE, Vec3::y,
+            ByteBufCodecs.DOUBLE, Vec3::z,
+            Vec3::new);
+
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> payloadType(String name) {
         return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(PoderesMod.MODID, name));
     }
@@ -192,7 +198,7 @@ public final class ModPayloads {
     }
 
     // Server -> client: power state for the HUD.
-    public record SyncPower(String power, float ult, List<Integer> cooldowns, boolean combat, int tier, boolean moonSword) implements CustomPacketPayload {
+    public record SyncPower(String power, float ult, List<Integer> cooldowns, boolean combat, int tier) implements CustomPacketPayload {
         public static final Type<SyncPower> TYPE = payloadType("sync_power");
         public static final StreamCodec<ByteBuf, SyncPower> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, SyncPower::power,
@@ -200,7 +206,6 @@ public final class ModPayloads {
                 ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), SyncPower::cooldowns,
                 ByteBufCodecs.BOOL, SyncPower::combat,
                 ByteBufCodecs.VAR_INT, SyncPower::tier,
-                ByteBufCodecs.BOOL, SyncPower::moonSword,
                 SyncPower::new);
 
         public static SyncPower of(PowerData data) {
@@ -208,7 +213,7 @@ public final class ModPayloads {
             for (int cooldown : data.cooldowns) {
                 cooldowns.add(cooldown);
             }
-            return new SyncPower(data.power, data.ult, cooldowns, data.combat, data.tier, data.moonSword);
+            return new SyncPower(data.power, data.ult, cooldowns, data.combat, data.tier);
         }
 
         void applyTo(Player player) {
@@ -217,7 +222,6 @@ public final class ModPayloads {
             data.ult = ult;
             data.combat = combat;
             data.tier = tier;
-            data.moonSword = moonSword;
             for (int i = 0; i < data.cooldowns.length && i < cooldowns.size(); i++) {
                 data.cooldowns[i] = cooldowns.get(i);
             }
@@ -408,9 +412,6 @@ public final class ModPayloads {
         }
     }
 
-    // Server -> client: a ball of Bills' Destruction Energy (power/powers/bills/DestructionEnergy), sent every tick it
-    // exists. mode 0 = there at pos, 2 = gone. grow: 0 to 1 while it forms (the rings open one after another); small: one
-    // of the many balls of the Shift + Z, drawn lighter.
     // Server -> client: the look of a hand-to-hand move (combat/PunchFx; kinds there, sent as kind | rgb << 4), drawn by
     // client/fx/PunchFxRenderer. entityId: who it follows (-1: stays at pos).
     public record PunchFx(int kind, int entityId, Vec3 pos, Vec3 dir, float a, float b) implements CustomPacketPayload {
@@ -444,10 +445,6 @@ public final class ModPayloads {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(UseAbility.TYPE, UseAbility.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                // Inside a clash de poderes every ability key is a press, nothing else.
-                if (com.starkinhon.poderes.combat.clash.Clash.mash(player)) {
-                    return;
-                }
                 Tasks.as(player, () -> PowerLogic.tryUse(player, payload.slot()));
             }
         }));
@@ -467,30 +464,7 @@ public final class ModPayloads {
             }
         }));
         registrar.playToServer(Punch.TYPE, Punch.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
-            // Riding a tamed dragon: the click breathes its fire (animal/dbmob/DbMob)
-            if (context.player() instanceof ServerPlayer rider && !payload.key()
-                    && rider.getVehicle() instanceof com.starkinhon.poderes.animal.dbmob.DbMob dragon && dragon.rideFire(rider)) {
-                CombatMode.attack(rider);
-                return;
-            }
-            // Riding one of Jinwoo's shadows: the click is Kaisel's flame
-            if (context.player() instanceof ServerPlayer rider && rider.getVehicle() instanceof com.starkinhon.poderes.power.powers.jinwoo.SombraEntity shadow
-                    && shadow.trigger(rider)) {
-                CombatMode.attack(rider);
-                return;
-            }
-            // Flying the Vimana: the click shoots
-            if (context.player() instanceof ServerPlayer pilot && pilot.getVehicle() instanceof com.starkinhon.poderes.power.powers.gilgamesh.Vimana ship) {
-                if (ship.trigger(pilot)) {
-                    CombatMode.attack(pilot);
-                }
-                return;
-            }
             if (!(context.player() instanceof ServerPlayer player) || !CombatMode.fighter(player) || player.isSpectator()) {
-                return;
-            }
-            // Driving a body with the Ino's Shintenshin: that body hits instead.
-            if (com.starkinhon.poderes.power.powers.sub.nr.Ino.pilotPunch(player)) {
                 return;
             }
             if (payload.key()) {

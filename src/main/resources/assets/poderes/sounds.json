@@ -1,0 +1,75 @@
+{
+  "combate_avanco": {
+    "subtitle": "subtitles.poderes.combate_avanco",
+    "sounds": [
+      "poderes:combate/avanco_1"
+    ]
+  },
+  "combate_carregado": {
+    "subtitle": "subtitles.poderes.combate_carregado",
+    "sounds": [
+      "poderes:combate/carregado_1"
+    ]
+  },
+  "combate_dash_ataque": {
+    "subtitle": "subtitles.poderes.combate_dash_ataque",
+    "sounds": [
+      "poderes:combate/dash_ataque_1"
+    ]
+  },
+  "combate_desvio": {
+    "subtitle": "subtitles.poderes.combate_desvio",
+    "sounds": [
+      "poderes:combate/desvio_1"
+    ]
+  },
+  "combate_erro": {
+    "subtitle": "subtitles.poderes.combate_erro",
+    "sounds": [
+      "poderes:combate/erro_1",
+      "poderes:combate/erro_2"
+    ]
+  },
+  "combate_esquiva": {
+    "subtitle": "subtitles.poderes.combate_esquiva",
+    "sounds": [
+      "poderes:combate/esquiva_1",
+      "poderes:combate/esquiva_2"
+    ]
+  },
+  "combate_final": {
+    "subtitle": "subtitles.poderes.combate_final",
+    "sounds": [
+      "poderes:combate/final_1"
+    ]
+  },
+  "combate_golpe": {
+    "subtitle": "subtitles.poderes.combate_golpe",
+    "sounds": [
+      "poderes:combate/golpe_1",
+      "poderes:combate/golpe_2",
+      "poderes:combate/golpe_3",
+      "poderes:combate/golpe_4",
+      "poderes:combate/golpe_5",
+      "poderes:combate/golpe_6"
+    ]
+  },
+  "combate_parry": {
+    "subtitle": "subtitles.poderes.combate_parry",
+    "sounds": [
+      "poderes:combate/parry_1"
+    ]
+  },
+  "combate_quebra": {
+    "subtitle": "subtitles.poderes.combate_quebra",
+    "sounds": [
+      "poderes:combate/quebra_1"
+    ]
+  },
+  "voo_boom": {
+    "subtitle": "subtitles.poderes.voo_boom",
+    "sounds": [
+      "poderes:combate/voo_boom_1"
+    ]
+  }
+}

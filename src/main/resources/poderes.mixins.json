@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.starkinhon.poderes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "MinecraftAttackMixin",
+    "PlayerModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "QuietHurtMixin",
+    "QuietLevelMixin",
+    "RangedAttributeAccessor",
+    "ServerEntityMixin",
+    "ServerMoveCheckMixin"
+  ]
+}

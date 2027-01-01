@@ -26,6 +26,8 @@ import net.minecraft.world.entity.player.Player;
 public final class Tiers {
     public static final int DEUS = 0;
     public static final int HUMANO = 10;
+    // What a new player starts at (the command /poderes tier changes it).
+    public static final int PADRAO = 3;
 
     private static final ResourceLocation HEALTH = id("tier_health");
     private static final ResourceLocation STRENGTH = id("tier_strength");
@@ -66,16 +68,6 @@ public final class Tiers {
     private static final double[] DEFAULT_HEALTH = {1800, 1300, 940, 680, 490, 355, 255, 185, 135, 95, 65};
     // Reference health for move damage scaling so TTK stays consistent (~30-45s) across all tiers.
     private static final double DAMAGE_HEALTH_REF = 850.0;
-
-    // The least max health a player has during a Dungeon run.
-    private static final double DUNGEON_MIN_HEALTH = 50.0;
-
-    // The curve before 2026-11-17, that the bosses' files (souls_bosses/*.json "vida") were written against.
-    private static final double[] LEGACY_HEALTH = {400, 300, 220, 165, 120, 90, 66, 49, 36, 27, 20};
-
-    public static double legacyHealth(int tier) {
-        return LEGACY_HEALTH[clamp(tier)];
-    }
 
     // Max health of this tier (Tier 10 = 65, a plain human).
     public static double health(int tier) {
@@ -148,12 +140,6 @@ public final class Tiers {
         int steps = steps(of(entity));
         float healthFraction = entity.getHealth() / Math.max(1, entity.getMaxHealth());
         double tierHealth = health(of(entity)) - health(HUMANO);
-        // In a Dungeon run the player never has less than DUNGEON_MIN_HEALTH (Stark, 2026-11-19: 20 of life in the Tier 10
-        // etapa was too little for a first fight; at least 50). Only the Tier 10 etapa is below it; out of the run it goes back.
-        if (entity instanceof Player && entity.getData(ModAttachments.DUNGEON_BACKUP).active()) {
-            double base = entity.getAttributeBaseValue(Attributes.MAX_HEALTH);
-            tierHealth = Math.max(tierHealth, DUNGEON_MIN_HEALTH - base);
-        }
         boolean healthChanged = set(entity, Attributes.MAX_HEALTH, HEALTH, tierHealth, AttributeModifier.Operation.ADD_VALUE);
         // The old strength and armor bonuses: the tier's damage and the Escudo do that now (taken off old saves).
         set(entity, Attributes.ATTACK_DAMAGE, STRENGTH, 0, AttributeModifier.Operation.ADD_VALUE);

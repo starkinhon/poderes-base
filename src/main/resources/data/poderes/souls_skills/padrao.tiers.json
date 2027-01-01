@@ -1,0 +1,23 @@
+{
+  "formato": "souls-skill/1",
+  "skill": "padrao.tiers",
+  "nome": "Tiers de poder",
+  "vida": [1800, 1300, 940, 680, 490, 355, 255, 185, 135, 95, 65],
+  "escudoCorte": 0.12,
+  "escudoPiso": 0.4,
+  "resistenciaEscudo": 0.0,
+  "armaduraPorTier": 0.5,
+  "resistenciaPorTier": 0.03,
+  "multSubAlmas": 5.5,
+  "multSubAlmasJogador": 3.0,
+  "velocidadeAndarPorTier": 0.02,
+  "speedCorrendoPorTier": 1,
+  "tierVelocidadeMax": 5,
+  "nomes": ["Deus", "Multiversal", "Universal", "Galáctico", "Estelar", "Planetário", "Continental", "Cidade", "Quarteirão", "Rua", "Humano"],
+  "bossTier0": {
+    "vida": 2200,
+    "armadura": 0,
+    "resistenciaEmpurrao": 0.9,
+    "multDano": 1.0
+  }
+}

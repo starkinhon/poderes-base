@@ -28,29 +28,13 @@ public class PowerData {
     public static final Codec<PowerData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.optionalFieldOf("power", "").forGetter(d -> d.power),
             Codec.FLOAT.optionalFieldOf("ult", 0f).forGetter(d -> d.ult),
-            Codec.BOOL.optionalFieldOf("received_book", false).forGetter(d -> d.receivedBook),
-            Codec.INT.optionalFieldOf("tier", Tiers.HUMANO).forGetter(d -> d.tier),
-            // new key, off by default (Stark 2026-11-22: the Madara and Bills outfits off unless the player turns them on);
-            // the old "outfit" key was saved as true by every soul pick, so old worlds would keep the armor on: ignored
-            Codec.BOOL.optionalFieldOf("roupa", false).forGetter(d -> d.outfit),
-            Codec.FLOAT.optionalFieldOf("poder", 0f).forGetter(d -> d.poder),
-            // Aparência da Alma (Stark 2026-11-29): off by default, an easter egg whoever wants turns on
-            Codec.BOOL.optionalFieldOf("aparencia", false).forGetter(d -> d.soulSkin)
+            Codec.INT.optionalFieldOf("tier", Tiers.PADRAO).forGetter(d -> d.tier)
     ).apply(instance, PowerData::new));
 
     public String power = "";
     public float ult = 0f;
-    public boolean receivedBook = false;
     // Power tier, 0 (god) to 10 (human): health, strength, armor and speed (see Tiers).
-    public int tier = Tiers.HUMANO;
-    // The player wants the soul's 3D outfit drawn (Madara, Bills). Off by default; toggled in the Livro das Almas and
-    // kept across soul swaps, so it is the player's choice, never put on by itself.
-    public boolean outfit = false;
-    // Aparência da Alma: the player wears the soul's skin (Bills, Madara...). Off by default; toggled in the Livro das
-    // Almas under the outfit and kept across soul swaps, like the outfit (the 3D outfit is drawn over this skin).
-    public boolean soulSkin = false;
-    // Poder in the current tier's bar (see Progression): full bar = one tier up.
-    public float poder = 0f;
+    public int tier = Tiers.PADRAO;
 
     // Not saved: these only matter while the player is online.
     public int[] cooldowns = new int[SLOT_COUNT];
@@ -64,9 +48,9 @@ public class PowerData {
     // Preparing an ult (combat/UltPrep: nobody teleports to them), while busy or until this game time. Not saved.
     public boolean ultPrep = false;
     public long ultPrepUntil = 0;
-    // Set by /soul semcooldown: no cooldowns and no ult cost, for testing and recording.
+    // Set by /poderes semrecarga: no cooldowns and no ult cost, for testing and recording.
     public boolean noCooldown = false;
-    // Awakened mode: skills use the "despertado" values of their spec. Toggled by /soul despertar for now.
+    // Awakened mode: skills use the "despertado" values of their spec. Toggled by /poderes despertar for now.
     public boolean awakened = false;
     // Last move used and when (game time), so bosses can read what their target just did. -1 = nothing yet.
     public int lastCastSlot = -1;
@@ -83,9 +67,6 @@ public class PowerData {
     public boolean combat = false;
     // No skills until this game time (the Mangekyo seals them; see PowerLogic.seal).
     public long sealedUntil = 0;
-    // Game time the Unlimited Purple (Gojo's Red into his parked Blue) can be made again (Roxo.irrestritoAllowed), for
-    // players, bots and bosses. Not saved: a relog or a reload during the wait frees it early, which is harmless.
-    public long irrestritoUntil = 0;
     // Goes up each time the fighter's moves are cut off (PowerLogic.interrupt): a move running over several ticks
     // keeps the value it started with and stops when it changes.
     public int interrupts = 0;
@@ -93,14 +74,6 @@ public class PowerData {
     public boolean attackHeld = false;
     // Players: a skill key is held down (a charged skill like the giant Katon is thrown when it comes up).
     public boolean abilityHeld = false;
-    // Players: the Reversão key is held down (universe/ReverseCurse heals while it is). Only the client changes it.
-    public boolean reverseHeld = false;
-    // Players: the meditation key (M) is held down (the Fonte dos Sábios in Myoboku, universe/NarutoActivities.sage). Only
-    // the client changes it. Not saved.
-    public boolean meditateHeld = false;
-    // Players: the Reversão heal is paused until this game time (taking a hit breaks the focus, universe/ReverseCurse).
-    // Not saved.
-    public long reversePausedUntil = 0;
     // Players: attack stamina (combat/Stamina). -1 = not set yet (starts full). Not saved: a relog starts full.
     public float stamina = -1;
     // Players: exhausted (stamina ran out) until this game time: no skills, open to stun-only skills.
@@ -112,10 +85,6 @@ public class PowerData {
     // landed and when that punch had started. Not saved.
     public long swingStart = 0;
     public long hitBySwing = -1;
-    // the last dodge of the combat flight (combat/AirFight), not saved
-    public long airDodgeAt = -100;
-    // the combat flight's page: when the player's last blow landed on the server (AirFight.simHit's limit)
-    public long airSimHitAt = -100;
     public long hitAt = -1;
     // Players: what a held charged skill may still drain on top of its use cost.
     public float chargeLeft = 0;
@@ -127,44 +96,13 @@ public class PowerData {
     public float chargeProgress = 0;
     public long chargeReportedAt = -10;
     public float chargeSent = -1;
-    // Players: the aura state the watchers were last told (the power while in combat, "" when off; null = never sent).
-    public String auraSent = null;
-    // Players: the outfit the watchers were last told (the power, "" when off; null = never sent).
-    public String outfitSent = null;
-    // Players: the soul skin the watchers were last told (the power, "" when off; null = never sent).
-    public String soulSkinSent = null;
-    // Players: what the watchers were last told about Kokushibo's sword (PowerLogic.sheathCode: 0 none, 1 carried in the
-    // sheath, 3 carried and drawn; -1 = never sent).
-    public int sheathSent = -1;
-    // Kokushibo (OniBody): his regeneration is cut until this game time (a sword or Bills' destruction hit him), and the
-    // phase (night, full moon, day, normal) he was last told about.
-    public long oniRegenCutUntil = 0;
-    public int oniPhaseSent = -1;
-
-    // Forgets what the watchers were last told (aura, outfit, sheath, Kokushibo's phase), so the next tick tells
-    // them again. For a PowerData put back on a player after another one was on them (Dungeon.putBack).
-    public void resendState() {
-        auraSent = null;
-        outfitSent = null;
-        soulSkinSent = null;
-        sheathSent = -1;
-        oniPhaseSent = -1;
-    }
-    // Kokushibo: the sword is stretched (the awakened forms on his keys, MoonDemon) and when it last changed (game time).
-    // Synced to the client for the skill names.
-    public boolean moonSword = false;
-    public long moonSwordAt = -100;
 
     public PowerData() {
     }
 
-    private PowerData(String power, float ult, boolean receivedBook, int tier, boolean outfit, float poder, boolean soulSkin) {
-        this.soulSkin = soulSkin;
-        this.poder = poder;
-        this.outfit = outfit;
+    private PowerData(String power, float ult, int tier) {
         this.power = power;
         this.ult = ult;
-        this.receivedBook = receivedBook;
         this.tier = tier;
     }
 
@@ -212,16 +150,11 @@ public class PowerData {
         realStunUntil = 0;
         swingStart = 0;
         hitBySwing = -1;
-        airDodgeAt = -100;
-        airSimHitAt = -100;
         hitAt = -1;
         chargeLeft = 0;
         exhaustedTicks = 0;
         chargeProgress = 0;
         chargeReportedAt = -10;
         chargeSent = -1;
-        oniRegenCutUntil = 0;
-        moonSword = false;
-        moonSwordAt = -100;
     }
 }

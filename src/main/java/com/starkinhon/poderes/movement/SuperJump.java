@@ -148,8 +148,7 @@ public final class SuperJump {
 
     // The player has a soul: only they get the super jump (see the class comment).
     public static boolean hasSoul(Player player) {
-        String power = player.getData(ModAttachments.POWER).power;
-        return power != null && !power.isEmpty();
+        return !player.isSpectator();
     }
 
     // May this player charge (or keep charging) right now? Crouched, on the ground, free to move, with a soul, in combat
@@ -157,8 +156,7 @@ public final class SuperJump {
     public static boolean canCharge(Player player) {
         return hasSoul(player) && player.onGround() && Movement.free(player)
                 // only in combat mode (Stark 2026-12-04): out of it, Shift + Space is just Minecraft's jump
-                && com.starkinhon.poderes.combat.CombatMode.in(player)
-                && !com.starkinhon.poderes.challenge.ChallengeArenas.isArena(player.level().dimension());
+                && com.starkinhon.poderes.combat.CombatMode.in(player);
     }
 
     // ---------------------------------------------------------------- server
@@ -183,8 +181,7 @@ public final class SuperJump {
     // The client let go after `ticks` of charge and already jumped.
     public static void onLaunch(ServerPlayer player, int ticks) {
         Charging charging = CHARGING.remove(player.getUUID());
-        if (ticks < MIN_CHARGE || Freeze.isFrozen(player) || !hasSoul(player)
-                || com.starkinhon.poderes.challenge.ChallengeArenas.isArena(player.level().dimension())) {
+        if (ticks < MIN_CHARGE || Freeze.isFrozen(player) || !hasSoul(player)) {
             return;
         }
         long now = player.level().getGameTime();
@@ -281,7 +278,7 @@ public final class SuperJump {
             // a tough block right above the body: the shaft (and the jump) ends under it
             net.minecraft.core.BlockPos axis = net.minecraft.core.BlockPos.containing(cx, y, cz);
             net.minecraft.world.level.block.state.BlockState onAxis = level.getBlockState(axis);
-            if (!onAxis.isAir() && com.starkinhon.poderes.combat.BeamBore.tough(level, axis, onAxis)) {
+            if (!onAxis.isAir() && com.starkinhon.poderes.combat.BlockRules.tough(level, axis, onAxis)) {
                 data.superJumpCarved = Integer.MAX_VALUE;
                 break;
             }
@@ -303,7 +300,7 @@ public final class SuperJump {
                         broken++;
                         continue;
                     }
-                    if (!state.getFluidState().isEmpty() || com.starkinhon.poderes.combat.BeamBore.tough(level, bp, state)) {
+                    if (!state.getFluidState().isEmpty() || com.starkinhon.poderes.combat.BlockRules.tough(level, bp, state)) {
                         continue;
                     }
                     boolean flown = false;

@@ -167,7 +167,6 @@ public final class Movement {
         entity.setDeltaMovement(velocity);
         entity.hasImpulse = true;
         entity.hurtMarked = true;
-        com.starkinhon.poderes.power.powers.opm.Opm.own(entity);
         spend(entity, kind);
         effects(level, entity, kind, velocity);
         return true;
@@ -190,57 +189,15 @@ public final class Movement {
         }
         spend(player, kind);
         effects(player.serverLevel(), player, kind, velocity(player, kind, Mth.clamp(forward, -1, 1), Mth.clamp(strafe, -1, 1)));
-        // (none while the Reversão heals: it would pay for the heal forever, universe/ReverseCurse)
-        if ((kind == Kind.DASH || kind == Kind.DESVIO) && !com.starkinhon.poderes.universe.ReverseCurse.healing(player)) {
+        if ((kind == Kind.DASH || kind == Kind.DESVIO)) {
             com.starkinhon.poderes.combat.Stamina.gain(player,
                     com.starkinhon.poderes.skill.StaminaSpec.get().ganhoDashPct());
         }
     }
 
-    // Teleporte trancado no começo (Stark 2026-11-19: um amigo achou forte demais logo no Tier 10). Abre quando o jogador
-    // conclui esta quantidade de desafios do Livro dos Desafios (cada desafiante vencido conta uma vez). Mudar aqui.
-    public static final int TELEPORTE_DESAFIOS = 5;
-    // Intervalo mínimo entre dois avisos de teleporte trancado (3 minutos).
-    private static final long TELEPORTE_AVISO_TICKS = 3 * 60 * 20;
-
-    // Challenges of the book this player has beaten (each one once).
-    public static int teleportWins(ServerPlayer player) {
-        return com.starkinhon.poderes.challenge.ChallengeArenas.wins(player).size();
-    }
-
-    // Free with progression off or in a flat (test) world, like the rest of the book, and during the introduction (its
-    // card teaches the double tap with the borrowed kit), and during a Dungeon run, Normal or Caos (Stark 2026-11-21: "no modo
-    // Dungeon desbloqueia o teleporte automaticamente"); out of the run it is locked again until the book's wins open it.
-    public static boolean teleportUnlocked(ServerPlayer player) {
-        return teleportWins(player) >= TELEPORTE_DESAFIOS
-                // taught by Shenlong ("Ensinar as técnicas", universe/shenlong/Wishes)
-                || player.getData(com.starkinhon.poderes.ModAttachments.TECHNIQUES).contains(com.starkinhon.poderes.universe.shenlong.Wishes.TELEPORT)
-                || !com.starkinhon.poderes.power.Progression.on(player)
-                || com.starkinhon.poderes.intro.Intro.active(player)
-                || com.starkinhon.poderes.challenge.Dungeon.inRun(player);
-    }
-
-    // After the book's wins changed (before -> after): the progress line, or the unlock message on the win that opens it.
-    public static void teleportProgress(ServerPlayer player, int before, int after) {
-        if (after <= before || before >= TELEPORTE_DESAFIOS || !com.starkinhon.poderes.power.Progression.on(player)) {
-            return;
-        }
-        if (after >= TELEPORTE_DESAFIOS) {
-            player.sendSystemMessage(Component.translatable("message.poderes.teleport_unlocked")
-                    .withStyle(s -> s.withColor(0xFFC83D).withBold(true)));
-            player.sendSystemMessage(Component.translatable("message.poderes.teleport_unlocked_how")
-                    .withStyle(s -> s.withColor(0xE8E8E8)));
-            player.playNotifySound(net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1f);
-        } else {
-            player.sendSystemMessage(Component.translatable("message.poderes.teleport_progress", after, TELEPORTE_DESAFIOS)
-                    .withStyle(s -> s.withColor(0xB8B8B8)));
-        }
-    }
-
-    // Whether Ctrl 2x would go right now, as far as the player is concerned (unlocked, not turned off, not resting).
+    // Whether Ctrl 2x would go right now, as far as the player is concerned (not resting).
     public static boolean teleportReady(ServerPlayer player) {
-        return player.level().getGameTime() + COOLDOWN_SLACK >= data(player).teleportReadyAt && teleportUnlocked(player)
-                && com.starkinhon.poderes.world.SoulsRules.teleport(player);
+        return player.level().getGameTime() + COOLDOWN_SLACK >= data(player).teleportReadyAt;
     }
 
     // Server: double tap of the sprint key (Ctrl). Appears in front of the target, facing it, and starts combat mode.
@@ -248,28 +205,7 @@ public final class Movement {
         TeleporteSpec spec = TeleporteSpec.get();
         MovementData data = data(player);
         long now = player.level().getGameTime();
-        // Taking Gojo's beating (B), up in the air: the same teleport gets them out of it, with its own wait.
-        if (teleportReady(player) && com.starkinhon.poderes.power.powers.gojo.Surra.foge(player)) {
-            data.teleportReadyAt = now + spec.recargaTicks();
-            return;
-        }
-        // turned off in the Experiência do jogador menu (Técnicas tab): Ctrl 2x does nothing, not even the locked warning
-        if (com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.gloved(player)) {
-            com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.tell(player);
-            return;
-        }
-        if (!free(player) || Freeze.isFrozen(player) || !com.starkinhon.poderes.world.SoulsRules.teleport(player)) {
-            return;
-        }
-        if (!teleportUnlocked(player)) {
-            // Ctrl 2x happens by accident while sprinting: the warning shows at most once every 3 minutes (Stark
-            // 2026-11-19: "não ficar sendo spamado"), and in between the teleport just doesn't go.
-            if (now < data.teleportLockedWarnAt) {
-                return;
-            }
-            data.teleportLockedWarnAt = now + TELEPORTE_AVISO_TICKS;
-            player.displayClientMessage(Component.translatable("message.poderes.teleport_locked",
-                    TELEPORTE_DESAFIOS, Math.min(teleportWins(player), TELEPORTE_DESAFIOS), TELEPORTE_DESAFIOS), true);
+        if (!free(player) || Freeze.isFrozen(player)) {
             return;
         }
         // Says on the action bar why it didn't go, so a miss doesn't look like a broken key.
@@ -282,16 +218,8 @@ public final class Movement {
             player.displayClientMessage(Component.translatable("message.poderes.teleport_no_target", (int) spec.alcance()), true);
             return;
         }
-        if (com.starkinhon.poderes.power.powers.gojo.InfiniteVoid.apart(player, target) || com.starkinhon.poderes.power.powers.sukuna.ShrineDomain.apart(player, target) || com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.apart(player, target)) {
-            // A Domain Expansion is a space of its own: no way in or out by teleport.
-            player.displayClientMessage(Component.translatable("message.poderes.teleport_domain"), true);
-            return;
-        }
         if (com.starkinhon.poderes.combat.UltPrep.blocks(player, target)) {
             // Stark (2026-12-06 for the Fuga, 2026-12-28 for every ult): no popping up at their back while they charge it.
-            return;
-        }
-        if (com.starkinhon.poderes.power.powers.gilgamesh.Porta.locked(player, target.position())) {
             return;
         }
         Vec3 spot = spotInFront(player, target, spec.distanciaFrente());
@@ -321,18 +249,13 @@ public final class Movement {
     // Who the player aims at, else who they fought last.
     private static LivingEntity teleportTarget(ServerPlayer player, TeleporteSpec spec) {
         LivingEntity aimed = Combat.raycastTarget(player, spec.alcance());
-        // never to someone in the introduction, nor out of it to another player (Stark 2026-11-25)
-        if (aimed != null && com.starkinhon.poderes.intro.Intro.teleportBlocked(player, aimed)) {
-            aimed = null;
-        }
         if (aimed != null) {
             return aimed;
         }
         PowerData power = player.getData(ModAttachments.POWER);
         if (power.foughtId >= 0 && player.level().getGameTime() - power.foughtAt <= spec.lembrarAlvoTicks()
                 && player.level().getEntity(power.foughtId) instanceof LivingEntity fought && Combat.isTarget(fought, player)
-                && fought.distanceTo(player) <= spec.alcance()
-                && !com.starkinhon.poderes.intro.Intro.teleportBlocked(player, fought)) {
+                && fought.distanceTo(player) <= spec.alcance()) {
             return fought;
         }
         return null;
