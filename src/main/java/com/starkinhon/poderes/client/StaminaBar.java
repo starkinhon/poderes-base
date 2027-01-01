@@ -5,7 +5,6 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 import com.starkinhon.poderes.ModAttachments;
-import com.starkinhon.poderes.client.x1.LutaArte;
 import com.starkinhon.poderes.power.PowerData;
 import com.starkinhon.poderes.skill.StaminaSpec;
 
@@ -21,7 +20,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 // The attack stamina bar (combat/Stamina). Third person (front or back): a curved bar floating on the right of the
 // player, facing the camera, like a ")" that empties from the top down. First person: a straight bar on the left
-// side of the screen (x1/LutaArte). White (Stark 2026-11-21, web preview "Barra de estamina branca"): a cool white gradient, thin
+// side of the screen (Barras). White (Stark 2026-11-21, web preview "Barra de estamina branca"): a cool white gradient, thin
 // dark outline, glassy track, soft glow, a lit tip and a mark every 25%; the curve's ends taper. Blinks light red when
 // low, dark red filling back up while exhausted. A faded white trail shows what was just spent. Full and out of combat
 // it fades out. Values in padrao.estamina.json ("barra").
@@ -74,8 +73,6 @@ public final class StaminaBar {
         ChargeBar.render(graphics, deltaTracker, player, data);
         // The guard meter, on the other side of the body (or under the crosshair).
         GuardBar.render(graphics, deltaTracker, player);
-        // Sukuna's Modelo bar, above the hotbar.
-        ModelBarHud.render(graphics, deltaTracker, player, data);
         if (data.stamina < 0) {
             return;
         }
@@ -111,7 +108,7 @@ public final class StaminaBar {
         }
         float spark = 0.5f + 0.5f * Mth.sin(time * 5);
         if (minecraft.options.getCameraType().isFirstPerson()) {
-            LutaArte.estamina(graphics, shown, trail, exhausted, target * 100 < spec.baixaAbaixoDePct(), alpha);
+            Barras.estamina(graphics, shown, trail, exhausted, target * 100 < spec.baixaAbaixoDePct(), alpha);
         } else if (captured) {
             float partial = deltaTracker.getGameTimeDeltaPartialTick(false);
             arc(graphics, player, player.getPosition(partial), spec, fill, exhausted, spark);

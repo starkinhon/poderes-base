@@ -35,29 +35,6 @@ public final class PunchInput {
     public static void onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        // riding the dragon: the left click is its fire, whatever the hand holds (animal/dbmob/DbMob.rideFire)
-        if (event.isAttack() && player != null && player.getVehicle() instanceof com.starkinhon.poderes.animal.dbmob.DbMob dragon
-                && dragon.isDragon() && dragon.getControllingPassenger() == player) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
-            PacketDistributor.sendToServer(new ModPayloads.Punch(false));
-            return;
-        }
-        // flying the Vimana: the click is its guns, held too (client/VimanaView)
-        // (riding Jinwoo's Kaisel or Tank: the same)
-        if (player != null && (player.getVehicle() instanceof com.starkinhon.poderes.power.powers.gilgamesh.Vimana
-                || player.getVehicle() instanceof com.starkinhon.poderes.power.powers.jinwoo.SombraEntity)) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
-            return;
-        }
-        // Todo in combat mode, Nanami with his cleaver: the use button is the Z (Keybinds.zShortcut), never a block placed or
-        // an item used
-        if (event.isUseItem() && Keybinds.zShortcut(minecraft)) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
-            return;
-        }
         if (!event.isAttack() || event.getHand() != InteractionHand.MAIN_HAND || !punching(player)) {
             return;
         }
@@ -78,7 +55,7 @@ public final class PunchInput {
         LocalPlayer player = minecraft.player;
         boolean held = player != null && minecraft.screen == null && minecraft.mouseHandler.isMouseGrabbed()
                 && minecraft.options.keyAttack.isDown() && punching(player) && !player.isUsingItem() && !player.isPassenger()
-                && !InoClient.piloting() && !CombatInput.guarding();
+                && !CombatInput.guarding();
         if (!held) {
             heldTicks = 0;
             return;

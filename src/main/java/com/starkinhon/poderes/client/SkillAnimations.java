@@ -7,8 +7,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-import com.starkinhon.poderes.client.cutscene.CutscenePlayer;
-import com.starkinhon.poderes.skill.EsferaSpec;
 import com.starkinhon.poderes.skill.AnimationSpec;
 import com.starkinhon.poderes.skill.PoseTimeline;
 import com.starkinhon.poderes.skill.SkillSpec;
@@ -68,16 +66,6 @@ public final class SkillAnimations {
     // The bare-fist base moves (combo, Forte, Barragem, Dash Attack) are the keyframe animations named "soco.<move>"
     // (made with tools/poses).
     public static final String FIST_PREFIX = "soco.";
-    // Playful Cloud (Nuvem Brincalhona) two-handed staff moves: "nuvem.<move>".
-    public static final String NUVEM_PREFIX = "nuvem.";
-    // Sukuna's techniques, baked frame by frame from their 3D previews (forja/sukuna-*): they run to their own end and
-    // keep the body square with the aim (the arrow of the Fuga flies where he looks).
-    public static final String SUKUNA_PREFIX = "sukuna.";
-    // Kokushibo's Moon Breathing forms (espada.lua_forma_N). They run on well after the caster is free again (the forms
-    // keep him busy 10 ticks), so walking off past that cuts them short: they blend out from where they are, and the
-    // legs never slide frozen in the stance (a weapon never locks walking).
-    private static final String MOON_FORM_PREFIX = "espada.lua_forma_";
-    private static final int MOON_FORM_FREE = 10;
     // How the right hand is turned about the wrist right now (the sword moves), radians x, y, z: entity id -> angles.
     private static final Map<Integer, float[]> WRIST = new HashMap<>();
     private static final double KEYFRAME_OUT = 6;
@@ -106,7 +94,7 @@ public final class SkillAnimations {
         }
     }
 
-    // "skill#part" plays one part of a move with several steps, timed by the server (see EsferaSpec.phase).
+    // "skill#part" plays one part of a move with several steps, timed by the server.
     // An empty skill stops whatever is playing (the move was cut off).
     public static void play(int entityId, String skill, boolean awakened) {
         if (skill.startsWith(STOP) || skill.length() > 1 && skill.startsWith(RELEASE)) {
@@ -122,9 +110,6 @@ public final class SkillAnimations {
                 return;
             }
             skill = "";
-        }
-        if (!replaying) {
-            com.starkinhon.poderes.client.fx.ult.UltCena.pose(entityId, skill);
         }
         if (PINNED.contains(entityId) && !replaying) {
             // Mid clash nothing else poses the body, not a move ending by itself nor a new one (Stark 2026-11-21: the
@@ -143,21 +128,11 @@ public final class SkillAnimations {
             return;
         }
         Entity who = entity(entityId);
-        // When holding Playful Cloud, redirect bare-fist moves (soco.*) to its dedicated two-handed staff animations (nuvem.*).
-        if (who instanceof LivingEntity living
-                && com.starkinhon.poderes.item.PlayfulCloudItem.held(living)
-                && skill.startsWith(FIST_PREFIX)) {
-            String nuvemSkill = NUVEM_PREFIX + skill.substring(FIST_PREFIX.length());
-            if (KeyframeAnimation.of(nuvemSkill).isPresent()) {
-                skill = nuvemSkill;
-            }
-        }
         var keyframes = skill.contains("#") || !net.minecraft.resources.ResourceLocation.isValidPath(skill)
                 ? java.util.Optional.<KeyframeAnimation>empty() : KeyframeAnimation.of(skill);
         if (keyframes.isPresent() && who != null) {
             KEYFRAMED.put(entityId, new Keyframed(keyframes.get(), who.tickCount, keyframeEnd(skill, awakened), skill, -1));
-            if (skill.startsWith(SWORD_PREFIX) || skill.startsWith(FIST_PREFIX) || skill.startsWith(NUVEM_PREFIX)
-                    || skill.startsWith(SUKUNA_PREFIX) || keyframes.get().squareBody()) {
+            if (skill.startsWith(SWORD_PREFIX) || skill.startsWith(FIST_PREFIX) || keyframes.get().squareBody()) {
                 // The cuts and punches are made facing ahead: the body turns with the aim, or they would go off to the side.
                 SQUARE.add(entityId);
                 return;
@@ -166,11 +141,6 @@ public final class SkillAnimations {
                 // Only the keyframes (gojo.dominio_relampago): nothing more to read.
                 return;
             }
-        }
-        String[] parts = skill.split("#");
-        if (parts.length > 1 && EsferaSpec.SKILL.equals(parts[0])) {
-            play(entityId, EsferaSpec.get(awakened).phase(parts[1]));
-            return;
         }
         play(entityId, SkillSpecs.get(skill, AnimationSpec.class, awakened));
     }
@@ -268,13 +238,6 @@ public final class SkillAnimations {
     // Ticks since a keyframe animation started, held at its last pose in a clash.
     private static double raw(Entity entity, Keyframed keyframed, float ageInTicks) {
         double raw = ageInTicks - keyframed.startTick();
-        if (com.starkinhon.poderes.power.powers.sukuna.ShrineDomain.SKILL.equals(keyframed.skill())) {
-            // The Santuário waiting on those resisting (the escape): Sukuna keeps his sign, the pose stands at the end of
-            // the wave and goes on with the cutscene when it opens (Stark 2026-11-23).
-            raw -= com.starkinhon.poderes.client.fx.SukunaDomainScene.poseDelay(entity.getId());
-            // the open one runs on its scene's own clock, slower than the game's, and he keeps the sign to the first cut
-            raw = com.starkinhon.poderes.client.fx.ShrineOpenScene.pose(entity.getId(), raw, keyframed.endTicks());
-        }
         return PINNED.contains(entity.getId()) ? Math.min(raw, pinned(keyframed)) : raw;
     }
 
@@ -339,20 +302,14 @@ public final class SkillAnimations {
 
     // Ticks into a move from which walking off cuts its pose short (never, for most of them).
     private static double freeAt(Keyframed keyframed) {
-        if (keyframed.skill().startsWith(MOON_FORM_PREFIX)) {
-            return MOON_FORM_FREE;
-        }
         float free = keyframed.animation().free();
         return free < 0 ? Double.MAX_VALUE : free * 20;
     }
 
-    // How long a hand-made animation runs, the last pose held to the end. Gojo's domain: until the tunnel is over.
+    // How long a hand-made animation runs, the last pose held to the end.
     private static int keyframeEnd(String skill, boolean awakened) {
-        if (skill.startsWith(SWORD_PREFIX) || skill.startsWith(FIST_PREFIX) || skill.startsWith(NUVEM_PREFIX) || skill.startsWith(SUKUNA_PREFIX)) {
+        if (skill.startsWith(SWORD_PREFIX) || skill.startsWith(FIST_PREFIX)) {
             return KeyframeAnimation.of(skill).map(a -> (int) Math.ceil(a.length() * 20)).orElse(0);
-        }
-        if (com.starkinhon.poderes.skill.DominioSpec.SKILL.equals(skill)) {
-            return com.starkinhon.poderes.skill.DominioSpec.get(awakened).voidTick();
         }
         if (!SkillSpecs.exists(skill)) {
             // Only a keyframe animation (no spec file): it runs to its own end.
@@ -540,11 +497,6 @@ public final class SkillAnimations {
             SHIFTED.add(model);
             return;
         }
-        // Gear 5's own moves (and whoever they hold) are posed by their scene
-        if (com.starkinhon.poderes.client.fx.ult.G5Cena.posa(entity, model, () -> standStill(model))) {
-            SHIFTED.add(model);
-            return;
-        }
         Keyframed keyframed = KEYFRAMED.get(entity.getId());
         if (keyframed != null && ageInTicks != 0) {
             double raw = raw(entity, keyframed, ageInTicks);
@@ -576,12 +528,6 @@ public final class SkillAnimations {
                     float walk = Math.min(1, entity.walkAnimation.speed(ageInTicks - entity.tickCount) * 2.5f);
                     step(model.rightLeg, stepR, walk);
                     step(model.leftLeg, stepL, walk);
-                }
-                // As the move blends out, blend smoothly back into StancePoses or Playful Cloud's two-handed hold.
-                if (weight < 1 && StancePoses.wants(entity, model, ageInTicks)) {
-                    StancePoses.pose(entity, model, ageInTicks, 1 - weight);
-                } else if (weight < 1 && wantsPlayfulCloudIdle(entity, model, ageInTicks)) {
-                    blendPlayfulCloudTwoHandIdle(entity, model, ageInTicks, 1 - weight);
                 }
                 if (keyframed.animation().followLook()) {
                     model.head.xRot += lookX;
@@ -618,29 +564,17 @@ public final class SkillAnimations {
         boolean animating = raw >= 0 && raw <= playing.end();
         // The guard (GuardAnim) also poses while it is lowered or breaking, not only while it is up.
         boolean guard = ageInTicks != 0 && GuardAnim.active(entity, ageInTicks);
-        // The Editor de Cutscenes can pose the body too, on top of the move or in its place.
-        CutscenePlayer.PoseOverride cut = ageInTicks != 0 ? CutscenePlayer.pose(entity) : null;
         if (!animating && !KEYFRAMED.containsKey(entity.getId())) {
             SQUARE.remove(entity.getId());
         } else if (SQUARE.contains(entity.getId())) {
             entity.yBodyRot = entity.yBodyRotO = entity.getYHeadRot();
         }
-        if (!animating && !guard && cut == null) {
-            if (StancePoses.wants(entity, model, ageInTicks)) {
-                WRIST.remove(entity.getId());
-                stance(entity, model, ageInTicks);
-                return;
-            }
-            if (wantsPlayfulCloudIdle(entity, model, ageInTicks)) {
-                unshift(model);
-                applyPlayfulCloudTwoHandIdle(entity, model, ageInTicks);
-                return;
-            }
+        if (!animating && !guard) {
             WRIST.remove(entity.getId());
             unshift(model);
             return;
         }
-        if (!animating && cut == null) {
+        if (!animating) {
             // only the guard: its own poses (remade 2026-11-21, punho primeiro)
             WRIST.remove(entity.getId());
             GuardAnim.apply(entity, model, ageInTicks);
@@ -648,10 +582,7 @@ public final class SkillAnimations {
             return;
         }
         standStill(model);
-        SkillSpec.Pose pose = animating ? pose(playing, playing.time(raw), raw) : SkillSpec.Pose.ZERO;
-        if (cut != null) {
-            pose = cut.replace() ? cut.pose() : pose.plus(cut.pose());
-        }
+        SkillSpec.Pose pose = pose(playing, playing.time(raw), raw);
         float lean = (float) pose.tronco() * DEG;
         // Lean around the hips like the page does: the neck and shoulders swing with the body.
         float cos = (float) Math.cos(lean);
@@ -664,7 +595,7 @@ public final class SkillAnimations {
         model.head.z = -12 * sin;
         // Skill poses (all made in the Forja) open the arm before raising it, like the page; combo punches that twist
         // the chest (giro) and the guard keep the older order they were tuned with.
-        boolean forja = (animating || cut != null) && pose.giro() == 0;
+        boolean forja = pose.giro() == 0;
         arm(model.rightArm, pose.bracoDir(), lean, cos, sin, 1, forja);
         arm(model.leftArm, pose.bracoEsq(), lean, cos, sin, -1, forja);
         twist(model, (float) pose.giro() * DEG, sin);
@@ -672,27 +603,6 @@ public final class SkillAnimations {
         leg(model.rightLeg, pose.pernaDir(), 1);
         leg(model.leftLeg, pose.pernaEsq(), -1);
         turn((float) pose.pernas() * DEG, model.rightLeg, model.leftLeg);
-        model.hat.copyFrom(model.head);
-        SHIFTED.add(model);
-    }
-
-    // Nothing playing: the character's standing / walking / running pose (StancePoses). The head keeps following the
-    // aim, and an arm holding something keeps Minecraft's way of holding it (only moved with the shoulder).
-    private static void stance(LivingEntity entity, HumanoidModel<?> model, float ageInTicks) {
-        float lookX = model.head.xRot;
-        float lookY = model.head.yRot;
-        float[] right = model.rightArmPose != HumanoidModel.ArmPose.EMPTY ? new float[] {model.rightArm.xRot, model.rightArm.yRot, model.rightArm.zRot} : null;
-        float[] left = model.leftArmPose != HumanoidModel.ArmPose.EMPTY ? new float[] {model.leftArm.xRot, model.leftArm.yRot, model.leftArm.zRot} : null;
-        standStill(model);
-        StancePoses.pose(entity, model, ageInTicks, 1);
-        model.head.xRot += lookX;
-        model.head.yRot += lookY;
-        if (right != null) {
-            model.rightArm.setRotation(right[0], right[1], right[2]);
-        }
-        if (left != null) {
-            model.leftArm.setRotation(left[0], left[1], left[2]);
-        }
         model.hat.copyFrom(model.head);
         SHIFTED.add(model);
     }
@@ -837,55 +747,6 @@ public final class SkillAnimations {
         if (model.attackTime <= 0) {
             model.rightArm.z = 0;
             model.leftArm.z = 0;
-        }
-    }
-
-    // Two-handed idle/walk hold for Playful Cloud: Staff 2 is held across the front of the body with both hands.
-    private static boolean wantsPlayfulCloudIdle(LivingEntity entity, HumanoidModel<?> model, float ageInTicks) {
-        return ageInTicks != 0
-                && com.starkinhon.poderes.item.PlayfulCloudItem.held(entity)
-                && entity.isAlive()
-                && !entity.isPassenger()
-                && !entity.isUsingItem()
-                && !entity.isFallFlying()
-                && !entity.isVisuallySwimming()
-                && !entity.isSleeping()
-                && model.attackTime <= 0;
-    }
-
-    private static void applyPlayfulCloudTwoHandIdle(LivingEntity entity, HumanoidModel<?> model, float ageInTicks) {
-        float breathe = (float) Math.sin(ageInTicks * 0.09f) * 0.03f;
-        float walk = Math.min(1f, entity.walkAnimation.speed(ageInTicks - entity.tickCount));
-        float walkBob = (float) Math.sin(entity.walkAnimation.position(ageInTicks - entity.tickCount) * 0.6662f) * 0.08f * walk;
-
-        model.rightArm.xRot = -48f * DEG + breathe + walkBob;
-        model.rightArm.yRot = -22f * DEG;
-        model.rightArm.zRot = -6f * DEG;
-
-        model.leftArm.xRot = -48f * DEG + breathe + walkBob;
-        model.leftArm.yRot = 22f * DEG;
-        model.leftArm.zRot = 6f * DEG;
-
-        if (model instanceof net.minecraft.client.model.PlayerModel<?> pm) {
-            pm.rightSleeve.copyFrom(model.rightArm);
-            pm.leftSleeve.copyFrom(model.leftArm);
-        }
-        WRIST.remove(entity.getId());
-    }
-
-    private static void blendPlayfulCloudTwoHandIdle(LivingEntity entity, HumanoidModel<?> model, float ageInTicks, float weight) {
-        float breathe = (float) Math.sin(ageInTicks * 0.09f) * 0.03f;
-        model.rightArm.xRot += (-48f * DEG + breathe) * weight;
-        model.rightArm.yRot += (-22f * DEG) * weight;
-        model.rightArm.zRot += (-6f * DEG) * weight;
-
-        model.leftArm.xRot += (-48f * DEG + breathe) * weight;
-        model.leftArm.yRot += (22f * DEG) * weight;
-        model.leftArm.zRot += (6f * DEG) * weight;
-
-        if (model instanceof net.minecraft.client.model.PlayerModel<?> pm) {
-            pm.rightSleeve.copyFrom(model.rightArm);
-            pm.leftSleeve.copyFrom(model.leftArm);
         }
     }
 }

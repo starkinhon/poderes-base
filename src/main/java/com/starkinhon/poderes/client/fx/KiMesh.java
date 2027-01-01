@@ -88,7 +88,7 @@ public final class KiMesh {
         }
     }
 
-    private record Cmd(Mesh mesh, Matrix4f model, P p, int sides, float dist, int order, float dono) {
+    private record Cmd(Mesh mesh, Matrix4f model, P p, int sides, float dist, int order) {
     }
 
     private static final List<Cmd> QUEUE = new ArrayList<>();
@@ -137,7 +137,7 @@ public final class KiMesh {
         if (q.alpha < 0.999f) {
             q.solid = false;
         }
-        QUEUE.add(new Cmd(mesh, new Matrix4f(model), q, sides, dist, order, Mescla.dono()));
+        QUEUE.add(new Cmd(mesh, new Matrix4f(model), q, sides, dist, order));
     }
 
     // How far a round piece reaches from its center (0: not round; tubes and squares are left alone).
@@ -185,7 +185,7 @@ public final class KiMesh {
 
     // glow false: into the frame; true: into the glow layer (between FxPost.beginGlow and endGlow).
     public static void flush(boolean glow) {
-        if (QUEUE.isEmpty() && !InoFlowers.pending() || !ready()) {
+        if (QUEUE.isEmpty() || !ready()) {
             return;
         }
         ShaderInstance shader = FxShaders.ki;
@@ -210,8 +210,6 @@ public final class KiMesh {
                         draw(shader, c, false, view, proj);
                     }
                 }
-                // Ino's flower beds: the same lit solids, all of them in one instanced draw per mesh.
-                InoFlowers.flush(view, proj);
                 RenderSystem.depthMask(false);
                 RenderSystem.enableBlend();
             }
@@ -225,7 +223,6 @@ public final class KiMesh {
             broken = true;
             com.starkinhon.poderes.PoderesMod.LOGGER.error("Dragon Ball 3D effects failed; they are off until restart", e);
         } finally {
-            Mescla.de(null);
             GL11.glCullFace(GL11.GL_BACK);
             RenderSystem.depthMask(true);
             RenderSystem.defaultBlendFunc();
@@ -235,7 +232,6 @@ public final class KiMesh {
 
     // One piece: back faces first, then front faces.
     private static void draw(ShaderInstance shader, Cmd c, boolean glow, Matrix4f view, Matrix4f proj) {
-        Mescla.poe(c.dono());
         set(shader, c, glow);
         VertexBuffer vbo = c.mesh().vbo;
         vbo.bind();
@@ -253,7 +249,6 @@ public final class KiMesh {
     // End of the frame: the next one queues again.
     public static void endFrame() {
         QUEUE.clear();
-        InoFlowers.endFrame();
     }
 
     private static void set(ShaderInstance s, Cmd c, boolean glow) {

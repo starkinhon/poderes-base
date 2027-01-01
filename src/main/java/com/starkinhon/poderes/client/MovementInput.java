@@ -22,8 +22,6 @@ public final class MovementInput {
     private static int lastSprintTap = -100;
     // Creative players toggle flying with a double tap; when the air jump is on in creative, that toggle is undone.
     private static boolean undoFlight = false;
-    // The Dragon Ball flight: Minecraft's double tap of jump would switch it off in mid air (a fall); it is put back.
-    private static boolean flyingBefore = false;
 
     private MovementInput() {
     }
@@ -55,16 +53,10 @@ public final class MovementInput {
         boolean dash = dashClicked && !dashWasDown;
         dashWasDown = Keybinds.DASH.isDown();
         if (player == null) {
-            FlightClient.tick(false);
             SuperJumpClient.reset();
             return;
         }
-        flyingBefore = player.getAbilities().flying;
         Movement.tick(player);
-        // The Dragon Ball flight moves the player itself and takes the Ctrl taps for its boost while flying.
-        if (FlightClient.tick(sprintTap)) {
-            sprintTap = false;
-        }
         // Shift + Space on the ground: the charged super jump takes the jump key (no dodge from it)
         boolean superJump = SuperJumpClient.tick(player, pressed);
         if (minecraft.screen != null) {
@@ -109,11 +101,5 @@ public final class MovementInput {
             player.onUpdateAbilities();
         }
         undoFlight = false;
-        if (player != null && flyingBefore && !player.getAbilities().flying && player.getAbilities().mayfly && !player.isCreative()
-                && !player.isSpectator() && !player.onGround() && Minecraft.getInstance().options.keyJump.isDown()) {
-            player.getAbilities().flying = true;
-            player.onUpdateAbilities();
-        }
-        flyingBefore = false;
     }
 }

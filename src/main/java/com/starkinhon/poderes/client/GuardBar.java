@@ -3,7 +3,6 @@ package com.starkinhon.poderes.client;
 import com.starkinhon.poderes.skill.DefesaSpec;
 import com.starkinhon.poderes.skill.StaminaSpec;
 
-import com.starkinhon.poderes.client.x1.LutaArte;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,16 +13,13 @@ import net.minecraft.world.phys.Vec3;
 // The guard meter (combat/Defense): how much more the guard takes before it breaks. Only shows while the guard is up or
 // the meter isn't full. Third person: a curve on the LEFT of the body, the stamina's mirror. First person: a thin bar
 // under the crosshair. Ice blue; under padrao.defesa.json's trincadaAbaixoDe it blinks orange; broken, it flashes red
-// and stays empty until the guard can go up again. With the Gunbai standing in front of the guard (the second guard), the
-// bar shows the fan's meter instead, in Madara's crimson; once it gives out, the guard's own ice blue is back.
+// and stays empty until the guard can go up again.
 public final class GuardBar {
     private static final int ICE = 0x9FD8FF;
     private static final int ICE_DEEP = 0x4F9FE0;
     private static final int CRACK = 0xFF9A4A;
     private static final int BROKEN = 0xFF4A4A;
     private static final int OUTLINE = 0x06080C;
-    private static final int GUNBAI = 0xE04848;
-    private static final int GUNBAI_DEEP = 0x8A1E24;
 
     // Synced value: 0..1, or -1 while broken.
     private static float value = 1;
@@ -31,8 +27,6 @@ public final class GuardBar {
     private static float alpha = 0;
     private static float flash = 0;
     private static long lastNanos = 0;
-    // The Gunbai's synced meter: -2 not holding it, -1 resting, else 0..1.
-    private static float gunbai = -2;
     // The local player it was shown for: a new world, server or respawn starts full.
     private static Player owner;
 
@@ -51,10 +45,6 @@ public final class GuardBar {
         return value < 0;
     }
 
-    static void setGunbai(float synced) {
-        gunbai = synced;
-    }
-
     static void render(GuiGraphics graphics, DeltaTracker deltaTracker, Player player) {
         if (player != owner) {
             owner = player;
@@ -63,9 +53,8 @@ public final class GuardBar {
         long nanos = System.nanoTime();
         float dt = lastNanos == 0 ? 0 : Math.min(0.1f, (nanos - lastNanos) / 1e9f);
         lastNanos = nanos;
-        boolean fan = gunbai >= 0 && value >= 0;
-        boolean broken = !fan && value < 0;
-        float target = fan ? Mth.clamp(gunbai, 0, 1) : broken ? 0 : Mth.clamp(value, 0, 1);
+        boolean broken = value < 0;
+        float target = broken ? 0 : Mth.clamp(value, 0, 1);
         shown += (target - shown) * Math.min(1, dt * (broken ? 20 : 12));
         flash = Math.max(0, flash - dt * 2.5f);
         boolean visible = broken || target < 0.995f || CombatInput.guarding();
@@ -79,8 +68,6 @@ public final class GuardBar {
         int fill;
         if (broken) {
             fill = BROKEN;
-        } else if (fan) {
-            fill = GUNBAI;
         } else if (shown < crackAt) {
             float pulse = 0.5f + 0.5f * Mth.sin(time * 12);
             fill = GuiDraw.mix(ICE, CRACK, 0.55f + 0.45f * pulse);
@@ -88,12 +75,11 @@ public final class GuardBar {
             fill = ICE;
         }
         StaminaSpec.Barra stamina = StaminaSpec.get().barra();
-        int deep = fan ? GUNBAI_DEEP : ICE_DEEP;
         if (Minecraft.getInstance().options.getCameraType().isFirstPerson()) {
-            LutaArte.guarda(graphics, shown, fill == ICE ? 0x7EC8FF : fill, broken, alpha);
+            Barras.guarda(graphics, shown, fill == ICE ? 0x7EC8FF : fill, broken, alpha);
         } else if (StaminaBar.captured) {
             float partial = deltaTracker.getGameTimeDeltaPartialTick(false);
-            arc(graphics, player, player.getPosition(partial), stamina, fill, deep, broken, time);
+            arc(graphics, player, player.getPosition(partial), stamina, fill, ICE_DEEP, broken, time);
         }
     }
 
@@ -163,7 +149,6 @@ public final class GuardBar {
 
     private static void reset() {
         value = 1;
-        gunbai = -2;
         shown = 1;
         alpha = 0;
         flash = 0;

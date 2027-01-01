@@ -1,0 +1,22 @@
+{
+    "vertex": "poderes:fx_blit",
+    "fragment": "poderes:fx_bloom_comp",
+    "samplers": [
+        {
+            "name": "DiffuseSampler"
+        },
+        {
+            "name": "BloomSampler"
+        }
+    ],
+    "uniforms": [
+        {
+            "name": "Intensity",
+            "type": "float",
+            "count": 1,
+            "values": [
+                1.0
+            ]
+        }
+    ]
+}

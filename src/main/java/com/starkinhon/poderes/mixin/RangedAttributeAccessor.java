@@ -12,5 +12,5 @@ import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 public interface RangedAttributeAccessor {
     @Mutable
     @Accessor("maxValue")
-    void battlegrounds$setMaxValue(double value);
+    void poderes$setMaxValue(double value);
 }

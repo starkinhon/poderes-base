@@ -257,7 +257,7 @@ public final class ScreenFx {
     }
 
     static boolean needsScene() {
-        return ColoniaAirFx.gradeOn() || ShibuyaAirFx.gradeOn() || KyotoAirFx.gradeOn() || TemploAirFx.gradeOn() || HanamiAirFx.gradeOn() || AldeiaAirFx.gradeOn() || DagonAirFx.gradeOn() || JogoAirFx.gradeOn() || FlorestaAirFx.gradeOn() || Realismo.active() || impact != null || !WARPS.isEmpty() || ticks - heldAt <= 1 || radial != null && radial.k(ticks) > 0 || heldBlur() > 0;
+        return impact != null || !WARPS.isEmpty() || ticks - heldAt <= 1 || radial != null && radial.k(ticks) > 0 || heldBlur() > 0;
     }
 
     // The level's camera for this frame, so world positions can be found on screen later (also from the GUI).
@@ -278,67 +278,15 @@ public final class ScreenFx {
         double now = ticks + levelPartial;
         boolean warp = FxConfig.on(FxConfig.DISTORTION) && warping();
         float blur = FxConfig.on(FxConfig.RADIAL_BLUR) ? blurAt(now) : 0;
-        boolean real = Realismo.active();
-        // (Sukuna's open Domain has colours of its own: a biome's grade would stain its black and its white)
-        boolean air = !com.starkinhon.poderes.client.fx.ult.UltCena.sozinha();
-        boolean colonia = air && ColoniaAirFx.gradeOn();
-        boolean shibuya = air && ShibuyaAirFx.gradeOn();
-        boolean kyoto = air && KyotoAirFx.gradeOn();
-        boolean templo = air && TemploAirFx.gradeOn();
-        boolean hanami = air && HanamiAirFx.gradeOn();
-        boolean aldeia = air && AldeiaAirFx.gradeOn();
-        boolean dagon = air && DagonAirFx.gradeOn();
-        boolean jogo = air && JogoAirFx.gradeOn();
-        boolean floresta = air && FlorestaAirFx.gradeOn();
-        if (!warp && blur <= 0 && !real && !colonia && !shibuya && !kyoto && !templo && !hanami && !aldeia && !dagon && !jogo && !floresta) {
+        if (!warp && blur <= 0) {
             return;
         }
         FxPost.beginPasses();
-        // (the volumes first, so the bending and the blur carry them too)
-        if (real) {
-            Realismo.pass(VIEW, PROJ, camera, levelPartial);
-        }
         if (warp) {
             warpPass(now);
         }
         if (blur > 0) {
             radialPass(blur, blurPos(now));
-        }
-        if (colonia) {
-            // the Colônia's screen grade (desaturated, violet edges, the fires' warmth from below)
-            ColoniaAirFx.gradePass(levelPartial);
-        }
-        if (shibuya) {
-            // Shibuya's screen grade (smog by day, neon edges at night, cool light in the metro)
-            ShibuyaAirFx.gradePass(levelPartial);
-        }
-        if (kyoto) {
-            // the Outono de Kyoto's screen grade (warm color by day, indigo edges at night)
-            KyotoAirFx.gradePass(levelPartial);
-        }
-        if (templo) {
-            // the Templo da Montanha's screen grade (cold clear air, gold at dusk)
-            TemploAirFx.gradePass(levelPartial);
-        }
-        if (hanami) {
-            // the Floresta de Hanami's screen grade (green and gold by day, teal edges at night)
-            HanamiAirFx.gradePass(levelPartial);
-        }
-        if (aldeia) {
-            // the Aldeia Amaldiçoada's screen grade (dull olive by day, cold teal edges at night)
-            AldeiaAirFx.gradePass(levelPartial);
-        }
-        if (dagon) {
-            // the Mar de Dagon's screen grade (too vivid and warm by day, blue edges at night)
-            DagonAirFx.gradePass(levelPartial);
-        }
-        if (jogo) {
-            // the Terras do Jogo's screen grade (sulfur haze by day, the lava's glow from below at night, lightning flash)
-            JogoAirFx.gradePass(levelPartial);
-        }
-        if (floresta) {
-            // the Floresta Negra's screen grade (less color and violet edges by day, violet edges at night)
-            FlorestaAirFx.gradePass(levelPartial);
         }
         FxPost.endPasses();
     }
@@ -352,15 +300,10 @@ public final class ScreenFx {
             boolean flat = FxShaders.flat();
             boolean warp = flat && FxConfig.on(FxConfig.DISTORTION) && warping();
             float blur = flat && FxConfig.on(FxConfig.RADIAL_BLUR) ? blurAt(now) : 0;
-            // (with a shader pack the volumes go over its finished picture, lit by the same sun and sky)
-            boolean real = flat && Realismo.active();
             boolean grade = grading();
-            if (mode >= 0 || warp || blur > 0 || real || grade) {
+            if (mode >= 0 || warp || blur > 0 || grade) {
                 graphics.flush();
                 FxPost.beginPasses();
-                if (real) {
-                    Realismo.pass(VIEW, PROJ, camera, delta.getGameTimeDeltaPartialTick(false));
-                }
                 if (warp) {
                     warpPass(now);
                 }
@@ -375,14 +318,6 @@ public final class ScreenFx {
                 }
                 FxPost.endPasses();
             }
-        }
-        float[] edge = Aura.screenEdge(delta.getGameTimeDeltaPartialTick(false));
-        if (edge != null) {
-            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-            graphics.setColor(edge[0], edge[1], edge[2], edge[3]);
-            graphics.blit(VIGNETTE, 0, 0, 0, 0, graphics.guiWidth(), graphics.guiHeight(), graphics.guiWidth(), graphics.guiHeight());
-            graphics.setColor(1, 1, 1, 1);
-            com.mojang.blaze3d.systems.RenderSystem.disableBlend();
         }
         if (vignette != null) {
             double t = (now - vignette.start()) / vignette.life();
@@ -517,9 +452,6 @@ public final class ScreenFx {
         }
         if (count == 0) {
             return;
-        }
-        if (KakashiSusanoo.solido() && HELD.stream().anyMatch(w -> w.mode() == 6)) {
-            FxPost.refreshDepth();
         }
         shader.safeGetUniform("Count").set((float) count);
         shader.safeGetUniform("WarpProj").set(new Matrix4f(PROJ));

@@ -12,7 +12,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.starkinhon.poderes.PoderesMod;
-import com.starkinhon.poderes.pacote.Pacote;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -175,7 +174,7 @@ public final class KeyframeAnimation {
         if (resource.isEmpty()) {
             return Optional.empty();
         }
-        try (Reader reader = Pacote.reader(resource.get().open())) {
+        try (Reader reader = resource.get().openAsReader()) {
             return Optional.of(fromJson(JsonParser.parseReader(reader).getAsJsonObject()));
         } catch (Exception e) {
             PoderesMod.LOGGER.error("Bad animation {}", id, e);

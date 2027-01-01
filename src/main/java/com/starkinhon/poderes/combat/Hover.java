@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 // 24 deep crater killed its own user, 2026-12-23), and the flight it lent revoked. A body saved while hanging (the
 // world closed, a logout) comes back with its gravity and flight as they were: the saved tag is read when it joins.
 public final class Hover {
-    private static final String TAG = "poderes.hover";
+    public static final String TAG = "poderes.hover";
     private static final String TAG_FLY = "poderes.hover_fly";
     // never longer than this rising (a ceiling or a wall stopped it short): from then on it just hangs where it is
     private static final int RISE_MAX = 40;

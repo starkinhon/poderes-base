@@ -1,0 +1,52 @@
+package com.starkinhon.poderes.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.starkinhon.poderes.client.ScreenShake;
+import com.starkinhon.poderes.client.ShoulderCam;
+
+import net.minecraft.client.Camera;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.Vec3;
+
+// The combat camera over the shoulder, placed after vanilla and other camera mods are done, and the screen shake on top.
+@Mixin(value = Camera.class, priority = 2000)
+public abstract class CameraMixin {
+    @Shadow
+    protected abstract void setPosition(Vec3 pos);
+
+    @Shadow
+    protected abstract void setRotation(float yRot, float xRot);
+
+    // Vanilla's smoothed eye height (it glides down when crouching instead of jumping): the camera follows it.
+    @Shadow
+    private float eyeHeight;
+
+    @Shadow
+    private float eyeHeightOld;
+
+    @Inject(method = "setup", at = @At("TAIL"))
+    private void poderes$combatCamera(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse,
+            float partialTick, CallbackInfo ci) {
+        Camera camera = (Camera) (Object) this;
+        ShoulderCam.beginFrame();
+        if (detached && entity != null) {
+            ShoulderCam.Pose pose = ShoulderCam.apply(camera, entity, partialTick, thirdPersonReverse,
+                    entity.getPosition(partialTick).add(0, Mth.lerp(partialTick, eyeHeightOld, eyeHeight), 0));
+            if (pose != null) {
+                setRotation(pose.yaw(), pose.pitch());
+                setPosition(pose.position());
+            }
+        }
+        float[] shake = ScreenShake.offsets();
+        if (shake != null) {
+            setRotation(camera.getYRot() + shake[0], camera.getXRot() + shake[1]);
+        }
+    }
+}
