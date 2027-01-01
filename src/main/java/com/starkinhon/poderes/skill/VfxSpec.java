@@ -16,11 +16,12 @@ import java.util.List;
 // duraMomento: lasts as long as the server says this moment lasts (a stun, a counter window) instead of vidaTicks.
 // golpeTicks: when the swing of bracoEspada lands (ticks after it appears).
 // primeiraPessoa: opacity when the effect follows you and you are in first person (so it doesn't cover the screen).
+// reserva: only for who has no big effect of this move (client/fx/palco): low quality, a shader pack, a shader that failed.
 public record VfxSpec(List<Efeito> vfx) {
 
     public record Efeito(String tipo, String momento, Boolean ativa, Integer inicio, Integer vidaTicks, Double raio, Double forca,
             Double velocidade, Double tamanho, Integer quantidade, String cor, String cor2, String modo, List<String> sequencia,
             Integer ticksPorQuadro, Double alcance, Double deslocamento, Double altura, Double comprimento, Double tinta, String seguir,
-            Boolean duraMomento, Double primeiraPessoa, String textura, Double girar, Integer golpeTicks) {
+            Boolean duraMomento, Double primeiraPessoa, String textura, Double girar, Integer golpeTicks, Boolean reserva) {
     }
 }

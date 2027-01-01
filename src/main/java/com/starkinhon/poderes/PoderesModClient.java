@@ -24,6 +24,7 @@ import com.starkinhon.poderes.client.fx.PunchFxRenderer;
 import com.starkinhon.poderes.client.fx.ScreenFx;
 import com.starkinhon.poderes.client.fx.SkillAudio;
 import com.starkinhon.poderes.client.fx.SkillEffects;
+import com.starkinhon.poderes.client.fx.palco.Palco;
 import com.starkinhon.poderes.client.fx.SmokeParticle;
 import com.starkinhon.poderes.client.fx.SoulParticle;
 import com.starkinhon.poderes.fx.ModParticles;
@@ -32,6 +33,7 @@ import com.starkinhon.poderes.fx.SoulParticleOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -43,6 +45,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
@@ -62,6 +65,7 @@ public class PoderesModClient {
         container.registerConfig(ModConfig.Type.CLIENT, FxConfig.SPEC);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener(FxShaders::onRegisterShaders);
+        modBus.addListener(PoderesModClient::reload);
         modBus.addListener(PoderesModClient::keys);
         modBus.addListener(PoderesModClient::layers);
         modBus.addListener(PoderesModClient::particles);
@@ -92,6 +96,10 @@ public class PoderesModClient {
         bus.addListener(ShoulderCam::onLogin);
         bus.addListener(PoderesModClient::newBody);
         bus.addListener(PoderesModClient::leftWorld);
+    }
+
+    private static void reload(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) Palco::carrega);
     }
 
     private static void keys(RegisterKeyMappingsEvent event) {
@@ -133,6 +141,7 @@ public class PoderesModClient {
         }
         ScreenShake.tick();
         ScreenFx.tick();
+        Palco.tick();
         SkillEffects.tick();
         SkillAudio.tick();
     }

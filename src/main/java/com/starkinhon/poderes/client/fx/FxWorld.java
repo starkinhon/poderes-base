@@ -8,6 +8,7 @@ import org.joml.Vector3f;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexSorting;
+import com.starkinhon.poderes.client.fx.palco.Palco;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -18,7 +19,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 // Draws the effects that live in the world, at the end of the level: first what has a body, then what only glows (into
 // a layer of its own, which gets the bloom), then the screen passes (ScreenFx). A new power's renderer comes in with
-// add(); a small piece of light is easier as a new "tipo" (FxPieces.register).
+// add(), a big effect with Palco.registra (palco/Ato); a small piece of light is easier as a new "tipo" (FxPieces.register).
 public final class FxWorld {
     private static final Object2ObjectLinkedOpenHashMap<RenderType, ByteBufferBuilder> FIXED = new Object2ObjectLinkedOpenHashMap<>();
     private static MultiBufferSource.BufferSource buffers;
@@ -71,12 +72,16 @@ public final class FxWorld {
         FxPost.newFrame();
         ScreenFx.capture(event);
         boolean world = active();
-        if (!world && !ScreenFx.needsScene()) {
+        boolean palco = Palco.ativo();
+        if (!world && !palco && !ScreenFx.needsScene()) {
             return;
         }
         boolean flat = FxShaders.flat();
         if (!flat) {
             FxPost.captureScene();
+        }
+        if (palco) {
+            Palco.quadro(event);
         }
         if (world) {
             draw(event, flat);

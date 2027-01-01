@@ -113,7 +113,19 @@ public final class Roteiro {
             case 1025 -> shot("addon2");
             case 1028 -> shot("addon3");
             case 1030 -> say("addon: depois do Z");
-            case 1040 -> { LOG.info("[ROTEIRO] FIM"); mc.stop(); }
+            // the big effect of the addon (X), by day and then by night
+            case 1040 -> { cmd("poderes semrecarga true"); cmd("time set noon"); cmd("tp @s 0.5 -60 0.5 0 10"); cmd("tp @e[type=poderes:dummy,limit=1] 0.5 -60 9.5 180 0"); }
+            case 1042 -> mc.reloadResourcePacks();
+            case 1050 -> { say("addon: antes do X"); click(Keybinds.ABILITIES.get(1)); }
+            case 1066 -> shot("estrela1");
+            case 1076 -> shot("estrela2");
+            case 1080 -> shot("estrela3");
+            case 1084 -> shot("estrela4");
+            case 1115 -> { shot("estrela5_fim"); say("addon: depois do X"); cmd("time set midnight"); cmd("tp @e[type=poderes:dummy,limit=1] 0.5 -60 9.5 180 0"); }
+            case 1125 -> click(Keybinds.ABILITIES.get(1));
+            case 1151 -> shot("estrela6_noite");
+            case 1157 -> shot("estrela7_noite");
+            case 1195 -> { LOG.info("[ROTEIRO] FIM"); mc.stop(); }
             case 915 -> { LOG.info("[ROTEIRO] FIM"); mc.stop(); }
             default -> {
             }

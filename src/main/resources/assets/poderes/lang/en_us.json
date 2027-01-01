@@ -49,6 +49,7 @@
   "poderes.configuration.reducedFlash": "Reduced flash",
   "poderes.configuration.distortion": "Distortion",
   "poderes.configuration.radialBlur": "Impact blur",
+  "poderes.configuration.effectQuality": "Big effect quality",
   "poderes.configuration.bloom": "Bloom",
   "poderes.configuration.shaderPackFullEffects": "Full effects with shader packs",
   "poderes.configuration.shake": "Camera shake",

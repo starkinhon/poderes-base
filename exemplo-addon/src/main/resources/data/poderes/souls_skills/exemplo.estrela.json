@@ -1,0 +1,11 @@
+{
+  "skill": "exemplo.estrela",
+  "nome": "Estrela",
+  "vfx": [
+    { "momento": "nasce", "tipo": "clarao", "reserva": true, "tamanho": 1.6, "cor": "#66ccff", "cor2": "#ffffff", "vidaTicks": 22, "altura": 3, "alcance": 96 },
+    { "momento": "estoura", "tipo": "clarao", "reserva": true, "tamanho": 7, "cor": "#66ccff", "cor2": "#ffffff", "vidaTicks": 14, "altura": 3, "alcance": 96 },
+    { "momento": "estoura", "tipo": "onda", "reserva": true, "raio": 10, "tamanho": 0.9, "cor": "#66ccff", "vidaTicks": 18, "altura": 0.9, "alcance": 96 },
+    { "momento": "estoura", "tipo": "tremor", "forca": 0.9, "vidaTicks": 12, "alcance": 40 },
+    { "momento": "estoura", "tipo": "distorcao", "raio": 9, "forca": 0.35, "velocidade": 12, "altura": 3, "vidaTicks": 12, "alcance": 64 }
+  ]
+}

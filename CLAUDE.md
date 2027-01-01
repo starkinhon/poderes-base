@@ -11,7 +11,7 @@ Mod NeoForge 1.21.1, Java 21. Base de combate e movimentação pra poderes origi
 
 ## Regras
 
-1. **Prévia antes do mod.** Efeito novo começa em `ferramentas/previa-de-efeito` (copiar a pasta, mudar só o `efeito.js`). Animação nova começa em `ferramentas/folha-de-poses`. Mostrar e esperar a aprovação antes de portar.
+1. **Prévia antes do mod.** Efeito novo começa em `ferramentas/previa-de-efeito` (golpe comum) ou `ferramentas/previa-de-efeito-grande` (ult): copiar a pasta, mudar só o `efeito.js`. Animação nova começa em `ferramentas/folha-de-poses`. Mostrar e esperar a aprovação antes de portar.
 2. **O jogo sai igual à prévia.** No port, repetir as contas do `efeito.js` e conferir cada evento da linha do tempo. Comparar print do jogo e da prévia no mesmo tick.
 3. **Nada repetido.** Nenhum efeito com pedaços copiados, nem o efeito de outro poder com outra cor.
 4. **Poderes originais.** Nada de personagem, arte, som ou código de outra obra ou de outro mod.
@@ -32,6 +32,6 @@ Mod NeoForge 1.21.1, Java 21. Base de combate e movimentação pra poderes origi
 ## Onde mexer
 
 - Poder novo: `Powers.register`. Golpe: `Ability`. Dano e alcance: `combat/Combat`. Etapas do golpe: `Tasks.move`.
-- Efeito novo: `FxPieces.register(tipo, desenho)` ou `FxWorld.add(WorldFx)`.
+- Efeito novo: `FxPieces.register(tipo, desenho)` ou `FxWorld.add(WorldFx)`. Ult e efeito grande: `Palco.registra` com uma classe que estende `Ato`.
 - Números, efeitos e sons do golpe: `data/poderes/souls_skills/<golpe>.json`.
 - Animação: `assets/poderes/animations/<golpe>.json`.

@@ -64,6 +64,45 @@ O último argumento de `FxDraw` (`glow`) soma luz quando é `true` e cobre o fun
 
 **Com shader próprio.** O shader fica no addon (`assets/<seu id>/shaders/core`) e é registrado no `RegisterShadersEvent`, como em qualquer mod NeoForge. Validar antes com `glslangValidator`: um shader quebrado some sem avisar quem joga.
 
+### Efeito grande (ult)
+
+Pra explosão, domo, fumaça em volume, feixe que ilumina o chão. O motor é `client/fx/palco`, e o exemplo completo é o X do addon de exemplo ([`Estrela.java`](../exemplo-addon/src/main/java/com/exemplo/addon/Estrela.java)).
+
+A prévia e o jogo abrem **os mesmos arquivos de shader**. Só as contas são escritas duas vezes: no `efeito.js` e no `Ato`.
+
+1. Copiar `ferramentas/previa-de-efeito-grande` e mudar só o `efeito.js`. Os shaders já ficam na pasta do addon: `assets/<seu id>/fx/<golpe>/`.
+2. Abrir a página por um servidor, porque ela lê os shaders do projeto. Na raiz: `python3 -m http.server`, e no navegador `http://localhost:8000/ferramentas/previa-de-efeito-grande/`. Aqui o tempo é em segundos: `?t=1.3&cam=tras&noite`.
+3. Aprovado, escrever a classe que estende `Ato`, com as mesmas contas na mesma ordem.
+4. Registrar no cliente: `Palco.registra("gelo.nevasca", "nasce", ResourceLocation.fromNamespaceAndPath("<seu id>", "<golpe>"), Nevasca::new)`. O efeito começa quando o servidor manda o momento `nasce` daquele golpe.
+
+Não precisa registrar shader: todo `.fsh` da pasta é achado sozinho, e F3+T recarrega sem fechar o jogo.
+
+| Arquivo | O que é |
+|---|---|
+| `vol.fsh` | o volume: fumaça, fogo, plasma. Recebe `uProf`, `uN3` (ruído 3D), `uBola` e `uPassos`, e entrega `vec4(cor, 1 - T)` |
+| `nome.fsh` | como pintar uma malha. Entrega cor pronta |
+| `nome.vsh` | opcional, quando a malha se entorta ou há várias cópias. Sem ele, vale a matriz `uLugar` |
+
+Todo shader já começa com `motor/comum.glsl`: câmera, tempo (`uT`), dia (`uDia`), `ponto`, `bola`, `pot`, `sorte` e `rampa`. Não escrever `#version`.
+
+| No `Ato` | Serve pra |
+|---|---|
+| `nasce()` | sortear as peças, uma vez (`Sorte`, com semente, dá o mesmo que `sorte()` na prévia) |
+| `quadro()` | as contas do instante `t`: `v.set(...)` pros shaders, `volume`, `bola`, `raio`, `passos`, `brilho`, `escuro`, `luz(...)` |
+| `solidos()` | pedra, gelo: `desenha(nome, malha, Modo.SOLIDA, null)` |
+| `energia()` | luz e camadas: `Modo.SOMA`, `COBRE`, `FUNDO`, `FRENTE` |
+| `momento(nome, pos, dir, ticks)` | o servidor avisou outra etapa do mesmo golpe (acerto, por exemplo) |
+| `vivo(segundos)` | de 1 a 0 depois que o golpe foi interrompido; multiplicar em tudo |
+| `livra()` | soltar as malhas |
+
+As malhas estão em `Malha`: `quadro`, `chao`, `esfera`, `tubo`, `lasca` e `grade`. Várias peças diferentes saem de uma só com `copias(a, b, c)`.
+
+**Reserva.** Com shaderpack no modo simples, com a qualidade em 0 ou com um shader quebrado, o efeito grande não aparece. Por isso o JSON do golpe leva também uma versão simples, com `"reserva": true` em cada linha. Ela só aparece quando o grande não pode. O que vale nos dois casos (tremor, distorção) fica sem `reserva`.
+
+**Shader quebrado** só apaga os efeitos da própria pasta. O erro vai pro log com o nome do arquivo (`The effect shader ... failed`).
+
+**Peso.** Manter `bola` justa no volume, porque só esse pedaço da tela é calculado. De 30 a 50 passos bastam.
+
 ### Conferir o port
 
 Copiar a lista de eventos da prévia e marcar um por um: clarão, anel, pausa do acerto, tremor, curva do voo, resto no chão. O erro mais comum é esquecer um, e o golpe fica com cara de malfeito mesmo com o desenho certo.
@@ -106,6 +145,7 @@ Copiar a lista de eventos da prévia e marcar um por um: clarão, anel, pausa do
 
 | Sintoma | Causa | Conserto |
 |---|---|---|
+| Luz cortada em linha reta perto de parede | quadro virado pra câmera entrando na parede | chegar ele perto da câmera sem mudar o tamanho na tela (`miolo.vsh` do exemplo) |
 | Efeito some sem erro | shader não compilou, ou tipo desconhecido (procurar `Unknown effect` no log) | validar o shader, conferir o nome |
 | Branco estourado de dia | luz só somada em céu claro | cobrir um pouco o fundo |
 | Vermelho vira marrom na grama | luz somada em verde escuro | o mesmo |

@@ -49,6 +49,7 @@
   "poderes.configuration.reducedFlash": "Flash reduzido",
   "poderes.configuration.distortion": "Distorção",
   "poderes.configuration.radialBlur": "Borrão no impacto",
+  "poderes.configuration.effectQuality": "Qualidade dos efeitos grandes",
   "poderes.configuration.bloom": "Brilho espalhado",
   "poderes.configuration.shaderPackFullEffects": "Efeitos completos com shader",
   "poderes.configuration.shake": "Tremor da câmera",

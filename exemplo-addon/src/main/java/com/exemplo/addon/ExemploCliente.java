@@ -5,7 +5,9 @@ import org.joml.Vector3f;
 import com.starkinhon.poderes.client.fx.FxDraw;
 import com.starkinhon.poderes.client.fx.FxPieces;
 import com.starkinhon.poderes.client.fx.FxWorld;
+import com.starkinhon.poderes.client.fx.palco.Palco;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 
@@ -13,6 +15,9 @@ import net.neoforged.fml.common.Mod;
 @Mod(value = "exemploaddon", dist = Dist.CLIENT)
 public class ExemploCliente {
     public ExemploCliente() {
+        // O efeito grande do golpe exemplo.estrela: começa no momento "nasce"
+        Palco.registra("exemplo.estrela", "nasce", ResourceLocation.fromNamespaceAndPath("exemploaddon", "estrela"), Estrela::new);
+
         // t vai de 0 a 1 durante a vida do efeito. Tudo sai da idade: nada fica guardado entre um quadro e outro.
         FxPieces.register("onda", (e, at, dir, age, t, seed) -> {
             float abre = 1 - (1 - t) * (1 - t) * (1 - t); // sai rápido e freia

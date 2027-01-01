@@ -21,6 +21,9 @@ public final class FxConfig {
     public static final ModConfigSpec.BooleanValue BLOOM = BUILDER
             .comment("Light from fire, flares and beams spills around them.")
             .define("bloom", true);
+    public static final ModConfigSpec.IntValue EFFECT_QUALITY = BUILDER
+            .comment("Big effects: 2 full, 1 lighter, 0 only the simple look.")
+            .defineInRange("effectQuality", 2, 0, 2);
     public static final ModConfigSpec.BooleanValue SHADER_PACK_FULL = BUILDER
             .comment("With a shader pack on (Iris): effects keep their full look (glow, bloom, bending, blur). Off: the simple look.")
             .define("shaderPackFullEffects", true);

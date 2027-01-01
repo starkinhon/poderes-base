@@ -95,7 +95,7 @@ Roda só no servidor e recebe quem usou o golpe. Devolver `false` quer dizer que
 ```
 
 `momento` é um nome que você inventa e chama no `Fx.effects`. `inicio` atrasa em ticks.
-Os tipos prontos e como criar um novo estão em [EFEITOS.md](EFEITOS.md).
+Os tipos prontos, como criar um novo e como fazer um efeito grande de ult estão em [EFEITOS.md](EFEITOS.md). No addon de exemplo, o Z é um efeito simples e o X é um grande.
 
 Som próprio: registrar o `SoundEvent` no addon, como em qualquer mod NeoForge, e tocar com `Fx.sound(level, posicao, som, volume, tom)`. Volume acima de 1 não fica mais alto, só chega mais longe.
 

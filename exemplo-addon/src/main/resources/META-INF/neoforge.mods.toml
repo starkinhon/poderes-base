@@ -19,6 +19,6 @@ description="Um poder de exemplo em cima da base."
 [[dependencies.exemploaddon]]
     modId="poderes"
     type="required"
-    versionRange="[0.1.1,)"
+    versionRange="[0.1.2,)"
     ordering="AFTER"
     side="BOTH"

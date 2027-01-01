@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.starkinhon.poderes.PoderesMod;
 import com.starkinhon.poderes.client.ScreenShake;
+import com.starkinhon.poderes.client.fx.palco.Palco;
 import com.starkinhon.poderes.skill.VfxSpec;
 import com.starkinhon.poderes.skill.VfxSpec.Efeito;
 import com.starkinhon.poderes.skill.SkillSpecs;
@@ -31,6 +32,7 @@ public final class SkillEffects {
     }
 
     public static void play(String skill, boolean awakened, String momento, Vec3 pos, Vec3 dir, int entity, int ticks, int owner) {
+        Palco.momento(skill, momento, pos, dir, entity, ticks, owner);
         List<Efeito> efeitos;
         try {
             VfxSpec spec = SkillSpecs.get(skill, VfxSpec.class, awakened);
@@ -44,6 +46,9 @@ public final class SkillEffects {
         }
         for (Efeito e : efeitos) {
             if (e == null || e.tipo() == null || !momento.equals(e.momento()) || Boolean.FALSE.equals(e.ativa())) {
+                continue;
+            }
+            if (Boolean.TRUE.equals(e.reserva()) && Palco.faz(skill)) {
                 continue;
             }
             int delay = Math.max(0, FxWorld.i(e.inicio(), 0));
@@ -67,11 +72,13 @@ public final class SkillEffects {
         }
         PENDING.removeIf(p -> p.owner() == owner);
         ScreenFx.stopOwner(owner);
+        Palco.corta(owner);
     }
 
     public static void clear() {
         PENDING.clear();
         FxPieces.clear();
+        Palco.limpa();
         SkillAudio.clear();
     }
 

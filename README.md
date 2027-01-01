@@ -21,13 +21,13 @@ O caminho de todo golpe é o mesmo: **ideia → prévia do efeito e folha de pos
 - Combo de socos, Forte (segura e solta), Barragem, Dash Attack, defesa, parry, quebra de guarda, agarrão e arremesso.
 - Dash, esquiva, pulo duplo, super pulo, teleporte até o alvo.
 - Estamina, atordoamento, câmera de combate, bonecos de treino.
+- Efeitos simples em JSON, e um motor de efeitos grandes pra ults: volume de fumaça e energia, formas 3D, luz nos blocos e brilho.
 - Tiers de 0 a 10: vida, força, armadura e resistência de cada um em `data/poderes/souls_skills/padrao.tiers.json`.
 
 ## O que ainda não existe
 
 - Poderes, e a tela com os ícones e as recargas deles.
 - Voo, espadas, disputa entre dois golpes, correr na parede.
-- Um motor de efeitos grandes (volumes, luz nos blocos, cenas com várias camadas). Dá pra fazer efeitos com as peças de [docs/EFEITOS.md](docs/EFEITOS.md) e com shader próprio, mas as ults maiores pedem esse motor.
 
 ## Compilar e abrir
 
@@ -70,5 +70,5 @@ src/main/resources/data/poderes/souls_skills     números, efeitos e sons de cad
 src/main/resources/assets/poderes/animations     animações
 src/dev                      roteiro que joga sozinho (não entra no jar)
 exemplo-addon                um addon pronto pra copiar
-ferramentas                  prévia de efeito e folha de poses
+ferramentas                  prévia de efeito, prévia de efeito grande e folha de poses
 ```
