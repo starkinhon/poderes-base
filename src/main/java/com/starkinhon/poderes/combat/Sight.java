@@ -1,6 +1,5 @@
 package com.starkinhon.poderes.combat;
 
-import com.starkinhon.poderes.world.Loaded;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,7 +21,7 @@ public final class Sight {
     // Level.clip, without loading anything.
     public static BlockHitResult clip(Level level, ClipContext context) {
         return BlockGetter.traverseBlocks(context.getFrom(), context.getTo(), context, (c, pos) -> {
-            if (!Loaded.at(level, pos)) {
+            if (!loaded(level, pos)) {
                 return null;
             }
             BlockState state = level.getBlockState(pos);
@@ -37,5 +36,12 @@ public final class Sight {
             Vec3 back = c.getFrom().subtract(c.getTo());
             return BlockHitResult.miss(c.getTo(), Direction.getNearest(back.x, back.y, back.z), BlockPos.containing(c.getTo()));
         });
+    }
+
+    private static boolean loaded(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+        if (level instanceof net.minecraft.server.level.ServerLevel server && server.getServer().isSameThread()) {
+            return server.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+        }
+        return level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4);
     }
 }

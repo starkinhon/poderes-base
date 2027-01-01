@@ -55,7 +55,6 @@ public final class BlocosVoando {
 
     private static final Map<ServerLevel, Live> LIVE = new HashMap<>();
     // what each player's client was last told (the clients hide their copies only while it is on)
-    private static final Map<UUID, Boolean> TOLD = new HashMap<>();
 
     private BlocosVoando() {
     }
@@ -225,27 +224,7 @@ public final class BlocosVoando {
         return RANDOM.nextDouble();
     }
 
-    // ---------- telling the clients ----------
-
-    // Every second (PowerEvents' server tick): each player's client learns whether its world throws real blocks now
-    // (the rule, the arenas that keep their blocks), and only when that changed.
-    public static void sync(MinecraftServer server) {
-        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            boolean on = on(player.serverLevel());
-            Boolean was = TOLD.put(player.getUUID(), on);
-            if (was == null || was != on) {
-                PacketDistributor.sendToPlayer(player, new ModPayloads.BlocosVoandoSync(on));
-            }
-        }
-    }
-
-    // A player logging in is told again.
-    public static void forget(UUID id) {
-        TOLD.remove(id);
-    }
-
     public static void clear() {
         LIVE.clear();
-        TOLD.clear();
     }
 }

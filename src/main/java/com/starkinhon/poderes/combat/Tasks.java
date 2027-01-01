@@ -234,9 +234,6 @@ public final class Tasks {
             current = entry.owner;
             ult = entry.ult;
             running = entry;
-            if (!entry.system) {
-                com.starkinhon.poderes.power.powers.jinwoo.Sombras.calm(entry.owner);
-            }
             try {
                 done = entry.task.tick(entry.age++);
             } catch (Exception e) {

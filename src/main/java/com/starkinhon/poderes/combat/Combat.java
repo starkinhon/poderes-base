@@ -7,7 +7,6 @@ import com.starkinhon.poderes.power.Tiers;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,22 +30,13 @@ public final class Combat {
                 && !entity.isSpectator()
                 && !(entity instanceof ArmorStand)
                 && !Intangible.is(entity)
-                // Naruto's own shadow clones are never caught by his moves (Stark 2026-11-29: the C went for his X clones)
-                && !ownClone(entity, owner)
-                // Jinwoo and his shadows, whatever move it is (power/powers/jinwoo/Sombras)
-                && !com.starkinhon.poderes.power.powers.jinwoo.Sombras.ours(com.starkinhon.poderes.challenge.ArenaParty.controller(owner), entity)
-                // Makima and her puppets and souls (power/powers/makima/Puppets)
-                && !com.starkinhon.poderes.power.powers.makima.Puppets.ours(com.starkinhon.poderes.challenge.ArenaParty.controller(owner), entity)
-                // a mate of the group is never caught by his friends' moves (ArenaParty.friendly)
-                && (allies > 0 || !com.starkinhon.poderes.challenge.ArenaParty.friendly(owner, entity));
+                // a mate of the same team (/team, no friendly fire) is never caught by his friends' moves
+                && (allies > 0 || !friendly(owner, entity));
     }
 
-    private static boolean ownClone(Entity entity, Entity owner) {
-        if (!(entity instanceof com.starkinhon.poderes.power.powers.sub.nr.NarutoClone clone) || owner == null) {
-            return false;
-        }
-        Entity boss = com.starkinhon.poderes.challenge.ArenaParty.controller(owner);
-        return boss != null && clone.owner().map(boss.getUUID()::equals).orElse(false);
+    // Same Minecraft team with its friendly fire off: nothing one does hurts the other.
+    public static boolean friendly(Entity a, Entity b) {
+        return a != null && b != null && a != b && a.getTeam() != null && a.isAlliedTo(b) && !a.getTeam().isAllowFriendlyFire();
     }
 
     // Set while a move that is meant to reach a mate too picks its target: Todo's Boogie Woogie swaps a friend (Stark
@@ -60,12 +50,6 @@ public final class Combat {
         } finally {
             allies--;
         }
-    }
-
-    // Someone the aim may lock onto. Shibuya's pedestrians (npc/Pedestre) can be hit and killed by any blow, but the aim
-    // never picks them: a technique aimed at an enemy behind a crowd goes to the enemy.
-    public static boolean lockable(Entity entity) {
-        return !(entity instanceof com.starkinhon.poderes.npc.Pedestre);
     }
 
     // The server level an entity lives in. Only call this for server-side entities.
@@ -87,8 +71,6 @@ public final class Combat {
     }
 
     public static List<LivingEntity> inRadius(ServerLevel level, Vec3 center, double radius, Entity owner) {
-        // Freeza Poder Total's island in the air breaks under any blow of his enemies.
-        com.starkinhon.poderes.power.powers.freezaboss.FreezaTotal.probeBall(center, radius, owner);
         return level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(center, radius * 2, radius * 2, radius * 2),
                 e -> isTarget(e, owner) && center(e).distanceToSqr(center) <= radius * radius);
     }
@@ -105,7 +87,6 @@ public final class Combat {
     }
 
     public static List<LivingEntity> alongLine(ServerLevel level, Vec3 start, Vec3 end, double radius, Entity owner) {
-        com.starkinhon.poderes.power.powers.freezaboss.FreezaTotal.probeLine(start, end, radius, owner);
         return level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(radius),
                 e -> {
                     if (!isTarget(e, owner)) {
@@ -116,22 +97,8 @@ public final class Combat {
                 });
     }
 
-    // In the combat flight the fight keeps 9-12 blocks off the target (the page's orbit), so a skill made for the ground
-    // (the Kaioken rush's 8, a grab's 7) never found it: locked on, every skill reaches it from the whole orbit.
-    private static final double LOCK_REACH = 32;
-
-    private static double lockReach(double range) {
-        return Math.max(range + 1, LOCK_REACH);
-    }
-
     // Where the player's view hits a block, or the point at max range.
     public static Vec3 raycastPoint(LivingEntity player, double range) {
-        LivingEntity locked = AirFight.target(player);
-        if (locked != null && (player instanceof net.minecraft.server.level.ServerPlayer || player instanceof com.starkinhon.poderes.boss.SoulBoss)
-                && locked.distanceTo(player) <= lockReach(range)) {
-            // the combat flight aims at whoever it is locked on
-            return center(locked);
-        }
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(range));
         var hit = Sight.clip(player.level(), new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
@@ -140,84 +107,18 @@ public final class Combat {
 
     // The closest target in the player's view, stopped by walls. Slightly generous so moves feel good to land.
     public static LivingEntity raycastTarget(LivingEntity player, double range) {
-        LivingEntity locked = AirFight.target(player);
-        if (locked != null && (player instanceof net.minecraft.server.level.ServerPlayer || player instanceof com.starkinhon.poderes.boss.SoulBoss)
-                && locked.distanceTo(player) <= lockReach(range)) {
-            return locked;
-        }
         Vec3 eye = player.getEyePosition();
         Vec3 end = raycastPoint(player, range);
-        LivingEntity hit = alongLine(level(player), eye, end, 0.6, player).stream()
-                .filter(Combat::lockable)
+        return alongLine(level(player), eye, end, 0.6, player).stream()
                 .min(Comparator.comparingDouble(e -> e.distanceToSqr(eye)))
                 .orElse(null);
-        return hit != null ? hit : airAim(player, range);
-    }
-
-    // Someone flying (a Dragon Ball soul, a player on the flight) near where a player aims, or null. Without a Dragon Ball
-    // power there is no combat flight (Stark 2026-11-13): a launched technique still has to land on a flier, so the
-    // player's aim is taken onto it (raycastTarget, and PowerLogic.cast turns the look there with the lead).
-    public static LivingEntity airAim(LivingEntity player, double range) {
-        if (!(player instanceof ServerPlayer) || AirFight.target(player) != null) {
-            return null;
-        }
-        Vec3 eye = player.getEyePosition();
-        Vec3 look = player.getLookAngle();
-        double reach = Math.max(range, 24);
-        LivingEntity best = null;
-        double bestDot = 0.94;
-        for (LivingEntity e : level(player).getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(reach))) {
-            if (e == player || !e.isAlive() || !isTarget(e, player) || !airborne(e)
-                    || com.starkinhon.poderes.challenge.ArenaParty.mates(player, e)) {
-                continue;
-            }
-            Vec3 to = center(e).subtract(eye);
-            double d = to.length();
-            if (d > reach || d < 1.0E-3) {
-                continue;
-            }
-            double dot = to.scale(1 / d).dot(look);
-            if (dot > bestDot && player.hasLineOfSight(e)) {
-                bestDot = dot;
-                best = e;
-            }
-        }
-        return best;
-    }
-
-    // Flying: a player on the Dragon Ball flight or a flying soul (boss/AirCombat).
-    public static boolean airborne(LivingEntity entity) {
-        return entity instanceof Player p ? com.starkinhon.poderes.universe.Flight.flying(p)
-                : com.starkinhon.poderes.boss.AirCombat.flying(entity);
-    }
-
-    // Turns a player's look onto a flier near the aim (airAim), a little ahead of where it flies so a launched technique
-    // meets it (shots fly about 3 blocks a tick).
-    public static void aimAtFlier(LivingEntity player, double range) {
-        LivingEntity flier = airAim(player, range);
-        if (flier == null) {
-            return;
-        }
-        Vec3 eye = player.getEyePosition();
-        Vec3 c = center(flier);
-        Vec3 v = new Vec3(flier.getX() - flier.xo, flier.getY() - flier.yo, flier.getZ() - flier.zo);
-        if (v.lengthSqr() > 4) {
-            v = Vec3.ZERO; // a teleport, not a flight
-        }
-        Vec3 aim = c.add(v.scale(Math.min(20, c.distanceTo(eye) / 3)));
-        Vec3 d = aim.subtract(eye);
-        float yaw = (float) (Mth.atan2(-d.x, d.z) * Mth.RAD_TO_DEG);
-        float pitch = (float) Mth.clamp(-Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z))), -89, 89);
-        player.setYRot(yaw);
-        player.setYHeadRot(yaw);
-        player.setXRot(pitch);
     }
 
     // Every move of the mod hurts through here or hurtMagic, so the attacker's tier scales them all (see Tiers).
     public static boolean hurt(LivingEntity attacker, LivingEntity target, float damage) {
         technique++;
         try {
-            return hurtBase(attacker, target, damage * subScale(attacker));
+            return hurtBase(attacker, target, damage);
         } finally {
             technique--;
         }
@@ -274,43 +175,28 @@ public final class Combat {
     }
 
     private static boolean hurtBasic(LivingEntity attacker, LivingEntity target, float damage, float scale) {
-        float mult = Tiers.damageMultiplier(attacker) * com.starkinhon.poderes.power.powers.sub.nr.NrCommon.damageMultiplier(attacker)
-                * com.starkinhon.poderes.power.powers.sub.jj.JjCommon.damageMultiplier(attacker)
-                * com.starkinhon.poderes.power.powers.kokushibo.OniBody.damageMultiplier(attacker);
+        float mult = Tiers.damageMultiplier(attacker);
         damage *= scale;
-        // Against vanilla mobs (non-Player, non-SoulBoss), keep a modest 2.0 floor for normal hits so low-tier players
-        // don't take forever to kill zombies/skeletons, without inflating Barragem or PvP/Boss damage.
-        if (attacker instanceof Player && !(target instanceof Player) && !(target instanceof com.starkinhon.poderes.boss.SoulBoss)) {
+        // Against vanilla mobs, a modest 2.0 floor for normal hits so low-tier players don't take forever to kill
+        // zombies, without inflating the Barragem or PvP.
+        if (attacker instanceof Player && !(target instanceof Player)) {
             float vanillaFloor = 2.0f * scale;
             if (mult > 0 && damage > 0 && damage * mult < vanillaFloor) {
                 damage = vanillaFloor / mult;
             }
         }
-        boolean landed = hurtBase(attacker, target, damage);
-        if (landed) {
-            // Shigaraki's fists leave the Decadência on the body, piling up (Esfarelar)
-            com.starkinhon.poderes.power.powers.shigaraki.Esfarelar.onFist(attacker, target);
-        }
-        return landed;
+        return hurtBase(attacker, target, damage);
     }
 
     // The base attacks (combo, Forte, Barragem, sword arts): already on the new scale for everyone, SubAlmas too.
     public static boolean hurtBase(LivingEntity attacker, LivingEntity target, float damage) {
-        damage *= Tiers.damageMultiplier(attacker) * com.starkinhon.poderes.power.powers.sub.nr.NrCommon.damageMultiplier(attacker)
-                * com.starkinhon.poderes.power.powers.sub.jj.JjCommon.damageMultiplier(attacker)
-                * com.starkinhon.poderes.power.powers.kokushibo.OniBody.damageMultiplier(attacker)
-                * strength(attacker);
+        damage *= Tiers.damageMultiplier(attacker) * strength(attacker);
         // Clear hit immunity so fast multi-hit moves land every hit.
         target.invulnerableTime = 0;
         DamageSource source = attacker instanceof Player player
                 ? attacker.damageSources().playerAttack(player)
                 : attacker.damageSources().mobAttack(attacker);
-        boolean landed = DamageDebug.hurt(attacker, target, source, damage);
-        if (landed) {
-            // Naruto's clones go for whoever their owner is fighting (NarutoClone.pick)
-            com.starkinhon.poderes.power.powers.sub.nr.NarutoClone.noteHit(attacker, target);
-        }
-        return landed;
+        return target.hurt(source, damage);
     }
 
     // A blow that ignores every defense (Sukuna's World Cutting Slash): no guard, parry, Escudo, intangibility or other
@@ -330,37 +216,14 @@ public final class Combat {
         }
     }
 
-    // The SubAlmas' damages are written in their code at the old scale (before the 2026-11-08 rebalance made every
-    // value a Tier 0 maximum): this brings them to the new one.
-    public static float subScale(LivingEntity attacker) {
-        String power = attacker.getData(com.starkinhon.poderes.ModAttachments.POWER).power;
-        if (power == null || !com.starkinhon.poderes.power.Powers.isSub(power)) {
-            return 1f;
-        }
-        var spec = com.starkinhon.poderes.skill.TierSpec.get();
-        // A player wearing a SubAlma hits softer than the SubAlma bosses (rebalance 2026-11-20). A SubAlma boss the Modo
-        // Dificil raised above its own tier hits like the player's SubAlma too: at the divine souls' tier the boss scale put
-        // Goku's Kaioken rush (24 x 5,5 = 132) over Sukuna's Clivar (100) (Stark 2026-11-22).
-        boolean playerScale = attacker instanceof Player
-                || attacker instanceof com.starkinhon.poderes.boss.SoulBoss boss && boss.raisedByHard();
-        return (float) (playerScale && spec.multSubAlmasJogador() > 0 ? spec.multSubAlmasJogador() : spec.multSubAlmas());
-    }
-
     // Magic damage ignores armor. The same multipliers as hurtBase (Nanami's Overtime and the Strength effect were left out
     // here, so they did nothing for the moves that hurt through this one).
     public static boolean hurtMagic(LivingEntity player, LivingEntity target, float damage) {
-        damage *= Tiers.damageMultiplier(player) * com.starkinhon.poderes.power.powers.sub.nr.NrCommon.damageMultiplier(player)
-                * com.starkinhon.poderes.power.powers.sub.jj.JjCommon.damageMultiplier(player)
-                * com.starkinhon.poderes.power.powers.kokushibo.OniBody.damageMultiplier(player) * subScale(player)
-                * strength(player);
+        damage *= Tiers.damageMultiplier(player) * strength(player);
         target.invulnerableTime = 0;
         technique++;
         try {
-            boolean landed = DamageDebug.hurt(player, target, player.damageSources().indirectMagic(player, player), damage);
-            if (landed) {
-                com.starkinhon.poderes.power.powers.sub.nr.NarutoClone.noteHit(player, target);
-            }
-            return landed;
+            return target.hurt(player.damageSources().indirectMagic(player, player), damage);
         } finally {
             technique--;
         }
@@ -369,12 +232,6 @@ public final class Combat {
     public static void push(Entity target, Vec3 direction, double strength, double up) {
         Vec3 flat = new Vec3(direction.x, 0, direction.z);
         flat = flat.lengthSqr() < 1.0E-4 ? Vec3.ZERO : flat.normalize().scale(strength);
-        if (target instanceof net.minecraft.server.level.ServerPlayer player && com.starkinhon.poderes.universe.Flight.flying(player)) {
-            // A flying player's own client moves them: told to fly off this way (in the air the push is the full 3D one).
-            Vec3 dir = direction.lengthSqr() < 1.0E-4 ? Vec3.ZERO : direction.normalize().scale(strength);
-            com.starkinhon.poderes.boss.AirCombat.knock(player, new Vec3(dir.x, dir.y + up, dir.z).scale(20), 6, false);
-            return;
-        }
         target.setDeltaMovement(flat.x, up, flat.z);
         target.hurtMarked = true;
     }
@@ -387,7 +244,6 @@ public final class Combat {
     public static void launchSelf(ServerPlayer player, Vec3 velocity) {
         player.setDeltaMovement(velocity);
         player.hurtMarked = true;
-        com.starkinhon.poderes.power.powers.opm.Opm.own(player);
         // their own move, not a throw: it breaks nothing (Hurl)
         Hurl.own(player);
     }

@@ -25,7 +25,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 // Hand-to-hand moves every power shares: the punch combo on left click (values in souls_skills/padrao.combo.json),
 // a strong punch that charges while held and a barrage that lasts while held. The Dash Attack is in DashAttack.
-// With a sword in hand the combo, the Forte, the Barragem and the Dash Attack are sword moves instead (SwordArts).
 public final class Melee {
     public static final Ability STRONG = new Ability(60, 0, Melee::strong);
     public static final Ability BARRAGE = new Ability(140, 10, Melee::barrageMove);
@@ -54,14 +53,7 @@ public final class Melee {
 
     static float multiplier(LivingEntity player) {
         Power power = Powers.get(player.getData(ModAttachments.POWER).power);
-        float buff = com.starkinhon.poderes.power.powers.sub.db.DbCommon.meleeMultiplier(player)
-                * com.starkinhon.poderes.power.powers.sub.nr.NrCommon.meleeMultiplier(player)
-                * com.starkinhon.poderes.power.powers.sub.jj.JjCommon.meleeMultiplier(player);
-        // Playful Cloud (a special grade cursed tool) hits harder than a bare fist in every melee move.
-        if (com.starkinhon.poderes.item.PlayfulCloudItem.held(player)) {
-            buff *= com.starkinhon.poderes.item.PlayfulCloudItem.DAMAGE_MULT;
-        }
-        return power == null ? buff : power.meleeMultiplier() * buff;
+        return power == null ? 1 : power.meleeMultiplier();
     }
 
     // How big the puncher is (the SCALE attribute, e.g. the Tita card): reach and the look of the hits go with it.
@@ -69,11 +61,9 @@ public final class Melee {
         return Math.max(1, attacker.getScale());
     }
 
-    // How far a punch reaches: the combo's reach (2x with Playful Cloud), plus the Sage Mode's 2 blocks (Kawazu Kumite).
+    // How far a punch reaches: the combo's reach, longer for a bigger body.
     static double reach(LivingEntity attacker, ComboSpec spec) {
-        double mult = com.starkinhon.poderes.item.PlayfulCloudItem.held(attacker)
-                ? com.starkinhon.poderes.item.PlayfulCloudItem.REACH_MULT : 1.0;
-        return spec.alcance() * size(attacker) * mult + com.starkinhon.poderes.power.powers.sub.nr.NrCommon.extraReach(attacker);
+        return spec.alcance() * size(attacker);
     }
 
     static int fistColor(LivingEntity player) {
@@ -104,10 +94,6 @@ public final class Melee {
         if (Defense.isGuarding(attacker)) {
             return Grab.start(attacker);
         }
-        if (!Stun.canAttack(attacker) && data.busyTicks <= 0 && data.punchDelay <= 0) {
-            // Saitama: a punch out of the stun (Opm.shrugOff)
-            com.starkinhon.poderes.power.powers.opm.Opm.shrugOff(attacker);
-        }
         if (!attacker.isAlive() || data.busyTicks > 0 || Freeze.isFrozen(attacker) || !Stun.canAttack(attacker)) {
             return false;
         }
@@ -137,23 +123,6 @@ public final class Melee {
     // Runs at the target for up to ticksMax ticks, then throws the punch.
     private static void chase(LivingEntity attacker, LivingEntity target, ComboSpec spec) {
         PowerData data = attacker.getData(ModAttachments.POWER);
-        if (AirFight.lunge(attacker, target)) {
-            // the combat flight: wait for the client's lunge position to reach the target (up to 10 ticks for RTT)
-            data.punchDelay = 10;
-            Tasks.add(age -> {
-                if (!attacker.isAlive() || Stun.is(attacker) || Freeze.isFrozen(attacker)) {
-                    data.punchDelay = 0;
-                    return true;
-                }
-                if (!target.isAlive() || attacker.distanceTo(target) <= reach(attacker, spec) + 1.0 || age >= 10) {
-                    data.punchDelay = 0;
-                    swing(attacker, target.isAlive() ? target : null, spec);
-                    return true;
-                }
-                return false;
-            });
-            return;
-        }
         ComboSpec.Passo passo = spec.passo();
         data.punchDelay = passo.ticksMax() + 1;
         SkillSounds.play(Combat.level(attacker), spec.sons(), "passo", 0, 0, onde -> attacker.position(), List.of());
@@ -172,7 +141,6 @@ public final class Melee {
             Vec3 step = flat.normalize().scale(passo.impulso());
             attacker.setDeltaMovement(step.x, Math.min(attacker.getDeltaMovement().y, 0.1), step.z);
             attacker.hurtMarked = true;
-            com.starkinhon.poderes.power.powers.opm.Opm.own(attacker);
             return false;
         });
     }
@@ -194,42 +162,17 @@ public final class Melee {
         PowerData data = attacker.getData(ModAttachments.POWER);
         data.comboStep = step + 1 >= spec.golpes().size() ? 0 : step + 1;
         data.comboResetTicks = spec.resetTicks();
-        // Under the Kaioken the punches come faster.
-        data.punchDelay = Math.max(1, Math.round((golpe.windUp() + golpe.recuperacaoTicks())
-                / com.starkinhon.poderes.power.powers.sub.db.DbCommon.punchSpeed(attacker)));
+        data.punchDelay = Math.max(1, golpe.windUp() + golpe.recuperacaoTicks());
         data.punchQueued = false;
         CombatMode.attack(attacker);
         Stamina.gain(attacker, StaminaSpec.get().ganhoGolpePct());
-        // with Itadori's boxing gloves on, whatever is in the hand is a fist
-        boolean gloves = com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.gloved(attacker);
-        boolean sword = !gloves && SwordArts.held(attacker), daggers = !gloves && !sword && onHit == null && com.starkinhon.poderes.power.powers.jinwoo.Adagas.held(attacker);
-        com.starkinhon.poderes.power.powers.jinwoo.Soltas.punched(attacker, target);
         int windUp = golpe.windUp();
-        if (sword) {
-            int extra = SwordArts.comboSwing(attacker, step);
-            windUp += extra;
-            data.punchDelay += extra;
-        } else if (daggers) {
-            // Sung Jinwoo's daggers: their own times
-            int[] times = com.starkinhon.poderes.power.powers.jinwoo.Adagas.swing(attacker, step);
-            windUp = times[0];
-            data.punchDelay = times[1];
-        } else if (!gloves && onHit == null && com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.active(attacker)) {
-            // Sukuna: an open hand slashes the air and throws a Dismantle first, then the punch (not on the Dash
-            // Attack's hit, which has its own cut at the start of the dash).
-            int extra = com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.comboSwing(attacker, target, step,
-                    (float) golpe.dano() * multiplier(attacker));
-            windUp += extra;
-            data.punchDelay += extra;
-        } else {
-            PacketDistributor.sendToPlayersTrackingEntityAndSelf(attacker, new ModPayloads.ComboAnimation(attacker.getId(), step));
-        }
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(attacker, new ModPayloads.ComboAnimation(attacker.getId(), step));
         if (golpe.avanco() > 0) {
             Vec3 look = Combat.flatLook(attacker).scale(golpe.avanco());
             Vec3 now = attacker.getDeltaMovement();
             attacker.setDeltaMovement(now.x + look.x, now.y, now.z + look.z);
             attacker.hurtMarked = true;
-            com.starkinhon.poderes.power.powers.opm.Opm.own(attacker);
         }
         int interrupts = data.interrupts;
         data.swingStart = attacker.level().getGameTime();
@@ -237,10 +180,7 @@ public final class Melee {
             if (data.interrupts != interrupts) {
                 return;
             }
-            // Swapped the sword away mid-swing: it lands as the punch.
-            boolean landed = sword && SwordArts.held(attacker) ? SwordArts.comboCut(attacker, target, step, golpe, spec)
-                    : daggers ? com.starkinhon.poderes.power.powers.jinwoo.Adagas.cut(attacker, target, step, golpe, multiplier(attacker))
-                    : land(attacker, target, golpe, spec);
+            boolean landed = land(attacker, target, golpe, spec);
             if (landed && onHit != null) {
                 onHit.run();
             }
@@ -254,7 +194,7 @@ public final class Melee {
             return false;
         }
         ServerLevel level = Combat.level(attacker);
-        double extra = AirFight.active(attacker) ? 2.0 : 1.2;
+        double extra = 1.2;
         if (target == null || !Combat.isTarget(target, attacker) || attacker.distanceTo(target) > reach(attacker, spec) + extra) {
             target = closestInFront(attacker, reach(attacker, spec), 0.55);
         }
@@ -265,8 +205,6 @@ public final class Melee {
         Stamina.gain(attacker, StaminaSpec.get().ganhoAcertoPct());
         LivingEntity hit = target;
         markHit(attacker, hit);
-        AirFight.onMeleeHit(attacker, hit);
-        com.starkinhon.poderes.power.powers.sub.nr.NrCommon.onPunchLanded(attacker, hit);
         // Guarded: the defense already played its effects; no stun, no hitstop.
         if (Defense.blockedThisTick(hit)) {
             return true;
@@ -274,13 +212,7 @@ public final class Melee {
         Vec3 hitPos = hitPos(attacker, hit);
         Vec3 look = attacker.getLookAngle();
         Stun.apply(hit, golpe.stunTicks());
-        if (com.starkinhon.poderes.item.PlayfulCloudItem.held(attacker)) {
-            // The Playful Cloud lands its own hits: Stark's medium punch for 1-4, the big punch on the 5th.
-            Fx.sound(level, hitPos, "final".equals(golpe.momento()) ? ModSounds.NUVEM_FINAL.get() : ModSounds.NUVEM_GOLPE.get(), 1.2f,
-                    0.95f + level.random.nextFloat() * 0.1f);
-        } else {
-            SkillSounds.play(level, spec.sons(), golpe.momento(), 0, 0, onde -> "alvo".equals(onde) ? hitPos : Combat.handPos(attacker), List.of());
-        }
+        SkillSounds.play(level, spec.sons(), golpe.momento(), 0, 0, onde -> "alvo".equals(onde) ? hitPos : Combat.handPos(attacker), List.of());
         hitFx(attacker, hit, golpe.momento());
         int stop = golpe.hitstopTicks();
         if (stop > 0) {
@@ -342,11 +274,9 @@ public final class Melee {
         }
     }
 
-    // Shakes someone's screen, unless it is one of Jinwoo's shadows doing it.
+    // Shakes someone's screen.
     public static void tremor(ServerPlayer player, float strength, int ticks) {
-        if (!com.starkinhon.poderes.power.powers.jinwoo.Sombras.acting()) {
-            PacketDistributor.sendToPlayer(player, new ModPayloads.ScreenShake(strength, ticks));
-        }
+        PacketDistributor.sendToPlayer(player, new ModPayloads.ScreenShake(strength, ticks));
     }
 
     // The target in front that the aim points at most, within range.
@@ -366,16 +296,6 @@ public final class Melee {
     // Short wind-up, then a heavy punch that sends the target flying. Holding the base attack key charges it: up to
     // STRONG_CHARGE_TICKS more, for up to STRONG_CHARGE_BONUS more damage and a harder throw. Bosses never hold it.
     private static boolean strong(LivingEntity player, ServerLevel level) {
-        if (AirFight.active(player)) {
-            // the combat flight: behind the target, or the Martelo
-            return AirFight.strong(player, level);
-        }
-        if (SwordArts.held(player) && !com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.gloved(player)) {
-            return SwordArts.strong(player, level);
-        }
-        if (com.starkinhon.poderes.power.powers.jinwoo.Adagas.held(player)) {
-            return com.starkinhon.poderes.power.powers.jinwoo.Adagas.strong(player, level, multiplier(player));
-        }
         PowerData data = player.getData(ModAttachments.POWER);
         float mult = multiplier(player);
         int color = fistColor(player);
@@ -419,25 +339,16 @@ public final class Melee {
                 released[0] = charge;
                 releasedAt[0] = age;
                 data.busyTicks = STRONG_HIT_DELAY + 4;
-                if (com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.active(player) && !com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.gloved(player)) {
-                    // Sukuna: the fist stays cocked while the left hand throws a big Dismantle, then the fist lands.
-                    anim(player, com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.FORTE_POSE);
-                    com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.forteCut(player, Combat.raycastTarget(player, 6),
-                            25f * mult * (1 + STRONG_CHARGE_BONUS * charge));
-                } else {
-                    anim(player, STRONG_PUNCH);
-                }
+                anim(player, STRONG_PUNCH);
                 return false;
             }
             if (age - releasedAt[0] < STRONG_HIT_DELAY) {
                 return false;
             }
             float power = 1 + STRONG_CHARGE_BONUS * charge;
-            double rMult = com.starkinhon.poderes.item.PlayfulCloudItem.held(player)
-                    ? com.starkinhon.poderes.item.PlayfulCloudItem.REACH_MULT : 1.0;
             Vec3 look = player.getLookAngle();
-            Vec3 front = player.getEyePosition().add(look.scale(2.5 * size(player) * rMult));
-            LivingEntity target = Combat.raycastTarget(player, 4.5 * size(player) * rMult);
+            Vec3 front = player.getEyePosition().add(look.scale(2.5 * size(player)));
+            LivingEntity target = Combat.raycastTarget(player, 4.5 * size(player));
             if (target == null) {
                 PunchFx.swing(level, front, look, color, 1 + 0.5f * charge, size(player));
                 Fx.sound(level, front, SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.6f - charge * 0.15f);
@@ -458,7 +369,7 @@ public final class Melee {
                     shake(player, 0.35f + charge * 0.55f, stop + 5);
                     shake(target, 0.8f + charge * 0.9f, stop + 8);
                     if (charge >= 0.999f) {
-                        com.starkinhon.poderes.power.powers.sub.db.DbCommon.screen(level, hitPos, 1);
+                        Fx.effects(level, "padrao.impacto", false, "forte", hitPos, look);
                     }
                 }
                 double push = STRONG_PUSH * (1 + STRONG_PUSH_CHARGED * charge);
@@ -480,18 +391,7 @@ public final class Melee {
     }
 
     private static boolean barrageMove(LivingEntity player, ServerLevel level) {
-        if (AirFight.active(player)) {
-            // the combat flight: homing ki balls
-            return AirFight.barrage(player, level);
-        }
-        if (SwordArts.held(player) && !com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.gloved(player)) {
-            return SwordArts.barrage(player, level);
-        }
-        if (com.starkinhon.poderes.power.powers.jinwoo.Adagas.held(player)) {
-            return com.starkinhon.poderes.power.powers.jinwoo.Adagas.barrage(player, level, multiplier(player));
-        }
-        double barrageRange = 4.0 * (com.starkinhon.poderes.item.PlayfulCloudItem.held(player)
-                ? com.starkinhon.poderes.item.PlayfulCloudItem.REACH_MULT : 1.0);
+        double barrageRange = 4.0;
         barrage(player, 20, BARRAGE_HELD_TICKS, barrageRange, 3.75f * multiplier(player), 10f * multiplier(player), fistColor(player), true);
         return true;
     }
@@ -546,21 +446,13 @@ public final class Melee {
                 }
                 return false;
             }
-            boolean sukuna = poses && com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.active(player)
-                    && !com.starkinhon.poderes.power.powers.sub.jj.ItadoriDomain.gloved(player);
             if (poses) {
-                anim(player, sukuna ? com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.BARRAGE_END_POSE : BARRAGE_END_POSE);
+                anim(player, BARRAGE_END_POSE);
             }
             Vec3 front = eye.add(look.scale(2 * scale));
             PunchFx.swing(level, front, look, fistColor, 1.1f, scale);
             Fx.sound(level, front, ModSounds.COMBATE_FINAL.get(), 1.5f, 1.0f);
             List<LivingEntity> finished = Combat.inCone(player, range, 0.55);
-            if (sukuna) {
-                // Sukuna: with the right fist still out, the left hand throws one more Dismantle at whoever flies away.
-                com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.barrageCut(player,
-                        finished.stream().min(Comparator.comparingDouble(e -> e.distanceTo(player))).orElse(null),
-                        finisherDamage * Combat.BARRAGE_SCALE);
-            }
             for (LivingEntity target : finished) {
                 if (Combat.hurtBarrage(player, target, finisherDamage)) {
                     hitFx(player, target, "final");

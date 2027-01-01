@@ -2,7 +2,6 @@ package com.starkinhon.poderes.combat;
 
 import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.power.PowerData;
-import com.starkinhon.poderes.power.powers.sukuna.Fuga;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -55,9 +54,6 @@ public final class UltPrep {
     public static boolean preparing(LivingEntity who) {
         if (who == null || !who.isAlive()) {
             return false;
-        }
-        if (Fuga.charging(who)) {
-            return true;
         }
         if (!who.hasData(ModAttachments.POWER)) {
             return false;

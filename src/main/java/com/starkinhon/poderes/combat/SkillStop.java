@@ -111,7 +111,6 @@ public final class SkillStop {
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity entity = event.getEntity();
         if (!event.isCanceled() && !entity.level().isClientSide()) {
-            com.starkinhon.poderes.power.powers.sukuna.Fuga.onDeath(entity, event.getSource());
             if (entity instanceof ServerPlayer) {
                 Defense.stop(entity);
                 // what they were eating too: vanilla keeps the bite going after the death, and a Senzu finished then

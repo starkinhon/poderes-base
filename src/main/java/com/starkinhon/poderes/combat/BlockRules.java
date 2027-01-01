@@ -22,23 +22,6 @@ public final class BlockRules {
     }
 
     public static boolean canBreak(Level level) {
-        // the arenas of a Dungeon run never lose a block (challenge/Dungeon.protectsBlocks). The challenge mode's arenas
-        // do break, by the gamerules like anywhere: they grow back afterwards (Stark 2026-11-23)
-        if (com.starkinhon.poderes.challenge.Dungeon.protectsBlocks(level)) {
-            return false;
-        }
-        // nor the arenas of an introduction (intro/Intro.protectsBlocks)
-        if (com.starkinhon.poderes.intro.Intro.protectsBlocks(level)) {
-            return false;
-        }
-        // nor the arena of an X1 with the destruction off (challenge/X1, the choice on the arena screen)
-        if (com.starkinhon.poderes.challenge.ChallengeArenas.x1Whole(level)) {
-            return false;
-        }
-        // nor the Sala do Tempo (Stark 2026-11-20: the training there broke the room; StructureRegen stays as a backup)
-        if (level.dimension() == com.starkinhon.poderes.world.TimeChamber.LEVEL) {
-            return false;
-        }
         return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && level.getGameRules().getBoolean(SOULS_BLOCK_DESTRUCTION);
     }
 
@@ -67,12 +50,17 @@ public final class BlockRules {
         return changed;
     }
 
-    // A block the skills and the mobs leave standing because it holds a block entity (a chest, a sign, a spawner: its
-    // contents would be lost). The mod's own scenery with a block entity breaks like any other block (Stark 2026-11-19:
-    // in Shibuya the base of the buildings stayed whole "como se fosse indestrutível": the big screens (Telão, up to
-    // 22 x 12 on the base's front) and the power lines were skipped by every technique).
+    // A block the skills leave standing because it holds a block entity (a chest, a sign, a spawner: its contents would be
+    // lost).
     public static boolean keeps(BlockState state) {
-        return state.hasBlockEntity() && !(state.getBlock() instanceof com.starkinhon.poderes.TelaoBlock)
-                && !(state.getBlock() instanceof com.starkinhon.poderes.PowerLineBlock);
+        return state.hasBlockEntity();
+    }
+
+    // Too hard for the moves to go through: bedrock, barriers, obsidian and up.
+    private static final float TOUGH = 600f;
+
+    public static boolean tough(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos, BlockState s) {
+        return keeps(s) || s.is(net.minecraft.world.level.block.Blocks.BARRIER) || s.getDestroySpeed(level, pos) < 0
+                || s.getExplosionResistance(level, pos, null) >= TOUGH;
     }
 }

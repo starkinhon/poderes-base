@@ -40,15 +40,8 @@ public final class DashAttack {
     }
 
     private static boolean use(LivingEntity attacker, ServerLevel level) {
-        if (AirFight.active(attacker)) {
-            // the combat flight: the long homing ki dash
-            return AirFight.dash(attacker, level);
-        }
         if (!Movement.free(attacker)) {
             return false;
-        }
-        if (com.starkinhon.poderes.power.powers.jinwoo.Adagas.held(attacker) && com.starkinhon.poderes.power.powers.jinwoo.Adagas.dash(attacker, level, Melee.multiplier(attacker))) {
-            return true;
         }
         DashAtaqueSpec spec = DashAtaqueSpec.get();
         PowerData data = attacker.getData(ModAttachments.POWER);
@@ -56,19 +49,8 @@ public final class DashAttack {
         int ticks = Math.max(1, spec.duracaoMaxTicks());
         data.busyTicks = ticks + 1;
         Vec3[] dir = {Combat.flatLook(attacker)};
-        boolean sword = SwordArts.held(attacker);
-        boolean sukuna = com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.active(attacker);
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(attacker, new ModPayloads.PlaySkillAnimation(attacker.getId(),
-                sword ? SwordArts.DASH_RUN : sukuna ? com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.DASH_POSE : FIST_RUN, false));
-        if (sukuna) {
-            // Sukuna: the left hand slashes flat on the way out; the Dismantle gets there before he does.
-            ComboSpec combo = ComboSpec.get();
-            com.starkinhon.poderes.power.powers.sukuna.SukunaMelee.dashCut(attacker, latchTarget(attacker, data, spec),
-                    (float) (combo.golpe(spec.golpeDoCombo()).dano() * spec.golpe().multiplicadorDano()) * Melee.multiplier(attacker));
-        }
-        if (sword) {
-            SwordArts.color(attacker);
-        }
+                FIST_RUN, false));
         SkillSounds.play(level, spec.sons(), "uso", 0, ticks, onde -> attacker.position(), List.of());
         Fx.effects(level, SKILL, false, "uso", attacker.position().add(0, 1, 0), dir[0]);
         // Who the slide latched onto, and for how many ticks it has been closing in on them.
@@ -81,11 +63,6 @@ public final class DashAttack {
             }
             if (latched[0] == null) {
                 latched[0] = latchTarget(attacker, data, spec);
-                if (latched[0] != null && SwordArts.held(attacker)) {
-                    // The sword goes through them on its own run (SwordArts.dashCut).
-                    SwordArts.dashCut(attacker, latched[0], spec);
-                    return true;
-                }
             }
             if (latched[0] != null) {
                 LivingEntity target = latched[0];
@@ -125,7 +102,6 @@ public final class DashAttack {
             Vec3 velocity = dir[0].scale(spec.velocidade());
             attacker.setDeltaMovement(velocity.x, Math.min(attacker.getDeltaMovement().y, 0.1), velocity.z);
             attacker.hurtMarked = true;
-            com.starkinhon.poderes.power.powers.opm.Opm.own(attacker);
             attacker.resetFallDistance();
             trail(level, attacker, dir[0], spec, age);
             return false;
@@ -187,7 +163,6 @@ public final class DashAttack {
         float xRot = (float) (-Mth.atan2(look.y, Math.sqrt(look.x * look.x + look.z * look.z)) * Mth.RAD_TO_DEG);
         Glide.turn(attacker, yRot, xRot);
         Glide.ease(attacker, 0);
-        com.starkinhon.poderes.power.powers.opm.Opm.own(attacker);
 
         ComboSpec combo = ComboSpec.get();
         int step = Math.floorMod(spec.golpeDoCombo(), combo.golpes().size());
@@ -212,7 +187,6 @@ public final class DashAttack {
         data.busyTicks = 0;
         if (slowDown && attacker.isAlive()) {
             Glide.ease(attacker);
-            com.starkinhon.poderes.power.powers.opm.Opm.own(attacker);
         }
     }
 

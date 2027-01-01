@@ -94,7 +94,7 @@ public final class Destructible {
 
         // The hakaizinho can pulverize it too, unless a boss threw it (Stark 2026-12-03: the end-game bosses' moves stay).
         public Attack hakai() {
-            this.erasable = !(owner instanceof com.starkinhon.poderes.boss.SoulBoss);
+            this.erasable = true;
             return this;
         }
 

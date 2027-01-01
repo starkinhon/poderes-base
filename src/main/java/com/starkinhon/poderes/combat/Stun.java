@@ -2,7 +2,6 @@ package com.starkinhon.poderes.combat;
 
 import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.ModEffects;
-import com.starkinhon.poderes.boss.SoulBoss;
 import com.starkinhon.poderes.power.PowerData;
 import com.starkinhon.poderes.power.PowerLogic;
 import com.starkinhon.poderes.skill.ComboSpec;
@@ -32,26 +31,9 @@ public final class Stun {
     // full: the whole length on bosses too (no boss resistance), for the stuns meant to land in full (Gojo's Expansão de
     // 0,2 s).
     public static void apply(LivingEntity target, int ticks, boolean full) {
-        // Kakashi up in his Susanoo (V), Luffy with the Kaminari's lightning in his hand: no stun cuts it
-        if (com.starkinhon.poderes.power.powers.sub.nr.NrCommon.stunProof(target)
-                || com.starkinhon.poderes.power.powers.luffy.Kaminari.armored(target)
-                || com.starkinhon.poderes.power.powers.luffy.Gigante.armored(target)) {
-            return;
-        }
         // a guard that just blocked the hit this stun comes with keeps standing (Defense.absorbsStun)
         if (Defense.absorbsStun(target)) {
             return;
-        }
-        if (!full && target instanceof SoulBoss boss && boss.isBoss()) {
-            ticks = (int) Math.round(ticks * ComboSpec.get().atordoado().multiplicadorBoss());
-        }
-        // the Dragon Ball creatures that feel no pain (Gero's androids, Spopovich): a light stun does nothing, a strong
-        // one is halved
-        if (!full && target instanceof com.starkinhon.poderes.animal.dbmob.DbMob d && d.painless()) {
-            if (ticks < INTERRUPT_TICKS) {
-                return;
-            }
-            ticks /= 2;
         }
         // Already in a REAL stun (held in a trap, falling with the Esfera): the punches' short hitstun doesn't count. It
         // used to: a punch right before the Kaioken Rush left Vegeta "already stunned", so the rush's 40-tick stun never
@@ -74,7 +56,7 @@ public final class Stun {
         }
         // Any other mob (not a fighter of the mod): a real stun also stops its own attack, not only its swing (that is
         // blocked in PowerEvents). While stunned a skeleton lets go of the bow, a creeper stops swelling.
-        if (ticks >= INTERRUPT_TICKS && !wasStunned && target instanceof Mob mob && !(target instanceof SoulBoss)) {
+        if (ticks >= INTERRUPT_TICKS && !wasStunned && target instanceof Mob mob) {
             Tasks.addSystem(age -> {
                 if (!mob.isAlive() || mob.isRemoved() || !is(mob)) {
                     return true;
@@ -100,14 +82,11 @@ public final class Stun {
 
     // Stunned by a real stun (not the punches' short one), still going.
     public static boolean real(LivingEntity entity) {
-        if (entity.hasEffect(ModEffects.BRAIN_DAMAGE)) {
-            return true;
-        }
         return entity.hasEffect(ModEffects.ATORDOADO)
                 && entity.getData(ModAttachments.POWER).realStunUntil > entity.level().getGameTime();
     }
 
     public static boolean is(Entity entity) {
-        return entity instanceof LivingEntity living && (living.hasEffect(ModEffects.ATORDOADO) || living.hasEffect(ModEffects.BRAIN_DAMAGE));
+        return entity instanceof LivingEntity living && living.hasEffect(ModEffects.ATORDOADO);
     }
 }

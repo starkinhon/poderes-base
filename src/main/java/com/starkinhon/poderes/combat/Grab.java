@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.starkinhon.poderes.ModAttachments;
-import com.starkinhon.poderes.boss.SoulBoss;
 import com.starkinhon.poderes.network.ModPayloads;
 import com.starkinhon.poderes.power.PowerData;
 import com.starkinhon.poderes.skill.DefesaSpec;
@@ -79,11 +78,6 @@ public final class Grab {
                     Fx.sound(level, attacker.position(), SoundEvents.PLAYER_ATTACK_NODAMAGE, 0.8f, 0.8f);
                     return true;
                 }
-                // A standing Gunbai takes the grab and gives out; the guard behind it holds, and the grab is spent.
-                if (Defense.gunbaiTakesBreak(target, attacker)) {
-                    data.busyTicks = Math.max(data.busyTicks, g.erroTicks());
-                    return true;
-                }
                 caught[0] = target;
                 DefesaSpec spec = DefesaSpec.get();
                 // A guard from the front breaks (its stun is the break's); someone who wasn't guarding is just stunned.
@@ -141,7 +135,7 @@ public final class Grab {
                     .orElse(null);
         }
         if (target == null || !target.isAlive() || target.isSpectator() || Intangible.untouchableBy(target, attacker)
-                || target instanceof SoulBoss boss && boss.isBoss() || target.getBbHeight() > attacker.getBbHeight() * MAX_SIZE) {
+                || target.getBbHeight() > attacker.getBbHeight() * MAX_SIZE) {
             return null;
         }
         return target;

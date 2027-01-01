@@ -19,9 +19,8 @@ public final class CombatMode {
     private CombatMode() {
     }
 
-    // In combat mode left click is the punch combo, whatever the hand holds (Stark, 2026-11-27: holding a Senzu, a seed or
-    // a shuriken the punch "para de funcionar", it fell back to the vanilla 1-damage hit); with any sword (or axe,
-    // SwordArts.isSword) it's the sword combo. Only a trident or a mace keep the vanilla hit, which is their whole point.
+    // In combat mode left click is the punch combo, whatever the hand holds. Only a trident or a mace keep the vanilla
+    // hit, which is their whole point.
     public static boolean freeHand(LivingEntity entity) {
         ItemStack held = entity.getMainHandItem();
         return !(held.getItem() instanceof net.minecraft.world.item.TridentItem || held.getItem() instanceof net.minecraft.world.item.MaceItem);
@@ -35,26 +34,9 @@ public final class CombatMode {
         return data.combatLocked || data.combatUntil > entity.level().getGameTime();
     }
 
-    // Who fights with the base moves (combat mode, punches, Forte, Barragem, Dash Attack, guard, stamina): anyone with a
-    // soul, and in a world with universes also the soulless human every player starts as (Stark, 2026-11-10: "vou nascer
-    // com esses ataques básicos só").
+    // Who fights with the base moves (combat mode, punches, Forte, Barragem, Dash Attack, guard, stamina): every player.
     public static boolean fighter(LivingEntity entity) {
-        if (entity.getData(ModAttachments.POWER).hasPower()) {
-            return true;
-        }
-        if (!(entity instanceof net.minecraft.world.entity.player.Player)) {
-            return false;
-        }
-        // In the challenge arenas (Desafios, Dungeons, intro) the soulless human always fights with the base moves, also in
-        // a world without progression (flat world, downloaded map): there he went in with no Barragem, Forte or Dash
-        // Attack and had to grab a soul in creative to play (Stark, 2026-12-03). Same check on both sides (the dimension).
-        if (com.starkinhon.poderes.challenge.ChallengeArenas.isArena(entity.level().dimension())) {
-            return true;
-        }
-        if (entity.level().isClientSide()) {
-            return com.starkinhon.poderes.power.Progression.clientOn;
-        }
-        return entity instanceof ServerPlayer player && com.starkinhon.poderes.power.Progression.on(player);
+        return entity instanceof net.minecraft.world.entity.player.Player || entity.getData(ModAttachments.POWER).hasPower();
     }
 
     // Starts combat mode, or keeps it going.
@@ -133,7 +115,6 @@ public final class CombatMode {
             data.attackedAt = attacked;
         }
         PowerLogic.sync(player);
-        PowerLogic.syncSheath(player);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                 on ? "message.poderes.combat_on" : "message.poderes.combat_off"), true);
     }

@@ -8,16 +8,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import com.starkinhon.poderes.ModAttachments;
-import com.starkinhon.poderes.boss.SoulBoss;
-import com.starkinhon.poderes.boss.WorldBossCooldown;
 import com.starkinhon.poderes.fx.Smoke;
-import com.starkinhon.poderes.network.ModPayloads;
-import com.starkinhon.poderes.power.Power;
-import com.starkinhon.poderes.power.Powers;
-import com.starkinhon.poderes.power.powers.sub.SubCommon;
-import com.starkinhon.poderes.power.powers.sub.db.DbCommon;
-import com.starkinhon.poderes.power.powers.sub.jj.JjCommon;
-import com.starkinhon.poderes.universe.Flight;
+import com.starkinhon.poderes.power.Tiers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,12 +25,10 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 // Arremesso destrutivo (Stark 2026-11-28, after Inumaki's V "Voe pra longe"): anyone a blow of the mod throws hard
 // enough breaks the blocks in their way, for every move at once instead of each one by hand. Whoever threw them sets
-// how big the hole is (the destruction scale): a SubAlma opens a tunnel the size of the body, a divine soul a much
-// wider one, an end boss (Hashirama, Freeza Poder Total, Toji) wider still. Light blows and pushes break nothing.
+// how big the hole is, by their tier. Light blows and pushes break nothing.
 //
 // - Mobs fly by the server's own physics: just before each of their ticks the blocks along this tick's step are
 //   broken, so vanilla's move goes on through them (every block slows the body a little).
@@ -54,24 +44,24 @@ public final class Hurl {
 
     // r: the ball the body plows (blocks, at the middle of the body); perTick: most blocks it breaks a tick; slow: what
     // is left of the speed per block broken; budget: most blocks in one throw; stop: the hitstop when it first hits a
-    // wall (ticks); shake: the screen preset (client/fx/DbFx.screen) of that crash; flying: falling blocks per tick.
+    // wall (ticks); shake: the moment of padrao.impacto.json (screen effects) of that crash; flying: falling blocks per tick.
     enum Tier {
         // 3x the first version (Stark 2026-11-29: "achei mt fraco, aumenta essa destruição numas 3x"): the hole's cross
         // section (radius x1.7), the blocks per tick and per throw, and each block slows the body a third as much.
-        SUB(1.65, 54, 0.9977, 480, 1, 4, 1.0f, 2),
-        DIVINE(3.0, 108, 0.9983, 1260, 2, 62, 1.5f, 3),
-        BOSS(4.3, 192, 0.999, 2700, 3, 63, 2.1f, 4);
+        SUB(1.65, 54, 0.9977, 480, 1, "parede1", 1.0f, 2),
+        DIVINE(3.0, 108, 0.9983, 1260, 2, "parede2", 1.5f, 3),
+        BOSS(4.3, 192, 0.999, 2700, 3, "parede3", 2.1f, 4);
 
         final double r;
         final int perTick;
         final double slow;
         final int budget;
         final int stop;
-        final int shake;
+        final String shake;
         final float size;
         final int flying;
 
-        Tier(double r, int perTick, double slow, int budget, int stop, int shake, float size, int flying) {
+        Tier(double r, int perTick, double slow, int budget, int stop, String shake, float size, int flying) {
             this.r = r;
             this.perTick = perTick;
             this.slow = slow;
@@ -120,7 +110,6 @@ public final class Hurl {
         Vec3 v;
         // what the server sent last (a new speed that is not this is someone else's blow)
         Vec3 sent;
-        boolean flying;
         int age;
         int budget;
         // the hitstop: ticks left and the speed it gives back
@@ -136,15 +125,11 @@ public final class Hurl {
         net.minecraft.world.level.Level level;
         // blocks it may still break this tick (the tier's perTick, shared by every plow of the tick)
         int left;
-        // the blood (Blood.DRAG / SPLAT): the age of the last splash, the way it was going last (never zero)
-        int splashed = -100;
-        Vec3 way = Vec3.ZERO;
 
-        Throw(Tier tier, Vec3 pos, Vec3 v, boolean flying) {
+        Throw(Tier tier, Vec3 pos, Vec3 v) {
             this.tier = tier;
             this.pos = pos;
             this.v = v;
-            this.flying = flying;
             this.budget = tier.budget;
             this.last = pos;
         }
@@ -193,30 +178,17 @@ public final class Hurl {
         }
     }
 
-    // How big a hole the blows of this one open (null: they break nothing, vanilla mobs and soulless players).
+    // How big a hole the blows of this one open, by their tier (null: they break nothing, vanilla mobs).
     private static Tier tierOf(LivingEntity attacker) {
-        if (attacker instanceof SoulBoss boss) {
-            String id = boss.bossId();
-            if (WorldBossCooldown.FREEZA.equals(id) || WorldBossCooldown.HASHIRAMA.equals(id) || WorldBossCooldown.TOJI.equals(id)) {
-                return Tier.BOSS;
+        if (!(attacker instanceof Player)) {
+            // the mod's own fighters
+            var key = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType());
+            if (key == null || !com.starkinhon.poderes.PoderesMod.MODID.equals(key.getNamespace())) {
+                return null;
             }
         }
-        String power = attacker.getData(ModAttachments.POWER).power;
-        if (power != null) {
-            if (Powers.isSub(power)) {
-                return Tier.SUB;
-            }
-            Power p = Powers.get(power);
-            if (p != null && Powers.divine().contains(p)) {
-                return Tier.DIVINE;
-            }
-        }
-        if (attacker instanceof Player) {
-            return null;
-        }
-        // the mod's own fighters (SubAlma bosses, the universes' enemies)
-        var key = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(attacker.getType());
-        return key != null && com.starkinhon.poderes.PoderesMod.MODID.equals(key.getNamespace()) ? Tier.SUB : null;
+        int tier = Tiers.of(attacker);
+        return tier <= 1 ? Tier.BOSS : tier <= 3 ? Tier.DIVINE : Tier.SUB;
     }
 
     // The tier of whoever just hit target, or null when nobody of the mod did in the last ticks.
@@ -277,7 +249,7 @@ public final class Hurl {
                 return;
             }
             HITS.remove(e);
-            t = new Throw(tier, e.position(), v, false);
+            t = new Throw(tier, e.position(), v);
             ACTIVE.put(e, t);
         }
         if (!e.isAlive() || Freeze.isFrozen(e) || !allowed(level)) {
@@ -297,10 +269,8 @@ public final class Hurl {
         Vec3 v = e.getDeltaMovement();
         if (++t.age > MAX_AGE || t.budget <= 0 || !keeps(v)) {
             ACTIVE.remove(e);
-            landed(level, e, t, e.position().add(0, e.getBbHeight() * 0.5, 0));
             return;
         }
-        way(t, v);
         t.left = t.tier.perTick;
         double r = radius(e, t.tier);
         double mid = e.getBbHeight() * 0.5;
@@ -313,7 +283,6 @@ public final class Hurl {
             e.hurtMarked = true;
         }
         contact(level, e, t, out[0], v, a, r);
-        bleed(e, t, v, out[0] > 0 || e.onGround());
         if (t.stop > 0) {
             t.held = v;
             e.setDeltaMovement(Vec3.ZERO);
@@ -335,21 +304,10 @@ public final class Hurl {
             // our own resend
             return;
         }
-        if (Flight.flying(player)) {
-            // a flier's knock comes as AirCombat.knock (onFlightKnock); this is a skill driving them
-            return;
-        }
-        start(player, level, v, false, t);
+        start(player, level, v, t);
     }
 
-    // A flying player thrown by AirCombat.knock (velocity in blocks per tick).
-    public static void onFlightKnock(ServerPlayer player, Vec3 velocity) {
-        if (player.level() instanceof ServerLevel level) {
-            start(player, level, velocity, true, ACTIVE.get(player));
-        }
-    }
-
-    private static void start(ServerPlayer player, ServerLevel level, Vec3 v, boolean flying, Throw t) {
+    private static void start(ServerPlayer player, ServerLevel level, Vec3 v, Throw t) {
         if (!strong(v) || busy(player) || !allowed(level)) {
             if (t != null) {
                 // someone else set their speed (a grab, a stop): the throw is over
@@ -368,7 +326,7 @@ public final class Hurl {
         // Its path is broken at the end of this tick (onServerTick), never here: this runs inside Minecraft's loop over
         // the tracked entities, and a block thrown up (a new entity) would change that list under it. The block updates
         // go out on the next tick either way.
-        Throw now = new Throw(tier, player.position(), v, flying);
+        Throw now = new Throw(tier, player.position(), v);
         now.level = level;
         ACTIVE.put(player, now);
     }
@@ -391,7 +349,7 @@ public final class Hurl {
 
     private static void tickPlayer(ServerPlayer player, Throw t) {
         if (!(player.level() instanceof ServerLevel level) || !player.isAlive() || busy(player) || !allowed(level)
-                || player.isInWater() || player.isFallFlying() || t.flying != Flight.flying(player) || level != t.level) {
+                || player.isInWater() || player.isFallFlying() || level != t.level) {
             ACTIVE.remove(player);
             return;
         }
@@ -411,10 +369,8 @@ public final class Hurl {
         boolean stopped = t.still >= 3 && t.age > lead(player) + 2;
         if (++t.age > MAX_AGE || t.budget <= 0 || !keeps(t.v) || stopped) {
             ACTIVE.remove(player);
-            landed(level, player, t, real.add(0, player.getBbHeight() * 0.5, 0));
             return;
         }
-        way(t, t.v);
         // the copy runs a ping ahead of the real body; pulled back only when it is off by more than that (a bump, a
         // teleport)
         double off = t.v.length() * (lead(player) + 2) + 3;
@@ -425,7 +381,6 @@ public final class Hurl {
         if (hit == null) {
             // a wall the throw can't break right in front: it stops there
             ACTIVE.remove(player);
-            splash(player, t, t.v);
             return;
         }
         int n = hit[0];
@@ -435,22 +390,17 @@ public final class Hurl {
         double r = radius(player, t.tier);
         Vec3 a = t.pos.add(0, player.getBbHeight() * 0.5, 0);
         contact(level, player, t, n, t.v, a, r);
-        bleed(player, t, t.v, n > 0 || SubCommon.solid(level, t.pos.add(0, -0.3, 0)));
         if (t.stop > 0) {
             t.held = t.v;
             send(player, t, Vec3.ZERO);
             return;
         }
-        // one tick of Minecraft's player physics (LivingEntity.travel), or the flight's knock (FlightClient)
+        // one tick of Minecraft's player physics (LivingEntity.travel)
         t.pos = t.pos.add(t.v);
-        if (t.flying) {
-            t.v = t.v.scale(0.896);
-        } else {
-            t.v = new Vec3(t.v.x * 0.91, (t.v.y - 0.08) * 0.98, t.v.z * 0.91);
-            if (t.v.y < 0 && SubCommon.solid(level, t.pos.add(0, -0.05, 0))) {
-                t.pos = new Vec3(t.pos.x, Math.floor(t.pos.y - 0.05) + 1, t.pos.z);
-                t.v = new Vec3(t.v.x * 0.6, 0, t.v.z * 0.6);
-            }
+        t.v = new Vec3(t.v.x * 0.91, (t.v.y - 0.08) * 0.98, t.v.z * 0.91);
+        if (t.v.y < 0 && solid(level, t.pos.add(0, -0.05, 0))) {
+            t.pos = new Vec3(t.pos.x, Math.floor(t.pos.y - 0.05) + 1, t.pos.z);
+            t.v = new Vec3(t.v.x * 0.6, 0, t.v.z * 0.6);
         }
         send(player, t, t.v);
     }
@@ -476,7 +426,7 @@ public final class Hurl {
         Vec3 p = step;
         Vec3 v = t.v;
         for (int i = 0; i < lead && t.budget > 0 && t.left > 0; i++) {
-            v = t.flying ? v.scale(0.896) : new Vec3(v.x * 0.91, (v.y - 0.08) * 0.98, v.z * 0.91);
+            v = new Vec3(v.x * 0.91, (v.y - 0.08) * 0.98, v.z * 0.91);
             if (!keeps(v)) {
                 break;
             }
@@ -493,10 +443,6 @@ public final class Hurl {
     }
 
     private static void send(ServerPlayer player, Throw t, Vec3 v) {
-        if (t.flying) {
-            PacketDistributor.sendToPlayer(player, new ModPayloads.FlightKnock(v.scale(20), 4, false));
-            return;
-        }
         t.sent = v;
         player.setDeltaMovement(v);
         player.hurtMarked = true;
@@ -555,10 +501,11 @@ public final class Hurl {
                             }
                             continue;
                         }
-                        boolean fly = flown < t.tier.flying && SubCommon.RANDOM.nextInt(4) == 0;
+                        boolean fly = flown < t.tier.flying && level.random.nextInt(4) == 0;
                         if (fly) {
-                            JjCommon.breakAt(level, bp, p, true);
-                        } else {
+                            fly = BlocosVoando.on(level) && BlocosVoando.tear(level, bp, state, BlocosVoando.away(bp, p, unit, 0.3, 0.45));
+                        }
+                        if (!fly) {
                             // no neighbour updates (like Ruin's craters): hundreds of blocks a tick stay light
                             BlockBreakFx.erase(level, bp, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS
                                     | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE);
@@ -615,65 +562,17 @@ public final class Hurl {
             t.touching = true;
             int color = Smoke.groundColor(level, at.add(0, 0.5, 0));
             Smoke.crash(level, at, dir, color, t.tier.size);
-            DbCommon.screen(level, at, t.tier.shake);
-            SubCommon.sound(level, at, SoundEvents.GENERIC_EXPLODE.value(), 0.5f + 0.25f * t.tier.ordinal(), 1.35f - 0.2f * t.tier.ordinal());
-            SubCommon.sound(level, at, SoundEvents.PLAYER_ATTACK_STRONG, 1f, 0.6f);
+            Fx.effects(level, "padrao.impacto", false, t.tier.shake, at, dir);
+            Fx.sound(level, at, SoundEvents.GENERIC_EXPLODE.value(), 0.5f + 0.25f * t.tier.ordinal(), 1.35f - 0.2f * t.tier.ordinal());
+            Fx.sound(level, at, SoundEvents.PLAYER_ATTACK_STRONG, 1f, 0.6f);
             t.stop = t.tier.stop;
-            splash(e, t, v);
         } else if (t.age % 3 == 0) {
             Smoke.kick(level, mid.subtract(0, e.getBbHeight() * 0.5, 0), dir, Smoke.groundColor(level, at), 0.8 * t.tier.size, 0.8, 0.6, 3);
         }
     }
 
-    // ---------- the blood (combat/Blood, client/fx/BloodFx) ----------
-
-    private static void way(Throw t, Vec3 v) {
-        if (v.lengthSqr() > 1.0E-4) {
-            t.way = v;
-        }
-    }
-
-    // How much it bleeds: the bigger the tier and the faster the body, the more (the client keeps it within its caps).
-    private static float bloodPower(Throw t, Vec3 v) {
-        double speed = Math.max(v.length(), t.way.length());
-        return (float) ((0.8 + 0.3 * t.tier.ordinal()) * Math.max(0.6, Math.min(1.4, speed / 1.4)));
-    }
-
-    // Along the way: every other tick while it scrapes the blocks (a gush over the ground and a smear where it drags),
-    // a drip every fourth while it only flies.
-    private static void bleed(LivingEntity e, Throw t, Vec3 v, boolean contact) {
-        if (t.stop > 0 || t.age % (contact ? 2 : 4) != 0) {
-            return;
-        }
-        Blood.hurl(e, Blood.DRAG, contact ? Blood.FLAG_CONTACT : 0, bloodPower(t, v), v.lengthSqr() > 1.0E-4 ? v : t.way);
-    }
-
-    // The crash on a wall (or the ground of a slam): a splash on that face. Never twice within a few ticks (the first
-    // crash and the stop right after it are one hit).
-    private static void splash(LivingEntity e, Throw t, Vec3 v) {
-        if (t.age - t.splashed < 6) {
-            return;
-        }
-        t.splashed = t.age;
-        Vec3 way = v.lengthSqr() > 1.0E-4 ? v : t.way;
-        if (way.lengthSqr() > 1.0E-4) {
-            Blood.hurl(e, Blood.SPLAT, 0, bloodPower(t, way) * 1.15f, way);
-        }
-    }
-
-    // The throw ended: if it ended against a wall (the one in front, or the crater it was still digging), the last splash
-    // goes there.
-    private static void landed(ServerLevel level, LivingEntity e, Throw t, Vec3 mid) {
-        if (!e.isAlive() || t.way.lengthSqr() < 1.0E-4) {
-            return;
-        }
-        Vec3 dir = t.way.normalize();
-        double reach = e.getBbWidth() * 0.5 + 1.5;
-        boolean wall = level.clip(new net.minecraft.world.level.ClipContext(mid, mid.add(dir.scale(reach)),
-                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, e))
-                .getType() == net.minecraft.world.phys.HitResult.Type.BLOCK;
-        if (wall || t.touching) {
-            splash(e, t, t.way);
-        }
+    private static boolean solid(ServerLevel level, Vec3 at) {
+        BlockPos pos = BlockPos.containing(at);
+        return !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
     }
 }

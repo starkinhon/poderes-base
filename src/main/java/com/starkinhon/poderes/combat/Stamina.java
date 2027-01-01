@@ -50,9 +50,7 @@ public final class Stamina {
 
     private static boolean free(LivingEntity entity) {
         PowerData data = entity.getData(ModAttachments.POWER);
-        return data.noCooldown || entity instanceof ServerPlayer player && player.isCreative() && !StaminaSpec.get().gastaNoCriativo()
-                // Shenlong's "Poder do Dragão Eterno": the bar is not spent while it lasts
-                || com.starkinhon.poderes.universe.shenlong.Wishes.dragon(entity);
+        return data.noCooldown || entity instanceof ServerPlayer player && player.isCreative() && !StaminaSpec.get().gastaNoCriativo();
     }
 
     // A skill of slot was just used: pays its cost and opens the budget a held charge may still drain.
@@ -61,8 +59,8 @@ public final class Stamina {
             return;
         }
         StaminaSpec spec = StaminaSpec.get();
-        take(entity, (float) ((ult ? spec.custoUlt() : spec.custoSkill()) * spends(entity)));
-        entity.getData(ModAttachments.POWER).chargeLeft = (float) (spec.custoCarregadoMax() * spends(entity));
+        take(entity, (float) ((ult ? spec.custoUlt() : spec.custoSkill())));
+        entity.getData(ModAttachments.POWER).chargeLeft = (float) (spec.custoCarregadoMax());
     }
 
     // Called every tick by a charged skill while the player holds its key: returns whether the key counts as still held.
@@ -75,27 +73,16 @@ public final class Stamina {
         if (!uses(entity) || free(entity) || data.chargeLeft <= 0) {
             return true;
         }
-        float drain = (float) Math.min(data.chargeLeft, StaminaSpec.get().custoCarregandoPorSegundo() * spends(entity) / 20.0);
+        float drain = (float) Math.min(data.chargeLeft, StaminaSpec.get().custoCarregandoPorSegundo() / 20.0);
         data.chargeLeft -= drain;
         take(entity, drain);
         return !exhausted(entity);
-    }
-
-    // Whether entity holds off the Gojo's Domain: a player with a power and stamina left (not exhausted). A soul mob
-    // (boss, bot) caught in an expansion has a budget in place of the bar while it tries to get out (DomainEscape).
-    public static boolean resists(LivingEntity entity) {
-        if (!uses(entity)) {
-            return com.starkinhon.poderes.power.powers.DomainEscape.resists(entity);
-        }
-        return !exhausted(entity) && get(entity) > 0;
     }
 
     // Drains percent of the max no matter the creative or no-cooldown freebies (the Domain's information overload).
     // Running out exhausts them as usual.
     public static void drain(LivingEntity entity, double percent) {
         if (!uses(entity)) {
-            // A soul mob running out of an expansion: its budget drains like a player's bar (DomainEscape).
-            com.starkinhon.poderes.power.powers.DomainEscape.drain(entity, percent);
             return;
         }
         if (percent <= 0) {
@@ -108,21 +95,6 @@ public final class Stamina {
     // power, outside the creative and no-cooldown freebies. The others run on a fixed budget instead.
     public static boolean drains(LivingEntity entity) {
         return uses(entity) && !free(entity);
-    }
-
-    // Flying (universe/Flight): takes percent of the max but never below floorPct, so flying never exhausts anyone
-    // (they glide down tired instead). Nothing while exhausted.
-    public static void tire(LivingEntity entity, double percent, double floorPct) {
-        if (!drains(entity) || exhausted(entity) || percent <= 0) {
-            return;
-        }
-        PowerData data = entity.getData(ModAttachments.POWER);
-        double max = max(entity);
-        double floor = max * floorPct / 100.0;
-        float now = get(entity);
-        if (now > floor) {
-            data.stamina = (float) Math.max(floor, now - max * percent / 100.0);
-        }
     }
 
     // A cost that never exhausts (the Reversão): takes percent of the max and returns true, or takes nothing and returns
@@ -149,26 +121,9 @@ public final class Stamina {
         if (!uses(entity) || exhausted(entity) || percent <= 0) {
             return;
         }
-        if (com.starkinhon.poderes.power.powers.makima.Makima.is(entity)
-                && com.starkinhon.poderes.power.powers.makima.MakimaEvents.contractOn(entity)) {
-            // Makima's stamina pays the blows on her (Primeiro-Ministro): while the contract is on, hitting back never fills
-            // it, or she'd never run out (Stark 2026-11-27, "ficar imortal"). Once it hits the red and rests, her hits fill
-            // it again as anyone's, and she's open meanwhile.
-            return;
-        }
         PowerData data = entity.getData(ModAttachments.POWER);
         double max = max(entity);
-        data.stamina = (float) Math.min(max, get(entity) + max * percent * back(entity) / 100.0);
-    }
-
-    // How much of a move's cost entity pays (1 = all of it).
-    private static double spends(LivingEntity entity) {
-        return com.starkinhon.poderes.power.powers.luffy.Luffy.g5(entity) ? com.starkinhon.poderes.power.powers.luffy.Luffy.G5_SPEND : 1;
-    }
-
-    // How fast entity's stamina comes back (1 = everyone's).
-    private static double back(LivingEntity entity) {
-        return com.starkinhon.poderes.power.powers.luffy.Luffy.is(entity) ? com.starkinhon.poderes.power.powers.luffy.Luffy.STAMINA_BACK : 1;
+        data.stamina = (float) Math.min(max, get(entity) + max * percent / 100.0);
     }
 
     private static void take(LivingEntity entity, float amount) {
@@ -228,14 +183,8 @@ public final class Stamina {
         } else if (left > 0) {
             int total = Math.max(1, spec.vulneravelSegundos() * 20);
             data.stamina = (float) (max * spec.voltaComPct() / 100.0 * (1 - Math.min(1, left / (double) total)));
-        } else if (!CombatMode.in(entity) && spec.regenForaDeCombatePorSegundo() > 0
-                // Makima's contract paying for blows with this bar: no refill by itself while she's being hit (MakimaEvents)
-                && !com.starkinhon.poderes.power.powers.makima.MakimaEvents.blocksRegen(entity)
-                // Jinwoo's army out lives off it
-                && !com.starkinhon.poderes.power.powers.jinwoo.Sombras.draining(entity)
-                && !(entity instanceof net.minecraft.world.entity.player.Player player && com.starkinhon.poderes.universe.Flight.paying(player))) {
-            // (moving through the air pays stamina, so it does not fill back up then; floating still in the air does)
-            data.stamina = (float) Math.min(max, now + max * spec.regenForaDeCombatePorSegundo() * back(entity) / 100.0 / 20.0);
+        } else if (!CombatMode.in(entity) && spec.regenForaDeCombatePorSegundo() > 0) {
+            data.stamina = (float) Math.min(max, now + max * spec.regenForaDeCombatePorSegundo() / 100.0 / 20.0);
         }
         if (!data.abilityHeld) {
             data.chargeLeft = 0;
