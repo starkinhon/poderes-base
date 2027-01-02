@@ -53,6 +53,24 @@ public final class Vox {
         for (int i = 0; i < p.length; i++) meu[i] = false;
         return new Vox(w, d, h, fonte, p.clone());
     }
+    /** Os blocos que o golpe tira em alguma das fases: um bit por bloco, 128 por coluna. Só olha os pedaços que mudaram. */
+    public static Num.U32 tirados(Arr fases) {
+        Vox a = (Vox) ((Jo) fases.a[0]).g("v");
+        Num.U32 r = new Num.U32((double) a.w * a.d * 4);
+        for (int f = 1; f < fases.n; f++) {
+            Vox b = (Vox) ((Jo) fases.a[f]).g("v");
+            for (int k = 0; k < a.p.length; k++) {
+                if (b.p[k] == a.p[k] || b.p[k] == null) continue;
+                byte[] x = a.pedaco(k), y = b.p[k];
+                int x0 = k % a.pw << 4, z0 = k / a.pw % a.pd << 4, y0 = k / (a.pw * a.pd) << 4;
+                for (int i = 0; i < 4096; i++) if (x[i] != 0 && y[i] == 0) {
+                    int px = x0 + (i & 15), pz = z0 + (i >> 4 & 15), py = y0 + (i >> 8);
+                    if (px < a.w && pz < a.d && py < 128) r.a[(px + pz * a.w) * 4 + (py >> 5)] |= 1 << py;
+                }
+            }
+        }
+        return r;
+    }
     /** Altura do bloco mais alto de cada coluna (o pé de quem pisa nela). */
     public static Num.F32 alturas(Object o, double w, double d, double h, double oy) {
         Vox v = (Vox) o;

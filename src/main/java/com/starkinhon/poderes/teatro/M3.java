@@ -2,7 +2,7 @@ package com.starkinhon.poderes.teatro;
 
 /** Matrix3, por colunas. */
 public final class M3 {
-    final double[] e = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    public final double[] e = {1, 0, 0, 0, 1, 0, 0, 0, 1};
     public M3 setFromMatrix4(M4 m) { for (int c = 0; c < 3; c++) for (int l = 0; l < 3; l++) e[c * 3 + l] = m.e[c * 4 + l]; return this; }
     public M3 getNormalMatrix(M4 m) {
         setFromMatrix4(m);

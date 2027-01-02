@@ -73,6 +73,7 @@ public final class Jo {
     }
 
     /** Nomes na ordem do JavaScript: números primeiro, em ordem, depois os outros na ordem em que entraram. */
+    public int quantos() { return f.n; }
     public String[] nomes() {
         String[] ns = f.nomes();
         boolean num = false;
