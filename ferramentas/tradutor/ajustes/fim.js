@@ -1,6 +1,6 @@
 // O que o jogo manda pros golpes do Fim. real 1 = no jogo (sem os figurantes da prévia).
 // Soltar a tecla troca a cena de quem segura por outra em que t0 é aquela hora.
-const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js';
+const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js';
 const REAL = "REAL = THREE.par('real', 0)";
 module.exports = [
   // Z: a distância de quem ele mira
@@ -69,4 +69,46 @@ const alvo = (b, q) => { if (REAL) { if (!copia(b)) { P.pose(b, P.um(Comum.PARAD
   [CS, 'v(-.7 * sin(PI * u) ** 2 + .35 * sin(u * 11), 0, mx(', 'v(-.7 * sin(PI * u) ** 2 + .35 * sin(u * 11), FY * u, mx('],
   [CS, 'RN.clone().setY(0).lerp(D1', 'RN.clone().setY(FY).lerp(D1'],
   [CS, 'P.poe(d, p.x, 0, p.z, yawFim(t));', 'P.poe(d, p.x, p.y, p.z, yawFim(t));'],
+  // Shift+Z: t0 = quando ele solta; vazio 1 = nada foi engolido, a runa só fecha. ht/hq i = quando e o que (0 flecha, 1 fogo, 2 energia)
+  // a runa engoliu; cx/cy/cz e rb = onde nasce a do chão e o tamanho dela
+  [ZD, 'CE = v(-.8, 0, 19), RB = 10.5;', `${REAL}, VAZIO = THREE.par('vazio', 0) > .5, CY = THREE.par('cy', 0), CE = v(THREE.par('cx', -.8), 0, THREE.par('cz', 19)), RB = THREE.par('rb', 10.5), so = p => p.setY(p.y + CY);`],
+  [ZD, 'TC = 5.05, TR = 5.38, TV = 6.2, TF = 6.4, TP = 7.05, SOME = 8.95, FIM = 12.9,', "TC = THREE.par('t0', 5.05), TR = VAZIO ? TC + 40 : TC + .33, TV = TR + .82, TF = TR + 1.02, TP = TR + 1.67, SOME = TR + 3.57, APAGA = VAZIO ? TC - .7 : SOME, FIM = VAZIO ? TC + 2.2 : TC + 7.85,"],
+  [ZD, 'return { i, t, q, g, tipo: g.tipo,', 'return { i, t: REAL ? 1e6 : t, q, g, tipo: g.tipo, pecas: [],'],
+  [ZD, 'this.m = h.tipo === 0 ? [P.bota(flecha()', 'this.fl = h.tipo === 0 || REAL ? [P.bota(flecha()'],
+  [ZD, 'side: T.DoubleSide }), 0)] : [[0, 6], [2, 5]].map(', 'side: T.DoubleSide }), 0)] : []; this.bo = h.tipo === 0 && !REAL ? [] : [[0, 6], [2, 5]].map('],
+  [ZD, 'on = t > h.t - h.du && k < 1; this.m.forEach(m => m.visible = on);', 'on = t > h.t - (REAL ? 0 : h.du) && k < 1; this.fl.forEach(m => m.visible = on && h.tipo === 0); this.bo.forEach(m => m.visible = on && h.tipo !== 0); this.q.uTp.value = h.tipo;'],
+  [ZD, '{ rb: RB + .6, fundo: 8, exp: 2.6, alto: 15,', '{ rb: RB + .6, fundo: 8 * RB / 10.5, exp: 2.6, alto: 15 * RB / 10.5,'],
+  [ZD, 'M.cratera([CE.x, 0, CE.z]', 'M.cratera([CE.x, CY, CE.z]'],
+  [ZD, 'v(CE.x, -7, CE.z), v(CE.x, 150, CE.z), { raio: 7,', 'v(CE.x, CY - 7, CE.z), v(CE.x, CY + 150, CE.z), { raio: 7 * RB / 10.5,'],
+  [ZD, 'U.uImp.value.copy(CE);', 'U.uImp.value.copy(CE).setY(CY);'],
+  [ZD, 'gs = GE.map((g, i) => {', 'gs = REAL ? [] : GE.map((g, i) => {'],
+  // no jogo cada lugar da runa tem as peças dele, na hora zero, e elas tocam quando alguma coisa encosta ali
+  [ZD, 'f = .85, pr = r() < .35 ? .85 : .1) => N.push(', 'f = .85, pr = r() < .35 ? .85 : .1) => (LO ? LO.N : N).push('],
+  [ZD, 'sai = (p, d, t, ate, k = 1) => S.push(', 'sai = (p, d, t, ate, k = 1) => (LO ? LO.S : S).push('],
+  [ZD, 'for (const h of H) { C.push({ p: h.para,', 'for (const h of H) { const geral = { L, K, C, N, S }, meu = REAL ? { L: [], K: [], C: [], N: [], S: [] } : geral; LO = meu; h.t = REAL ? 0 : h.t; const { L: HL, K: HK, C: HC } = meu; HC.push({ p: h.para,'],
+  [ZD, 'rr(-1.2, 1.2); L.push({ a: h.para.clone()', 'rr(-1.2, 1.2); HL.push({ a: h.para.clone()'],
+  [ZD, 'galhos: 3 }); } L.push({ a: C0.clone().add(v(0, 0, .1))', 'galhos: 3 }); } HL.push({ a: C0.clone().add(v(0, 0, .1))'],
+  [ZD, 'e = rr(.5, 4); K.push({ p: h.para.clone()', 'e = rr(.5, 4); HK.push({ p: h.para.clone()'],
+  [ZD, 'e = rr(.4, 2); K.push({ p: q.clone(), v: v(cos(a) * e, sin(a) * e, rr(-.5, 1)), g: rr(.006, .016), t: h.t + .3, dura: rr(.2, .45), cai: 2 }); } }', 'e = rr(.4, 2); HK.push({ p: q.clone(), v: v(cos(a) * e, sin(a) * e, rr(-.5, 1)), g: rr(.006, .016), t: h.t + .3, dura: rr(.2, .45), cai: 2 }); } LO = null; if (REAL) { h.pecas = [new F.Raios(P, meu.L), new F.Centelhas(P, meu.K), new F.Claroes(P, meu.C), Pretos.fumo(P, meu.N), Pretos.solta(P, meu.S, [], 4)]; h.t = 1e6; } }'],
+  [ZD, 'let gra, gde,', 'let LO = null, gra, gde,'],
+  // tudo da devolução é contado no plano e sobe junto pro chão de lá
+  [ZD, 'const R = [], VEN = [],', 'const iK = K.length, iC = C.length, iN = N.length, iS = S.length, R = [], VEN = [],'],
+  [ZD, 'C.push({ p: C0, r: 2.6, t: TC + .12, dura: .25, f: .9 }, {', 'const DC = { p: C0.clone().setY(C0.y - CY), r: 2.6, t: TC + .12, dura: .25, f: .9 }; C.push(DC, {'],
+  [ZD, 'K.push({ p: no(a, RG * r() ** .5), v:', 'K.push({ p: no(a, RG * r() ** .5).setY(C0.y - CY + RG * r() * sin(a)), v:'],
+  [ZD, 'rai = new F.Raios(P, L);', 'if (REAL) { R.forEach(x => { so(x.a); so(x.b); x.min = (x.min != null ? x.min : .03) + CY; }); VEN.forEach(x => so(x.p)); K.slice(iK).forEach(x => so(x.p)); C.slice(iC).forEach(x => { x.p = so(x.p.clone()); }); N.slice(iN).forEach(x => { x[0][1] += CY; }); S.slice(iS).forEach(x => { x.p[1] += CY; }); }\n    rai = new F.Raios(P, L);'],
+  [ZD, 'c: v(CE.x, -1, CE.z), f: 7,', 'c: v(CE.x, CY - 1, CE.z), f: 7,'],
+  [ZD, 'a + (t > h.t ? .035', 'a + (t > h.t && h.t < 1e5 ? .035'],
+  [ZD, 'lerp(v(-.3, 2.4, 19), b * k).lerp(v(-.5, 11, 19), c * k * f)', 'lerp(v(REAL ? CE.x : -.3, CY + 2.4, CE.z), b * k * (VAZIO ? 0 : 1)).lerp(v(REAL ? CE.x : -.5, CY + 11, CE.z), c * k * f)'],
+  [ZD, 'quadro(t, e, P) { const { U } = P,', `quadro(t, e, P) { if (REAL) H.forEach((h, i) => { h.t = THREE.par('ht' + i, 1e6); h.tipo = THREE.par('hq' + i, 0); h.pecas.forEach(x => x.em(t - h.t > 3.6 ? -9 : t - h.t)); }); const { U } = P,`],
+  [ZD, 'ult = H.reduce((a, h) => t > h.t ? h : a, null)', 'ult = H.reduce((a, h) => t > h.t && (!a || h.t >= a.t) ? h : a, null)'],
+  [ZD, 'PosesFim.devora(t * 20)', 'PosesFim.devora(t < TC ? t * 20 : 101 + (t - TC) * 20, REAL ? H.map(h => h.t * 20) : null)'],
+  [ZD, 'GE.forEach((g, i) => { const b = gs[i]; if', 'GE.forEach((g, i) => { if (REAL) return; const b = gs[i]; if'],
+  [ZD, 'gde.em(k < 0 || fimR >= 1 ? null : { c: CHAO.c,', 'gde.em(k < 0 || fimR >= 1 ? null : { c: so(CHAO.c.clone()),'],
+  [ZD, 'c: v(CE.x, y + 1.6 * k, CE.z)', 'c: v(CE.x, CY + y + 1.6 * k, CE.z)'],
+  [ZD, '{ c: naRuna(O, a, O.r * 1.19, .02),', '{ c: mao ? naRuna(O, a, O.r * 1.19, .02) : so(naRuna(O, a, O.r * 1.19, .02)),'],
+  [ZD, 'f.q.uDe.value.copy(A); f.q.uMeio.value.copy(B); f.q.uAte.value.copy(Cc);', 'f.q.uDe.value.copy(so(A)); f.q.uMeio.value.copy(so(B)); f.q.uAte.value.copy(so(Cc));'],
+  [ZD, '(1 - su((t - SOME - .8) / 2))', '(1 - su((t - APAGA - .8) / 2))'],
+  [ZD, 'add(v(0, q > 0 ? 7 : .6 + 2.4 * cre,', 'add(v(0, (t < TR ? 0 : CY) + (q > 0 ? 7 : .6 + 2.4 * cre),'],
+  [ZD, 'P.dobra(v(CE.x, 3, CE.z)', 'P.dobra(v(CE.x, CY + 3, CE.z)'],
+  ['poses.js', 'poseD = t => { const s = fD(t); let w = 0; HD.forEach((h, i) => {', 'poseD = (t, reais) => { const s = fD(t); let w = 0; (reais || HD).forEach((h, i) => {'],
 ];

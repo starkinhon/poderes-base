@@ -43,45 +43,46 @@ public final class Poses {
     private static final Ps p34 = new Ps("hip");
     private static final Ps p35 = new Ps("hip");
     private static final Ps p36 = new Ps("hip");
-    private static final Ps p37 = new Ps("p");
-    private static final Ps p38 = new Ps("hand");
+    private static final Ps p37 = new Ps("forEach");
+    private static final Ps p38 = new Ps("p");
     private static final Ps p39 = new Ps("hand");
     private static final Ps p40 = new Ps("hand");
-    private static final Ps p41 = new Ps("hip");
+    private static final Ps p41 = new Ps("hand");
     private static final Ps p42 = new Ps("hip");
     private static final Ps p43 = new Ps("hip");
-    private static final Ps p44 = new Ps("lean");
-    private static final Ps p45 = new Ps("cy");
-    private static final Ps p46 = new Ps("hp");
-    private static final Ps p47 = new Ps("armR");
+    private static final Ps p44 = new Ps("hip");
+    private static final Ps p45 = new Ps("lean");
+    private static final Ps p46 = new Ps("cy");
+    private static final Ps p47 = new Ps("hp");
     private static final Ps p48 = new Ps("armR");
-    private static final Ps p49 = new Ps("armL");
-    private static final Ps p50 = new Ps("la");
+    private static final Ps p49 = new Ps("armR");
+    private static final Ps p50 = new Ps("armL");
     private static final Ps p51 = new Ps("la");
-    private static final Ps p52 = new Ps("xl");
+    private static final Ps p52 = new Ps("la");
     private static final Ps p53 = new Ps("xl");
-    private static final Ps p54 = new Ps("p");
+    private static final Ps p54 = new Ps("xl");
     private static final Ps p55 = new Ps("p");
     private static final Ps p56 = new Ps("p");
-    private static final Ps p57 = new Ps("armR");
-    private static final Ps p58 = new Ps("hand");
-    private static final Ps p59 = new Ps("hip");
+    private static final Ps p57 = new Ps("p");
+    private static final Ps p58 = new Ps("armR");
+    private static final Ps p59 = new Ps("hand");
     private static final Ps p60 = new Ps("hip");
     private static final Ps p61 = new Ps("hip");
-    private static final Ps p62 = new Ps("lean");
-    private static final Ps p63 = new Ps("cy");
-    private static final Ps p64 = new Ps("hp");
-    private static final Ps p65 = new Ps("fr");
-    private static final Ps p66 = new Ps("fl");
-    private static final Ps p67 = new Ps("hip");
+    private static final Ps p62 = new Ps("hip");
+    private static final Ps p63 = new Ps("lean");
+    private static final Ps p64 = new Ps("cy");
+    private static final Ps p65 = new Ps("hp");
+    private static final Ps p66 = new Ps("fr");
+    private static final Ps p67 = new Ps("fl");
     private static final Ps p68 = new Ps("hip");
     private static final Ps p69 = new Ps("hip");
-    private static final Ps p70 = new Ps("cy");
-    private static final Ps p71 = new Ps("lean");
-    private static final Ps p72 = new Ps("ra");
+    private static final Ps p70 = new Ps("hip");
+    private static final Ps p71 = new Ps("cy");
+    private static final Ps p72 = new Ps("lean");
     private static final Ps p73 = new Ps("ra");
-    private static final Ps p74 = new Ps("la");
+    private static final Ps p74 = new Ps("ra");
     private static final Ps p75 = new Ps("la");
+    private static final Ps p76 = new Ps("la");
     private static final Forma F0 = Forma.de("cr", "sr");
     private static final Forma F1 = Forma.de("cl", "sl");
     private static final Forma F2 = Forma.de("hip", "fr", "fl", "yaw", "cy", "lean", "tilt", "hp", "re", "le", "xr", "xl", "sr", "sl");
@@ -130,65 +131,65 @@ public final class Poses {
     Jo CHAO_459;
     Arr devora_460;
     Fn fD_461;
-    Jo PX_477;
-    Jo SOLTA_478;
-    Arr congela_479;
-    Jo PA__480;
-    Arr apaga_481;
-    Fn fA_482;
-    Jo AGACHA_487;
-    Jo VOO_488;
-    Jo PG_489;
-    Jo PE_490;
-    Jo PU_491;
-    Jo DUAS_494;
-    Jo ATRAS_495;
-    Jo LANCA_496;
-    double aL_497 = Double.NaN;
-    Arr agarra_498;
-    Jo NUCA_499;
-    Arr quebra_500;
-    Jo SAI_501;
-    Arr passo_502;
-    Fn fP_503;
-    double T0_509 = Double.NaN;
-    double TC_510 = Double.NaN;
-    double T2_511 = Double.NaN;
-    double ER_512 = Double.NaN;
-    double SOB_513 = Double.NaN;
-    double AB_514 = Double.NaN;
-    double VO_515 = Double.NaN;
-    double FI_516 = Double.NaN;
-    Arr NP_519;
-    Arr JOE_520;
-    Jo M0_521;
-    Jo OLHA_522;
-    Jo FORCA_523;
-    Jo R0_524;
-    Jo BAIXO_525;
-    Jo DIV_526;
-    Jo V180_554;
-    double nR_555 = Double.NaN;
-    double wR_556 = Double.NaN;
-    Arr decreto_557;
-    Jo AR_569;
-    Jo AR2_570;
-    Arr portais_574;
-    Jo LEVA_575;
-    Jo ERG_576;
-    Jo JUN_577;
-    Jo ABR_578;
-    Jo GUA_579;
-    Arr recusa_580;
-    Jo PS_581;
-    Jo NA_582;
-    Jo PUX_583;
-    Jo guarda_588;
-    Jo PJ_602;
-    Arr descarta_603;
-    Arr runas_604;
-    Jo nomes_605;
-    Jo PosesFim_607;
+    Jo PX_478;
+    Jo SOLTA_479;
+    Arr congela_480;
+    Jo PA__481;
+    Arr apaga_482;
+    Fn fA_483;
+    Jo AGACHA_488;
+    Jo VOO_489;
+    Jo PG_490;
+    Jo PE_491;
+    Jo PU_492;
+    Jo DUAS_495;
+    Jo ATRAS_496;
+    Jo LANCA_497;
+    double aL_498 = Double.NaN;
+    Arr agarra_499;
+    Jo NUCA_500;
+    Arr quebra_501;
+    Jo SAI_502;
+    Arr passo_503;
+    Fn fP_504;
+    double T0_510 = Double.NaN;
+    double TC_511 = Double.NaN;
+    double T2_512 = Double.NaN;
+    double ER_513 = Double.NaN;
+    double SOB_514 = Double.NaN;
+    double AB_515 = Double.NaN;
+    double VO_516 = Double.NaN;
+    double FI_517 = Double.NaN;
+    Arr NP_520;
+    Arr JOE_521;
+    Jo M0_522;
+    Jo OLHA_523;
+    Jo FORCA_524;
+    Jo R0_525;
+    Jo BAIXO_526;
+    Jo DIV_527;
+    Jo V180_555;
+    double nR_556 = Double.NaN;
+    double wR_557 = Double.NaN;
+    Arr decreto_558;
+    Jo AR_570;
+    Jo AR2_571;
+    Arr portais_575;
+    Jo LEVA_576;
+    Jo ERG_577;
+    Jo JUN_578;
+    Jo ABR_579;
+    Jo GUA_580;
+    Arr recusa_581;
+    Jo PS_582;
+    Jo NA_583;
+    Jo PUX_584;
+    Jo guarda_589;
+    Jo PJ_603;
+    Arr descarta_604;
+    Arr runas_605;
+    Jo nomes_606;
+    Jo PosesFim_608;
 
     void liga(Tudo t) {
         m_rig = t.rig;
@@ -209,34 +210,34 @@ public final class Poses {
         inicio11();
     }
 
-    private static final class Q6928 {
+    private static final class Q6957 {
         Object eu_;
-        Arr L_535;
-        Arr f_536;
-        Arr g_537;
-        double de_538;
-        double n_539;
-        double w_540;
-        Jo A_541;
-        Jo Z_542;
-        double pr_543;
-        double pl_544;
+        Arr L_536;
+        Arr f_537;
+        Arr g_538;
+        double de_539;
+        double n_540;
+        double w_541;
+        Jo A_542;
+        Jo Z_543;
+        double pr_544;
+        double pl_545;
     }
 
-    Jo k_6918(double t_428, String nome_429, Jo p_430, Object ease_431p) {
+    Jo k_6947(double t_428, String nome_429, Jo p_430, Object ease_431p) {
 final String ease_431 = ease_431p == null ? ("inout") : ((String) (ease_431p));
-return (new Jo().com("t", (Object) (t_428)).com("nome", nome_429).copiaDe(this.pose_6920(p_430)).com("ease", ease_431));
+return (new Jo().com("t", (Object) (t_428)).com("nome", nome_429).copiaDe(this.pose_6949(p_430)).com("ease", ease_431));
     }
 
-    Fn faz_6919(Arr L_433) {
-final Arr f_434 = this.m_rig.fill_6905(L_433);
-return ((Fn) (eu7616, a7616) -> {
-final Object t_435 = Js.arg(a7616, 0);
-return this.m_rig.solve_6906(f_434, Js.n(t_435));
+    Fn faz_6948(Arr L_433) {
+final Arr f_434 = this.m_rig.fill_6934(L_433);
+return ((Fn) (eu7656, a7656) -> {
+final Object t_435 = Js.arg(a7656, 0);
+return this.m_rig.solve_6935(f_434, Js.n(t_435));
 });
     }
 
-    Jo pose_6920(Jo p_407) {
+    Jo pose_6949(Jo p_407) {
 final Jo q0_408 = new Jo().copiaDe(this.REI_403).copiaDe(p_407);
 final Arr rw_409 = (Arr) (p7.g(q0_408));
 final Arr lw_410 = (Arr) (p8.g(q0_408));
@@ -248,16 +249,16 @@ final Arr ra_415 = (Arr) (p13.g(q0_408));
 final Arr la_416 = (Arr) (p14.g(q0_408));
 final Jo q_417 = Js.semNomes(q0_408, "rw", "lw", "mr", "ml", "cr", "cl", "ra", "la");
 final double c_418 = (p15.d(q_417)) + (p16.d(q_417));
-final Js.RO<Jo> o_419 = new Js.RO<Jo>(new Jo().copiaDe(q_417).com("ra", (ra_415) != null ? ra_415 : ((((rw_409) != null) ? (new Arr((Object) ((Js.n(rw_409.get(0.))) + c_418), (Object) (Js.n(rw_409.get(1.))))) : (this.solto_7617(p17.d(q_417), 1.))))).com("la", (la_416) != null ? la_416 : ((((lw_410) != null) ? (new Arr((Object) ((Js.n(lw_410.get(0.))) + c_418), (Object) (Js.n(lw_410.get(1.))))) : (this.solto_7617(p18.d(q_417), -1.))))));
+final Js.RO<Jo> o_419 = new Js.RO<Jo>(new Jo().copiaDe(q_417).com("ra", (ra_415) != null ? ra_415 : ((((rw_409) != null) ? (new Arr((Object) ((Js.n(rw_409.get(0.))) + c_418), (Object) (Js.n(rw_409.get(1.))))) : (this.solto_7657(p17.d(q_417), 1.))))).com("la", (la_416) != null ? la_416 : ((((lw_410) != null) ? (new Arr((Object) ((Js.n(lw_410.get(0.))) + c_418), (Object) (Js.n(lw_410.get(1.))))) : (this.solto_7657(p18.d(q_417), -1.))))));
 final Tudo.LArr_Arr_O pt_420 = (k_421, l_422) -> {
-final Jo s_423 = (Jo) (p19.g(this.um_7619(o_419.v)));
+final Jo s_423 = (Jo) (p19.g(this.um_7659(o_419.v)));
 final V3 v_424 = (((V3) (p21.c(((V3) (p20.g(s_423))).clone(), Js.junta(Js.esp(k_421))))).applyQuaternion((Q) (p22.g(s_423)))).add((V3) (p23.g(s_423)));
 return new Arr((Object) (v_424.x), (Object) (v_424.y), (Object) (v_424.z));
 };
 final Arr r_425 = (mr_411) != null ? mr_411 : (((cr_413) != null ? (pt_420.c(cr_413, (Object) null)) : cr_413));
 final Arr l_426 = (ml_412) != null ? ml_412 : (((cE_414) != null ? (pt_420.c(cE_414, (Object) null)) : cE_414));
 if ((((r_425) != null) || ((l_426) != null))) {
-o_419.v = this.m_comum.maos_6910(o_419.v, new Jo(F23, r_425, l_426));
+o_419.v = this.m_comum.maos_6939(o_419.v, new Jo(F23, r_425, l_426));
 if ((((l_426) != null) && ((Js.n(((Arr) (p24.g(o_419.v))).get(0.))) > 60.))) {
 Js.n(((Arr) (p25.g(o_419.v))).put(0., (Object) ((Js.n(Js.get((Arr) (p25.g(o_419.v)), 0.))) - 360.)));
 }
@@ -268,222 +269,222 @@ Js.nada(((Arr) (p27.g(o_419.v))).put(0., Js.soma(Js.get((Arr) (p27.g(o_419.v)), 
 return o_419.v;
     }
 
-    Arr comeco_6921(Jo M_493) {
-return new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(2., (String) null, this.REI_403, (Object) null), this.k_6918(6.5, "Se abaixa", this.AGACHA_487, "out"), this.k_6918(12.6, (String) null, new Jo().copiaDe(this.AGACHA_487).com("hip", new Arr((Object) (0.), (Object) (7.5), (Object) (-2.4))).com("lean", (Object) (49.)).com("cy", (Object) (12.)).com("rw", new Arr((Object) (156.), (Object) (4.))).com("lw", new Arr((Object) (-156.), (Object) (4.))), (Object) null), this.k_6918(14.4, "Voa", this.VOO_488, "in"), this.k_6918(19.5, (String) null, new Jo().copiaDe(this.VOO_488).com("lean", (Object) (82.)).com("cy", (Object) (-14.)).com("ra", new Arr((Object) (150.), (Object) (24.))).com("la", new Arr((Object) (-170.), (Object) (4.))).com("fr", new Arr((Object) (-1.9), (Object) (12.), (Object) (-11.6))).com("fl", new Arr((Object) (1.9), (Object) (9.6), (Object) (-11.6))), (Object) null), this.k_6918(22.9, "Pega pelo pescoço", new Jo().copiaDe(this.PG_489).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (0.5))).com("lean", (Object) (15.)).com("cy", (Object) (34.)).com("mr", new Arr((Object) (0.), (Object) (22.4), (Object) (12.5))).com("la", new Arr((Object) (-128.), (Object) (-30.))).com("hp", (Object) (-4.)), "in"), this.k_6918(25., (String) null, new Jo().copiaDe(this.PG_489).com("hip", new Arr((Object) (0.), (Object) (9.1), (Object) (1.6))).com("lean", (Object) (20.)).com("cy", (Object) (36.)).com("mr", new Arr((Object) (0.), (Object) (21.6), (Object) (14.))).com("la", new Arr((Object) (-112.), (Object) (-44.))).com("hp", (Object) (-6.)), "out"), this.k_6918(32.5, "Ergue com uma mão", new Jo().copiaDe(this.PE_490).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-6.)).com("cy", (Object) (30.)).com("mr", new Arr((Object) (0.), (Object) (28.6), (Object) (11.))).com("hp", (Object) (-14.)).copiaDe(M_493), (Object) null));
+    Arr comeco_6950(Jo M_494) {
+return new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(2., (String) null, this.REI_403, (Object) null), this.k_6947(6.5, "Se abaixa", this.AGACHA_488, "out"), this.k_6947(12.6, (String) null, new Jo().copiaDe(this.AGACHA_488).com("hip", new Arr((Object) (0.), (Object) (7.5), (Object) (-2.4))).com("lean", (Object) (49.)).com("cy", (Object) (12.)).com("rw", new Arr((Object) (156.), (Object) (4.))).com("lw", new Arr((Object) (-156.), (Object) (4.))), (Object) null), this.k_6947(14.4, "Voa", this.VOO_489, "in"), this.k_6947(19.5, (String) null, new Jo().copiaDe(this.VOO_489).com("lean", (Object) (82.)).com("cy", (Object) (-14.)).com("ra", new Arr((Object) (150.), (Object) (24.))).com("la", new Arr((Object) (-170.), (Object) (4.))).com("fr", new Arr((Object) (-1.9), (Object) (12.), (Object) (-11.6))).com("fl", new Arr((Object) (1.9), (Object) (9.6), (Object) (-11.6))), (Object) null), this.k_6947(22.9, "Pega pelo pescoço", new Jo().copiaDe(this.PG_490).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (0.5))).com("lean", (Object) (15.)).com("cy", (Object) (34.)).com("mr", new Arr((Object) (0.), (Object) (22.4), (Object) (12.5))).com("la", new Arr((Object) (-128.), (Object) (-30.))).com("hp", (Object) (-4.)), "in"), this.k_6947(25., (String) null, new Jo().copiaDe(this.PG_490).com("hip", new Arr((Object) (0.), (Object) (9.1), (Object) (1.6))).com("lean", (Object) (20.)).com("cy", (Object) (36.)).com("mr", new Arr((Object) (0.), (Object) (21.6), (Object) (14.))).com("la", new Arr((Object) (-112.), (Object) (-44.))).com("hp", (Object) (-6.)), "out"), this.k_6947(32.5, "Ergue com uma mão", new Jo().copiaDe(this.PE_491).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-6.)).com("cy", (Object) (30.)).com("mr", new Arr((Object) (0.), (Object) (28.6), (Object) (11.))).com("hp", (Object) (-14.)).copiaDe(M_494), (Object) null));
     }
 
-    Arr pe_6922(Object a6922_0, double g_531) {
-final double x_528 = Js.n(Js.get(a6922_0, 0.));
-final double y_529 = Js.n(Js.get(a6922_0, 1.));
-final double z_530 = Js.n(Js.get(a6922_0, 2.));
-final double c_532 = Js.cos((g_531 * Math.PI) / 180.);
-final double s_533 = Js.sin((g_531 * Math.PI) / 180.);
-return new Arr((Object) ((x_528 * c_532) + (z_530 * s_533)), (Object) (y_529), (Object) (((-x_528) * s_533) + (z_530 * c_532)));
+    Arr pe_6951(Object a6951_0, double g_532) {
+final double x_529 = Js.n(Js.get(a6951_0, 0.));
+final double y_530 = Js.n(Js.get(a6951_0, 1.));
+final double z_531 = Js.n(Js.get(a6951_0, 2.));
+final double c_533 = Js.cos((g_532 * Math.PI) / 180.);
+final double s_534 = Js.sin((g_532 * Math.PI) / 180.);
+return new Arr((Object) ((x_529 * c_533) + (z_531 * s_534)), (Object) (y_530), (Object) (((-x_529) * s_534) + (z_531 * c_533)));
     }
 
-    double JUNTO_6925(double u_518) {
-u_518 = this.cl_7620(u_518);
-return (0.25 * u_518) + (0.75 * (this.su_6927(u_518)));
+    double JUNTO_6954(double u_519) {
+u_519 = this.cl_7660(u_519);
+return (0.25 * u_519) + (0.75 * (this.su_6956(u_519)));
     }
 
-    Object mx_6926(Object a_393, Object b_394, double u_395) {
-return (a_393 instanceof Arr) ? ((Arr) (p28.c(a_393, ((Fn) (eu7621, a7621) -> {
-final Object x_396 = Js.arg(a7621, 0);
-final Object i_397 = Js.arg(a7621, 1);
+    Object mx_6955(Object a_393, Object b_394, double u_395) {
+return (a_393 instanceof Arr) ? ((Arr) (p28.c(a_393, ((Fn) (eu7661, a7661) -> {
+final Object x_396 = Js.arg(a7661, 0);
+final Object i_397 = Js.arg(a7661, 1);
 return Js.soma(x_396, (Object) ((((Js.n(Js.get(b_394, i_397))) - (Js.n(x_396)))) * u_395));
 })))) : (Js.soma(a_393, (Object) ((((Js.n(b_394)) - (Js.n(a_393)))) * u_395)));
     }
 
-    double su_6927(double x_391) {
-return (Js.vd((Object) (x_391 = this.cl_7620(x_391)), (x_391 * x_391) * ((3. - (2. * x_391)))));
+    double su_6956(double x_391) {
+return (Js.vd((Object) (x_391 = this.cl_7660(x_391)), (x_391 * x_391) * ((3. - (2. * x_391)))));
     }
 
-    Arr virada_6928() {
-final Q6928 q6928 = new Q6928();
-q6928.eu_ = null;
+    Arr virada_6957() {
+final Q6957 q6957 = new Q6957();
+q6957.eu_ = null;
 Object Ot0 = null;
-this.virada_6928_1(q6928);
-return (Arr) (this.virada_6928_2(q6928));
+this.virada_6957_1(q6957);
+return (Arr) (this.virada_6957_2(q6957));
     }
 
-    Jo abrem_6930(double c_572, Object t_573) {
-return (new Jo().copiaDe(this.AR_569).com("cy", (Object) (c_572)).com("tilt", (Object) ((-c_572) * 0.25)).com("lean", (Object) ((Js.b(t_573)) ? (-12.) : (-9.))).com("rw", new Arr((Object) (22. + (0.2 * c_572)), (Object) ((c_572 < 0.) ? 74. : 62.))).com("lw", new Arr((Object) ((-22.) + (0.2 * c_572)), (Object) ((c_572 > 0.) ? 74. : 62.))).com("hp", (Object) (-20.)));
+    Jo abrem_6959(double c_573, Object t_574) {
+return (new Jo().copiaDe(this.AR_570).com("cy", (Object) (c_573)).com("tilt", (Object) ((-c_573) * 0.25)).com("lean", (Object) ((Js.b(t_574)) ? (-12.) : (-9.))).com("rw", new Arr((Object) (22. + (0.2 * c_573)), (Object) ((c_573 < 0.) ? 74. : 62.))).com("lw", new Arr((Object) ((-22.) + (0.2 * c_573)), (Object) ((c_573 > 0.) ? 74. : 62.))).com("hp", (Object) (-20.)));
     }
 
-    Arr sifaoL_6932(double T1_585, double T2_586, Arr chega_587) {
-return new Arr(Js.junta(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(5., (String) null, this.REI_403, (Object) null), this.k_6918(11., "Abre o braço", new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.))).com("cy", (Object) (-12.)).com("lean", (Object) (-2.)).com("rw", new Arr((Object) (60.), (Object) (-30.))).com("hp", (Object) (-2.)), "in"), this.k_6918(18., "Mira no poder dele", this.NA_582, "out"), this.k_6918(27., (String) null, new Jo().copiaDe(this.NA_582).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.6))).com("cy", (Object) (18.)).com("lean", (Object) (-1.)).com("mr", new Arr((Object) (-3.6), (Object) (22.6), (Object) (10.4))), (Object) null), this.k_6918(31., "O feixe sai", this.NA_582, "in"), this.k_6918(38.5, (String) null, this.NA_582, (Object) null), this.k_6918(50., "Puxa a essência", this.PUX_583, (Object) null), Js.esp(((Js.b((double) chega_587.n)) ? (new Arr(this.k_6918((Js.n(chega_587.get(0.))) + 1., "Uma técnica chega", this.PUX_583, (Object) null))) : (new Arr()))), this.k_6918(T1_585 - 2., (String) null, new Jo().copiaDe(this.PUX_583).com("hip", new Arr((Object) (0.), (Object) (10.1), (Object) (-2.3))).com("lean", (Object) (-13.)), (Object) null), this.k_6918(T1_585 + 3., "Arranca a última", new Jo().copiaDe(this.PS_581).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (-2.8))).com("cy", (Object) (-18.)).com("lean", (Object) (-15.)).com("mr", new Arr((Object) (-7.), (Object) (21.), (Object) (2.4))).com("re", (Object) (1.)).com("hp", (Object) (4.)), "in"), this.k_6918(T1_585 + 7., (String) null, new Jo().copiaDe(this.PS_581).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (-2.6))).com("cy", (Object) (-20.)).com("lean", (Object) (-14.)).com("mr", new Arr((Object) (-7.), (Object) (21.), (Object) (2.))).com("re", (Object) (1.)).com("hp", (Object) (4.)), "out"), this.k_6918(T1_585 + 20., "O kit é dele", new Jo(F24, new Arr((Object) (-2.9), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.8), (Object) (0.)), (Object) (-8.), new Arr((Object) (66.), (Object) (24.)), new Arr((Object) (-66.), (Object) (24.)), (Object) (-12.)), (Object) null), this.k_6918(T2_586 + 8., (String) null, new Jo(F24, new Arr((Object) (-2.9), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.9), (Object) (0.)), (Object) (-9.), new Arr((Object) (70.), (Object) (20.)), new Arr((Object) (-70.), (Object) (20.)), (Object) (-12.)), (Object) null), this.k_6918(T2_586 + 24., "As runas entram nos braços", new Jo(F24, new Arr((Object) (-2.8), (Object) (0.), (Object) (-1.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (0.), new Arr((Object) (30.), (Object) (-34.)), new Arr((Object) (-30.), (Object) (-34.)), (Object) (10.)), (Object) null), this.k_6918(T2_586 + 36., "Olha a mão", new Jo(F25, new Arr((Object) (-2.8), (Object) (0.), (Object) (-1.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (8.), (Object) (1.), new Arr((Object) (-3.4), (Object) (18.6), (Object) (9.)), (Object) (16.)), (Object) null), this.k_6918(T2_586 + 48., (String) null, new Jo(F25, new Arr((Object) (-2.8), (Object) (0.), (Object) (-1.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (8.), (Object) (0.), new Arr((Object) (-3.4), (Object) (19.2), (Object) (8.8)), (Object) (14.)), (Object) null), this.k_6918(T2_586 + 60., "Parado", this.REI_403, (Object) null), this.k_6918(T2_586 + 200., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-5.)).com("hp", (Object) (-5.)), (Object) null)));
+    Arr sifaoL_6961(double T1_586, double T2_587, Arr chega_588) {
+return new Arr(Js.junta(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(5., (String) null, this.REI_403, (Object) null), this.k_6947(11., "Abre o braço", new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.))).com("cy", (Object) (-12.)).com("lean", (Object) (-2.)).com("rw", new Arr((Object) (60.), (Object) (-30.))).com("hp", (Object) (-2.)), "in"), this.k_6947(18., "Mira no poder dele", this.NA_583, "out"), this.k_6947(27., (String) null, new Jo().copiaDe(this.NA_583).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.6))).com("cy", (Object) (18.)).com("lean", (Object) (-1.)).com("mr", new Arr((Object) (-3.6), (Object) (22.6), (Object) (10.4))), (Object) null), this.k_6947(31., "O feixe sai", this.NA_583, "in"), this.k_6947(38.5, (String) null, this.NA_583, (Object) null), this.k_6947(50., "Puxa a essência", this.PUX_584, (Object) null), Js.esp(((Js.b((double) chega_588.n)) ? (new Arr(this.k_6947((Js.n(chega_588.get(0.))) + 1., "Uma técnica chega", this.PUX_584, (Object) null))) : (new Arr()))), this.k_6947(T1_586 - 2., (String) null, new Jo().copiaDe(this.PUX_584).com("hip", new Arr((Object) (0.), (Object) (10.1), (Object) (-2.3))).com("lean", (Object) (-13.)), (Object) null), this.k_6947(T1_586 + 3., "Arranca a última", new Jo().copiaDe(this.PS_582).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (-2.8))).com("cy", (Object) (-18.)).com("lean", (Object) (-15.)).com("mr", new Arr((Object) (-7.), (Object) (21.), (Object) (2.4))).com("re", (Object) (1.)).com("hp", (Object) (4.)), "in"), this.k_6947(T1_586 + 7., (String) null, new Jo().copiaDe(this.PS_582).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (-2.6))).com("cy", (Object) (-20.)).com("lean", (Object) (-14.)).com("mr", new Arr((Object) (-7.), (Object) (21.), (Object) (2.))).com("re", (Object) (1.)).com("hp", (Object) (4.)), "out"), this.k_6947(T1_586 + 20., "O kit é dele", new Jo(F24, new Arr((Object) (-2.9), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.8), (Object) (0.)), (Object) (-8.), new Arr((Object) (66.), (Object) (24.)), new Arr((Object) (-66.), (Object) (24.)), (Object) (-12.)), (Object) null), this.k_6947(T2_587 + 8., (String) null, new Jo(F24, new Arr((Object) (-2.9), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.9), (Object) (0.)), (Object) (-9.), new Arr((Object) (70.), (Object) (20.)), new Arr((Object) (-70.), (Object) (20.)), (Object) (-12.)), (Object) null), this.k_6947(T2_587 + 24., "As runas entram nos braços", new Jo(F24, new Arr((Object) (-2.8), (Object) (0.), (Object) (-1.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (0.), new Arr((Object) (30.), (Object) (-34.)), new Arr((Object) (-30.), (Object) (-34.)), (Object) (10.)), (Object) null), this.k_6947(T2_587 + 36., "Olha a mão", new Jo(F25, new Arr((Object) (-2.8), (Object) (0.), (Object) (-1.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (8.), (Object) (1.), new Arr((Object) (-3.4), (Object) (18.6), (Object) (9.)), (Object) (16.)), (Object) null), this.k_6947(T2_587 + 48., (String) null, new Jo(F25, new Arr((Object) (-2.8), (Object) (0.), (Object) (-1.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (1.2)), new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (8.), (Object) (0.), new Arr((Object) (-3.4), (Object) (19.2), (Object) (8.8)), (Object) (14.)), (Object) null), this.k_6947(T2_587 + 60., "Parado", this.REI_403, (Object) null), this.k_6947(T2_587 + 200., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-5.)).com("hp", (Object) (-5.)), (Object) null)));
     }
 
-    Jo poseD_6933(double t_463) {
-final Jo s_464 = (Jo) (Js.ch(this.fD_461, (Object) (t_463)));
-final Js.RD w_465 = new Js.RD(0.);
-this.HD_455.forEach(((Fn) (eu7623, a7623) -> {
-final Object h_466 = Js.arg(a7623, 0);
-final Object i_467 = Js.arg(a7623, 1);
-final double q_468 = t_463 - (Js.n(h_466));
-if (((q_468 > 0.) && (q_468 < 16.))) {
-w_465.v = w_465.v + ((this.onda_7624(q_468)) * (Js.n(Js.get(this.FD_456, i_467))));
+    Jo poseD_6962(double t_463, Object reais_464) {
+final Jo s_465 = (Jo) (Js.ch(this.fD_461, (Object) (t_463)));
+final Js.RD w_466 = new Js.RD(0.);
+p37.c((Js.b(reais_464) ? reais_464 : this.HD_455), ((Fn) (eu7663, a7663) -> {
+final Object h_467 = Js.arg(a7663, 0);
+final Object i_468 = Js.arg(a7663, 1);
+final double q_469 = t_463 - (Js.n(h_467));
+if (((q_469 > 0.) && (q_469 < 16.))) {
+w_466.v = w_466.v + ((this.onda_7664(q_469)) * (Js.n(Js.get(this.FD_456, i_468))));
 }
 return null;
 }));
-w_465.v = w_465.v * (1. - (this.su_6927((t_463 - 99.) / 2.)));
-if (((Math.abs(w_465.v)) < 0.01)) {
-return s_464;
+w_466.v = w_466.v * (1. - (this.su_6956((t_463 - 99.) / 2.)));
+if (((Math.abs(w_466.v)) < 0.01)) {
+return s_465;
 }
-final Jo p_469 = (Jo) (p37.g(s_464));
-final double d_470 = this.su_6927((t_463 - 60.) / 4.);
-final Tudo.LArr_Jo m_471 = (a_472) -> {
-return new Arr((Object) (((V3) (p38.g(a_472))).x), (Object) ((((V3) (p39.g(a_472))).y) + (0.3 * w_465.v)), (Object) ((((V3) (p40.g(a_472))).z) - (2.2 * w_465.v)));
+final Jo p_470 = (Jo) (p38.g(s_465));
+final double d_471 = this.su_6956((t_463 - 60.) / 4.);
+final Tudo.LArr_Jo m_472 = (a_473) -> {
+return new Arr((Object) (((V3) (p39.g(a_473))).x), (Object) ((((V3) (p40.g(a_473))).y) + (0.3 * w_466.v)), (Object) ((((V3) (p41.g(a_473))).z) - (2.2 * w_466.v)));
 };
-final Jo o_473 = new Jo().copiaDe(p_469).com("hip", new Arr((Object) (Js.n(((Arr) (p41.g(p_469))).get(0.))), (Object) ((Js.n(((Arr) (p42.g(p_469))).get(1.))) - (0.5 * (Math.abs(w_465.v)))), (Object) ((Js.n(((Arr) (p43.g(p_469))).get(2.))) - (1.5 * w_465.v)))).com("lean", (Object) ((p44.d(p_469)) - (6. * w_465.v))).com("cy", (Object) ((p45.d(p_469)) - ((9. * w_465.v) * (1. - d_470)))).com("hp", (Object) ((p46.d(p_469)) + (3. * w_465.v)));
-if ((d_470 < 0.01)) {
-final Jo a_474 = this.pose_6920(new Jo().copiaDe(o_473).com("mr", m_471.c((Jo) (p47.g(s_464)))));
-return this.um_7619(a_474);
+final Jo o_474 = new Jo().copiaDe(p_470).com("hip", new Arr((Object) (Js.n(((Arr) (p42.g(p_470))).get(0.))), (Object) ((Js.n(((Arr) (p43.g(p_470))).get(1.))) - (0.5 * (Math.abs(w_466.v)))), (Object) ((Js.n(((Arr) (p44.g(p_470))).get(2.))) - (1.5 * w_466.v)))).com("lean", (Object) ((p45.d(p_470)) - (6. * w_466.v))).com("cy", (Object) ((p46.d(p_470)) - ((9. * w_466.v) * (1. - d_471)))).com("hp", (Object) ((p47.d(p_470)) + (3. * w_466.v)));
+if ((d_471 < 0.01)) {
+final Jo a_475 = this.pose_6949(new Jo().copiaDe(o_474).com("mr", m_472.c((Jo) (p48.g(s_465)))));
+return this.um_7659(a_475);
 }
-final Jo q_475 = this.m_comum.maos_6910(o_473, new Jo(F26, m_471.c((Jo) (p48.g(s_464)))));
-if ((d_470 > 0.99)) {
-final Jo e_476 = this.m_comum.maos_6910(o_473, new Jo(F27, m_471.c((Jo) (p49.g(s_464)))));
-Js.nada((Arr) (p51.p(q_475, (Arr) (p50.g(e_476)))));
-p53.pd(q_475, p52.d(e_476));
+final Jo q_476 = this.m_comum.maos_6939(o_474, new Jo(F26, m_472.c((Jo) (p49.g(s_465)))));
+if ((d_471 > 0.99)) {
+final Jo e_477 = this.m_comum.maos_6939(o_474, new Jo(F27, m_472.c((Jo) (p50.g(s_465)))));
+Js.nada((Arr) (p52.p(q_476, (Arr) (p51.g(e_477)))));
+p54.pd(q_476, p53.d(e_477));
 }
-return this.um_7619(q_475);
+return this.um_7659(q_476);
     }
 
-    Jo poseA_6934(double t_484, Object d_485p) {
-final double d_485 = d_485p == null ? 0. : (Js.n(d_485p));
-final Jo s_486 = (Jo) (Js.ch(this.fA_482, (Object) (t_484)));
-return (d_485 > 0.01) ? (this.um_7619(this.anda_7626((Jo) (p54.g(s_486)), d_485, this.su_6927(d_485 / 5.)))) : s_486;
+    Jo poseA_6963(double t_485, Object d_486p) {
+final double d_486 = d_486p == null ? 0. : (Js.n(d_486p));
+final Jo s_487 = (Jo) (Js.ch(this.fA_483, (Object) (t_485)));
+return (d_486 > 0.01) ? (this.um_7659(this.anda_7666((Jo) (p55.g(s_487)), d_486, this.su_6956(d_486 / 5.)))) : s_487;
     }
 
-    Jo poseP_6935(double t_505, Object d_506p, Object c_507p) {
-final double d_506 = d_506p == null ? 0. : (Js.n(d_506p));
-final double c_507 = c_507p == null ? 0. : (Js.n(c_507p));
-final Jo s_508 = (Jo) (Js.ch(this.fP_503, (Object) (t_505)));
-return (c_507 > 0.01) ? (this.um_7619(this.anda_7626((Jo) (p55.g(s_508)), d_506, c_507))) : s_508;
+    Jo poseP_6964(double t_506, Object d_507p, Object c_508p) {
+final double d_507 = d_507p == null ? 0. : (Js.n(d_507p));
+final double c_508 = c_508p == null ? 0. : (Js.n(c_508p));
+final Jo s_509 = (Jo) (Js.ch(this.fP_504, (Object) (t_506)));
+return (c_508 > 0.01) ? (this.um_7659(this.anda_7666((Jo) (p56.g(s_509)), d_507, c_508))) : s_509;
     }
 
-    Arr decretoK_6936() {
-return this.m_rig.fill_6905(this.decreto_557);
+    Arr decretoK_6965() {
+return this.m_rig.fill_6934(this.decreto_558);
     }
 
-    Arr agarraK_6937() {
-return this.m_rig.fill_6905(this.agarra_498);
+    Arr agarraK_6966() {
+return this.m_rig.fill_6934(this.agarra_499);
     }
 
-    Arr quebraK_6938() {
-return this.m_rig.fill_6905(this.quebra_500);
+    Arr quebraK_6967() {
+return this.m_rig.fill_6934(this.quebra_501);
     }
 
-    Jo sifao_6939(double t_590, Object chega_591p, Object T1_592p, Object T2_593p) {
+    Jo sifao_6968(double t_591, Object chega_592p, Object T1_593p, Object T2_594p) {
 Object Ot0 = null;
-final Arr chega_591 = chega_591p == null ? (new Arr((Object) (82.), (Object) (101.), (Object) (120.), (Object) (139.), (Object) (158.))) : ((Arr) (chega_591p));
-final double T1_592 = T1_592p == null ? 167. : (Js.n(T1_592p));
-final double T2_593 = T2_593p == null ? 198. : (Js.n(T2_593p));
-final String id_594 = (new Arr(Js.junta((Object) (T1_592), (Object) (T2_593), Js.esp(chega_591)))).join();
-final Object f_595 = Js.b((Ot0 = Js.get(this.guarda_588, id_594))) ? Ot0 : (((Fn) (Js.put(this.guarda_588, id_594, this.faz_6919(this.sifaoL_6932(T1_592, T2_593, chega_591))))));
-final Jo s_596 = (Jo) (Js.ch(f_595, (Object) (t_590)));
-double w_597 = 0.;
+final Arr chega_592 = chega_592p == null ? (new Arr((Object) (82.), (Object) (101.), (Object) (120.), (Object) (139.), (Object) (158.))) : ((Arr) (chega_592p));
+final double T1_593 = T1_593p == null ? 167. : (Js.n(T1_593p));
+final double T2_594 = T2_594p == null ? 198. : (Js.n(T2_594p));
+final String id_595 = (new Arr(Js.junta((Object) (T1_593), (Object) (T2_594), Js.esp(chega_592)))).join();
+final Object f_596 = Js.b((Ot0 = Js.get(this.guarda_589, id_595))) ? Ot0 : (((Fn) (Js.put(this.guarda_589, id_595, this.faz_6948(this.sifaoL_6961(T1_593, T2_594, chega_592))))));
+final Jo s_597 = (Jo) (Js.ch(f_596, (Object) (t_591)));
+double w_598 = 0.;
 {
-final Arr l8702 = chega_591;
-for (int i8702 = 0; i8702 < l8702.n; i8702++) {
-final double c_598 = Js.n(l8702.a[i8702]);
-final double q_599 = t_590 - c_598;
-if (((q_599 > 0.) && (q_599 < 16.))) {
-w_597 = w_597 + (this.onda_7624(q_599));
+final Arr l8742 = chega_592;
+for (int i8742 = 0; i8742 < l8742.n; i8742++) {
+final double c_599 = Js.n(l8742.a[i8742]);
+final double q_600 = t_591 - c_599;
+if (((q_600 > 0.) && (q_600 < 16.))) {
+w_598 = w_598 + (this.onda_7664(q_600));
 }
 }
 }
-w_597 = w_597 * (1. - (this.su_6927((((t_590 - T1_592) + 3.)) / 3.)));
-if (((Math.abs(w_597)) < 0.01)) {
-return s_596;
+w_598 = w_598 * (1. - (this.su_6956((((t_591 - T1_593) + 3.)) / 3.)));
+if (((Math.abs(w_598)) < 0.01)) {
+return s_597;
 }
-final Jo p_600 = (Jo) (p56.g(s_596));
-final V3 a_601 = (V3) (p58.g((Jo) (p57.g(s_596))));
-return this.um_7619(this.pose_6920(new Jo().copiaDe(p_600).com("ra", null).com("la", null).com("hip", new Arr((Object) (Js.n(((Arr) (p59.g(p_600))).get(0.))), (Object) ((Js.n(((Arr) (p60.g(p_600))).get(1.))) - (0.5 * (Math.abs(w_597)))), (Object) ((Js.n(((Arr) (p61.g(p_600))).get(2.))) - (1.2 * w_597)))).com("lean", (Object) ((p62.d(p_600)) - (5. * w_597))).com("cy", (Object) ((p63.d(p_600)) - (14. * w_597))).com("hp", (Object) ((p64.d(p_600)) + (3. * w_597))).com("mr", new Arr((Object) (a_601.x - (0.8 * w_597)), (Object) (a_601.y + (0.6 * w_597)), (Object) (a_601.z - (3.4 * w_597))))));
+final Jo p_601 = (Jo) (p57.g(s_597));
+final V3 a_602 = (V3) (p59.g((Jo) (p58.g(s_597))));
+return this.um_7659(this.pose_6949(new Jo().copiaDe(p_601).com("ra", null).com("la", null).com("hip", new Arr((Object) (Js.n(((Arr) (p60.g(p_601))).get(0.))), (Object) ((Js.n(((Arr) (p61.g(p_601))).get(1.))) - (0.5 * (Math.abs(w_598)))), (Object) ((Js.n(((Arr) (p62.g(p_601))).get(2.))) - (1.2 * w_598)))).com("lean", (Object) ((p63.d(p_601)) - (5. * w_598))).com("cy", (Object) ((p64.d(p_601)) - (14. * w_598))).com("hp", (Object) ((p65.d(p_601)) + (3. * w_598))).com("mr", new Arr((Object) (a_602.x - (0.8 * w_598)), (Object) (a_602.y + (0.6 * w_598)), (Object) (a_602.z - (3.4 * w_598))))));
     }
 
-    Arr solto_7617(double l_401, double lado_402) {
+    Arr solto_7657(double l_401, double lado_402) {
 return new Arr((Object) (lado_402 * 9.), (Object) ((-84.) - (0.35 * l_401)));
     }
 
-    Jo um_7619(Jo p_405) {
-return this.m_rig.solve_6906(this.m_rig.fill_6905(new Arr(new Jo().com("t", (Object) (0.)).copiaDe(p_405), new Jo().com("t", (Object) (9.)).copiaDe(p_405))), 5.);
+    Jo um_7659(Jo p_405) {
+return this.m_rig.solve_6935(this.m_rig.fill_6934(new Arr(new Jo().com("t", (Object) (0.)).copiaDe(p_405), new Jo().com("t", (Object) (9.)).copiaDe(p_405))), 5.);
     }
 
-    double cl_7620(double x_389) {
+    double cl_7660(double x_389) {
 return Math.max(0., Math.min(1., x_389));
     }
 
-    double onda_7624(double q_437) {
+    double onda_7664(double q_437) {
 return (q_437 < 0.) ? 0. : ((q_437 < 1.6) ? (Js.sin(((q_437 / 1.6) * Math.PI) / 2.)) : ((Js.exp((-(q_437 - 1.6)) * 0.34)) * (Js.cos((q_437 - 1.6) * 0.55))));
     }
 
-    Jo anda_7626(Jo p_445, double d_446, double c_447) {
+    Jo anda_7666(Jo p_445, double d_446, double c_447) {
 if ((c_447 < 0.005)) {
 return p_445;
 }
 final double a_448 = (d_446 / this.CICLO_438) * this.TAU_387;
-return new Jo().copiaDe(p_445).com("fr", this.mx_6926((Arr) (p65.g(p_445)), this.passada_8070(d_446, -1.), c_447)).com("fl", this.mx_6926((Arr) (p66.g(p_445)), this.passada_8070(d_446, 1.), c_447)).com("hip", new Arr((Object) (Js.n(((Arr) (p67.g(p_445))).get(0.))), (Object) ((Js.n(((Arr) (p68.g(p_445))).get(1.))) - (c_447 * ((0.35 + (0.45 * (Js.cos(2. * a_448))))))), (Object) (Js.n(((Arr) (p69.g(p_445))).get(2.))))).com("cy", (Object) ((p70.d(p_445)) - ((4. * c_447) * (Js.cos(a_448))))).com("lean", (Object) ((p71.d(p_445)) + (3. * c_447))).com("ra", new Arr((Object) (Js.n(((Arr) (p72.g(p_445))).get(0.))), (Object) ((Js.n(((Arr) (p73.g(p_445))).get(1.))) - ((17. * c_447) * (Js.cos(a_448)))))).com("la", new Arr((Object) (Js.n(((Arr) (p74.g(p_445))).get(0.))), (Object) ((Js.n(((Arr) (p75.g(p_445))).get(1.))) + ((17. * c_447) * (Js.cos(a_448))))));
+return new Jo().copiaDe(p_445).com("fr", this.mx_6955((Arr) (p66.g(p_445)), this.passada_8110(d_446, -1.), c_447)).com("fl", this.mx_6955((Arr) (p67.g(p_445)), this.passada_8110(d_446, 1.), c_447)).com("hip", new Arr((Object) (Js.n(((Arr) (p68.g(p_445))).get(0.))), (Object) ((Js.n(((Arr) (p69.g(p_445))).get(1.))) - (c_447 * ((0.35 + (0.45 * (Js.cos(2. * a_448))))))), (Object) (Js.n(((Arr) (p70.g(p_445))).get(2.))))).com("cy", (Object) ((p71.d(p_445)) - ((4. * c_447) * (Js.cos(a_448))))).com("lean", (Object) ((p72.d(p_445)) + (3. * c_447))).com("ra", new Arr((Object) (Js.n(((Arr) (p73.g(p_445))).get(0.))), (Object) ((Js.n(((Arr) (p74.g(p_445))).get(1.))) - ((17. * c_447) * (Js.cos(a_448)))))).com("la", new Arr((Object) (Js.n(((Arr) (p75.g(p_445))).get(0.))), (Object) ((Js.n(((Arr) (p76.g(p_445))).get(1.))) + ((17. * c_447) * (Js.cos(a_448))))));
     }
 
-    Arr passada_8070(double d_440, double lado_441) {
+    Arr passada_8110(double d_440, double lado_441) {
 final double f_442 = ((((((d_440 / this.CICLO_438) + (((lado_441 > 0.) ? 0.5 : 0.)))) % 1.) + 1.)) % 1.;
 final double L_443 = this.CICLO_438 * 0.56;
-return (f_442 < 0.56) ? (new Arr((Object) (lado_441 * 2.3), (Object) (0.), (Object) (L_443 * ((0.5 - (f_442 / 0.56)))))) : (new Arr((Object) (lado_441 * 2.3), (Object) (2.3 * (Js.sin(((f_442 - 0.56) / 0.44) * Math.PI))), (Object) (L_443 * (((this.su_6927((f_442 - 0.56) / 0.44)) - 0.5)))));
+return (f_442 < 0.56) ? (new Arr((Object) (lado_441 * 2.3), (Object) (0.), (Object) (L_443 * ((0.5 - (f_442 / 0.56)))))) : (new Arr((Object) (lado_441 * 2.3), (Object) (2.3 * (Js.sin(((f_442 - 0.56) / 0.44) * Math.PI))), (Object) (L_443 * (((this.su_6956((f_442 - 0.56) / 0.44)) - 0.5)))));
     }
 
-    private Object virada_6928_1(final Q6928 q6928) {
+    private Object virada_6957_1(final Q6957 q6957) {
 Object Ot0 = null;
-q6928.L_535 = new Arr();
-q6928.f_536 = (Arr) (p29.g(this.R0_524));
-q6928.g_537 = (Arr) (p30.g(this.R0_524));
-q6928.de_538 = this.VO_515;
-q6928.n_539 = 7.;
-q6928.w_540 = (this.FI_516 - this.VO_515) / q6928.n_539;
-q6928.A_541 = new Jo().copiaDe(this.DIV_526).com("lean", (Object) (-6.)).com("hp", (Object) (-14.));
-q6928.Z_542 = new Jo().copiaDe(this.R0_524).com("ra", new Arr((Object) (82.), (Object) (6.))).com("la", new Arr((Object) (-82.), (Object) (6.))).com("xr", (Object) (1.04)).com("xl", (Object) (1.04)).com("lean", (Object) (-6.)).com("hp", (Object) (4.));
-q6928.pr_543 = 0.;
-q6928.pl_544 = 0.;
-q6928.L_535.push(this.k_6918(q6928.de_538, "Começa a virar", new Jo().copiaDe(q6928.A_541).com("yaw", (Object) (0.)).com("fr", this.pe_6922(q6928.f_536, 0.)).com("fl", this.pe_6922(q6928.g_537, 0.)), (Object) null));
+q6957.L_536 = new Arr();
+q6957.f_537 = (Arr) (p29.g(this.R0_525));
+q6957.g_538 = (Arr) (p30.g(this.R0_525));
+q6957.de_539 = this.VO_516;
+q6957.n_540 = 7.;
+q6957.w_541 = (this.FI_517 - this.VO_516) / q6957.n_540;
+q6957.A_542 = new Jo().copiaDe(this.DIV_527).com("lean", (Object) (-6.)).com("hp", (Object) (-14.));
+q6957.Z_543 = new Jo().copiaDe(this.R0_525).com("ra", new Arr((Object) (82.), (Object) (6.))).com("la", new Arr((Object) (-82.), (Object) (6.))).com("xr", (Object) (1.04)).com("xl", (Object) (1.04)).com("lean", (Object) (-6.)).com("hp", (Object) (4.));
+q6957.pr_544 = 0.;
+q6957.pl_545 = 0.;
+q6957.L_536.push(this.k_6947(q6957.de_539, "Começa a virar", new Jo().copiaDe(q6957.A_542).com("yaw", (Object) (0.)).com("fr", this.pe_6951(q6957.f_537, 0.)).com("fl", this.pe_6951(q6957.g_538, 0.)), (Object) null));
 {
-double i_545 = 1.;
-for (; (i_545 <= q6928.n_539); i_545 = i_545 + 1.) {
-final double u_546 = i_545 / q6928.n_539;
-final double gi_547 = 180. * u_546;
-final double e_548 = this.su_6927(u_546);
-final boolean m_549 = i_545 < q6928.n_539;
-if (!(m_549)) {
-q6928.pr_543 = q6928.pl_544 = gi_547;
+double i_546 = 1.;
+for (; (i_546 <= q6957.n_540); i_546 = i_546 + 1.) {
+final double u_547 = i_546 / q6957.n_540;
+final double gi_548 = 180. * u_547;
+final double e_549 = this.su_6956(u_547);
+final boolean m_550 = i_546 < q6957.n_540;
+if (!(m_550)) {
+q6957.pr_544 = q6957.pl_545 = gi_548;
 } else {
-if (((i_545 % 2.) == 1.)) {
-q6928.pl_544 = 180. * (Math.min(1., (i_545 + 1.) / q6928.n_539));
+if (((i_546 % 2.) == 1.)) {
+q6957.pl_545 = 180. * (Math.min(1., (i_546 + 1.) / q6957.n_540));
 } else {
-q6928.pr_543 = 180. * (Math.min(1., (i_545 + 1.) / q6928.n_539));
+q6957.pr_544 = 180. * (Math.min(1., (i_546 + 1.) / q6957.n_540));
 }
 }
-final Jo o_550 = new Jo();
+final Jo o_551 = new Jo();
 {
-final Arr l8701 = new Arr("hip", "lean", "ra", "la", "hp", "xr", "xl");
-for (int i8701 = 0; i8701 < l8701.n; i8701++) {
-final String c_551 = (String) (l8701.a[i8701]);
-Js.put(o_550, c_551, this.mx_6926(Js.get(q6928.A_541, c_551), Js.get(q6928.Z_542, c_551), e_548));
+final Arr l8741 = new Arr("hip", "lean", "ra", "la", "hp", "xr", "xl");
+for (int i8741 = 0; i8741 < l8741.n; i8741++) {
+final String c_552 = (String) (l8741.a[i8741]);
+Js.put(o_551, c_552, this.mx_6955(Js.get(q6957.A_542, c_552), Js.get(q6957.Z_543, c_552), e_549));
 }
 }
-Js.n(((Arr) (p31.g(o_550))).put(1., (Object) ((Js.n(Js.get((Arr) (p31.g(o_550)), 1.))) - (Js.b((Ot0 = (new Arr((Object) (0.), (Object) (18.), (Object) (46.), (Object) (38.), (Object) (8.))).get(i_545))) ? (Js.n(Ot0)) : 0.))));
-Js.nada((Arr) (p34.p(o_550, new Arr((Object) ((((Js.b(i_545 % 2.)) ? 0.35 : (-0.35))) * (Js.n(m_549))), (Object) ((Js.n(((Arr) (p32.g(o_550))).get(1.))) - (m_549 ? 0.25 : 0.)), (Object) (Js.n(((Arr) (p33.g(o_550))).get(2.)))))));
-final Arr R1_552 = this.pe_6922(new Arr((Object) ((Js.n(q6928.f_536.get(0.))) - (0.5 * (Js.n(m_549)))), (Object) (0.), (Object) ((Js.n(q6928.f_536.get(2.))) + ((Js.n(m_549)) * (((q6928.pr_543 > gi_547) ? 3.2 : (-2.4)))))), q6928.pr_543);
-final Arr L1_553 = this.pe_6922(new Arr((Object) ((Js.n(q6928.g_537.get(0.))) + (0.5 * (Js.n(m_549)))), (Object) (0.), (Object) ((Js.n(q6928.g_537.get(2.))) + ((Js.n(m_549)) * (((q6928.pl_544 > gi_547) ? 3.2 : (-2.4)))))), q6928.pl_544);
-Js.nada(((Arr) (p35.g(o_550))).put(0., Js.soma(Js.get((Arr) (p35.g(o_550)), 0.), (Object) ((((Js.n(R1_552.get(0.))) + (Js.n(L1_553.get(0.))))) / 2.))));
-Js.n(((Arr) (p36.g(o_550))).put(2., (Object) (((((Js.n(R1_552.get(2.))) + (Js.n(L1_553.get(2.))))) / 2.) + 0.2)));
-q6928.L_535.push(this.k_6918(q6928.de_538 + (q6928.w_540 * i_545), (i_545 == 4.) ? ("Vira de braços abertos") : (m_549 ? ((String) null) : ("De frente pro inimigo")), new Jo().copiaDe(q6928.A_541).copiaDe(o_550).com("yaw", (Object) (gi_547)).com("fr", R1_552).com("fl", L1_553), (i_545 == 1.) ? ("in") : ((i_545 == q6928.n_539) ? ("out") : ("linear"))));
+Js.n(((Arr) (p31.g(o_551))).put(1., (Object) ((Js.n(Js.get((Arr) (p31.g(o_551)), 1.))) - (Js.b((Ot0 = (new Arr((Object) (0.), (Object) (18.), (Object) (46.), (Object) (38.), (Object) (8.))).get(i_546))) ? (Js.n(Ot0)) : 0.))));
+Js.nada((Arr) (p34.p(o_551, new Arr((Object) ((((Js.b(i_546 % 2.)) ? 0.35 : (-0.35))) * (Js.n(m_550))), (Object) ((Js.n(((Arr) (p32.g(o_551))).get(1.))) - (m_550 ? 0.25 : 0.)), (Object) (Js.n(((Arr) (p33.g(o_551))).get(2.)))))));
+final Arr R1_553 = this.pe_6951(new Arr((Object) ((Js.n(q6957.f_537.get(0.))) - (0.5 * (Js.n(m_550)))), (Object) (0.), (Object) ((Js.n(q6957.f_537.get(2.))) + ((Js.n(m_550)) * (((q6957.pr_544 > gi_548) ? 3.2 : (-2.4)))))), q6957.pr_544);
+final Arr L1_554 = this.pe_6951(new Arr((Object) ((Js.n(q6957.g_538.get(0.))) + (0.5 * (Js.n(m_550)))), (Object) (0.), (Object) ((Js.n(q6957.g_538.get(2.))) + ((Js.n(m_550)) * (((q6957.pl_545 > gi_548) ? 3.2 : (-2.4)))))), q6957.pl_545);
+Js.nada(((Arr) (p35.g(o_551))).put(0., Js.soma(Js.get((Arr) (p35.g(o_551)), 0.), (Object) ((((Js.n(R1_553.get(0.))) + (Js.n(L1_554.get(0.))))) / 2.))));
+Js.n(((Arr) (p36.g(o_551))).put(2., (Object) (((((Js.n(R1_553.get(2.))) + (Js.n(L1_554.get(2.))))) / 2.) + 0.2)));
+q6957.L_536.push(this.k_6947(q6957.de_539 + (q6957.w_541 * i_546), (i_546 == 4.) ? ("Vira de braços abertos") : (m_550 ? ((String) null) : ("De frente pro inimigo")), new Jo().copiaDe(q6957.A_542).copiaDe(o_551).com("yaw", (Object) (gi_548)).com("fr", R1_553).com("fl", L1_554), (i_546 == 1.) ? ("in") : ((i_546 == q6957.n_540) ? ("out") : ("linear"))));
 }
 }
 return Js.SEGUE;
     }
 
-    private Object virada_6928_2(final Q6928 q6928) {
+    private Object virada_6957_2(final Q6957 q6957) {
 
-return (Object) (q6928.L_535);
+return (Object) (q6957.L_536);
 
     }
 
@@ -508,7 +509,7 @@ this.PZ_449 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-6.)),
 this.TIRO_450 = new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (1.6))).com("yaw", (Object) (0.)).com("cy", (Object) (30.)).com("lean", (Object) (9.)).com("mr", new Arr((Object) (-4.6), (Object) (22.6), (Object) (12.6))).com("hp", (Object) (-3.));
 }
 {
-this.canhao_451 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(4.6, (String) null, this.REI_403, (Object) null), this.k_6918(8., "Abre o braço", new Jo(F4, new Arr((Object) (-2.8), (Object) (1.2), (Object) (-4.)), new Arr((Object) (2.7), (Object) (0.), (Object) (2.6)), new Arr((Object) (0.), (Object) (11.3), (Object) (-0.4)), (Object) (-14.), (Object) (-3.), new Arr((Object) (52.), (Object) (-46.)), (Object) (-2.)), "in"), this.k_6918(11., "A runa junta na palma", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (0.2))).com("cy", (Object) (20.)).com("lean", (Object) (2.)).com("mr", new Arr((Object) (-4.8), (Object) (22.6), (Object) (11.))).com("hp", (Object) (-2.)), "out"), this.k_6918(17., "Recolhe a palma", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (-2.6))).com("cy", (Object) (-8.)).com("lean", (Object) (-9.)).com("mr", new Arr((Object) (-6.), (Object) (21.6), (Object) (3.2))).com("re", (Object) (1.)).com("hp", (Object) (0.)), (Object) null), this.k_6918(20.8, (String) null, new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.5), (Object) (-3.1))).com("cy", (Object) (-13.)).com("lean", (Object) (-11.)).com("mr", new Arr((Object) (-6.3), (Object) (21.2), (Object) (2.2))).com("re", (Object) (1.)).com("hp", (Object) (0.)), (Object) null), this.k_6918(22.4, "Atira", this.TIRO_450, "in"), this.k_6918(22.9, (String) null, this.TIRO_450, (Object) null), this.k_6918(24.6, "Aguenta o tranco", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.3), (Object) (-2.))).com("cy", (Object) (20.)).com("lean", (Object) (-12.)).com("mr", new Arr((Object) (-5.), (Object) (26.2), (Object) (7.6))).com("hp", (Object) (2.)), "out"), this.k_6918(30., (String) null, new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.7), (Object) (-0.4))).com("cy", (Object) (24.)).com("lean", (Object) (-2.)).com("mr", new Arr((Object) (-4.8), (Object) (23.6), (Object) (10.6))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(50., "Segura a mira", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (0.2))).com("cy", (Object) (24.)).com("lean", (Object) (1.)).com("mr", new Arr((Object) (-4.8), (Object) (22.8), (Object) (11.2))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(59., "Baixa a mão", new Jo(F4, new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.4)), new Arr((Object) (2.7), (Object) (0.), (Object) (2.6)), new Arr((Object) (0.), (Object) (11.4), (Object) (0.)), (Object) (8.), (Object) (-2.), new Arr((Object) (24.), (Object) (-62.)), (Object) (-2.)), (Object) null), this.k_6918(70., "Parado", this.REI_403, (Object) null), this.k_6918(140., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
+this.canhao_451 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(4.6, (String) null, this.REI_403, (Object) null), this.k_6947(8., "Abre o braço", new Jo(F4, new Arr((Object) (-2.8), (Object) (1.2), (Object) (-4.)), new Arr((Object) (2.7), (Object) (0.), (Object) (2.6)), new Arr((Object) (0.), (Object) (11.3), (Object) (-0.4)), (Object) (-14.), (Object) (-3.), new Arr((Object) (52.), (Object) (-46.)), (Object) (-2.)), "in"), this.k_6947(11., "A runa junta na palma", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (0.2))).com("cy", (Object) (20.)).com("lean", (Object) (2.)).com("mr", new Arr((Object) (-4.8), (Object) (22.6), (Object) (11.))).com("hp", (Object) (-2.)), "out"), this.k_6947(17., "Recolhe a palma", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (-2.6))).com("cy", (Object) (-8.)).com("lean", (Object) (-9.)).com("mr", new Arr((Object) (-6.), (Object) (21.6), (Object) (3.2))).com("re", (Object) (1.)).com("hp", (Object) (0.)), (Object) null), this.k_6947(20.8, (String) null, new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.5), (Object) (-3.1))).com("cy", (Object) (-13.)).com("lean", (Object) (-11.)).com("mr", new Arr((Object) (-6.3), (Object) (21.2), (Object) (2.2))).com("re", (Object) (1.)).com("hp", (Object) (0.)), (Object) null), this.k_6947(22.4, "Atira", this.TIRO_450, "in"), this.k_6947(22.9, (String) null, this.TIRO_450, (Object) null), this.k_6947(24.6, "Aguenta o tranco", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.3), (Object) (-2.))).com("cy", (Object) (20.)).com("lean", (Object) (-12.)).com("mr", new Arr((Object) (-5.), (Object) (26.2), (Object) (7.6))).com("hp", (Object) (2.)), "out"), this.k_6947(30., (String) null, new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (9.7), (Object) (-0.4))).com("cy", (Object) (24.)).com("lean", (Object) (-2.)).com("mr", new Arr((Object) (-4.8), (Object) (23.6), (Object) (10.6))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(50., "Segura a mira", new Jo().copiaDe(this.PZ_449).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (0.2))).com("cy", (Object) (24.)).com("lean", (Object) (1.)).com("mr", new Arr((Object) (-4.8), (Object) (22.8), (Object) (11.2))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(59., "Baixa a mão", new Jo(F4, new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.4)), new Arr((Object) (2.7), (Object) (0.), (Object) (2.6)), new Arr((Object) (0.), (Object) (11.4), (Object) (0.)), (Object) (8.), (Object) (-2.), new Arr((Object) (24.), (Object) (-62.)), (Object) (-2.)), (Object) null), this.k_6947(70., "Parado", this.REI_403, (Object) null), this.k_6947(140., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
 }
 {
 this.PC_452 = new Jo(F3, new Arr((Object) (-2.9), (Object) (0.), (Object) (-2.6)), new Arr((Object) (2.8), (Object) (0.), (Object) (2.6)));
@@ -518,7 +519,7 @@ this.PC2_453 = new Jo(F3, new Arr((Object) (-3.2), (Object) (0.), (Object) (-5.4
 
     private void inicio1() {
 {
-this.chuva_454 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(4., (String) null, this.REI_403, (Object) null), this.k_6918(8.4, "Abaixa a mão", new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.))).com("cy", (Object) (-10.)).com("lean", (Object) (7.)).com("rw", new Arr((Object) (30.), (Object) (-58.))).com("hp", (Object) (6.)), (Object) null), this.k_6918(15.6, "Chama as runas", new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("cy", (Object) (10.)).com("lean", (Object) (-7.)).com("rw", new Arr((Object) (12.), (Object) (72.))).com("hp", (Object) (-18.)), "out"), this.k_6918(40., (String) null, new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.9), (Object) (-0.2))).com("cy", (Object) (12.)).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (12.), (Object) (78.))).com("hp", (Object) (-22.)), (Object) null), this.k_6918(50., "Puxa o céu", new Jo().copiaDe(this.PC2_453).com("fl", new Arr((Object) (3.), (Object) (1.4), (Object) (4.))).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-2.2))).com("cy", (Object) (-20.)).com("lean", (Object) (-14.)).com("rw", new Arr((Object) (40.), (Object) (84.))).com("xr", (Object) (1.08)).com("hp", (Object) (-12.)), (Object) null), this.k_6918(53.4, (String) null, new Jo().copiaDe(this.PC2_453).com("fl", new Arr((Object) (3.), (Object) (2.), (Object) (4.))).com("hip", new Arr((Object) (0.), (Object) (10.7), (Object) (-2.6))).com("cy", (Object) (-24.)).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (44.), (Object) (86.))).com("xr", (Object) (1.1)).com("hp", (Object) (-8.)), (Object) null), this.k_6918(55.6, "Manda cair", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.2), (Object) (2.2))).com("cy", (Object) (32.)).com("lean", (Object) (24.)).com("rw", new Arr((Object) (-2.), (Object) (-24.))).com("xr", (Object) (1.16)).com("hp", (Object) (-14.)), "in"), this.k_6918(57.4, (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (8.8), (Object) (2.6))).com("cy", (Object) (36.)).com("lean", (Object) (28.)).com("rw", new Arr((Object) (-4.), (Object) (-30.))).com("xr", (Object) (1.1)).com("hp", (Object) (-16.)), "out"), this.k_6918(63., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.3), (Object) (2.))).com("cy", (Object) (32.)).com("lean", (Object) (22.)).com("rw", new Arr((Object) (-4.), (Object) (-24.))).com("hp", (Object) (-14.)), (Object) null), this.k_6918(67.4, "Vira a palma", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (0.4))).com("cy", (Object) (36.)).com("lean", (Object) (8.)).com("rw", new Arr((Object) (-52.), (Object) (20.))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(70., "Corta pro lado", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (-0.4), (Object) (9.5), (Object) (1.))).com("cy", (Object) (-14.)).com("lean", (Object) (13.)).com("rw", new Arr((Object) (58.), (Object) (-2.))).com("xr", (Object) (1.14)).com("hp", (Object) (-10.)), "in"), this.k_6918(71.6, (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (-0.5), (Object) (9.4), (Object) (0.9))).com("cy", (Object) (-20.)).com("lean", (Object) (14.)).com("rw", new Arr((Object) (70.), (Object) (-6.))).com("hp", (Object) (-10.)), "out"), this.k_6918(76., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (-0.4), (Object) (9.6), (Object) (0.8))).com("cy", (Object) (-18.)).com("lean", (Object) (11.)).com("rw", new Arr((Object) (66.), (Object) (-2.))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(79.8, "Ergue de novo", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (10.8), (Object) (-1.4))).com("cy", (Object) (-10.)).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (30.), (Object) (74.))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(82.4, "Fecha a mão", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.), (Object) (1.8))).com("cy", (Object) (24.)).com("lean", (Object) (20.)).com("rw", new Arr((Object) (6.), (Object) (-34.))).com("hp", (Object) (-12.)), "in"), this.k_6918(84., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (8.7), (Object) (2.))).com("cy", (Object) (27.)).com("lean", (Object) (23.)).com("rw", new Arr((Object) (6.), (Object) (-40.))).com("hp", (Object) (-14.)), "out"), this.k_6918(95., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.2), (Object) (1.6))).com("cy", (Object) (22.)).com("lean", (Object) (17.)).com("rw", new Arr((Object) (8.), (Object) (-36.))).com("hp", (Object) (-12.)), (Object) null), this.k_6918(106., "Se recompõe", new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.4), (Object) (0.))).com("cy", (Object) (4.)).com("lean", (Object) (0.)).com("rw", new Arr((Object) (34.), (Object) (-66.))).com("hp", (Object) (-3.)), (Object) null), this.k_6918(117., "Parado", this.REI_403, (Object) null), this.k_6918(152., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
+this.chuva_454 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(4., (String) null, this.REI_403, (Object) null), this.k_6947(8.4, "Abaixa a mão", new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.))).com("cy", (Object) (-10.)).com("lean", (Object) (7.)).com("rw", new Arr((Object) (30.), (Object) (-58.))).com("hp", (Object) (6.)), (Object) null), this.k_6947(15.6, "Chama as runas", new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("cy", (Object) (10.)).com("lean", (Object) (-7.)).com("rw", new Arr((Object) (12.), (Object) (72.))).com("hp", (Object) (-18.)), "out"), this.k_6947(40., (String) null, new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.9), (Object) (-0.2))).com("cy", (Object) (12.)).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (12.), (Object) (78.))).com("hp", (Object) (-22.)), (Object) null), this.k_6947(50., "Puxa o céu", new Jo().copiaDe(this.PC2_453).com("fl", new Arr((Object) (3.), (Object) (1.4), (Object) (4.))).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-2.2))).com("cy", (Object) (-20.)).com("lean", (Object) (-14.)).com("rw", new Arr((Object) (40.), (Object) (84.))).com("xr", (Object) (1.08)).com("hp", (Object) (-12.)), (Object) null), this.k_6947(53.4, (String) null, new Jo().copiaDe(this.PC2_453).com("fl", new Arr((Object) (3.), (Object) (2.), (Object) (4.))).com("hip", new Arr((Object) (0.), (Object) (10.7), (Object) (-2.6))).com("cy", (Object) (-24.)).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (44.), (Object) (86.))).com("xr", (Object) (1.1)).com("hp", (Object) (-8.)), (Object) null), this.k_6947(55.6, "Manda cair", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.2), (Object) (2.2))).com("cy", (Object) (32.)).com("lean", (Object) (24.)).com("rw", new Arr((Object) (-2.), (Object) (-24.))).com("xr", (Object) (1.16)).com("hp", (Object) (-14.)), "in"), this.k_6947(57.4, (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (8.8), (Object) (2.6))).com("cy", (Object) (36.)).com("lean", (Object) (28.)).com("rw", new Arr((Object) (-4.), (Object) (-30.))).com("xr", (Object) (1.1)).com("hp", (Object) (-16.)), "out"), this.k_6947(63., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.3), (Object) (2.))).com("cy", (Object) (32.)).com("lean", (Object) (22.)).com("rw", new Arr((Object) (-4.), (Object) (-24.))).com("hp", (Object) (-14.)), (Object) null), this.k_6947(67.4, "Vira a palma", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (0.4))).com("cy", (Object) (36.)).com("lean", (Object) (8.)).com("rw", new Arr((Object) (-52.), (Object) (20.))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(70., "Corta pro lado", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (-0.4), (Object) (9.5), (Object) (1.))).com("cy", (Object) (-14.)).com("lean", (Object) (13.)).com("rw", new Arr((Object) (58.), (Object) (-2.))).com("xr", (Object) (1.14)).com("hp", (Object) (-10.)), "in"), this.k_6947(71.6, (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (-0.5), (Object) (9.4), (Object) (0.9))).com("cy", (Object) (-20.)).com("lean", (Object) (14.)).com("rw", new Arr((Object) (70.), (Object) (-6.))).com("hp", (Object) (-10.)), "out"), this.k_6947(76., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (-0.4), (Object) (9.6), (Object) (0.8))).com("cy", (Object) (-18.)).com("lean", (Object) (11.)).com("rw", new Arr((Object) (66.), (Object) (-2.))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(79.8, "Ergue de novo", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (10.8), (Object) (-1.4))).com("cy", (Object) (-10.)).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (30.), (Object) (74.))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(82.4, "Fecha a mão", new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.), (Object) (1.8))).com("cy", (Object) (24.)).com("lean", (Object) (20.)).com("rw", new Arr((Object) (6.), (Object) (-34.))).com("hp", (Object) (-12.)), "in"), this.k_6947(84., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (8.7), (Object) (2.))).com("cy", (Object) (27.)).com("lean", (Object) (23.)).com("rw", new Arr((Object) (6.), (Object) (-40.))).com("hp", (Object) (-14.)), "out"), this.k_6947(95., (String) null, new Jo().copiaDe(this.PC2_453).com("hip", new Arr((Object) (0.), (Object) (9.2), (Object) (1.6))).com("cy", (Object) (22.)).com("lean", (Object) (17.)).com("rw", new Arr((Object) (8.), (Object) (-36.))).com("hp", (Object) (-12.)), (Object) null), this.k_6947(106., "Se recompõe", new Jo().copiaDe(this.PC_452).com("hip", new Arr((Object) (0.), (Object) (11.4), (Object) (0.))).com("cy", (Object) (4.)).com("lean", (Object) (0.)).com("rw", new Arr((Object) (34.), (Object) (-66.))).com("hp", (Object) (-3.)), (Object) null), this.k_6947(117., "Parado", this.REI_403, (Object) null), this.k_6947(152., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
 }
 {
 this.HD_455 = new Arr((Object) (31.), (Object) (39.), (Object) (45.), (Object) (49.6), (Object) (54.4), (Object) (60.), (Object) (64.), (Object) (67.6), (Object) (71.2), (Object) (74.8), (Object) (79.), (Object) (91.));
@@ -533,137 +534,137 @@ this.CHAO_459 = new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), 
 
     private void inicio2() {
 {
-this.devora_460 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(4., (String) null, this.REI_403, (Object) null), this.k_6918(8., "Abre o braço", new Jo(F4, new Arr((Object) (-2.9), (Object) (1.2), (Object) (-4.)), new Arr((Object) (2.7), (Object) (0.), (Object) (3.)), new Arr((Object) (0.), (Object) (11.2), (Object) (-0.4)), (Object) (-16.), (Object) (-2.), new Arr((Object) (56.), (Object) (-20.)), (Object) (-2.)), "in"), this.k_6918(13., "Ergue a runa", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (1.))).com("cy", (Object) (26.)).com("lean", (Object) (6.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (12.6))).com("hp", (Object) (-3.)), "out"), this.k_6918(28., "Uma mão basta", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (0.4))).com("cy", (Object) (24.)).com("lean", (Object) (2.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (12.))).com("hp", (Object) (-5.)), (Object) null), this.k_6918(44., (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.2))).com("cy", (Object) (24.)).com("lean", (Object) (3.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (11.8))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(56., "A carga pesa", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.9), (Object) (-0.4))).com("cy", (Object) (18.)).com("lean", (Object) (6.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (10.8))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(60.6, (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (-0.6))).com("cy", (Object) (14.)).com("lean", (Object) (7.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (10.6))).com("lw", new Arr((Object) (-70.), (Object) (-28.))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(64., "Põe a outra mão", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.5), (Object) (0.2))).com("cy", (Object) (4.)).com("lean", (Object) (11.)).com("mr", new Arr((Object) (-3.6), (Object) (22.6), (Object) (11.6))).com("ml", new Arr((Object) (3.2), (Object) (21.6), (Object) (11.6))).com("hp", (Object) (-4.)), "out"), this.k_6918(80., (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.1), (Object) (-0.4))).com("cy", (Object) (2.)).com("lean", (Object) (13.)).com("mr", new Arr((Object) (-3.6), (Object) (22.2), (Object) (10.8))).com("ml", new Arr((Object) (3.2), (Object) (21.2), (Object) (10.8))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(90., "Espera o maior", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (8.9), (Object) (0.8))).com("cy", (Object) (2.)).com("lean", (Object) (17.)).com("mr", new Arr((Object) (-3.6), (Object) (22.), (Object) (12.4))).com("ml", new Arr((Object) (3.2), (Object) (21.), (Object) (12.4))).com("hp", (Object) (-6.)), (Object) null), this.k_6918(97., "Tudo lá dentro", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.4), (Object) (0.2))).com("cy", (Object) (0.)).com("lean", (Object) (9.)).com("mr", new Arr((Object) (-4.4), (Object) (22.4), (Object) (11.))).com("ml", new Arr((Object) (4.4), (Object) (22.4), (Object) (11.))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(100.4, (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (-0.4))).com("cy", (Object) (0.)).com("lean", (Object) (3.)).com("mr", new Arr((Object) (-6.4), (Object) (23.), (Object) (10.4))).com("ml", new Arr((Object) (6.4), (Object) (23.), (Object) (10.4))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(102.4, "Fecha a runa", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (-1.4))).com("cy", (Object) (0.)).com("lean", (Object) (-6.)).com("mr", new Arr((Object) (-2.), (Object) (20.4), (Object) (7.6))).com("ml", new Arr((Object) (2.), (Object) (20.4), (Object) (7.6))).com("hp", (Object) (8.)), "in"), this.k_6918(105., "Ergue os punhos", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-1.8))).com("cy", (Object) (0.)).com("lean", (Object) (-12.)).com("mr", new Arr((Object) (-3.6), (Object) (31.), (Object) (7.4))).com("ml", new Arr((Object) (3.6), (Object) (31.), (Object) (7.4))).com("hp", (Object) (-4.)), "out"), this.k_6918(106., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-2.))).com("cy", (Object) (0.)).com("lean", (Object) (-13.)).com("mr", new Arr((Object) (-3.6), (Object) (31.4), (Object) (7.))).com("ml", new Arr((Object) (3.6), (Object) (31.4), (Object) (7.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(107.7, "Afunda no chão", this.CHAO_459, "in"), this.k_6918(109., (String) null, new Jo().copiaDe(this.CHAO_459).com("hip", new Arr((Object) (0.), (Object) (6.), (Object) (0.2))).com("lean", (Object) (42.)), "out"), this.k_6918(119., (String) null, this.CHAO_459, (Object) null), this.k_6918(126., "Agarra o que engoliu", new Jo().copiaDe(this.CHAO_459).com("hip", new Arr((Object) (0.), (Object) (6.), (Object) (-0.4))).com("lean", (Object) (44.)).com("rw", new Arr((Object) (20.), (Object) (-66.))).com("lw", new Arr((Object) (-20.), (Object) (-66.))).com("hp", (Object) (2.)), (Object) null), this.k_6918(128.6, "Solta os doze feixes", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (9.6), (Object) (-0.4))).com("cy", (Object) (0.)).com("lean", (Object) (4.)).com("rw", new Arr((Object) (44.), (Object) (14.))).com("lw", new Arr((Object) (-44.), (Object) (14.))).com("xr", (Object) (1.1)).com("xl", (Object) (1.1)).com("hp", (Object) (-14.)), "in"), this.k_6918(131., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (-0.5))).com("cy", (Object) (0.)).com("lean", (Object) (1.)).com("rw", new Arr((Object) (50.), (Object) (18.))).com("lw", new Arr((Object) (-50.), (Object) (18.))).com("hp", (Object) (-16.)), "out"), this.k_6918(137.4, "Puxa o pilar", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (8.6), (Object) (0.2))).com("cy", (Object) (0.)).com("lean", (Object) (15.)).com("rw", new Arr((Object) (40.), (Object) (-34.))).com("lw", new Arr((Object) (-40.), (Object) (-34.))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(139., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (8.3), (Object) (0.2))).com("cy", (Object) (0.)).com("lean", (Object) (17.)).com("rw", new Arr((Object) (40.), (Object) (-38.))).com("lw", new Arr((Object) (-40.), (Object) (-38.))).com("hp", (Object) (-8.)), (Object) null), this.k_6918(141.4, "O pilar sobe", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (-0.6))).com("cy", (Object) (0.)).com("lean", (Object) (-12.)).com("rw", new Arr((Object) (34.), (Object) (62.))).com("lw", new Arr((Object) (-34.), (Object) (62.))).com("xr", (Object) (1.15)).com("xl", (Object) (1.15)).com("hp", (Object) (-22.)), "in"), this.k_6918(144., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-0.8))).com("cy", (Object) (0.)).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (40.), (Object) (68.))).com("lw", new Arr((Object) (-40.), (Object) (68.))).com("hp", (Object) (-26.)), "out"), this.k_6918(176., "Assiste de braços abertos", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-0.6))).com("cy", (Object) (0.)).com("lean", (Object) (-13.)).com("rw", new Arr((Object) (60.), (Object) (46.))).com("lw", new Arr((Object) (-60.), (Object) (46.))).com("hp", (Object) (-24.)), (Object) null), this.k_6918(191., "Baixa os braços", new Jo(F5, new Arr((Object) (-2.9), (Object) (0.), (Object) (-3.)), new Arr((Object) (2.8), (Object) (0.), (Object) (2.6)), new Arr((Object) (0.), (Object) (11.3), (Object) (0.)), (Object) (0.), (Object) (-4.), new Arr((Object) (46.), (Object) (-50.)), new Arr((Object) (-46.), (Object) (-50.)), (Object) (-6.)), (Object) null), this.k_6918(206., "Parado", this.REI_403, (Object) null), this.k_6918(258., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
+this.devora_460 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(4., (String) null, this.REI_403, (Object) null), this.k_6947(8., "Abre o braço", new Jo(F4, new Arr((Object) (-2.9), (Object) (1.2), (Object) (-4.)), new Arr((Object) (2.7), (Object) (0.), (Object) (3.)), new Arr((Object) (0.), (Object) (11.2), (Object) (-0.4)), (Object) (-16.), (Object) (-2.), new Arr((Object) (56.), (Object) (-20.)), (Object) (-2.)), "in"), this.k_6947(13., "Ergue a runa", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (1.))).com("cy", (Object) (26.)).com("lean", (Object) (6.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (12.6))).com("hp", (Object) (-3.)), "out"), this.k_6947(28., "Uma mão basta", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (0.4))).com("cy", (Object) (24.)).com("lean", (Object) (2.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (12.))).com("hp", (Object) (-5.)), (Object) null), this.k_6947(44., (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.2))).com("cy", (Object) (24.)).com("lean", (Object) (3.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (11.8))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(56., "A carga pesa", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.9), (Object) (-0.4))).com("cy", (Object) (18.)).com("lean", (Object) (6.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (10.8))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(60.6, (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (-0.6))).com("cy", (Object) (14.)).com("lean", (Object) (7.)).com("mr", new Arr((Object) (-3.4), (Object) (23.), (Object) (10.6))).com("lw", new Arr((Object) (-70.), (Object) (-28.))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(64., "Põe a outra mão", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.5), (Object) (0.2))).com("cy", (Object) (4.)).com("lean", (Object) (11.)).com("mr", new Arr((Object) (-3.6), (Object) (22.6), (Object) (11.6))).com("ml", new Arr((Object) (3.2), (Object) (21.6), (Object) (11.6))).com("hp", (Object) (-4.)), "out"), this.k_6947(80., (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.1), (Object) (-0.4))).com("cy", (Object) (2.)).com("lean", (Object) (13.)).com("mr", new Arr((Object) (-3.6), (Object) (22.2), (Object) (10.8))).com("ml", new Arr((Object) (3.2), (Object) (21.2), (Object) (10.8))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(90., "Espera o maior", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (8.9), (Object) (0.8))).com("cy", (Object) (2.)).com("lean", (Object) (17.)).com("mr", new Arr((Object) (-3.6), (Object) (22.), (Object) (12.4))).com("ml", new Arr((Object) (3.2), (Object) (21.), (Object) (12.4))).com("hp", (Object) (-6.)), (Object) null), this.k_6947(97., "Tudo lá dentro", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (9.4), (Object) (0.2))).com("cy", (Object) (0.)).com("lean", (Object) (9.)).com("mr", new Arr((Object) (-4.4), (Object) (22.4), (Object) (11.))).com("ml", new Arr((Object) (4.4), (Object) (22.4), (Object) (11.))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(100.4, (String) null, new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (-0.4))).com("cy", (Object) (0.)).com("lean", (Object) (3.)).com("mr", new Arr((Object) (-6.4), (Object) (23.), (Object) (10.4))).com("ml", new Arr((Object) (6.4), (Object) (23.), (Object) (10.4))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(102.4, "Fecha a runa", new Jo().copiaDe(this.PD_457).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (-1.4))).com("cy", (Object) (0.)).com("lean", (Object) (-6.)).com("mr", new Arr((Object) (-2.), (Object) (20.4), (Object) (7.6))).com("ml", new Arr((Object) (2.), (Object) (20.4), (Object) (7.6))).com("hp", (Object) (8.)), "in"), this.k_6947(105., "Ergue os punhos", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-1.8))).com("cy", (Object) (0.)).com("lean", (Object) (-12.)).com("mr", new Arr((Object) (-3.6), (Object) (31.), (Object) (7.4))).com("ml", new Arr((Object) (3.6), (Object) (31.), (Object) (7.4))).com("hp", (Object) (-4.)), "out"), this.k_6947(106., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-2.))).com("cy", (Object) (0.)).com("lean", (Object) (-13.)).com("mr", new Arr((Object) (-3.6), (Object) (31.4), (Object) (7.))).com("ml", new Arr((Object) (3.6), (Object) (31.4), (Object) (7.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(107.7, "Afunda no chão", this.CHAO_459, "in"), this.k_6947(109., (String) null, new Jo().copiaDe(this.CHAO_459).com("hip", new Arr((Object) (0.), (Object) (6.), (Object) (0.2))).com("lean", (Object) (42.)), "out"), this.k_6947(119., (String) null, this.CHAO_459, (Object) null), this.k_6947(126., "Agarra o que engoliu", new Jo().copiaDe(this.CHAO_459).com("hip", new Arr((Object) (0.), (Object) (6.), (Object) (-0.4))).com("lean", (Object) (44.)).com("rw", new Arr((Object) (20.), (Object) (-66.))).com("lw", new Arr((Object) (-20.), (Object) (-66.))).com("hp", (Object) (2.)), (Object) null), this.k_6947(128.6, "Solta os doze feixes", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (9.6), (Object) (-0.4))).com("cy", (Object) (0.)).com("lean", (Object) (4.)).com("rw", new Arr((Object) (44.), (Object) (14.))).com("lw", new Arr((Object) (-44.), (Object) (14.))).com("xr", (Object) (1.1)).com("xl", (Object) (1.1)).com("hp", (Object) (-14.)), "in"), this.k_6947(131., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (9.8), (Object) (-0.5))).com("cy", (Object) (0.)).com("lean", (Object) (1.)).com("rw", new Arr((Object) (50.), (Object) (18.))).com("lw", new Arr((Object) (-50.), (Object) (18.))).com("hp", (Object) (-16.)), "out"), this.k_6947(137.4, "Puxa o pilar", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (8.6), (Object) (0.2))).com("cy", (Object) (0.)).com("lean", (Object) (15.)).com("rw", new Arr((Object) (40.), (Object) (-34.))).com("lw", new Arr((Object) (-40.), (Object) (-34.))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(139., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (8.3), (Object) (0.2))).com("cy", (Object) (0.)).com("lean", (Object) (17.)).com("rw", new Arr((Object) (40.), (Object) (-38.))).com("lw", new Arr((Object) (-40.), (Object) (-38.))).com("hp", (Object) (-8.)), (Object) null), this.k_6947(141.4, "O pilar sobe", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (-0.6))).com("cy", (Object) (0.)).com("lean", (Object) (-12.)).com("rw", new Arr((Object) (34.), (Object) (62.))).com("lw", new Arr((Object) (-34.), (Object) (62.))).com("xr", (Object) (1.15)).com("xl", (Object) (1.15)).com("hp", (Object) (-22.)), "in"), this.k_6947(144., (String) null, new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-0.8))).com("cy", (Object) (0.)).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (40.), (Object) (68.))).com("lw", new Arr((Object) (-40.), (Object) (68.))).com("hp", (Object) (-26.)), "out"), this.k_6947(176., "Assiste de braços abertos", new Jo().copiaDe(this.PF_458).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-0.6))).com("cy", (Object) (0.)).com("lean", (Object) (-13.)).com("rw", new Arr((Object) (60.), (Object) (46.))).com("lw", new Arr((Object) (-60.), (Object) (46.))).com("hp", (Object) (-24.)), (Object) null), this.k_6947(191., "Baixa os braços", new Jo(F5, new Arr((Object) (-2.9), (Object) (0.), (Object) (-3.)), new Arr((Object) (2.8), (Object) (0.), (Object) (2.6)), new Arr((Object) (0.), (Object) (11.3), (Object) (0.)), (Object) (0.), (Object) (-4.), new Arr((Object) (46.), (Object) (-50.)), new Arr((Object) (-46.), (Object) (-50.)), (Object) (-6.)), (Object) null), this.k_6947(206., "Parado", this.REI_403, (Object) null), this.k_6947(258., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
 }
     }
 
     private void inicio3() {
 {
-this.fD_461 = this.faz_6919(this.devora_460);
+this.fD_461 = this.faz_6948(this.devora_460);
 }
 {
-this.PX_477 = new Jo(F3, new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.6)), new Arr((Object) (2.7), (Object) (0.), (Object) (3.2)));
+this.PX_478 = new Jo(F3, new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.6)), new Arr((Object) (2.7), (Object) (0.), (Object) (3.2)));
 }
 {
-this.SOLTA_478 = new Jo().copiaDe(this.PX_477).com("fl", new Arr((Object) (2.7), (Object) (0.), (Object) (5.))).com("hip", new Arr((Object) (0.), (Object) (10.5), (Object) (1.4))).com("cy", (Object) (28.)).com("lean", (Object) (9.)).com("rw", new Arr((Object) (-3.), (Object) (3.))).com("xr", (Object) (1.1)).com("hp", (Object) (-3.));
+this.SOLTA_479 = new Jo().copiaDe(this.PX_478).com("fl", new Arr((Object) (2.7), (Object) (0.), (Object) (5.))).com("hip", new Arr((Object) (0.), (Object) (10.5), (Object) (1.4))).com("cy", (Object) (28.)).com("lean", (Object) (9.)).com("rw", new Arr((Object) (-3.), (Object) (3.))).com("xr", (Object) (1.1)).com("hp", (Object) (-3.));
 }
 {
-this.congela_479 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(3.4, (String) null, this.REI_403, (Object) null), this.k_6918(7.6, "Abre o braço", new Jo().copiaDe(this.PX_477).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (0.))).com("cy", (Object) (-8.)).com("lean", (Object) (1.)).com("rw", new Arr((Object) (58.), (Object) (-38.))).com("hp", (Object) (-2.)), "in"), this.k_6918(14.6, "Mão aberta no alto", new Jo().copiaDe(this.PX_477).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (-0.4))).com("cy", (Object) (8.)).com("lean", (Object) (-6.)).com("rw", new Arr((Object) (16.), (Object) (46.))).com("hp", (Object) (-5.)), "out"), this.k_6918(24., "Segura o tick", new Jo().copiaDe(this.PX_477).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (-0.8))).com("cy", (Object) (2.)).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (20.), (Object) (52.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(28., (String) null, new Jo().copiaDe(this.PX_477).com("fl", new Arr((Object) (2.7), (Object) (0.8), (Object) (3.4))).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-1.8))).com("cy", (Object) (-8.)).com("lean", (Object) (-11.)).com("rw", new Arr((Object) (26.), (Object) (56.))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(30., "Solta no alvo", this.SOLTA_478, "in"), this.k_6918(31.4, (String) null, new Jo().copiaDe(this.SOLTA_478).com("hip", new Arr((Object) (0.), (Object) (10.3), (Object) (1.8))).com("cy", (Object) (32.)).com("lean", (Object) (12.)).com("rw", new Arr((Object) (-3.), (Object) (0.))).com("hp", (Object) (-4.)), "out"), this.k_6918(38., (String) null, this.SOLTA_478, (Object) null), this.k_6918(47., "Parado no ar", new Jo().copiaDe(this.SOLTA_478).com("hip", new Arr((Object) (0.), (Object) (10.8), (Object) (0.8))).com("cy", (Object) (24.)).com("lean", (Object) (5.)).com("xr", (Object) (1.)), (Object) null), this.k_6918(56., "Recolhe a mão", new Jo().copiaDe(this.PX_477).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (0.2))).com("cy", (Object) (6.)).com("lean", (Object) (-2.)).com("rw", new Arr((Object) (34.), (Object) (-56.))).com("hp", (Object) (-3.)), (Object) null), this.k_6918(67., "Parado", this.REI_403, (Object) null), this.k_6918(124., "Espera o tempo acabar", new Jo().copiaDe(this.REI_403).com("lean", (Object) (-5.)).com("hp", (Object) (-7.)), (Object) null), this.k_6918(176., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
+this.congela_480 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(3.4, (String) null, this.REI_403, (Object) null), this.k_6947(7.6, "Abre o braço", new Jo().copiaDe(this.PX_478).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (0.))).com("cy", (Object) (-8.)).com("lean", (Object) (1.)).com("rw", new Arr((Object) (58.), (Object) (-38.))).com("hp", (Object) (-2.)), "in"), this.k_6947(14.6, "Mão aberta no alto", new Jo().copiaDe(this.PX_478).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (-0.4))).com("cy", (Object) (8.)).com("lean", (Object) (-6.)).com("rw", new Arr((Object) (16.), (Object) (46.))).com("hp", (Object) (-5.)), "out"), this.k_6947(24., "Segura o tick", new Jo().copiaDe(this.PX_478).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (-0.8))).com("cy", (Object) (2.)).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (20.), (Object) (52.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(28., (String) null, new Jo().copiaDe(this.PX_478).com("fl", new Arr((Object) (2.7), (Object) (0.8), (Object) (3.4))).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-1.8))).com("cy", (Object) (-8.)).com("lean", (Object) (-11.)).com("rw", new Arr((Object) (26.), (Object) (56.))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(30., "Solta no alvo", this.SOLTA_479, "in"), this.k_6947(31.4, (String) null, new Jo().copiaDe(this.SOLTA_479).com("hip", new Arr((Object) (0.), (Object) (10.3), (Object) (1.8))).com("cy", (Object) (32.)).com("lean", (Object) (12.)).com("rw", new Arr((Object) (-3.), (Object) (0.))).com("hp", (Object) (-4.)), "out"), this.k_6947(38., (String) null, this.SOLTA_479, (Object) null), this.k_6947(47., "Parado no ar", new Jo().copiaDe(this.SOLTA_479).com("hip", new Arr((Object) (0.), (Object) (10.8), (Object) (0.8))).com("cy", (Object) (24.)).com("lean", (Object) (5.)).com("xr", (Object) (1.)), (Object) null), this.k_6947(56., "Recolhe a mão", new Jo().copiaDe(this.PX_478).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (0.2))).com("cy", (Object) (6.)).com("lean", (Object) (-2.)).com("rw", new Arr((Object) (34.), (Object) (-56.))).com("hp", (Object) (-3.)), (Object) null), this.k_6947(67., "Parado", this.REI_403, (Object) null), this.k_6947(124., "Espera o tempo acabar", new Jo().copiaDe(this.REI_403).com("lean", (Object) (-5.)).com("hp", (Object) (-7.)), (Object) null), this.k_6947(176., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
 }
 {
-this.PA__480 = new Jo(F3, new Arr((Object) (-2.9), (Object) (0.), (Object) (-3.8)), new Arr((Object) (2.8), (Object) (0.), (Object) (3.4)));
+this.PA__481 = new Jo(F3, new Arr((Object) (-2.9), (Object) (0.), (Object) (-3.8)), new Arr((Object) (2.8), (Object) (0.), (Object) (3.4)));
 }
     }
 
     private void inicio4() {
 {
-this.apaga_481 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(5.6, (String) null, this.REI_403, (Object) null), this.k_6918(9.4, "Abre o braço", new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.))).com("cy", (Object) (-8.)).com("lean", (Object) (3.)).com("rw", new Arr((Object) (56.), (Object) (-34.))).com("hp", (Object) (0.)), "in"), this.k_6918(15.6, "Ergue a placa", new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("cy", (Object) (8.)).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (12.), (Object) (66.))).com("xr", (Object) (1.05)).com("hp", (Object) (-12.)), "out"), this.k_6918(21.6, (String) null, new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (-0.2))).com("cy", (Object) (6.)).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (12.), (Object) (70.))).com("xr", (Object) (1.06)).com("hp", (Object) (-12.)), (Object) null), this.k_6918(30., "Puxa pra baixo", new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (11.2), (Object) (0.2))).com("cy", (Object) (14.)).com("lean", (Object) (0.)).com("rw", new Arr((Object) (8.), (Object) (44.))).com("hp", (Object) (-6.)), "linear"), this.k_6918(40., "Apaga devagar", new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.6))).com("cy", (Object) (20.)).com("lean", (Object) (7.)).com("rw", new Arr((Object) (4.), (Object) (8.))).com("hp", (Object) (-4.)), "linear"), this.k_6918(48., (String) null, new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (9.9), (Object) (0.8))).com("cy", (Object) (24.)).com("lean", (Object) (12.)).com("rw", new Arr((Object) (2.), (Object) (-22.))).com("hp", (Object) (-4.)), "linear"), this.k_6918(51., "Acabou", new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (9.2), (Object) (1.))).com("cy", (Object) (27.)).com("lean", (Object) (18.)).com("rw", new Arr((Object) (2.), (Object) (-44.))).com("xr", (Object) (1.1)).com("hp", (Object) (-6.)), "in"), this.k_6918(53., (String) null, new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (9.1), (Object) (1.))).com("cy", (Object) (28.)).com("lean", (Object) (19.)).com("rw", new Arr((Object) (2.), (Object) (-48.))).com("hp", (Object) (-6.)), "out"), this.k_6918(57.6, (String) null, new Jo().copiaDe(this.PA__480).com("hip", new Arr((Object) (0.), (Object) (9.6), (Object) (0.8))).com("cy", (Object) (22.)).com("lean", (Object) (14.)).com("rw", new Arr((Object) (6.), (Object) (-48.))).com("hp", (Object) (-6.)), (Object) null), this.k_6918(64., "Dá as costas", new Jo(F4, new Arr((Object) (-2.6), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.5), (Object) (0.), (Object) (1.4)), new Arr((Object) (0.), (Object) (11.6), (Object) (0.)), (Object) (-6.), (Object) (-1.), new Arr((Object) (60.), (Object) (-60.)), (Object) (0.)), (Object) null), this.k_6918(71., "Vai embora sem olhar", new Jo().copiaDe(this.REI_403).com("lean", (Object) (-2.)).com("hp", (Object) (0.)), (Object) null), this.k_6918(196., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-2.)).com("hp", (Object) (0.)), (Object) null));
+this.apaga_482 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(5.6, (String) null, this.REI_403, (Object) null), this.k_6947(9.4, "Abre o braço", new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.))).com("cy", (Object) (-8.)).com("lean", (Object) (3.)).com("rw", new Arr((Object) (56.), (Object) (-34.))).com("hp", (Object) (0.)), "in"), this.k_6947(15.6, "Ergue a placa", new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("cy", (Object) (8.)).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (12.), (Object) (66.))).com("xr", (Object) (1.05)).com("hp", (Object) (-12.)), "out"), this.k_6947(21.6, (String) null, new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (-0.2))).com("cy", (Object) (6.)).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (12.), (Object) (70.))).com("xr", (Object) (1.06)).com("hp", (Object) (-12.)), (Object) null), this.k_6947(30., "Puxa pra baixo", new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (11.2), (Object) (0.2))).com("cy", (Object) (14.)).com("lean", (Object) (0.)).com("rw", new Arr((Object) (8.), (Object) (44.))).com("hp", (Object) (-6.)), "linear"), this.k_6947(40., "Apaga devagar", new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.6))).com("cy", (Object) (20.)).com("lean", (Object) (7.)).com("rw", new Arr((Object) (4.), (Object) (8.))).com("hp", (Object) (-4.)), "linear"), this.k_6947(48., (String) null, new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (9.9), (Object) (0.8))).com("cy", (Object) (24.)).com("lean", (Object) (12.)).com("rw", new Arr((Object) (2.), (Object) (-22.))).com("hp", (Object) (-4.)), "linear"), this.k_6947(51., "Acabou", new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (9.2), (Object) (1.))).com("cy", (Object) (27.)).com("lean", (Object) (18.)).com("rw", new Arr((Object) (2.), (Object) (-44.))).com("xr", (Object) (1.1)).com("hp", (Object) (-6.)), "in"), this.k_6947(53., (String) null, new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (9.1), (Object) (1.))).com("cy", (Object) (28.)).com("lean", (Object) (19.)).com("rw", new Arr((Object) (2.), (Object) (-48.))).com("hp", (Object) (-6.)), "out"), this.k_6947(57.6, (String) null, new Jo().copiaDe(this.PA__481).com("hip", new Arr((Object) (0.), (Object) (9.6), (Object) (0.8))).com("cy", (Object) (22.)).com("lean", (Object) (14.)).com("rw", new Arr((Object) (6.), (Object) (-48.))).com("hp", (Object) (-6.)), (Object) null), this.k_6947(64., "Dá as costas", new Jo(F4, new Arr((Object) (-2.6), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.5), (Object) (0.), (Object) (1.4)), new Arr((Object) (0.), (Object) (11.6), (Object) (0.)), (Object) (-6.), (Object) (-1.), new Arr((Object) (60.), (Object) (-60.)), (Object) (0.)), (Object) null), this.k_6947(71., "Vai embora sem olhar", new Jo().copiaDe(this.REI_403).com("lean", (Object) (-2.)).com("hp", (Object) (0.)), (Object) null), this.k_6947(196., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-2.)).com("hp", (Object) (0.)), (Object) null));
 }
 {
-this.fA_482 = this.faz_6919(this.apaga_481);
+this.fA_483 = this.faz_6948(this.apaga_482);
 }
 {
-this.AGACHA_487 = new Jo(F6, new Arr((Object) (0.), (Object) (8.4), (Object) (-1.5)), (Object) (42.), (Object) (8.), new Arr((Object) (150.), (Object) (-4.)), new Arr((Object) (-150.), (Object) (-4.)), (Object) (-4.), new Arr((Object) (-2.8), (Object) (0.), (Object) (-7.5)), new Arr((Object) (2.8), (Object) (0.), (Object) (3.)));
-this.VOO_488 = new Jo(F7, new Arr((Object) (0.), (Object) (11.6), (Object) (0.)), (Object) (79.), (Object) (0.), new Arr((Object) (166.), (Object) (9.)), new Arr((Object) (-166.), (Object) (9.)), (Object) (-4.), new Arr((Object) (-1.9), (Object) (10.2), (Object) (-11.6)), new Arr((Object) (1.9), (Object) (11.8), (Object) (-11.7)));
+this.AGACHA_488 = new Jo(F6, new Arr((Object) (0.), (Object) (8.4), (Object) (-1.5)), (Object) (42.), (Object) (8.), new Arr((Object) (150.), (Object) (-4.)), new Arr((Object) (-150.), (Object) (-4.)), (Object) (-4.), new Arr((Object) (-2.8), (Object) (0.), (Object) (-7.5)), new Arr((Object) (2.8), (Object) (0.), (Object) (3.)));
+this.VOO_489 = new Jo(F7, new Arr((Object) (0.), (Object) (11.6), (Object) (0.)), (Object) (79.), (Object) (0.), new Arr((Object) (166.), (Object) (9.)), new Arr((Object) (-166.), (Object) (9.)), (Object) (-4.), new Arr((Object) (-1.9), (Object) (10.2), (Object) (-11.6)), new Arr((Object) (1.9), (Object) (11.8), (Object) (-11.7)));
 }
 {
-this.PG_489 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-7.)), new Arr((Object) (2.8), (Object) (0.), (Object) (6.6)));
-this.PE_490 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (4.6)));
-this.PU_491 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-6.2)), new Arr((Object) (2.8), (Object) (0.), (Object) (5.4)));
+this.PG_490 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-7.)), new Arr((Object) (2.8), (Object) (0.), (Object) (6.6)));
+this.PE_491 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.8), (Object) (0.), (Object) (4.6)));
+this.PU_492 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-6.2)), new Arr((Object) (2.8), (Object) (0.), (Object) (5.4)));
 }
 {
-this.DUAS_494 = new Jo().copiaDe(this.PU_491).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.8))).com("lean", (Object) (8.)).com("cy", (Object) (4.)).com("mr", new Arr((Object) (-1.6), (Object) (28.4), (Object) (12.4))).com("ml", new Arr((Object) (1.6), (Object) (27.6), (Object) (12.4))).com("hp", (Object) (-12.));
-this.ATRAS_495 = new Jo(F8, new Arr((Object) (0.), (Object) (9.), (Object) (-1.8)), (Object) (-12.), (Object) (-64.), new Arr((Object) (-62.), (Object) (6.)), (Object) (2.), new Arr((Object) (-3.4), (Object) (0.), (Object) (-6.6)), new Arr((Object) (3.), (Object) (0.), (Object) (7.4)), new Arr((Object) (-7.5), (Object) (24.5), (Object) (-11.5)));
+this.DUAS_495 = new Jo().copiaDe(this.PU_492).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.8))).com("lean", (Object) (8.)).com("cy", (Object) (4.)).com("mr", new Arr((Object) (-1.6), (Object) (28.4), (Object) (12.4))).com("ml", new Arr((Object) (1.6), (Object) (27.6), (Object) (12.4))).com("hp", (Object) (-12.));
+this.ATRAS_496 = new Jo(F8, new Arr((Object) (0.), (Object) (9.), (Object) (-1.8)), (Object) (-12.), (Object) (-64.), new Arr((Object) (-62.), (Object) (6.)), (Object) (2.), new Arr((Object) (-3.4), (Object) (0.), (Object) (-6.6)), new Arr((Object) (3.), (Object) (0.), (Object) (7.4)), new Arr((Object) (-7.5), (Object) (24.5), (Object) (-11.5)));
 }
 {
-this.LANCA_496 = new Jo(F8, new Arr((Object) (0.), (Object) (9.2), (Object) (2.)), (Object) (27.), (Object) (46.), new Arr((Object) (-138.), (Object) (-22.)), (Object) (-18.), new Arr((Object) (-3.2), (Object) (0.), (Object) (-6.6)), new Arr((Object) (3.), (Object) (0.), (Object) (7.4)), new Arr((Object) (-0.5), (Object) (22.5), (Object) (18.)));
-this.aL_497 = Js.n(((Arr) (p1.g(this.pose_6920(this.LANCA_496)))).get(0.));
+this.LANCA_497 = new Jo(F8, new Arr((Object) (0.), (Object) (9.2), (Object) (2.)), (Object) (27.), (Object) (46.), new Arr((Object) (-138.), (Object) (-22.)), (Object) (-18.), new Arr((Object) (-3.2), (Object) (0.), (Object) (-6.6)), new Arr((Object) (3.), (Object) (0.), (Object) (7.4)), new Arr((Object) (-0.5), (Object) (22.5), (Object) (18.)));
+this.aL_498 = Js.n(((Arr) (p1.g(this.pose_6949(this.LANCA_497)))).get(0.));
 }
     }
 
     private void inicio5() {
 {
-this.agarra_498 = new Arr(Js.junta(Js.esp(this.comeco_6921(new Jo())), this.k_6918(37., "Arma a outra mão", new Jo().copiaDe(this.PE_490).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (-1.4))).com("lean", (Object) (-9.)).com("cy", (Object) (42.)).com("mr", new Arr((Object) (0.), (Object) (28.2), (Object) (10.4))).com("la", new Arr((Object) (-122.), (Object) (4.))).com("hp", (Object) (-13.)), (Object) null), this.k_6918(40.6, (String) null, new Jo().copiaDe(this.PE_490).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (-1.7))).com("lean", (Object) (-11.)).com("cy", (Object) (46.)).com("mr", new Arr((Object) (0.), (Object) (28.2), (Object) (10.4))).com("la", new Arr((Object) (-130.), (Object) (8.))).com("hp", (Object) (-13.)), (Object) null), this.k_6918(42., "Choque com as duas", this.DUAS_494, "in"), this.k_6918(44., (String) null, new Jo().copiaDe(this.DUAS_494).com("hip", new Arr((Object) (0.), (Object) (9.9), (Object) (1.5))).com("lean", (Object) (12.)), "out"), this.k_6918(56., (String) null, new Jo().copiaDe(this.DUAS_494).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (0.6))).com("lean", (Object) (7.)), (Object) null), this.k_6918(69., (String) null, new Jo().copiaDe(this.DUAS_494).com("hip", new Arr((Object) (0.), (Object) (10.5), (Object) (0.))).com("lean", (Object) (3.)).com("hp", (Object) (-14.)), (Object) null), this.k_6918(71.6, "Segura com uma", new Jo().copiaDe(this.PU_491).com("hip", new Arr((Object) (0.), (Object) (10.3), (Object) (0.4))).com("lean", (Object) (4.)).com("cy", (Object) (26.)).com("la", new Arr((Object) (-60.), (Object) (-62.))).com("hp", (Object) (-10.)).com("mr", new Arr((Object) (-1.5), (Object) (26.5), (Object) (11.5))), (Object) null), this.k_6918(78.8, "Leva pra trás", this.ATRAS_495, (Object) null), this.k_6918(81.8, (String) null, new Jo().copiaDe(this.ATRAS_495).com("hip", new Arr((Object) (0.), (Object) (8.7), (Object) (-2.4))).com("lean", (Object) (-16.)).com("cy", (Object) (-74.)).com("la", new Arr((Object) (-72.), (Object) (12.))).com("mr", new Arr((Object) (-6.5), (Object) (25.2), (Object) (-13.))), (Object) null), this.k_6918(83.3, "O quadril vai antes", new Jo(F8, new Arr((Object) (0.), (Object) (9.3), (Object) (0.8)), (Object) (6.), (Object) (-12.), new Arr((Object) (-60.), (Object) (-20.)), (Object) (-8.), new Arr((Object) (-3.4), (Object) (0.), (Object) (-6.6)), new Arr((Object) (3.), (Object) (0.), (Object) (7.4)), new Arr((Object) (-10.5), (Object) (27.5), (Object) (3.5))), "in"), this.k_6918(84.4, "Arremessa", this.LANCA_496, "linear"), this.k_6918(88.4, "O braço atravessa", new Jo().copiaDe(this.LANCA_496).com("mr", null).com("hip", new Arr((Object) (0.), (Object) (8.9), (Object) (3.))).com("lean", (Object) (37.)).com("cy", (Object) (60.)).com("fr", new Arr((Object) (-3.2), (Object) (1.6), (Object) (-5.))).com("ra", new Arr((Object) (this.aL_497 - 32.), (Object) (-26.))), "out"), this.k_6918(93., (String) null, new Jo().copiaDe(this.LANCA_496).com("mr", null).com("hip", new Arr((Object) (0.), (Object) (9.7), (Object) (3.))).com("lean", (Object) (31.)).com("cy", (Object) (54.)).com("fr", new Arr((Object) (-3.2), (Object) (0.), (Object) (-1.6))).com("ra", new Arr((Object) (this.aL_497 - 28.), (Object) (-32.))), (Object) null), this.k_6918(104., (String) null, new Jo().copiaDe(this.LANCA_496).com("mr", null).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (2.8))).com("lean", (Object) (24.)).com("cy", (Object) (46.)).com("fr", new Arr((Object) (-3.2), (Object) (0.), (Object) (-1.6))).com("ra", new Arr((Object) (this.aL_497 - 24.), (Object) (-38.))), (Object) null), this.k_6918(114., "Se ergue", new Jo(F9, new Arr((Object) (-3.), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.)), new Arr((Object) (0.), (Object) (11.3), (Object) (1.)), (Object) (2.), (Object) (10.), new Arr((Object) (40.), (Object) (-58.)), new Arr((Object) (-60.), (Object) (-58.)), (Object) (-6.)), (Object) null), this.k_6918(125., "Parado", this.REI_403, (Object) null), this.k_6918(999., (String) null, this.REI_403, (Object) null)));
+this.agarra_499 = new Arr(Js.junta(Js.esp(this.comeco_6950(new Jo())), this.k_6947(37., "Arma a outra mão", new Jo().copiaDe(this.PE_491).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (-1.4))).com("lean", (Object) (-9.)).com("cy", (Object) (42.)).com("mr", new Arr((Object) (0.), (Object) (28.2), (Object) (10.4))).com("la", new Arr((Object) (-122.), (Object) (4.))).com("hp", (Object) (-13.)), (Object) null), this.k_6947(40.6, (String) null, new Jo().copiaDe(this.PE_491).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (-1.7))).com("lean", (Object) (-11.)).com("cy", (Object) (46.)).com("mr", new Arr((Object) (0.), (Object) (28.2), (Object) (10.4))).com("la", new Arr((Object) (-130.), (Object) (8.))).com("hp", (Object) (-13.)), (Object) null), this.k_6947(42., "Choque com as duas", this.DUAS_495, "in"), this.k_6947(44., (String) null, new Jo().copiaDe(this.DUAS_495).com("hip", new Arr((Object) (0.), (Object) (9.9), (Object) (1.5))).com("lean", (Object) (12.)), "out"), this.k_6947(56., (String) null, new Jo().copiaDe(this.DUAS_495).com("hip", new Arr((Object) (0.), (Object) (10.2), (Object) (0.6))).com("lean", (Object) (7.)), (Object) null), this.k_6947(69., (String) null, new Jo().copiaDe(this.DUAS_495).com("hip", new Arr((Object) (0.), (Object) (10.5), (Object) (0.))).com("lean", (Object) (3.)).com("hp", (Object) (-14.)), (Object) null), this.k_6947(71.6, "Segura com uma", new Jo().copiaDe(this.PU_492).com("hip", new Arr((Object) (0.), (Object) (10.3), (Object) (0.4))).com("lean", (Object) (4.)).com("cy", (Object) (26.)).com("la", new Arr((Object) (-60.), (Object) (-62.))).com("hp", (Object) (-10.)).com("mr", new Arr((Object) (-1.5), (Object) (26.5), (Object) (11.5))), (Object) null), this.k_6947(78.8, "Leva pra trás", this.ATRAS_496, (Object) null), this.k_6947(81.8, (String) null, new Jo().copiaDe(this.ATRAS_496).com("hip", new Arr((Object) (0.), (Object) (8.7), (Object) (-2.4))).com("lean", (Object) (-16.)).com("cy", (Object) (-74.)).com("la", new Arr((Object) (-72.), (Object) (12.))).com("mr", new Arr((Object) (-6.5), (Object) (25.2), (Object) (-13.))), (Object) null), this.k_6947(83.3, "O quadril vai antes", new Jo(F8, new Arr((Object) (0.), (Object) (9.3), (Object) (0.8)), (Object) (6.), (Object) (-12.), new Arr((Object) (-60.), (Object) (-20.)), (Object) (-8.), new Arr((Object) (-3.4), (Object) (0.), (Object) (-6.6)), new Arr((Object) (3.), (Object) (0.), (Object) (7.4)), new Arr((Object) (-10.5), (Object) (27.5), (Object) (3.5))), "in"), this.k_6947(84.4, "Arremessa", this.LANCA_497, "linear"), this.k_6947(88.4, "O braço atravessa", new Jo().copiaDe(this.LANCA_497).com("mr", null).com("hip", new Arr((Object) (0.), (Object) (8.9), (Object) (3.))).com("lean", (Object) (37.)).com("cy", (Object) (60.)).com("fr", new Arr((Object) (-3.2), (Object) (1.6), (Object) (-5.))).com("ra", new Arr((Object) (this.aL_498 - 32.), (Object) (-26.))), "out"), this.k_6947(93., (String) null, new Jo().copiaDe(this.LANCA_497).com("mr", null).com("hip", new Arr((Object) (0.), (Object) (9.7), (Object) (3.))).com("lean", (Object) (31.)).com("cy", (Object) (54.)).com("fr", new Arr((Object) (-3.2), (Object) (0.), (Object) (-1.6))).com("ra", new Arr((Object) (this.aL_498 - 28.), (Object) (-32.))), (Object) null), this.k_6947(104., (String) null, new Jo().copiaDe(this.LANCA_497).com("mr", null).com("hip", new Arr((Object) (0.), (Object) (10.), (Object) (2.8))).com("lean", (Object) (24.)).com("cy", (Object) (46.)).com("fr", new Arr((Object) (-3.2), (Object) (0.), (Object) (-1.6))).com("ra", new Arr((Object) (this.aL_498 - 24.), (Object) (-38.))), (Object) null), this.k_6947(114., "Se ergue", new Jo(F9, new Arr((Object) (-3.), (Object) (0.), (Object) (-1.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.)), new Arr((Object) (0.), (Object) (11.3), (Object) (1.)), (Object) (2.), (Object) (10.), new Arr((Object) (40.), (Object) (-58.)), new Arr((Object) (-60.), (Object) (-58.)), (Object) (-6.)), (Object) null), this.k_6947(125., "Parado", this.REI_403, (Object) null), this.k_6947(999., (String) null, this.REI_403, (Object) null)));
 }
 {
-this.NUCA_499 = new Jo().copiaDe(this.PE_490).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (0.2))).com("lean", (Object) (3.)).com("cy", (Object) (40.)).com("mr", new Arr((Object) (0.), (Object) (27.8), (Object) (10.4))).com("hp", (Object) (-10.));
+this.NUCA_500 = new Jo().copiaDe(this.PE_491).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (0.2))).com("lean", (Object) (3.)).com("cy", (Object) (40.)).com("mr", new Arr((Object) (0.), (Object) (27.8), (Object) (10.4))).com("hp", (Object) (-10.));
 }
     }
 
     private void inicio6() {
 {
-this.quebra_500 = new Arr(Js.junta(Js.esp(this.comeco_6921(this.ME_399)), this.k_6918(37., (String) null, new Jo().copiaDe(this.PE_490).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-6.)).com("cy", (Object) (30.)).com("mr", new Arr((Object) (0.), (Object) (28.6), (Object) (11.))).com("hp", (Object) (-14.)), (Object) null), this.k_6918(41.4, "Traz pra perto", new Jo().copiaDe(this.PE_490).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (10.8), (Object) (0.6))).com("lean", (Object) (3.)).com("cy", (Object) (22.)).com("mr", new Arr((Object) (0.), (Object) (28.2), (Object) (9.4))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(43., "Quebra", new Jo().copiaDe(this.NUCA_499).copiaDe(this.ME_399), "in"), this.k_6918(44., (String) null, new Jo().copiaDe(this.NUCA_499).copiaDe(this.ME_399).com("cy", (Object) (43.)), "out"), this.k_6918(60., "Encara", new Jo().copiaDe(this.NUCA_499).copiaDe(this.ME_399).com("lean", (Object) (0.)).com("cy", (Object) (38.)), (Object) null), this.k_6918(62.5, "Abre a mão", new Jo().copiaDe(this.PE_490).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-2.)).com("cy", (Object) (26.)).com("rw", new Arr((Object) (-4.), (Object) (2.))).com("hp", (Object) (4.)), "out"), this.k_6918(69., (String) null, new Jo().copiaDe(this.PE_490).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-2.)).com("cy", (Object) (24.)).com("rw", new Arr((Object) (0.), (Object) (-4.))).com("hp", (Object) (12.)), (Object) null), this.k_6918(76., "Sacode a mão", new Jo().copiaDe(this.PE_490).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.2), (Object) (-0.2))).com("lean", (Object) (0.)).com("cy", (Object) (-4.)).com("rw", new Arr((Object) (44.), (Object) (-52.))).com("xr", (Object) (1.05)).com("hp", (Object) (10.)), "in"), this.k_6918(80., (String) null, new Jo().copiaDe(this.PE_490).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.2), (Object) (-0.2))).com("lean", (Object) (0.)).com("cy", (Object) (-6.)).com("rw", new Arr((Object) (50.), (Object) (-56.))).com("hp", (Object) (9.)), "out"), this.k_6918(91., "Mãos nas costas", new Jo().copiaDe(this.REI_403).copiaDe(this.MD_398).copiaDe(this.ME_399).com("hp", (Object) (4.)), (Object) null), this.k_6918(999., (String) null, new Jo().copiaDe(this.REI_403).copiaDe(this.MD_398).copiaDe(this.ME_399).com("hp", (Object) (2.)), (Object) null)));
+this.quebra_501 = new Arr(Js.junta(Js.esp(this.comeco_6950(this.ME_399)), this.k_6947(37., (String) null, new Jo().copiaDe(this.PE_491).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-6.)).com("cy", (Object) (30.)).com("mr", new Arr((Object) (0.), (Object) (28.6), (Object) (11.))).com("hp", (Object) (-14.)), (Object) null), this.k_6947(41.4, "Traz pra perto", new Jo().copiaDe(this.PE_491).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (10.8), (Object) (0.6))).com("lean", (Object) (3.)).com("cy", (Object) (22.)).com("mr", new Arr((Object) (0.), (Object) (28.2), (Object) (9.4))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(43., "Quebra", new Jo().copiaDe(this.NUCA_500).copiaDe(this.ME_399), "in"), this.k_6947(44., (String) null, new Jo().copiaDe(this.NUCA_500).copiaDe(this.ME_399).com("cy", (Object) (43.)), "out"), this.k_6947(60., "Encara", new Jo().copiaDe(this.NUCA_500).copiaDe(this.ME_399).com("lean", (Object) (0.)).com("cy", (Object) (38.)), (Object) null), this.k_6947(62.5, "Abre a mão", new Jo().copiaDe(this.PE_491).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-2.)).com("cy", (Object) (26.)).com("rw", new Arr((Object) (-4.), (Object) (2.))).com("hp", (Object) (4.)), "out"), this.k_6947(69., (String) null, new Jo().copiaDe(this.PE_491).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.3))).com("lean", (Object) (-2.)).com("cy", (Object) (24.)).com("rw", new Arr((Object) (0.), (Object) (-4.))).com("hp", (Object) (12.)), (Object) null), this.k_6947(76., "Sacode a mão", new Jo().copiaDe(this.PE_491).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.2), (Object) (-0.2))).com("lean", (Object) (0.)).com("cy", (Object) (-4.)).com("rw", new Arr((Object) (44.), (Object) (-52.))).com("xr", (Object) (1.05)).com("hp", (Object) (10.)), "in"), this.k_6947(80., (String) null, new Jo().copiaDe(this.PE_491).copiaDe(this.ME_399).com("hip", new Arr((Object) (0.), (Object) (11.2), (Object) (-0.2))).com("lean", (Object) (0.)).com("cy", (Object) (-6.)).com("rw", new Arr((Object) (50.), (Object) (-56.))).com("hp", (Object) (9.)), "out"), this.k_6947(91., "Mãos nas costas", new Jo().copiaDe(this.REI_403).copiaDe(this.MD_398).copiaDe(this.ME_399).com("hp", (Object) (4.)), (Object) null), this.k_6947(999., (String) null, new Jo().copiaDe(this.REI_403).copiaDe(this.MD_398).copiaDe(this.ME_399).com("hp", (Object) (2.)), (Object) null)));
 }
 {
-this.SAI_501 = new Jo(F3, new Arr((Object) (-2.9), (Object) (0.), (Object) (-3.)), new Arr((Object) (2.8), (Object) (0.), (Object) (2.8)));
+this.SAI_502 = new Jo(F3, new Arr((Object) (-2.9), (Object) (0.), (Object) (-3.)), new Arr((Object) (2.8), (Object) (0.), (Object) (2.8)));
 }
 {
-this.passo_502 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(4., (String) null, this.REI_403, (Object) null), this.k_6918(10., "Abre os braços", new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.4), (Object) (0.))).com("cy", (Object) (0.)).com("lean", (Object) (-5.)).com("rw", new Arr((Object) (66.), (Object) (-34.))).com("lw", new Arr((Object) (-66.), (Object) (-34.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(16., "Se entrega à ferrugem", new Jo(F5, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.4)), new Arr((Object) (0.), (Object) (9.), (Object) (0.6)), (Object) (0.), (Object) (32.), new Arr((Object) (128.), (Object) (-18.)), new Arr((Object) (-128.), (Object) (-18.)), (Object) (-8.)), (Object) null), this.k_6918(19.4, (String) null, new Jo(F5, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.4)), new Arr((Object) (0.), (Object) (7.9), (Object) (1.6)), (Object) (0.), (Object) (47.), new Arr((Object) (146.), (Object) (-2.)), new Arr((Object) (-146.), (Object) (-2.)), (Object) (-10.)), "in"), this.k_6918(27., (String) null, new Jo(F5, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.4)), new Arr((Object) (0.), (Object) (7.9), (Object) (1.8)), (Object) (0.), (Object) (52.), new Arr((Object) (150.), (Object) (2.)), new Arr((Object) (-150.), (Object) (2.)), (Object) (-10.)), "out"), this.k_6918(34., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-1.)).com("hp", (Object) (-2.)), (Object) null), this.k_6918(38., "Sai da runa andando", new Jo().copiaDe(this.REI_403).com("lean", (Object) (-1.)).com("hp", (Object) (-2.)), (Object) null), this.k_6918(52., "Para", this.REI_403, (Object) null), this.k_6918(56.5, (String) null, this.REI_403, (Object) null), this.k_6918(62., "Escolhe o corpo", new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.4), (Object) (0.2))).com("cy", (Object) (22.)).com("lean", (Object) (2.)).com("rw", new Arr((Object) (-2.), (Object) (-4.))).com("hp", (Object) (-2.)), "out"), this.k_6918(74., (String) null, new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.3))).com("cy", (Object) (24.)).com("lean", (Object) (3.)).com("rw", new Arr((Object) (-2.), (Object) (-3.))).com("hp", (Object) (-2.)), (Object) null), this.k_6918(79., "Fecha a mão", new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.5))).com("cy", (Object) (26.)).com("lean", (Object) (5.)).com("rw", new Arr((Object) (-2.), (Object) (-2.))).com("xr", (Object) (1.1)).com("hp", (Object) (-2.)), (Object) null), this.k_6918(80.9, "Puxa e troca", new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-1.))).com("cy", (Object) (-6.)).com("lean", (Object) (-7.)).com("mr", new Arr((Object) (-6.), (Object) (18.), (Object) (3.6))).com("re", (Object) (1.)).com("hp", (Object) (0.)), "in"), this.k_6918(84., (String) null, new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.9))).com("cy", (Object) (-8.)).com("lean", (Object) (-7.)).com("mr", new Arr((Object) (-6.2), (Object) (17.4), (Object) (2.8))).com("re", (Object) (1.)).com("hp", (Object) (0.)), "out"), this.k_6918(93., "Já está atrás dele", new Jo().copiaDe(this.SAI_501).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (0.))).com("cy", (Object) (-2.)).com("lean", (Object) (-4.)).com("rw", new Arr((Object) (44.), (Object) (-60.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(103., "Parado", this.REI_403, (Object) null), this.k_6918(144., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-5.)).com("hp", (Object) (-6.)), (Object) null));
+this.passo_503 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(4., (String) null, this.REI_403, (Object) null), this.k_6947(10., "Abre os braços", new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.4), (Object) (0.))).com("cy", (Object) (0.)).com("lean", (Object) (-5.)).com("rw", new Arr((Object) (66.), (Object) (-34.))).com("lw", new Arr((Object) (-66.), (Object) (-34.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(16., "Se entrega à ferrugem", new Jo(F5, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.4)), new Arr((Object) (0.), (Object) (9.), (Object) (0.6)), (Object) (0.), (Object) (32.), new Arr((Object) (128.), (Object) (-18.)), new Arr((Object) (-128.), (Object) (-18.)), (Object) (-8.)), (Object) null), this.k_6947(19.4, (String) null, new Jo(F5, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.4)), new Arr((Object) (0.), (Object) (7.9), (Object) (1.6)), (Object) (0.), (Object) (47.), new Arr((Object) (146.), (Object) (-2.)), new Arr((Object) (-146.), (Object) (-2.)), (Object) (-10.)), "in"), this.k_6947(27., (String) null, new Jo(F5, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.4)), new Arr((Object) (0.), (Object) (7.9), (Object) (1.8)), (Object) (0.), (Object) (52.), new Arr((Object) (150.), (Object) (2.)), new Arr((Object) (-150.), (Object) (2.)), (Object) (-10.)), "out"), this.k_6947(34., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-1.)).com("hp", (Object) (-2.)), (Object) null), this.k_6947(38., "Sai da runa andando", new Jo().copiaDe(this.REI_403).com("lean", (Object) (-1.)).com("hp", (Object) (-2.)), (Object) null), this.k_6947(52., "Para", this.REI_403, (Object) null), this.k_6947(56.5, (String) null, this.REI_403, (Object) null), this.k_6947(62., "Escolhe o corpo", new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.4), (Object) (0.2))).com("cy", (Object) (22.)).com("lean", (Object) (2.)).com("rw", new Arr((Object) (-2.), (Object) (-4.))).com("hp", (Object) (-2.)), "out"), this.k_6947(74., (String) null, new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.3))).com("cy", (Object) (24.)).com("lean", (Object) (3.)).com("rw", new Arr((Object) (-2.), (Object) (-3.))).com("hp", (Object) (-2.)), (Object) null), this.k_6947(79., "Fecha a mão", new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.5))).com("cy", (Object) (26.)).com("lean", (Object) (5.)).com("rw", new Arr((Object) (-2.), (Object) (-2.))).com("xr", (Object) (1.1)).com("hp", (Object) (-2.)), (Object) null), this.k_6947(80.9, "Puxa e troca", new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (10.9), (Object) (-1.))).com("cy", (Object) (-6.)).com("lean", (Object) (-7.)).com("mr", new Arr((Object) (-6.), (Object) (18.), (Object) (3.6))).com("re", (Object) (1.)).com("hp", (Object) (0.)), "in"), this.k_6947(84., (String) null, new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (-0.9))).com("cy", (Object) (-8.)).com("lean", (Object) (-7.)).com("mr", new Arr((Object) (-6.2), (Object) (17.4), (Object) (2.8))).com("re", (Object) (1.)).com("hp", (Object) (0.)), "out"), this.k_6947(93., "Já está atrás dele", new Jo().copiaDe(this.SAI_502).com("hip", new Arr((Object) (0.), (Object) (11.5), (Object) (0.))).com("cy", (Object) (-2.)).com("lean", (Object) (-4.)).com("rw", new Arr((Object) (44.), (Object) (-60.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(103., "Parado", this.REI_403, (Object) null), this.k_6947(144., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-5.)).com("hp", (Object) (-6.)), (Object) null));
 }
     }
 
     private void inicio7() {
 {
-this.fP_503 = this.faz_6919(this.passo_502);
+this.fP_504 = this.faz_6948(this.passo_503);
 }
 {
-this.T0_509 = 48.;
-this.TC_510 = 77.;
-this.T2_511 = 216.;
-this.ER_512 = this.T2_511 + 38.;
-this.SOB_513 = 58.;
-this.AB_514 = this.ER_512 + this.SOB_513;
-this.VO_515 = this.AB_514 + 36.;
-this.FI_516 = this.VO_515 + 88.;
-this.NP_519 = new Arr((Object) (-2.6), (Object) (0.9), (Object) (13.6));
-this.JOE_520 = new Arr((Object) (3.6), (Object) (10.6), (Object) (5.6));
+this.T0_510 = 48.;
+this.TC_511 = 77.;
+this.T2_512 = 216.;
+this.ER_513 = this.T2_512 + 38.;
+this.SOB_514 = 58.;
+this.AB_515 = this.ER_513 + this.SOB_514;
+this.VO_516 = this.AB_515 + 36.;
+this.FI_517 = this.VO_516 + 88.;
+this.NP_520 = new Arr((Object) (-2.6), (Object) (0.9), (Object) (13.6));
+this.JOE_521 = new Arr((Object) (3.6), (Object) (10.6), (Object) (5.6));
 }
 {
-this.M0_521 = new Jo(F10, new Arr((Object) (0.), (Object) (5.9), (Object) (-2.)), (Object) (47.), (Object) (8.), (Object) (26.), new Arr((Object) (-3.1), (Object) (0.), (Object) (-8.6)), new Arr((Object) (3.3), (Object) (0.), (Object) (5.)), this.NP_519, this.JOE_520);
-this.OLHA_522 = new Jo().copiaDe(this.M0_521).com("hip", new Arr((Object) (0.), (Object) (6.), (Object) (-2.))).com("lean", (Object) (44.)).com("hp", (Object) (-6.));
-this.FORCA_523 = new Jo().copiaDe(this.M0_521).com("hip", new Arr((Object) (0.), (Object) (5.3), (Object) (-1.6))).com("lean", (Object) (52.)).com("cy", (Object) (14.)).com("hp", (Object) (8.));
+this.M0_522 = new Jo(F10, new Arr((Object) (0.), (Object) (5.9), (Object) (-2.)), (Object) (47.), (Object) (8.), (Object) (26.), new Arr((Object) (-3.1), (Object) (0.), (Object) (-8.6)), new Arr((Object) (3.3), (Object) (0.), (Object) (5.)), this.NP_520, this.JOE_521);
+this.OLHA_523 = new Jo().copiaDe(this.M0_522).com("hip", new Arr((Object) (0.), (Object) (6.), (Object) (-2.))).com("lean", (Object) (44.)).com("hp", (Object) (-6.));
+this.FORCA_524 = new Jo().copiaDe(this.M0_522).com("hip", new Arr((Object) (0.), (Object) (5.3), (Object) (-1.6))).com("lean", (Object) (52.)).com("cy", (Object) (14.)).com("hp", (Object) (8.));
 }
 {
-this.R0_524 = new Jo(F11, new Arr((Object) (0.), (Object) (11.9), (Object) (0.)), (Object) (-5.), (Object) (0.), (Object) (5.), new Arr((Object) (-3.), (Object) (0.), (Object) (-1.4)), new Arr((Object) (3.), (Object) (0.), (Object) (1.)), (Object) (1.03), (Object) (1.03));
-this.BAIXO_525 = new Jo().copiaDe(this.R0_524).com("lean", (Object) (7.)).com("hp", (Object) (16.)).com("ra", new Arr((Object) (26.), (Object) (-74.))).com("la", new Arr((Object) (-26.), (Object) (-74.)));
-this.DIV_526 = new Jo().copiaDe(this.R0_524).com("hip", new Arr((Object) (0.), (Object) (12.), (Object) (0.))).com("ra", new Arr((Object) (82.), (Object) (9.))).com("la", new Arr((Object) (-82.), (Object) (9.))).com("hp", (Object) (-12.)).com("xr", (Object) (1.04)).com("xl", (Object) (1.04));
+this.R0_525 = new Jo(F11, new Arr((Object) (0.), (Object) (11.9), (Object) (0.)), (Object) (-5.), (Object) (0.), (Object) (5.), new Arr((Object) (-3.), (Object) (0.), (Object) (-1.4)), new Arr((Object) (3.), (Object) (0.), (Object) (1.)), (Object) (1.03), (Object) (1.03));
+this.BAIXO_526 = new Jo().copiaDe(this.R0_525).com("lean", (Object) (7.)).com("hp", (Object) (16.)).com("ra", new Arr((Object) (26.), (Object) (-74.))).com("la", new Arr((Object) (-26.), (Object) (-74.)));
+this.DIV_527 = new Jo().copiaDe(this.R0_525).com("hip", new Arr((Object) (0.), (Object) (12.), (Object) (0.))).com("ra", new Arr((Object) (82.), (Object) (9.))).com("la", new Arr((Object) (-82.), (Object) (9.))).com("hp", (Object) (-12.)).com("xr", (Object) (1.04)).com("xl", (Object) (1.04));
 }
 {
-this.V180_554 = new Jo(F12, (Object) (180.), this.pe_6922(new Arr((Object) (-2.9), (Object) (0.), (Object) (-1.2)), 180.), this.pe_6922(new Arr((Object) (2.9), (Object) (0.), (Object) (1.)), 180.));
-this.nR_555 = 5.;
-this.wR_556 = ((((this.T2_511 - 14.) - this.TC_510) - 46.)) / this.nR_555;
+this.V180_555 = new Jo(F12, (Object) (180.), this.pe_6951(new Arr((Object) (-2.9), (Object) (0.), (Object) (-1.2)), 180.), this.pe_6951(new Arr((Object) (2.9), (Object) (0.), (Object) (1.)), 180.));
+this.nR_556 = 5.;
+this.wR_557 = ((((this.T2_512 - 14.) - this.TC_511) - 46.)) / this.nR_556;
 }
     }
 
     private void inicio8() {
 {
-this.decreto_557 = new Arr(Js.junta(this.k_6918(20., "De costas pro inimigo", this.REI_403, (Object) null), this.k_6918(this.T0_509, (String) null, this.REI_403, (Object) null), this.k_6918(this.T0_509 + 8., "Abre os braços", new Jo(F13, new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (0.), new Arr((Object) (58.), (Object) (-48.)), new Arr((Object) (-58.), (Object) (-48.)), (Object) (6.), new Arr((Object) (-2.9), (Object) (0.), (Object) (-2.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (1.6))), (Object) null), this.k_6918(this.T0_509 + 18., "Desce", new Jo(F14, new Arr((Object) (0.), (Object) (9.4), (Object) (-1.6)), (Object) (20.), (Object) (2.), new Arr((Object) (22.), (Object) (18.)), new Arr((Object) (5.), (Object) (13.4), (Object) (6.4)), (Object) (12.), new Arr((Object) (-3.), (Object) (0.), (Object) (-6.5)), new Arr((Object) (3.2), (Object) (0.), (Object) (4.4)), (Object) (1.04)), (Object) null), this.k_6918(this.T0_509 + 24., (String) null, new Jo(F14, new Arr((Object) (0.), (Object) (8.9), (Object) (-1.8)), (Object) (17.), (Object) (-4.), new Arr((Object) (24.), (Object) (34.)), new Arr((Object) (4.6), (Object) (12.4), (Object) (6.)), (Object) (10.), new Arr((Object) (-3.), (Object) (0.), (Object) (-7.4)), new Arr((Object) (3.2), (Object) (0.), (Object) (4.6)), (Object) (1.06)), (Object) null), this.k_6918(this.TC_510, "Mão no chão", this.M0_521, "in"), this.k_6918(this.TC_510 + 2., (String) null, new Jo().copiaDe(this.M0_521).com("hip", new Arr((Object) (0.), (Object) (5.1), (Object) (-1.5))).com("lean", (Object) (54.)).com("hp", (Object) (40.)), "out"), this.k_6918(this.TC_510 + 12., (String) null, this.M0_521, (Object) null), this.k_6918(this.TC_510 + 30., (String) null, new Jo().copiaDe(this.M0_521).com("hp", (Object) (22.)), (Object) null), this.k_6918(this.TC_510 + 46., "Olha os mortos virem", this.OLHA_522, (Object) null), Js.esp((Js.from(new Jo(F15, (Object) (this.nR_555)), ((Fn) (eu6923, a6923) -> {
-final Object __558 = Js.arg(a6923, 0);
-final Object i_559 = Js.arg(a6923, 1);
-return new Arr(this.k_6918((this.TC_510 + 46.) + (this.wR_556 * (Js.n((Js.soma(i_559, (Object) (0.3)))))), (Js.eq(i_559, 1.)) ? ("Empurra a mão no chão") : ((String) null), this.FORCA_523, (Object) null), this.k_6918((this.TC_510 + 46.) + (this.wR_556 * (Js.n((Js.soma(i_559, (Object) (1.)))))), (String) null, this.OLHA_522, (Object) null));
-}))).flat()), this.k_6918(this.T2_511, (String) null, this.OLHA_522, (Object) null), this.k_6918(this.T2_511 + 16., "Se levanta", new Jo(F16, new Arr((Object) (0.), (Object) (9.2), (Object) (-1.)), (Object) (24.), (Object) (4.), new Arr((Object) (22.), (Object) (-40.)), new Arr((Object) (-30.), (Object) (-56.)), (Object) (-2.), new Arr((Object) (-3.), (Object) (0.), (Object) (-5.)), new Arr((Object) (3.1), (Object) (0.), (Object) (3.)), (Object) (1.04)), (Object) null), this.k_6918(this.T2_511 + 33., "Braços baixos", new Jo().copiaDe(this.BAIXO_525).com("hp", (Object) (12.)), (Object) null), this.k_6918(this.ER_512, (String) null, this.BAIXO_525, (Object) null), Js.esp(Js.from(new Jo(F15, (Object) (12.)), ((Fn) (eu6924, a6924) -> {
-final Object __560 = Js.arg(a6924, 0);
-final Object i_561 = Js.arg(a6924, 1);
-final double u_562 = (Js.n((Js.soma(i_561, (Object) (1.))))) / 12.;
-final double c_563 = this.JUNTO_6925(u_562);
-return this.k_6918(this.ER_512 + (this.SOB_513 * u_562), (Js.eq(i_561, 5.)) ? ("Ergue os mortos") : ((Js.eq(i_561, 11.)) ? ("O exército de pé") : ((String) null)), new Jo().copiaDe(this.DIV_526).com("hip", new Arr((Object) (0.), this.mx_6926((Object) (11.9), (Object) (12.), c_563), (Object) (0.))).com("lean", this.mx_6926((Object) (7.), (Object) (-9.), c_563)).com("hp", this.mx_6926((Object) (16.), (Object) (-16.), c_563)).com("ra", new Arr(this.mx_6926((Object) (26.), (Object) (82.), this.su_6927(c_563 * 1.6)), this.mx_6926((Object) (-74.), (Object) (26.), c_563))).com("la", new Arr(this.mx_6926((Object) (-26.), (Object) (-82.), this.su_6927(c_563 * 1.6)), this.mx_6926((Object) (-74.), (Object) (26.), c_563))), "linear");
-}))), this.k_6918(this.AB_514 + 18., (String) null, new Jo().copiaDe(this.DIV_526).com("lean", (Object) (-10.)).com("hp", (Object) (-18.)).com("ra", new Arr((Object) (84.), (Object) (20.))).com("la", new Arr((Object) (-84.), (Object) (20.))), (Object) null), Js.esp(this.virada_6928())));
+this.decreto_558 = new Arr(Js.junta(this.k_6947(20., "De costas pro inimigo", this.REI_403, (Object) null), this.k_6947(this.T0_510, (String) null, this.REI_403, (Object) null), this.k_6947(this.T0_510 + 8., "Abre os braços", new Jo(F13, new Arr((Object) (0.), (Object) (11.7), (Object) (0.)), (Object) (0.), new Arr((Object) (58.), (Object) (-48.)), new Arr((Object) (-58.), (Object) (-48.)), (Object) (6.), new Arr((Object) (-2.9), (Object) (0.), (Object) (-2.6)), new Arr((Object) (2.9), (Object) (0.), (Object) (1.6))), (Object) null), this.k_6947(this.T0_510 + 18., "Desce", new Jo(F14, new Arr((Object) (0.), (Object) (9.4), (Object) (-1.6)), (Object) (20.), (Object) (2.), new Arr((Object) (22.), (Object) (18.)), new Arr((Object) (5.), (Object) (13.4), (Object) (6.4)), (Object) (12.), new Arr((Object) (-3.), (Object) (0.), (Object) (-6.5)), new Arr((Object) (3.2), (Object) (0.), (Object) (4.4)), (Object) (1.04)), (Object) null), this.k_6947(this.T0_510 + 24., (String) null, new Jo(F14, new Arr((Object) (0.), (Object) (8.9), (Object) (-1.8)), (Object) (17.), (Object) (-4.), new Arr((Object) (24.), (Object) (34.)), new Arr((Object) (4.6), (Object) (12.4), (Object) (6.)), (Object) (10.), new Arr((Object) (-3.), (Object) (0.), (Object) (-7.4)), new Arr((Object) (3.2), (Object) (0.), (Object) (4.6)), (Object) (1.06)), (Object) null), this.k_6947(this.TC_511, "Mão no chão", this.M0_522, "in"), this.k_6947(this.TC_511 + 2., (String) null, new Jo().copiaDe(this.M0_522).com("hip", new Arr((Object) (0.), (Object) (5.1), (Object) (-1.5))).com("lean", (Object) (54.)).com("hp", (Object) (40.)), "out"), this.k_6947(this.TC_511 + 12., (String) null, this.M0_522, (Object) null), this.k_6947(this.TC_511 + 30., (String) null, new Jo().copiaDe(this.M0_522).com("hp", (Object) (22.)), (Object) null), this.k_6947(this.TC_511 + 46., "Olha os mortos virem", this.OLHA_523, (Object) null), Js.esp((Js.from(new Jo(F15, (Object) (this.nR_556)), ((Fn) (eu6952, a6952) -> {
+final Object __559 = Js.arg(a6952, 0);
+final Object i_560 = Js.arg(a6952, 1);
+return new Arr(this.k_6947((this.TC_511 + 46.) + (this.wR_557 * (Js.n((Js.soma(i_560, (Object) (0.3)))))), (Js.eq(i_560, 1.)) ? ("Empurra a mão no chão") : ((String) null), this.FORCA_524, (Object) null), this.k_6947((this.TC_511 + 46.) + (this.wR_557 * (Js.n((Js.soma(i_560, (Object) (1.)))))), (String) null, this.OLHA_523, (Object) null));
+}))).flat()), this.k_6947(this.T2_512, (String) null, this.OLHA_523, (Object) null), this.k_6947(this.T2_512 + 16., "Se levanta", new Jo(F16, new Arr((Object) (0.), (Object) (9.2), (Object) (-1.)), (Object) (24.), (Object) (4.), new Arr((Object) (22.), (Object) (-40.)), new Arr((Object) (-30.), (Object) (-56.)), (Object) (-2.), new Arr((Object) (-3.), (Object) (0.), (Object) (-5.)), new Arr((Object) (3.1), (Object) (0.), (Object) (3.)), (Object) (1.04)), (Object) null), this.k_6947(this.T2_512 + 33., "Braços baixos", new Jo().copiaDe(this.BAIXO_526).com("hp", (Object) (12.)), (Object) null), this.k_6947(this.ER_513, (String) null, this.BAIXO_526, (Object) null), Js.esp(Js.from(new Jo(F15, (Object) (12.)), ((Fn) (eu6953, a6953) -> {
+final Object __561 = Js.arg(a6953, 0);
+final Object i_562 = Js.arg(a6953, 1);
+final double u_563 = (Js.n((Js.soma(i_562, (Object) (1.))))) / 12.;
+final double c_564 = this.JUNTO_6954(u_563);
+return this.k_6947(this.ER_513 + (this.SOB_514 * u_563), (Js.eq(i_562, 5.)) ? ("Ergue os mortos") : ((Js.eq(i_562, 11.)) ? ("O exército de pé") : ((String) null)), new Jo().copiaDe(this.DIV_527).com("hip", new Arr((Object) (0.), this.mx_6955((Object) (11.9), (Object) (12.), c_564), (Object) (0.))).com("lean", this.mx_6955((Object) (7.), (Object) (-9.), c_564)).com("hp", this.mx_6955((Object) (16.), (Object) (-16.), c_564)).com("ra", new Arr(this.mx_6955((Object) (26.), (Object) (82.), this.su_6956(c_564 * 1.6)), this.mx_6955((Object) (-74.), (Object) (26.), c_564))).com("la", new Arr(this.mx_6955((Object) (-26.), (Object) (-82.), this.su_6956(c_564 * 1.6)), this.mx_6955((Object) (-74.), (Object) (26.), c_564))), "linear");
+}))), this.k_6947(this.AB_515 + 18., (String) null, new Jo().copiaDe(this.DIV_527).com("lean", (Object) (-10.)).com("hp", (Object) (-18.)).com("ra", new Arr((Object) (84.), (Object) (20.))).com("la", new Arr((Object) (-84.), (Object) (20.))), (Object) null), Js.esp(this.virada_6957())));
 }
 {
 {
-final Jo u_564 = (Jo) (this.decreto_557.get(((double) this.decreto_557.n) - 1.));
-this.decreto_557.push(new Jo().copiaDe(u_564).com("t", (Object) (this.FI_516 + 20.)).com("nome", null).com("ease", "inout"), this.k_6918(this.FI_516 + 42., "Baixa os braços", new Jo().copiaDe(this.V180_554).com("hip", new Arr((Object) (0.), (Object) (11.9), (Object) (0.))).com("lean", (Object) (-5.)).com("rw", new Arr((Object) (46. - 180.), (Object) (-54.))).com("lw", new Arr((Object) ((-46.) - 180.), (Object) (-54.))).com("hp", (Object) (6.)), (Object) null), this.k_6918(this.FI_516 + 60., "Parado", new Jo().copiaDe(this.REI_403).copiaDe(this.V180_554).com("lean", (Object) (-5.)).com("hp", (Object) (5.)), (Object) null), this.k_6918(990., (String) null, new Jo().copiaDe(this.REI_403).copiaDe(this.V180_554).com("lean", (Object) (-5.)).com("hp", (Object) (5.)), (Object) null));
+final Jo u_565 = (Jo) (this.decreto_558.get(((double) this.decreto_558.n) - 1.));
+this.decreto_558.push(new Jo().copiaDe(u_565).com("t", (Object) (this.FI_517 + 20.)).com("nome", null).com("ease", "inout"), this.k_6947(this.FI_517 + 42., "Baixa os braços", new Jo().copiaDe(this.V180_555).com("hip", new Arr((Object) (0.), (Object) (11.9), (Object) (0.))).com("lean", (Object) (-5.)).com("rw", new Arr((Object) (46. - 180.), (Object) (-54.))).com("lw", new Arr((Object) ((-46.) - 180.), (Object) (-54.))).com("hp", (Object) (6.)), (Object) null), this.k_6947(this.FI_517 + 60., "Parado", new Jo().copiaDe(this.REI_403).copiaDe(this.V180_555).com("lean", (Object) (-5.)).com("hp", (Object) (5.)), (Object) null), this.k_6947(990., (String) null, new Jo().copiaDe(this.REI_403).copiaDe(this.V180_555).com("lean", (Object) (-5.)).com("hp", (Object) (5.)), (Object) null));
 {
-double i_565 = 1.;
-for (; (i_565 < ((double) this.decreto_557.n)); i_565 = i_565 + 1.) {
+double i_566 = 1.;
+for (; (i_566 < ((double) this.decreto_558.n)); i_566 = i_566 + 1.) {
 {
-final Arr l8639 = new Arr("ra", "la");
-for (int i8639 = 0; i8639 < l8639.n; i8639++) {
-final String c_566 = (String) (l8639.a[i8639]);
-final double a_567 = Js.n(((Arr) (Js.get((Jo) (this.decreto_557.get(i_565 - 1.)), c_566))).get(0.));
-final Arr b_568 = (Arr) (Js.get((Jo) (this.decreto_557.get(i_565)), c_566));
-if (((Math.abs((Js.n(b_568.get(0.))) - a_567)) > 200.)) {
-Js.nada((Arr) (Js.put((Jo) (this.decreto_557.get(i_565)), c_566, new Arr((Object) ((Js.n(b_568.get(0.))) + (360. * (Js.round(((a_567 - (Js.n(b_568.get(0.))))) / 360.)))), (Object) (Js.n(b_568.get(1.)))))));
+final Arr l8679 = new Arr("ra", "la");
+for (int i8679 = 0; i8679 < l8679.n; i8679++) {
+final String c_567 = (String) (l8679.a[i8679]);
+final double a_568 = Js.n(((Arr) (Js.get((Jo) (this.decreto_558.get(i_566 - 1.)), c_567))).get(0.));
+final Arr b_569 = (Arr) (Js.get((Jo) (this.decreto_558.get(i_566)), c_567));
+if (((Math.abs((Js.n(b_569.get(0.))) - a_568)) > 200.)) {
+Js.nada((Arr) (Js.put((Jo) (this.decreto_558.get(i_566)), c_567, new Arr((Object) ((Js.n(b_569.get(0.))) + (360. * (Js.round(((a_568 - (Js.n(b_569.get(0.))))) / 360.)))), (Object) (Js.n(b_569.get(1.)))))));
 }
 }
 }
@@ -672,60 +673,60 @@ Js.nada((Arr) (Js.put((Jo) (this.decreto_557.get(i_565)), c_566, new Arr((Object
 }
 }
 {
-this.AR_569 = new Jo(F17, new Arr((Object) (0.), (Object) (12.), (Object) (0.)), new Arr((Object) (-2.3), (Object) (1.8), (Object) (-3.6)), new Arr((Object) (2.3), (Object) (0.2), (Object) (-0.6)));
-this.AR2_570 = new Jo(F17, new Arr((Object) (0.), (Object) (12.), (Object) (0.)), new Arr((Object) (-2.3), (Object) (2.6), (Object) (-4.8)), new Arr((Object) (2.3), (Object) (0.6), (Object) (-1.4)));
+this.AR_570 = new Jo(F17, new Arr((Object) (0.), (Object) (12.), (Object) (0.)), new Arr((Object) (-2.3), (Object) (1.8), (Object) (-3.6)), new Arr((Object) (2.3), (Object) (0.2), (Object) (-0.6)));
+this.AR2_571 = new Jo(F17, new Arr((Object) (0.), (Object) (12.), (Object) (0.)), new Arr((Object) (-2.3), (Object) (2.6), (Object) (-4.8)), new Arr((Object) (2.3), (Object) (0.6), (Object) (-1.4)));
 }
     }
 
     private void inicio9() {
 {
-this.portais_574 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(3., (String) null, this.REI_403, (Object) null), this.k_6918(9.6, "Firma os pés", new Jo(F18, new Arr((Object) (0.), (Object) (10.9), (Object) (0.)), (Object) (6.), new Arr((Object) (58.), (Object) (-62.)), new Arr((Object) (-58.), (Object) (-62.)), (Object) (4.)), (Object) null), this.k_6918(17., "Sai do chão", new Jo().copiaDe(this.AR2_570).com("lean", (Object) (2.)).com("rw", new Arr((Object) (34.), (Object) (-72.))).com("lw", new Arr((Object) (-34.), (Object) (-72.))).com("hp", (Object) (-8.)), "out"), this.k_6918(29., "Abre os braços no ar", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (80.), (Object) (-12.))).com("lw", new Arr((Object) (-80.), (Object) (-12.))).com("hp", (Object) (-12.)), (Object) null), this.k_6918(41., "Junta as runas", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (40.), (Object) (62.))).com("lw", new Arr((Object) (-40.), (Object) (62.))).com("hp", (Object) (-14.)), (Object) null), this.k_6918(53., (String) null, new Jo().copiaDe(this.AR_569).com("lean", (Object) (-10.)).com("rw", new Arr((Object) (26.), (Object) (72.))).com("lw", new Arr((Object) (-26.), (Object) (72.))).com("hp", (Object) (-12.)), (Object) null), this.k_6918(66., "Marca a área", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-4.)).com("rw", new Arr((Object) (30.), (Object) (56.))).com("lw", new Arr((Object) (-30.), (Object) (56.))).com("hp", (Object) (2.)), (Object) null), this.k_6918(79., (String) null, new Jo().copiaDe(this.AR_569).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (26.), (Object) (66.))).com("lw", new Arr((Object) (-26.), (Object) (66.))).com("hp", (Object) (-14.)), (Object) null), this.k_6918(82.6, "Abre os portais", this.abrem_6930(-9., (Object) null), "in"), this.k_6918(88.4, (String) null, this.abrem_6930(10., (Object) null), (Object) null), this.k_6918(94.6, (String) null, this.abrem_6930(-10., (Object) null), (Object) null), this.k_6918(100.2, (String) null, this.abrem_6930(-13., (Object) null), (Object) null), this.k_6918(105.2, (String) null, this.abrem_6930(8., (Object) null), (Object) null), this.k_6918(110.6, (String) null, this.abrem_6930(-6., (Object) null), (Object) null), this.k_6918(115.8, (String) null, this.abrem_6930(13., (Object) null), (Object) null), this.k_6918(123., "Sete portais", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-11.)).com("rw", new Arr((Object) (30.), (Object) (66.))).com("lw", new Arr((Object) (-30.), (Object) (66.))).com("hp", (Object) (-24.)), "out"), this.k_6918(133., "Recua os braços", new Jo().copiaDe(this.AR2_570).com("lean", (Object) (-14.)).com("rw", new Arr((Object) (20.), (Object) (80.))).com("lw", new Arr((Object) (-20.), (Object) (80.))).com("hp", (Object) (-18.)), (Object) null), this.k_6918(137., (String) null, new Jo().copiaDe(this.AR2_570).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (18.), (Object) (84.))).com("lw", new Arr((Object) (-18.), (Object) (84.))).com("hp", (Object) (-16.)), (Object) null), this.k_6918(139.8, "Os feixes caem", new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.4), (Object) (2.6), (Object) (-5.))).com("lean", (Object) (13.)).com("rw", new Arr((Object) (14.), (Object) (8.))).com("lw", new Arr((Object) (-14.), (Object) (8.))).com("xr", (Object) (1.14)).com("xl", (Object) (1.14)).com("hp", (Object) (4.)), "in"), this.k_6918(142., (String) null, new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.4), (Object) (2.8), (Object) (-5.4))).com("lean", (Object) (16.)).com("rw", new Arr((Object) (14.), (Object) (2.))).com("lw", new Arr((Object) (-14.), (Object) (2.))).com("hp", (Object) (4.)), "out"), this.k_6918(150., (String) null, new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.4), (Object) (2.4), (Object) (-4.6))).com("lean", (Object) (10.)).com("rw", new Arr((Object) (16.), (Object) (12.))).com("lw", new Arr((Object) (-16.), (Object) (12.))).com("hp", (Object) (5.)), (Object) null), this.k_6918(168., "Rege a caçada", new Jo().copiaDe(this.AR_569).com("lean", (Object) (7.)).com("cy", (Object) (15.)).com("tilt", (Object) (-3.)).com("rw", new Arr((Object) (22.), (Object) (22.))).com("lw", new Arr((Object) (-4.), (Object) (4.))).com("hp", (Object) (6.)), (Object) null), this.k_6918(190., (String) null, new Jo().copiaDe(this.AR_569).com("lean", (Object) (7.)).com("cy", (Object) (-15.)).com("tilt", (Object) (3.)).com("rw", new Arr((Object) (4.), (Object) (4.))).com("lw", new Arr((Object) (-22.), (Object) (22.))).com("hp", (Object) (6.)), (Object) null), this.k_6918(210., (String) null, new Jo().copiaDe(this.AR_569).com("lean", (Object) (5.)).com("cy", (Object) (6.)).com("rw", new Arr((Object) (20.), (Object) (18.))).com("lw", new Arr((Object) (-12.), (Object) (12.))).com("hp", (Object) (4.)), (Object) null), this.k_6918(219., "Chama os sete", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-2.)).com("rw", new Arr((Object) (56.), (Object) (26.))).com("lw", new Arr((Object) (-56.), (Object) (26.))).com("hp", (Object) (-8.)), (Object) null), this.k_6918(236., "Junta num só", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (12.), (Object) (62.))).com("lw", new Arr((Object) (-12.), (Object) (62.))).com("hp", (Object) (-18.)), (Object) null), this.k_6918(246., "O gigante abre", new Jo().copiaDe(this.AR2_570).com("lean", (Object) (-12.)).com("rw", new Arr((Object) (34.), (Object) (68.))).com("lw", new Arr((Object) (-34.), (Object) (68.))).com("xr", (Object) (1.08)).com("xl", (Object) (1.08)).com("hp", (Object) (-24.)), "in"), this.k_6918(262., (String) null, new Jo().copiaDe(this.AR2_570).com("lean", (Object) (-13.)).com("rw", new Arr((Object) (22.), (Object) (74.))).com("lw", new Arr((Object) (-22.), (Object) (74.))).com("hp", (Object) (-26.)), (Object) null), this.k_6918(271., "Trava tudo", new Jo().copiaDe(this.AR2_570).com("hip", new Arr((Object) (0.), (Object) (12.2), (Object) (-0.4))).com("lean", (Object) (-17.)).com("rw", new Arr((Object) (10.), (Object) (84.))).com("lw", new Arr((Object) (-10.), (Object) (84.))).com("hp", (Object) (-24.)), (Object) null), this.k_6918(279.6, (String) null, new Jo().copiaDe(this.AR2_570).com("hip", new Arr((Object) (0.), (Object) (12.6), (Object) (-0.8))).com("lean", (Object) (-20.)).com("rw", new Arr((Object) (8.), (Object) (88.))).com("lw", new Arr((Object) (-8.), (Object) (88.))).com("xr", (Object) (1.08)).com("xl", (Object) (1.08)).com("hp", (Object) (-24.)), (Object) null), this.k_6918(283., "Desce o pilar", new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.5), (Object) (3.2), (Object) (-6.))).com("fl", new Arr((Object) (2.4), (Object) (1.), (Object) (-2.))).com("lean", (Object) (23.)).com("rw", new Arr((Object) (12.), (Object) (-18.))).com("lw", new Arr((Object) (-12.), (Object) (-18.))).com("xr", (Object) (1.18)).com("xl", (Object) (1.18)).com("hp", (Object) (2.)), "in"), this.k_6918(286., (String) null, new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.5), (Object) (3.4), (Object) (-6.4))).com("fl", new Arr((Object) (2.4), (Object) (1.2), (Object) (-2.4))).com("lean", (Object) (27.)).com("rw", new Arr((Object) (12.), (Object) (-24.))).com("lw", new Arr((Object) (-12.), (Object) (-24.))).com("hp", (Object) (2.)), "out"), this.k_6918(305., (String) null, new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.5), (Object) (2.8), (Object) (-5.4))).com("fl", new Arr((Object) (2.4), (Object) (1.), (Object) (-2.))).com("lean", (Object) (17.)).com("rw", new Arr((Object) (16.), (Object) (-16.))).com("lw", new Arr((Object) (-16.), (Object) (-16.))).com("hp", (Object) (4.)), (Object) null), this.k_6918(312., "Perfura", new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.5), (Object) (3.), (Object) (-5.8))).com("fl", new Arr((Object) (2.4), (Object) (1.), (Object) (-2.))).com("lean", (Object) (22.)).com("rw", new Arr((Object) (12.), (Object) (-28.))).com("lw", new Arr((Object) (-12.), (Object) (-28.))).com("xr", (Object) (1.1)).com("xl", (Object) (1.1)).com("hp", (Object) (4.)), "in"), this.k_6918(345., "Empurra mais fundo", new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.5), (Object) (3.2), (Object) (-6.2))).com("fl", new Arr((Object) (2.4), (Object) (1.2), (Object) (-2.6))).com("lean", (Object) (27.)).com("rw", new Arr((Object) (10.), (Object) (-38.))).com("lw", new Arr((Object) (-10.), (Object) (-38.))).com("xr", (Object) (1.1)).com("xl", (Object) (1.1)).com("hp", (Object) (4.)), (Object) null), this.k_6918(376., (String) null, new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.5), (Object) (3.6), (Object) (-6.8))).com("fl", new Arr((Object) (2.4), (Object) (1.4), (Object) (-3.))).com("lean", (Object) (32.)).com("rw", new Arr((Object) (8.), (Object) (-48.))).com("lw", new Arr((Object) (-8.), (Object) (-48.))).com("xr", (Object) (1.12)).com("xl", (Object) (1.12)).com("hp", (Object) (3.)), (Object) null), this.k_6918(386.4, "Recolhe tudo", new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.3), (Object) (4.6), (Object) (-3.6))).com("fl", new Arr((Object) (2.3), (Object) (3.6), (Object) (-1.))).com("lean", (Object) (17.)).com("mr", new Arr((Object) (-2.2), (Object) (19.), (Object) (7.4))).com("ml", new Arr((Object) (2.2), (Object) (19.), (Object) (7.4))).com("hp", (Object) (14.)), (Object) null), this.k_6918(389.4, (String) null, new Jo().copiaDe(this.AR_569).com("fr", new Arr((Object) (-2.3), (Object) (4.8), (Object) (-3.6))).com("fl", new Arr((Object) (2.3), (Object) (3.8), (Object) (-1.))).com("lean", (Object) (20.)).com("mr", new Arr((Object) (-2.), (Object) (18.4), (Object) (7.))).com("ml", new Arr((Object) (2.), (Object) (18.4), (Object) (7.))).com("hp", (Object) (18.)), (Object) null), this.k_6918(392., "Explode", new Jo().copiaDe(this.AR2_570).com("lean", (Object) (-13.)).com("rw", new Arr((Object) (84.), (Object) (14.))).com("lw", new Arr((Object) (-84.), (Object) (14.))).com("xr", (Object) (1.15)).com("xl", (Object) (1.15)).com("hp", (Object) (-14.)), "in"), this.k_6918(396., (String) null, new Jo().copiaDe(this.AR2_570).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (88.), (Object) (18.))).com("lw", new Arr((Object) (-88.), (Object) (18.))).com("hp", (Object) (-16.)), "out"), this.k_6918(434., "De braços abertos no clarão", new Jo().copiaDe(this.AR_569).com("lean", (Object) (-12.)).com("rw", new Arr((Object) (84.), (Object) (8.))).com("lw", new Arr((Object) (-84.), (Object) (8.))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(462., "Braços soltos no ar", new Jo().copiaDe(this.REI_403).copiaDe(this.AR_569).com("lean", (Object) (-5.)).com("hp", (Object) (4.)), (Object) null), this.k_6918(510., (String) null, new Jo().copiaDe(this.REI_403).com("hip", new Arr((Object) (0.), (Object) (12.), (Object) (0.))).com("fr", new Arr((Object) (-2.5), (Object) (0.8), (Object) (-1.8))).com("fl", new Arr((Object) (2.5), (Object) (0.), (Object) (0.4))).com("lean", (Object) (-4.)).com("hp", (Object) (8.)), (Object) null), this.k_6918(520., "Pousa", new Jo().copiaDe(this.REI_403).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.))).com("lean", (Object) (1.)).com("hp", (Object) (6.)), "in"), this.k_6918(529., (String) null, this.REI_403, (Object) null), this.k_6918(540., (String) null, this.REI_403, (Object) null));
+this.portais_575 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(3., (String) null, this.REI_403, (Object) null), this.k_6947(9.6, "Firma os pés", new Jo(F18, new Arr((Object) (0.), (Object) (10.9), (Object) (0.)), (Object) (6.), new Arr((Object) (58.), (Object) (-62.)), new Arr((Object) (-58.), (Object) (-62.)), (Object) (4.)), (Object) null), this.k_6947(17., "Sai do chão", new Jo().copiaDe(this.AR2_571).com("lean", (Object) (2.)).com("rw", new Arr((Object) (34.), (Object) (-72.))).com("lw", new Arr((Object) (-34.), (Object) (-72.))).com("hp", (Object) (-8.)), "out"), this.k_6947(29., "Abre os braços no ar", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (80.), (Object) (-12.))).com("lw", new Arr((Object) (-80.), (Object) (-12.))).com("hp", (Object) (-12.)), (Object) null), this.k_6947(41., "Junta as runas", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-9.)).com("rw", new Arr((Object) (40.), (Object) (62.))).com("lw", new Arr((Object) (-40.), (Object) (62.))).com("hp", (Object) (-14.)), (Object) null), this.k_6947(53., (String) null, new Jo().copiaDe(this.AR_570).com("lean", (Object) (-10.)).com("rw", new Arr((Object) (26.), (Object) (72.))).com("lw", new Arr((Object) (-26.), (Object) (72.))).com("hp", (Object) (-12.)), (Object) null), this.k_6947(66., "Marca a área", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-4.)).com("rw", new Arr((Object) (30.), (Object) (56.))).com("lw", new Arr((Object) (-30.), (Object) (56.))).com("hp", (Object) (2.)), (Object) null), this.k_6947(79., (String) null, new Jo().copiaDe(this.AR_570).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (26.), (Object) (66.))).com("lw", new Arr((Object) (-26.), (Object) (66.))).com("hp", (Object) (-14.)), (Object) null), this.k_6947(82.6, "Abre os portais", this.abrem_6959(-9., (Object) null), "in"), this.k_6947(88.4, (String) null, this.abrem_6959(10., (Object) null), (Object) null), this.k_6947(94.6, (String) null, this.abrem_6959(-10., (Object) null), (Object) null), this.k_6947(100.2, (String) null, this.abrem_6959(-13., (Object) null), (Object) null), this.k_6947(105.2, (String) null, this.abrem_6959(8., (Object) null), (Object) null), this.k_6947(110.6, (String) null, this.abrem_6959(-6., (Object) null), (Object) null), this.k_6947(115.8, (String) null, this.abrem_6959(13., (Object) null), (Object) null), this.k_6947(123., "Sete portais", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-11.)).com("rw", new Arr((Object) (30.), (Object) (66.))).com("lw", new Arr((Object) (-30.), (Object) (66.))).com("hp", (Object) (-24.)), "out"), this.k_6947(133., "Recua os braços", new Jo().copiaDe(this.AR2_571).com("lean", (Object) (-14.)).com("rw", new Arr((Object) (20.), (Object) (80.))).com("lw", new Arr((Object) (-20.), (Object) (80.))).com("hp", (Object) (-18.)), (Object) null), this.k_6947(137., (String) null, new Jo().copiaDe(this.AR2_571).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (18.), (Object) (84.))).com("lw", new Arr((Object) (-18.), (Object) (84.))).com("hp", (Object) (-16.)), (Object) null), this.k_6947(139.8, "Os feixes caem", new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.4), (Object) (2.6), (Object) (-5.))).com("lean", (Object) (13.)).com("rw", new Arr((Object) (14.), (Object) (8.))).com("lw", new Arr((Object) (-14.), (Object) (8.))).com("xr", (Object) (1.14)).com("xl", (Object) (1.14)).com("hp", (Object) (4.)), "in"), this.k_6947(142., (String) null, new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.4), (Object) (2.8), (Object) (-5.4))).com("lean", (Object) (16.)).com("rw", new Arr((Object) (14.), (Object) (2.))).com("lw", new Arr((Object) (-14.), (Object) (2.))).com("hp", (Object) (4.)), "out"), this.k_6947(150., (String) null, new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.4), (Object) (2.4), (Object) (-4.6))).com("lean", (Object) (10.)).com("rw", new Arr((Object) (16.), (Object) (12.))).com("lw", new Arr((Object) (-16.), (Object) (12.))).com("hp", (Object) (5.)), (Object) null), this.k_6947(168., "Rege a caçada", new Jo().copiaDe(this.AR_570).com("lean", (Object) (7.)).com("cy", (Object) (15.)).com("tilt", (Object) (-3.)).com("rw", new Arr((Object) (22.), (Object) (22.))).com("lw", new Arr((Object) (-4.), (Object) (4.))).com("hp", (Object) (6.)), (Object) null), this.k_6947(190., (String) null, new Jo().copiaDe(this.AR_570).com("lean", (Object) (7.)).com("cy", (Object) (-15.)).com("tilt", (Object) (3.)).com("rw", new Arr((Object) (4.), (Object) (4.))).com("lw", new Arr((Object) (-22.), (Object) (22.))).com("hp", (Object) (6.)), (Object) null), this.k_6947(210., (String) null, new Jo().copiaDe(this.AR_570).com("lean", (Object) (5.)).com("cy", (Object) (6.)).com("rw", new Arr((Object) (20.), (Object) (18.))).com("lw", new Arr((Object) (-12.), (Object) (12.))).com("hp", (Object) (4.)), (Object) null), this.k_6947(219., "Chama os sete", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-2.)).com("rw", new Arr((Object) (56.), (Object) (26.))).com("lw", new Arr((Object) (-56.), (Object) (26.))).com("hp", (Object) (-8.)), (Object) null), this.k_6947(236., "Junta num só", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (12.), (Object) (62.))).com("lw", new Arr((Object) (-12.), (Object) (62.))).com("hp", (Object) (-18.)), (Object) null), this.k_6947(246., "O gigante abre", new Jo().copiaDe(this.AR2_571).com("lean", (Object) (-12.)).com("rw", new Arr((Object) (34.), (Object) (68.))).com("lw", new Arr((Object) (-34.), (Object) (68.))).com("xr", (Object) (1.08)).com("xl", (Object) (1.08)).com("hp", (Object) (-24.)), "in"), this.k_6947(262., (String) null, new Jo().copiaDe(this.AR2_571).com("lean", (Object) (-13.)).com("rw", new Arr((Object) (22.), (Object) (74.))).com("lw", new Arr((Object) (-22.), (Object) (74.))).com("hp", (Object) (-26.)), (Object) null), this.k_6947(271., "Trava tudo", new Jo().copiaDe(this.AR2_571).com("hip", new Arr((Object) (0.), (Object) (12.2), (Object) (-0.4))).com("lean", (Object) (-17.)).com("rw", new Arr((Object) (10.), (Object) (84.))).com("lw", new Arr((Object) (-10.), (Object) (84.))).com("hp", (Object) (-24.)), (Object) null), this.k_6947(279.6, (String) null, new Jo().copiaDe(this.AR2_571).com("hip", new Arr((Object) (0.), (Object) (12.6), (Object) (-0.8))).com("lean", (Object) (-20.)).com("rw", new Arr((Object) (8.), (Object) (88.))).com("lw", new Arr((Object) (-8.), (Object) (88.))).com("xr", (Object) (1.08)).com("xl", (Object) (1.08)).com("hp", (Object) (-24.)), (Object) null), this.k_6947(283., "Desce o pilar", new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.5), (Object) (3.2), (Object) (-6.))).com("fl", new Arr((Object) (2.4), (Object) (1.), (Object) (-2.))).com("lean", (Object) (23.)).com("rw", new Arr((Object) (12.), (Object) (-18.))).com("lw", new Arr((Object) (-12.), (Object) (-18.))).com("xr", (Object) (1.18)).com("xl", (Object) (1.18)).com("hp", (Object) (2.)), "in"), this.k_6947(286., (String) null, new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.5), (Object) (3.4), (Object) (-6.4))).com("fl", new Arr((Object) (2.4), (Object) (1.2), (Object) (-2.4))).com("lean", (Object) (27.)).com("rw", new Arr((Object) (12.), (Object) (-24.))).com("lw", new Arr((Object) (-12.), (Object) (-24.))).com("hp", (Object) (2.)), "out"), this.k_6947(305., (String) null, new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.5), (Object) (2.8), (Object) (-5.4))).com("fl", new Arr((Object) (2.4), (Object) (1.), (Object) (-2.))).com("lean", (Object) (17.)).com("rw", new Arr((Object) (16.), (Object) (-16.))).com("lw", new Arr((Object) (-16.), (Object) (-16.))).com("hp", (Object) (4.)), (Object) null), this.k_6947(312., "Perfura", new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.5), (Object) (3.), (Object) (-5.8))).com("fl", new Arr((Object) (2.4), (Object) (1.), (Object) (-2.))).com("lean", (Object) (22.)).com("rw", new Arr((Object) (12.), (Object) (-28.))).com("lw", new Arr((Object) (-12.), (Object) (-28.))).com("xr", (Object) (1.1)).com("xl", (Object) (1.1)).com("hp", (Object) (4.)), "in"), this.k_6947(345., "Empurra mais fundo", new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.5), (Object) (3.2), (Object) (-6.2))).com("fl", new Arr((Object) (2.4), (Object) (1.2), (Object) (-2.6))).com("lean", (Object) (27.)).com("rw", new Arr((Object) (10.), (Object) (-38.))).com("lw", new Arr((Object) (-10.), (Object) (-38.))).com("xr", (Object) (1.1)).com("xl", (Object) (1.1)).com("hp", (Object) (4.)), (Object) null), this.k_6947(376., (String) null, new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.5), (Object) (3.6), (Object) (-6.8))).com("fl", new Arr((Object) (2.4), (Object) (1.4), (Object) (-3.))).com("lean", (Object) (32.)).com("rw", new Arr((Object) (8.), (Object) (-48.))).com("lw", new Arr((Object) (-8.), (Object) (-48.))).com("xr", (Object) (1.12)).com("xl", (Object) (1.12)).com("hp", (Object) (3.)), (Object) null), this.k_6947(386.4, "Recolhe tudo", new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.3), (Object) (4.6), (Object) (-3.6))).com("fl", new Arr((Object) (2.3), (Object) (3.6), (Object) (-1.))).com("lean", (Object) (17.)).com("mr", new Arr((Object) (-2.2), (Object) (19.), (Object) (7.4))).com("ml", new Arr((Object) (2.2), (Object) (19.), (Object) (7.4))).com("hp", (Object) (14.)), (Object) null), this.k_6947(389.4, (String) null, new Jo().copiaDe(this.AR_570).com("fr", new Arr((Object) (-2.3), (Object) (4.8), (Object) (-3.6))).com("fl", new Arr((Object) (2.3), (Object) (3.8), (Object) (-1.))).com("lean", (Object) (20.)).com("mr", new Arr((Object) (-2.), (Object) (18.4), (Object) (7.))).com("ml", new Arr((Object) (2.), (Object) (18.4), (Object) (7.))).com("hp", (Object) (18.)), (Object) null), this.k_6947(392., "Explode", new Jo().copiaDe(this.AR2_571).com("lean", (Object) (-13.)).com("rw", new Arr((Object) (84.), (Object) (14.))).com("lw", new Arr((Object) (-84.), (Object) (14.))).com("xr", (Object) (1.15)).com("xl", (Object) (1.15)).com("hp", (Object) (-14.)), "in"), this.k_6947(396., (String) null, new Jo().copiaDe(this.AR2_571).com("lean", (Object) (-16.)).com("rw", new Arr((Object) (88.), (Object) (18.))).com("lw", new Arr((Object) (-88.), (Object) (18.))).com("hp", (Object) (-16.)), "out"), this.k_6947(434., "De braços abertos no clarão", new Jo().copiaDe(this.AR_570).com("lean", (Object) (-12.)).com("rw", new Arr((Object) (84.), (Object) (8.))).com("lw", new Arr((Object) (-84.), (Object) (8.))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(462., "Braços soltos no ar", new Jo().copiaDe(this.REI_403).copiaDe(this.AR_570).com("lean", (Object) (-5.)).com("hp", (Object) (4.)), (Object) null), this.k_6947(510., (String) null, new Jo().copiaDe(this.REI_403).com("hip", new Arr((Object) (0.), (Object) (12.), (Object) (0.))).com("fr", new Arr((Object) (-2.5), (Object) (0.8), (Object) (-1.8))).com("fl", new Arr((Object) (2.5), (Object) (0.), (Object) (0.4))).com("lean", (Object) (-4.)).com("hp", (Object) (8.)), (Object) null), this.k_6947(520., "Pousa", new Jo().copiaDe(this.REI_403).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.))).com("lean", (Object) (1.)).com("hp", (Object) (6.)), "in"), this.k_6947(529., (String) null, this.REI_403, (Object) null), this.k_6947(540., (String) null, this.REI_403, (Object) null));
 }
     }
 
     private void inicio10() {
 {
-this.LEVA_575 = new Jo(F7, new Arr((Object) (0.), (Object) (11.3), (Object) (-1.6)), (Object) (-17.), (Object) (-8.), new Arr((Object) (58.), (Object) (-18.)), new Arr((Object) (-58.), (Object) (-20.)), (Object) (-22.), new Arr((Object) (-2.7), (Object) (0.), (Object) (1.8)), new Arr((Object) (2.7), (Object) (0.4), (Object) (4.2)));
-this.ERG_576 = new Jo(F19, new Arr((Object) (0.), (Object) (11.9), (Object) (0.)), (Object) (-4.), new Arr((Object) (30.), (Object) (-62.)), new Arr((Object) (-30.), (Object) (-62.)), (Object) (16.), new Arr((Object) (-2.6), (Object) (0.), (Object) (0.6)), new Arr((Object) (2.6), (Object) (0.), (Object) (-0.6)));
+this.LEVA_576 = new Jo(F7, new Arr((Object) (0.), (Object) (11.3), (Object) (-1.6)), (Object) (-17.), (Object) (-8.), new Arr((Object) (58.), (Object) (-18.)), new Arr((Object) (-58.), (Object) (-20.)), (Object) (-22.), new Arr((Object) (-2.7), (Object) (0.), (Object) (1.8)), new Arr((Object) (2.7), (Object) (0.4), (Object) (4.2)));
+this.ERG_577 = new Jo(F19, new Arr((Object) (0.), (Object) (11.9), (Object) (0.)), (Object) (-4.), new Arr((Object) (30.), (Object) (-62.)), new Arr((Object) (-30.), (Object) (-62.)), (Object) (16.), new Arr((Object) (-2.6), (Object) (0.), (Object) (0.6)), new Arr((Object) (2.6), (Object) (0.), (Object) (-0.6)));
 }
 {
-this.JUN_577 = new Jo(F19, new Arr((Object) (0.), (Object) (10.4), (Object) (0.)), (Object) (14.), new Arr((Object) (-30.), (Object) (-34.)), new Arr((Object) (30.), (Object) (-34.)), (Object) (20.), new Arr((Object) (-3.), (Object) (0.), (Object) (-1.6)), new Arr((Object) (3.), (Object) (0.), (Object) (1.6)));
-this.ABR_578 = new Jo(F19, new Arr((Object) (0.), (Object) (11.4), (Object) (0.)), (Object) (-9.), new Arr((Object) (66.), (Object) (-8.)), new Arr((Object) (-66.), (Object) (-8.)), (Object) (-16.), new Arr((Object) (-3.2), (Object) (0.), (Object) (1.4)), new Arr((Object) (3.2), (Object) (0.), (Object) (-1.4)));
+this.JUN_578 = new Jo(F19, new Arr((Object) (0.), (Object) (10.4), (Object) (0.)), (Object) (14.), new Arr((Object) (-30.), (Object) (-34.)), new Arr((Object) (30.), (Object) (-34.)), (Object) (20.), new Arr((Object) (-3.), (Object) (0.), (Object) (-1.6)), new Arr((Object) (3.), (Object) (0.), (Object) (1.6)));
+this.ABR_579 = new Jo(F19, new Arr((Object) (0.), (Object) (11.4), (Object) (0.)), (Object) (-9.), new Arr((Object) (66.), (Object) (-8.)), new Arr((Object) (-66.), (Object) (-8.)), (Object) (-16.), new Arr((Object) (-3.2), (Object) (0.), (Object) (1.4)), new Arr((Object) (3.2), (Object) (0.), (Object) (-1.4)));
 }
 {
-this.GUA_579 = new Jo(F20, new Arr((Object) (0.), (Object) (11.2), (Object) (0.)), (Object) (8.), (Object) (14.), new Arr((Object) (16.), (Object) (-44.)), (Object) (2.), new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.2)), new Arr((Object) (2.7), (Object) (0.), (Object) (3.)));
+this.GUA_580 = new Jo(F20, new Arr((Object) (0.), (Object) (11.2), (Object) (0.)), (Object) (8.), (Object) (14.), new Arr((Object) (16.), (Object) (-44.)), (Object) (2.), new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.2)), new Arr((Object) (2.7), (Object) (0.), (Object) (3.)));
 }
 {
-this.recusa_580 = new Arr(this.k_6918(0., "Cercado", this.GUA_579, (Object) null), this.k_6918(16., (String) null, new Jo().copiaDe(this.GUA_579).com("lean", (Object) (10.)).com("cy", (Object) (11.)).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.))), (Object) null), this.k_6918(33.2, (String) null, new Jo().copiaDe(this.GUA_579).com("lean", (Object) (9.)), (Object) null), this.k_6918(34.8, "O golpe fatal", this.LEVA_575, "in"), this.k_6918(76., (String) null, this.LEVA_575, (Object) null), this.k_6918(92., "Os pedaços voltam", this.ERG_576, (Object) null), this.k_6918(114., (String) null, this.ERG_576, (Object) null), this.k_6918(126., "Junta os pedaços", this.JUN_577, (Object) null), this.k_6918(128.6, (String) null, this.JUN_577, (Object) null), this.k_6918(130.8, "Recusa a morte", this.ABR_578, "in"), this.k_6918(133., (String) null, new Jo().copiaDe(this.ABR_578).com("lean", (Object) (-12.)).com("ra", new Arr((Object) (74.), (Object) (2.))).com("la", new Arr((Object) (-74.), (Object) (2.))).com("hp", (Object) (-18.)), "out"), this.k_6918(157., "De pé de novo", new Jo().copiaDe(this.ABR_578).com("lean", (Object) (-8.)).com("ra", new Arr((Object) (66.), (Object) (-14.))).com("la", new Arr((Object) (-66.), (Object) (-14.))).com("hp", (Object) (-12.)), (Object) null), this.k_6918(174., "Baixa os braços", new Jo(F13, new Arr((Object) (0.), (Object) (11.8), (Object) (0.)), (Object) (-3.), new Arr((Object) (44.), (Object) (-58.)), new Arr((Object) (-44.), (Object) (-58.)), (Object) (2.), new Arr((Object) (-3.), (Object) (0.), (Object) (0.8)), new Arr((Object) (3.), (Object) (0.), (Object) (-0.8))), (Object) null), this.k_6918(190., "Parado", new Jo().copiaDe(this.REI_403).com("fr", new Arr((Object) (-2.9), (Object) (0.), (Object) (0.8))).com("fl", new Arr((Object) (2.9), (Object) (0.), (Object) (-0.8))).com("hp", (Object) (2.)), (Object) null), this.k_6918(228., (String) null, new Jo().copiaDe(this.REI_403).com("fr", new Arr((Object) (-2.9), (Object) (0.), (Object) (0.8))).com("fl", new Arr((Object) (2.9), (Object) (0.), (Object) (-0.8))).com("lean", (Object) (-5.)).com("hp", (Object) (-2.)), (Object) null));
+this.recusa_581 = new Arr(this.k_6947(0., "Cercado", this.GUA_580, (Object) null), this.k_6947(16., (String) null, new Jo().copiaDe(this.GUA_580).com("lean", (Object) (10.)).com("cy", (Object) (11.)).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.))), (Object) null), this.k_6947(33.2, (String) null, new Jo().copiaDe(this.GUA_580).com("lean", (Object) (9.)), (Object) null), this.k_6947(34.8, "O golpe fatal", this.LEVA_576, "in"), this.k_6947(76., (String) null, this.LEVA_576, (Object) null), this.k_6947(92., "Os pedaços voltam", this.ERG_577, (Object) null), this.k_6947(114., (String) null, this.ERG_577, (Object) null), this.k_6947(126., "Junta os pedaços", this.JUN_578, (Object) null), this.k_6947(128.6, (String) null, this.JUN_578, (Object) null), this.k_6947(130.8, "Recusa a morte", this.ABR_579, "in"), this.k_6947(133., (String) null, new Jo().copiaDe(this.ABR_579).com("lean", (Object) (-12.)).com("ra", new Arr((Object) (74.), (Object) (2.))).com("la", new Arr((Object) (-74.), (Object) (2.))).com("hp", (Object) (-18.)), "out"), this.k_6947(157., "De pé de novo", new Jo().copiaDe(this.ABR_579).com("lean", (Object) (-8.)).com("ra", new Arr((Object) (66.), (Object) (-14.))).com("la", new Arr((Object) (-66.), (Object) (-14.))).com("hp", (Object) (-12.)), (Object) null), this.k_6947(174., "Baixa os braços", new Jo(F13, new Arr((Object) (0.), (Object) (11.8), (Object) (0.)), (Object) (-3.), new Arr((Object) (44.), (Object) (-58.)), new Arr((Object) (-44.), (Object) (-58.)), (Object) (2.), new Arr((Object) (-3.), (Object) (0.), (Object) (0.8)), new Arr((Object) (3.), (Object) (0.), (Object) (-0.8))), (Object) null), this.k_6947(190., "Parado", new Jo().copiaDe(this.REI_403).com("fr", new Arr((Object) (-2.9), (Object) (0.), (Object) (0.8))).com("fl", new Arr((Object) (2.9), (Object) (0.), (Object) (-0.8))).com("hp", (Object) (2.)), (Object) null), this.k_6947(228., (String) null, new Jo().copiaDe(this.REI_403).com("fr", new Arr((Object) (-2.9), (Object) (0.), (Object) (0.8))).com("fl", new Arr((Object) (2.9), (Object) (0.), (Object) (-0.8))).com("lean", (Object) (-5.)).com("hp", (Object) (-2.)), (Object) null));
 }
 {
-this.PS_581 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.2)));
-this.NA_582 = new Jo().copiaDe(this.SAI_501).com("fr", new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.2))).com("fl", new Arr((Object) (2.7), (Object) (0.), (Object) (3.4))).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.6))).com("cy", (Object) (26.)).com("lean", (Object) (5.)).com("mr", new Arr((Object) (-3.4), (Object) (22.6), (Object) (12.6))).com("hp", (Object) (-3.));
-this.PUX_583 = new Jo().copiaDe(this.PS_581).com("hip", new Arr((Object) (0.), (Object) (10.3), (Object) (-2.))).com("cy", (Object) (20.)).com("lean", (Object) (-11.)).com("mr", new Arr((Object) (-3.8), (Object) (22.8), (Object) (7.6))).com("hp", (Object) (2.));
+this.PS_582 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-5.)), new Arr((Object) (2.9), (Object) (0.), (Object) (4.2)));
+this.NA_583 = new Jo().copiaDe(this.SAI_502).com("fr", new Arr((Object) (-2.8), (Object) (0.), (Object) (-3.2))).com("fl", new Arr((Object) (2.7), (Object) (0.), (Object) (3.4))).com("hip", new Arr((Object) (0.), (Object) (11.3), (Object) (0.6))).com("cy", (Object) (26.)).com("lean", (Object) (5.)).com("mr", new Arr((Object) (-3.4), (Object) (22.6), (Object) (12.6))).com("hp", (Object) (-3.));
+this.PUX_584 = new Jo().copiaDe(this.PS_582).com("hip", new Arr((Object) (0.), (Object) (10.3), (Object) (-2.))).com("cy", (Object) (20.)).com("lean", (Object) (-11.)).com("mr", new Arr((Object) (-3.8), (Object) (22.8), (Object) (7.6))).com("hp", (Object) (2.));
 }
 {
-this.guarda_588 = new Jo();
+this.guarda_589 = new Jo();
 }
 {
-this.PJ_602 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-3.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (3.4)));
+this.PJ_603 = new Jo(F3, new Arr((Object) (-3.), (Object) (0.), (Object) (-3.4)), new Arr((Object) (2.9), (Object) (0.), (Object) (3.4)));
 }
     }
 
     private void inicio11() {
 {
-this.descarta_603 = new Arr(this.k_6918(0., "Parado", this.REI_403, (Object) null), this.k_6918(3., (String) null, this.REI_403, (Object) null), this.k_6918(11., "Mostra o kit", new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("lean", (Object) (-6.)).com("rw", new Arr((Object) (64.), (Object) (10.))).com("lw", new Arr((Object) (-64.), (Object) (10.))).com("hp", (Object) (-8.)), (Object) null), this.k_6918(26., (String) null, new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (68.), (Object) (16.))).com("lw", new Arr((Object) (-68.), (Object) (16.))).com("hp", (Object) (-10.)), (Object) null), this.k_6918(36., "Cruza o braço", new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (0.4), (Object) (10.9), (Object) (0.))).com("cy", (Object) (34.)).com("lean", (Object) (2.)).com("rw", new Arr((Object) (-64.), (Object) (14.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(38.8, (String) null, new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (0.5), (Object) (10.7), (Object) (0.))).com("cy", (Object) (38.)).com("lean", (Object) (3.)).com("rw", new Arr((Object) (-70.), (Object) (18.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(41., "Joga fora", new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (0.4))).com("cy", (Object) (6.)).com("lean", (Object) (5.)).com("rw", new Arr((Object) (6.), (Object) (14.))).com("xr", (Object) (1.16)).com("hp", (Object) (-4.)), "in"), this.k_6918(46., (String) null, new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (-0.5), (Object) (10.8), (Object) (0.2))).com("cy", (Object) (-26.)).com("lean", (Object) (2.)).com("rw", new Arr((Object) (84.), (Object) (4.))).com("xr", (Object) (1.1)).com("hp", (Object) (-4.)), "linear"), this.k_6918(49., (String) null, new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (-0.6), (Object) (10.9), (Object) (0.1))).com("cy", (Object) (-32.)).com("lean", (Object) (1.)).com("rw", new Arr((Object) (98.), (Object) (-2.))).com("hp", (Object) (-4.)), "out"), this.k_6918(58., "Nem olha", new Jo().copiaDe(this.PJ_602).com("hip", new Arr((Object) (-0.5), (Object) (11.), (Object) (0.1))).com("cy", (Object) (-28.)).com("lean", (Object) (0.)).com("rw", new Arr((Object) (92.), (Object) (-8.))).com("hp", (Object) (-4.)), (Object) null), this.k_6918(72., "Parado", this.REI_403, (Object) null), this.k_6918(108., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
+this.descarta_604 = new Arr(this.k_6947(0., "Parado", this.REI_403, (Object) null), this.k_6947(3., (String) null, this.REI_403, (Object) null), this.k_6947(11., "Mostra o kit", new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("lean", (Object) (-6.)).com("rw", new Arr((Object) (64.), (Object) (10.))).com("lw", new Arr((Object) (-64.), (Object) (10.))).com("hp", (Object) (-8.)), (Object) null), this.k_6947(26., (String) null, new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (0.), (Object) (11.8), (Object) (0.))).com("lean", (Object) (-8.)).com("rw", new Arr((Object) (68.), (Object) (16.))).com("lw", new Arr((Object) (-68.), (Object) (16.))).com("hp", (Object) (-10.)), (Object) null), this.k_6947(36., "Cruza o braço", new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (0.4), (Object) (10.9), (Object) (0.))).com("cy", (Object) (34.)).com("lean", (Object) (2.)).com("rw", new Arr((Object) (-64.), (Object) (14.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(38.8, (String) null, new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (0.5), (Object) (10.7), (Object) (0.))).com("cy", (Object) (38.)).com("lean", (Object) (3.)).com("rw", new Arr((Object) (-70.), (Object) (18.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(41., "Joga fora", new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (0.), (Object) (10.6), (Object) (0.4))).com("cy", (Object) (6.)).com("lean", (Object) (5.)).com("rw", new Arr((Object) (6.), (Object) (14.))).com("xr", (Object) (1.16)).com("hp", (Object) (-4.)), "in"), this.k_6947(46., (String) null, new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (-0.5), (Object) (10.8), (Object) (0.2))).com("cy", (Object) (-26.)).com("lean", (Object) (2.)).com("rw", new Arr((Object) (84.), (Object) (4.))).com("xr", (Object) (1.1)).com("hp", (Object) (-4.)), "linear"), this.k_6947(49., (String) null, new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (-0.6), (Object) (10.9), (Object) (0.1))).com("cy", (Object) (-32.)).com("lean", (Object) (1.)).com("rw", new Arr((Object) (98.), (Object) (-2.))).com("hp", (Object) (-4.)), "out"), this.k_6947(58., "Nem olha", new Jo().copiaDe(this.PJ_603).com("hip", new Arr((Object) (-0.5), (Object) (11.), (Object) (0.1))).com("cy", (Object) (-28.)).com("lean", (Object) (0.)).com("rw", new Arr((Object) (92.), (Object) (-8.))).com("hp", (Object) (-4.)), (Object) null), this.k_6947(72., "Parado", this.REI_403, (Object) null), this.k_6947(108., (String) null, new Jo().copiaDe(this.REI_403).com("lean", (Object) (-4.)).com("hp", (Object) (-5.)), (Object) null));
 }
 {
-this.runas_604 = new Arr(this.k_6918(0., (String) null, this.REI_403, (Object) null), this.k_6918(6., (String) null, this.REI_403, (Object) null), this.k_6918(14., "Mostra a runa", new Jo().copiaDe(this.PX_477).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.6))).com("cy", (Object) (24.)).com("lean", (Object) (4.)).com("mr", new Arr((Object) (-4.6), (Object) (22.6), (Object) (11.6))).com("hp", (Object) (-3.)), "out"), this.k_6918(900., (String) null, new Jo().copiaDe(this.PX_477).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.6))).com("cy", (Object) (24.)).com("lean", (Object) (4.)).com("mr", new Arr((Object) (-4.6), (Object) (22.6), (Object) (11.6))).com("hp", (Object) (-3.)), (Object) null));
+this.runas_605 = new Arr(this.k_6947(0., (String) null, this.REI_403, (Object) null), this.k_6947(6., (String) null, this.REI_403, (Object) null), this.k_6947(14., "Mostra a runa", new Jo().copiaDe(this.PX_478).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.6))).com("cy", (Object) (24.)).com("lean", (Object) (4.)).com("mr", new Arr((Object) (-4.6), (Object) (22.6), (Object) (11.6))).com("hp", (Object) (-3.)), "out"), this.k_6947(900., (String) null, new Jo().copiaDe(this.PX_478).com("hip", new Arr((Object) (0.), (Object) (11.), (Object) (0.6))).com("cy", (Object) (24.)).com("lean", (Object) (4.)).com("mr", new Arr((Object) (-4.6), (Object) (22.6), (Object) (11.6))).com("hp", (Object) (-3.)), (Object) null));
 }
 {
-this.nomes_605 = new Jo(F21, this.canhao_451, this.chuva_454, this.devora_460, this.congela_479, this.apaga_481, this.agarra_498, this.quebra_500.map(((Fn) (eu6931, a6931) -> {
-final Object q_606 = Js.arg(a6931, 0);
-return (new Jo().copiaDe(q_606).com("t", (Object) (((p6.d(q_606)) < 23.) ? (p2.d(q_606)) : (((p5.d(q_606)) < 42.2) ? (23. + ((((p3.d(q_606)) - 23.)) * 2.)) : ((p4.d(q_606)) + 19.2)))));
-})), this.passo_502, this.decreto_557, this.sifaoL_6932(167., 198., new Arr((Object) (82.), (Object) (101.), (Object) (120.), (Object) (139.), (Object) (158.))), this.descarta_603, this.portais_574, this.recusa_580, this.runas_604);
+this.nomes_606 = new Jo(F21, this.canhao_451, this.chuva_454, this.devora_460, this.congela_480, this.apaga_482, this.agarra_499, this.quebra_501.map(((Fn) (eu6960, a6960) -> {
+final Object q_607 = Js.arg(a6960, 0);
+return (new Jo().copiaDe(q_607).com("t", (Object) (((p6.d(q_607)) < 23.) ? (p2.d(q_607)) : (((p5.d(q_607)) < 42.2) ? (23. + ((((p3.d(q_607)) - 23.)) * 2.)) : ((p4.d(q_607)) + 19.2)))));
+})), this.passo_503, this.decreto_558, this.sifaoL_6961(167., 198., new Arr((Object) (82.), (Object) (101.), (Object) (120.), (Object) (139.), (Object) (158.))), this.descarta_604, this.portais_575, this.recusa_581, this.runas_605);
 }
 {
-this.PosesFim_607 = new Jo(F22, this.REI_403, this.nomes_605, ((Fn) (e_, a_) -> this.sifaoL_6932(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Arr) (Js.arg(a_, 2)))), this.faz_6919(this.canhao_451), this.faz_6919(this.chuva_454), ((Fn) (e_, a_) -> this.poseD_6933(Js.n(Js.arg(a_, 0)))), this.faz_6919(this.congela_479), ((Fn) (e_, a_) -> this.poseA_6934(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1))), this.faz_6919(this.agarra_498), this.faz_6919(this.quebra_500), ((Fn) (e_, a_) -> this.poseP_6935(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1),Js.arg(a_, 2))), this.faz_6919(this.decreto_557), ((Fn) (e_, a_) -> this.decretoK_6936()), ((Fn) (e_, a_) -> this.agarraK_6937()), ((Fn) (e_, a_) -> this.quebraK_6938()), ((Fn) (e_, a_) -> this.sifao_6939(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1),Js.arg(a_, 2),Js.arg(a_, 3))), this.faz_6919(this.descarta_603), this.faz_6919(this.portais_574), this.faz_6919(this.recusa_580), this.faz_6919(this.runas_604));
+this.PosesFim_608 = new Jo(F22, this.REI_403, this.nomes_606, ((Fn) (e_, a_) -> this.sifaoL_6961(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Arr) (Js.arg(a_, 2)))), this.faz_6948(this.canhao_451), this.faz_6948(this.chuva_454), ((Fn) (e_, a_) -> this.poseD_6962(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1))), this.faz_6948(this.congela_480), ((Fn) (e_, a_) -> this.poseA_6963(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1))), this.faz_6948(this.agarra_499), this.faz_6948(this.quebra_501), ((Fn) (e_, a_) -> this.poseP_6964(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1),Js.arg(a_, 2))), this.faz_6948(this.decreto_558), ((Fn) (e_, a_) -> this.decretoK_6965()), ((Fn) (e_, a_) -> this.agarraK_6966()), ((Fn) (e_, a_) -> this.quebraK_6967()), ((Fn) (e_, a_) -> this.sifao_6968(Js.n(Js.arg(a_, 0)),Js.arg(a_, 1),Js.arg(a_, 2),Js.arg(a_, 3))), this.faz_6948(this.descarta_604), this.faz_6948(this.portais_575), this.faz_6948(this.recusa_581), this.faz_6948(this.runas_605));
 }
     }
 }

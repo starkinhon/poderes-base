@@ -28,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
@@ -39,7 +40,7 @@ final class Fim {
     static Power poder() {
         return new Power("fim", 0x5CFF60, 1, List.of(
                 new Ability(90, 0, Fim::z), new Ability(280, 0, Fim::x), new Ability(300, 0, Fim::c), new Ability(900, 0, (c, m) -> false)),
-                java.util.Arrays.asList(null, new Ability(3000, 0, Fim::apaga), new Ability(120, 0, Fim::passo), null));
+                java.util.Arrays.asList(new Ability(300, 0, Fim::devora), new Ability(3000, 0, Fim::apaga), new Ability(120, 0, Fim::passo), null));
     }
     static boolean segura(LivingEntity c) { return c.getData(ModAttachments.POWER).abilityHeld; }
     static void limpa() { GELO.clear(); }
@@ -131,6 +132,109 @@ final class Fim {
         Vec3 de = p.add(0, 1.2, 0);
         var b = m.clip(new ClipContext(de, de.subtract(0, 14, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
         return b.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? p.y : b.getLocation().y;
+    }
+
+    // ---------- Shift+Z: a runa devoradora ----------
+
+    /** O que ela já engoliu: quando, e o que era (0 flecha, 1 fogo, 2 energia). O lugar 11 é o do golpe grande. */
+    private static final class Boca {
+        final Map<String, Double> pares = new HashMap<>();
+        int quantos, proximo, ultimo = -9;
+        double peso;
+    }
+    private static boolean devora(LivingEntity c, ServerLevel m) {
+        double ate = 5.05;
+        Ato a = pede(c, "devora").par("vazio", 1).par("t0", ate).trecho(0, ate).certo(6).solta(1e5).comeca();
+        Boca b = new Boca();
+        Runnable[] fecha = {null};
+        boolean[] foi = {false};
+        a.em(.72, () -> fecha[0] = guarda(c, (quem, dano, tiro) -> {
+            // só a frente, e só o que vem de longe: agarrão e golpe pelas costas passam
+            if (foi[0] || !naFrente(c, (tiro != null ? tiro : quem).position(), .3) || tiro == null && quem.distanceTo(c) < 5) return false;
+            engole(a, b, dano / forca(quem), tiro == null ? 2 : tiro.isOnFire() || tiro instanceof net.minecraft.world.entity.projectile.AbstractHurtingProjectile ? 1 : 0);
+            if (tiro != null) tiro.discard();
+            return true;
+        }));
+        Runnable abre = () -> { if (fecha[0] != null) fecha[0].run(); };
+        a.seCortar(abre);
+        a.entre(.74, ate, t -> {
+            if (foi[0]) return;
+            Vec3 boca = a.ponto(-.1, 1.72, 1.75), frente = a.ponto(-.1, 1.72, 2.75).subtract(boca);
+            for (Projectile p : m.getEntitiesOfClass(Projectile.class, net.minecraft.world.phys.AABB.ofSize(boca, 9, 9, 9), p -> p.isAlive() && p.getOwner() != c)) {
+                // ela para o tiro antes de ele passar, mesmo o que não ia acertar o corpo
+                Vec3 de = p.position().subtract(boca), anda = p.getDeltaMovement();
+                double z = de.dot(frente), v = -anda.dot(frente);
+                if (v <= .02 || z < -.4 || z > v + .3) continue;
+                Vec3 onde = de.add(anda.scale(Math.max(0, z) / v));
+                if (onde.subtract(frente.scale(onde.dot(frente))).length() > 2.3) continue;
+                engole(a, b, 24, p instanceof net.minecraft.world.entity.projectile.AbstractHurtingProjectile || p.isOnFire() ? 1 : 0);
+                p.discard();
+            }
+            if (t < 1.2 || segura(c) && t < ate - .1) return;
+            foi[0] = true;
+            abre.run();
+            devolve(c, a, b, t);
+        });
+        return true;
+    }
+    private static void engole(Ato a, Boca b, double dano, int tipo) {
+        b.peso += Math.min(2.5, .5 + dano / 50);
+        // um golpe que bate muitas vezes seguidas acende um símbolo por vez
+        if (a.tick() - b.ultimo < 3) return;
+        b.ultimo = a.tick();
+        int i = dano > 90 || b.proximo == 11 ? 11 : b.proximo;
+        b.proximo = (b.proximo + 1) % 12;
+        b.quantos++;
+        b.pares.put("ht" + i, a.agora());
+        b.pares.put("hq" + i, (double) tipo);
+        a.muda(b.pares);
+        som(a, "sz_engole_" + (i + 1), a.ponto(0, 1.7, 1.7), .95);
+    }
+    private static void som(Ato a, String n, Vec3 p, double vol) {
+        a.mundo.playSound(null, p.x, p.y, p.z, net.minecraft.core.Holder.direct(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, "fim." + n))), net.minecraft.sounds.SoundSource.PLAYERS, (float) vol, 1);
+    }
+    /** O que foi engolido volta de baixo pra cima, embaixo do grupo que couber na runa; o mais próximo nunca fica de fora. */
+    private static void devolve(LivingEntity c, Ato antes, Boca b, double t) {
+        Atos.Pedido p = pede(c, "devora").segue(antes).par("t0", t);
+        b.pares.forEach(p::par);
+        if (b.quantos == 0) {
+            p.par("vazio", 1).trecho(t, t + 1.8).certo(t).solta(t + .35).comeca();
+            if (c instanceof ServerPlayer q) q.displayClientMessage(net.minecraft.network.chat.Component.translatable("soulsend.fim.vazia"), true);
+            return;
+        }
+        double k = Math.min(1, b.peso / 9), rb = mistura(6.5, 10.5, k);
+        List<LivingEntity> l = Combat.inRadius(antes.mundo, c.position(), 46, c).stream().filter(v -> Combat.isTarget(v, c)).sorted(Comparator.comparingDouble(v -> longe(c, v))).toList();
+        Vec3 onde;
+        if (l.isEmpty()) onde = Combat.raycastPoint(c, 24);
+        else {
+            Vec3 perto = l.get(0).position(), soma = perto;
+            int n = 1;
+            for (LivingEntity v : l) {
+                if (v == l.get(0)) continue;
+                Vec3 novo = soma.add(v.position()).scale(1. / (n + 1));
+                if (Math.hypot(novo.x - perto.x, novo.z - perto.z) > rb * .7 || Math.hypot(novo.x - v.getX(), novo.z - v.getZ()) > rb * .85) continue;
+                soma = soma.add(v.position());
+                n++;
+            }
+            onde = soma.scale(1. / n);
+        }
+        // nunca embaixo dele mesmo
+        Vec3 d = new Vec3(onde.x - c.getX(), 0, onde.z - c.getZ());
+        if (d.length() < rb + 2.5) onde = c.position().add((d.length() < .5 ? Combat.flatLook(c) : d.normalize()).scale(rb + 2.5)).add(0, onde.y - c.getY(), 0);
+        Vec3 o = new Vec3(onde.x, Math.round(chao(antes.mundo, onde)), onde.z), q = antes.cena.praGolpe(o);
+        Ato a = p.par("vazio", 0).par("rb", rb).par("cx", q.x).par("cy", q.y).par("cz", q.z).trecho(t, t + 7.85).certo(t).solta(t + 2.9).comeca();
+        double tf = t + 1.35, tp = t + 2;
+        a.em(tf + .05, () -> { for (LivingEntity v : roda(a, o, rb)) if (Math.abs(v.getY() - o.y) < 9) fere(c, v, 18, 16, null, 0, 0); });
+        a.em(tp + .03, () -> {
+            for (LivingEntity v : roda(a, o, rb + 7)) {
+                if (v.getY() - o.y > 40 || v.getY() - o.y < -6) continue;
+                Vec3 f = v.position().subtract(o), fora = new Vec3(f.x, 0, f.z).add(1e-4, 0, 0).normalize();
+                if (Math.hypot(f.x, f.z) <= rb) fere(c, v, mistura(48, 120, k), 30, fora, .35, 1.55);
+                else fere(c, v, 20, 12, fora, 1.1, .5);
+            }
+        });
+        // quem entrar no pilar depois ainda se queima
+        a.entre(tp + .25, t + 3.9, s -> { if (a.tick() % 5 == 0) for (LivingEntity v : roda(a, o, rb * .67)) fere(c, v, 7, 6, null, 0, .25); });
     }
 
     // ---------- X: o tick dele para ----------

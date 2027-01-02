@@ -94,7 +94,7 @@ public final class Tudo {
         golpes_sifao.inicia();
         gancho.inicia();
     }
-    public Jo palco() { return palco.Palco_1143; }
+    public Jo palco() { return palco.Palco_1144; }
     public Jo mundo() { return mundo.Mundo_166; }
     interface Ld_d { double c(double a); }
     interface LN_d_d_O { Object c(double a, double b, Object c); }
