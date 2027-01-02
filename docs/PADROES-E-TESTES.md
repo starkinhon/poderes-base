@@ -55,6 +55,7 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 - Defender com o escudo na mão (tecla de defender ou botão direito): a barra gasta 35% e passa 40% do dano que passaria. Vale pra quem estiver com ele.
 - O machado grande nunca é emprestado; quem troca de mão é o mini machado.
 - Cada arma tem um número; só vale o último entregue. Cópia ou arma velha some quando alguém pega nela, então não tem como ficar com duas nem perder de vez.
+- Nunca duas ao mesmo tempo: a arma da cena some da mão quando o corpo volta pra pessoa (par `solta`), e o item some enquanto a da cena ainda voa (`estado.armaFora`, `Teatro.armaFora`, modelo `escudo_voando`).
 - Os modelos saem de `node souls-end/ferramentas/armas.js`, do mesmo desenho das prévias.
 - Teste com bots: `/bot empresta`, `joga`, `dobra`, `bau`, `guarda`, `armas`.
 

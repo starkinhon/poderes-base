@@ -64,6 +64,9 @@ public final class NoCliente {
     public NoCliente(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TELA); e.register(Roda.TAB); e.register(TeclaMini.H); });
         TeclaMini.registra();
+        // enquanto o escudo voa na cena, o da mão some
+        bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.starkinhon.soulsend.Arma.ESCUDO.get(), id("voando"),
+                (s, m, q, n) -> q != null && com.starkinhon.poderes.client.teatro.Teatro.armaFora(q) ? 1 : 0)));
         // quem está defendendo segura o escudo de outro jeito (models/item/escudo.json)
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.starkinhon.soulsend.Arma.ESCUDO.get(), id("defendendo"),
                 (s, m, q, n) -> q != null && com.starkinhon.poderes.client.GuardAnim.active(q, q.tickCount) ? 1 : 0)));

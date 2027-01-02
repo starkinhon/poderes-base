@@ -65,7 +65,8 @@ function item(nome, grupos, centro, esc, display, mais) {
 }
 // a mão esquerda é o espelho da direita, o Minecraft faz sozinho
 const D = (r, t, s) => ({ rotation: r, translation: t, scale: [s, s, s] });
-item('escudo', [voxEscudo()], [0, 0, 0], .9, { thirdperson_righthand: D([0, 90, 0], [-1.5, 1.5, 1], 1.11), firstperson_righthand: D([0, -22, 4], [3.5, -1, 0], .42), gui: D([12, -24, 0], [0, 0, 0], .72), ground: D([90, 0, 0], [0, 2, 0], .8), fixed: D([0, 180, 0], [0, 0, 0], .8), head: D([0, 180, 0], [0, 8, 0], 1) }, { overrides: [{ predicate: { 'soulsend:defendendo': 1 }, model: 'soulsend:item/escudo_defesa' }] });
+item('escudo', [voxEscudo()], [0, 0, 0], .9, { thirdperson_righthand: D([0, 90, 0], [-1.5, 1.5, 1], 1.11), firstperson_righthand: D([0, -22, 4], [3.5, -1, 0], .42), gui: D([12, -24, 0], [0, 0, 0], .72), ground: D([90, 0, 0], [0, 2, 0], .8), fixed: D([0, 180, 0], [0, 0, 0], .8), head: D([0, 180, 0], [0, 8, 0], 1) }, { overrides: [{ predicate: { 'soulsend:defendendo': 1 }, model: 'soulsend:item/escudo_defesa' }, { predicate: { 'soulsend:voando': 1 }, model: 'soulsend:item/escudo_voando' }] });
+fs.writeFileSync(R + '/models/item/escudo_voando.json', JSON.stringify({ textures: { particle: 'soulsend:item/escudo' }, elements: [] }));
 // defendendo, o braço vai pra frente: os punhos sobem na guarda (GuardAnim): a face do escudo continua virada pra frente
 fs.writeFileSync(R + '/models/item/escudo_defesa.json', JSON.stringify({ parent: 'soulsend:item/escudo', overrides: [], display: { thirdperson_righthand: D([102, 0, 0], [-2, -5.5, 3], 1.11), firstperson_righthand: D([0, -8, 2], [-3, -.5, 0], .5) } }));
 item('machado', [voxArma(), miolo], [CX / 2 - 1, 0, 0], .95, { thirdperson_righthand: D([0, 90, 90], [0, 8, 1], 1.05), firstperson_righthand: D([0, 80, 74], [1, 3.5, -1], .46), gui: D([0, 0, 45], [0, 0, 0], .46), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .55), head: D([0, 180, 90], [0, 10, 0], .8) });

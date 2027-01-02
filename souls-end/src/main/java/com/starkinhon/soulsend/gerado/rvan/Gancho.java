@@ -66,8 +66,8 @@ public final class Gancho {
     private static final Forma F0 = Forma.de("z", "x", "c", "v", "b");
     private static final Forma F1 = Forma.de("efeitos");
     private static final Forma F2 = Forma.de("n");
-    double FLA_4348 = Double.NaN;
-    Jo DELE_4349;
+    double FLA_4351 = Double.NaN;
+    Jo DELE_4352;
 
     void liga(Tudo t) {
         m_palco = t.palco;
@@ -82,101 +82,101 @@ public final class Gancho {
     }
 
 
-    Object f_4890(Jo g_4350) {
+    Object f_4893(Jo g_4353) {
 Object Ot0 = null;
 Object Ot1 = null;
 Object Ot2 = null;
-final Jo t_4351 = ((Ot0 = (Jo) (Js.get(this.DELE_4349, (String) (p5.g(g_4350)))))) != null ? ((Jo) (Ot0)) : (new Jo());
-Js.nada((String) (p6.p(g_4350, "fim")));
-if ((Js.b(p7.g(t_4351)))) {
-p9.p(g_4350, p8.g(t_4351));
+final Jo t_4354 = ((Ot0 = (Jo) (Js.get(this.DELE_4352, (String) (p5.g(g_4353)))))) != null ? ((Jo) (Ot0)) : (new Jo());
+Js.nada((String) (p6.p(g_4353, "fim")));
+if ((Js.b(p7.g(t_4354)))) {
+p9.p(g_4353, p8.g(t_4354));
 }
-if (((p10.g(t_4351)) != null)) {
-p12.p(g_4350, p11.g(t_4351));
+if (((p10.g(t_4354)) != null)) {
+p12.p(g_4353, p11.g(t_4354));
 }
-if ((Js.b(p13.g(t_4351)))) {
-Js.nada((Fn) (p16.p(g_4350, ((Fn) (eu5238, a5238) -> {
-final Object x_4352 = Js.arg(a5238, 0);
-return (Object) (((Js.n(x_4352)) >= (Js.n(Js.get(p14.g(t_4351), 0.)))) && ((Js.n(x_4352)) < (Js.n(Js.get(p15.g(t_4351), 1.)))));
+if ((Js.b(p13.g(t_4354)))) {
+Js.nada((Fn) (p16.p(g_4353, ((Fn) (eu5241, a5241) -> {
+final Object x_4355 = Js.arg(a5241, 0);
+return (Object) (((Js.n(x_4355)) >= (Js.n(Js.get(p14.g(t_4354), 0.)))) && ((Js.n(x_4355)) < (Js.n(Js.get(p15.g(t_4354), 1.)))));
 }))));
 }
-if ((Js.b(p17.g(t_4351)))) {
-p19.p(g_4350, p18.g(t_4351));
+if ((Js.b(p17.g(t_4354)))) {
+p19.p(g_4353, p18.g(t_4354));
 }
-final Object q0_4353 = Js.b((Ot1 = p20.g(g_4350))) ? Ot1 : (p21.g(g_4350));
-p22.p(g_4350, q0_4353);
-p23.p(g_4350, q0_4353);
-final Object Te_4354 = (((Arr) (p25.g(t_4351))) != null) ? (Js.novo(this.m_deles_efeitos.Tempero_4277, this.m_palco.P_871, g_4350, (Arr) (p24.g(t_4351)))) : null;
-final Object no_4355 = (Ot2 = p26.g(t_4351)) != null ? Ot2 : ((Object) (0.78));
-Js.nada((Fn) (p47.p(g_4350, ((Fn) (eu5239, a5239) -> {
+final Object q0_4356 = Js.b((Ot1 = p20.g(g_4353))) ? Ot1 : (p21.g(g_4353));
+p22.p(g_4353, q0_4356);
+p23.p(g_4353, q0_4356);
+final Object Te_4357 = (((Arr) (p25.g(t_4354))) != null) ? (Js.novo(this.m_deles_efeitos.Tempero_4280, this.m_palco.P_871, g_4353, (Arr) (p24.g(t_4354)))) : null;
+final Object no_4358 = (Ot2 = p26.g(t_4354)) != null ? Ot2 : ((Object) (0.78));
+Js.nada((Fn) (p47.p(g_4353, ((Fn) (eu5242, a5242) -> {
 double dt3;
-final Object tt_4356 = Js.arg(a5239, 0);
-final Object e_4357 = Js.arg(a5239, 1);
-final Object P__4358 = Js.arg(a5239, 2);
-final Object r_4359 = p27.c(q0_4353, g_4350, tt_4356, e_4357, P__4358);
-final Jo U_4360 = this.m_fx.U_504;
-final double d_4361 = p29.d((Jo) (p28.g(U_4360)));
-this.m_deles_fim.lugar_4539(U_4360);
-p31.pd((Jo) (p30.g(U_4360)), d_4361);
-final double am_4362 = ((this.m_mundo.su_4384((Js.n(tt_4356)) / 0.7)) * ((1. - (this.m_mundo.su_4384(((((Js.n(tt_4356)) - (p32.d(g_4350))) + 0.9)) / 0.9))))) * ((!Double.isNaN((dt3 = p33.d(e_4357))) ? dt3 : 1.));
-p37.pd((Jo) (p34.g(U_4360)), Math.max(p36.d((Jo) (p35.g(U_4360))), (Js.n(no_4355)) * am_4362));
-if ((((Js.b(this.FLA_4348)) && (Js.b(p38.g(g_4350)))) && (Js.b(p40.g(p39.g(g_4350)))))) {
-final Object x_4363 = p43.g(p42.g(p41.g(g_4350)));
-p45.pd(x_4363, Math.max(Js.n(p44.g(x_4363)), ((Js.n(no_4355)) * 1.15) * am_4362));
+final Object tt_4359 = Js.arg(a5242, 0);
+final Object e_4360 = Js.arg(a5242, 1);
+final Object P__4361 = Js.arg(a5242, 2);
+final Object r_4362 = p27.c(q0_4356, g_4353, tt_4359, e_4360, P__4361);
+final Jo U_4363 = this.m_fx.U_504;
+final double d_4364 = p29.d((Jo) (p28.g(U_4363)));
+this.m_deles_fim.lugar_4542(U_4363);
+p31.pd((Jo) (p30.g(U_4363)), d_4364);
+final double am_4365 = ((this.m_mundo.su_4387((Js.n(tt_4359)) / 0.7)) * ((1. - (this.m_mundo.su_4387(((((Js.n(tt_4359)) - (p32.d(g_4353))) + 0.9)) / 0.9))))) * ((!Double.isNaN((dt3 = p33.d(e_4360))) ? dt3 : 1.));
+p37.pd((Jo) (p34.g(U_4363)), Math.max(p36.d((Jo) (p35.g(U_4363))), (Js.n(no_4358)) * am_4365));
+if ((((Js.b(this.FLA_4351)) && (Js.b(p38.g(g_4353)))) && (Js.b(p40.g(p39.g(g_4353)))))) {
+final Object x_4366 = p43.g(p42.g(p41.g(g_4353)));
+p45.pd(x_4366, Math.max(Js.n(p44.g(x_4366)), ((Js.n(no_4358)) * 1.15) * am_4365));
 }
-if ((Js.b(Te_4354))) {
-p46.c(Te_4354, tt_4356, e_4357, P__4358);
+if ((Js.b(Te_4357))) {
+p46.c(Te_4357, tt_4359, e_4360, P__4361);
 }
-return r_4359;
+return r_4362;
 }))));
-this.m_deles_mistica.monta_4540(this.m_palco.P_871, g_4350);
+this.m_deles_mistica.monta_4543(this.m_palco.P_871, g_4353);
 return null;
     }
 
-    Object f_4891() {
+    Object f_4894() {
 this.m_deles_fim.todas_1057.tamanho(0.);
 return null;
     }
 
-    Object f_4892(double t_4369, Jo e_4370, Jo n_4371) {
-this.larga_5240(t_4369, n_4371);
-this.m_deles_mistica.quadro_4541(t_4369, e_4370, this.m_palco.P_871, n_4371);
-this.m_deles_fim.luz_4534(this.m_fx.U_504);
+    Object f_4895(double t_4372, Jo e_4373, Jo n_4374) {
+this.larga_5243(t_4372, n_4374);
+this.m_deles_mistica.quadro_4544(t_4372, e_4373, this.m_palco.P_871, n_4374);
+this.m_deles_fim.luz_4537(this.m_fx.U_504);
 return null;
     }
 
-    Object larga_5240(double t_4365, Jo n_4366) {
+    Object larga_5243(double t_4368, Jo n_4369) {
 Object Ot0 = null;
-final double s_4367 = Tc.par("solta", 1000000000.);
-if ((s_4367 > 100000000.)) {
+final double s_4370 = Tc.par("solta", 1000000000.);
+if ((s_4370 > 100000000.)) {
 return null;
 }
-if (!((Js.b(p48.g(n_4366))))) {
-p50.p(n_4366, Js.b((Ot0 = p49.g(n_4366))) ? Ot0 : ((((Fn) (eu5295, a5295) -> {
+if (!((Js.b(p48.g(n_4369))))) {
+p50.p(n_4369, Js.b((Ot0 = p49.g(n_4369))) ? Ot0 : ((((Fn) (eu5298, a5298) -> {
 return (Object) (false);
 }))));
 }
-Js.nada((Fn) (p52.p(n_4366, ((Fn) (eu5296, a5296) -> {
+Js.nada((Fn) (p52.p(n_4369, ((Fn) (eu5299, a5299) -> {
 boolean zt1;
-final Object x_4368 = Js.arg(a5296, 0);
-return (zt1 = (Js.n(x_4368)) >= (s_4367 + 0.1)) ? ((Object) (zt1)) : (p51.c(n_4366, x_4368));
+final Object x_4371 = Js.arg(a5299, 0);
+return (zt1 = (Js.n(x_4371)) >= (s_4370 + 0.1)) ? ((Object) (zt1)) : (p51.c(n_4369, x_4371));
 }))));
 return null;
     }
 
     private void inicio0() {
 {
-this.FLA_4348 = 0.;
-this.DELE_4349 = new Jo(F0, new Jo(F1, new Arr(new Arr("runa", "mR", (Object) (0.15), (Object) (0.65), (Object) (0.8)), new Arr("fer", "alvo", (Object) (1.), (Object) (1.3)), new Arr("fer", "mR", (Object) (1.92), (Object) (0.6)))), new Jo(F1, new Arr(new Arr("runa", "peito", (Object) (0.25), (Object) (2.2), (Object) (1.9), new Jo(F2, (Object) (8.))), new Arr("fer", "peito", (Object) (2.6), (Object) (3.)))), new Jo(F1, new Arr(new Arr("runa", "pe", (Object) (0.1), (Object) (0.8), (Object) (1.7)), new Arr("fer", "pe", (Object) (0.5), (Object) (1.8)), new Arr("fer", "pe", (Object) (1.02), (Object) (1.8)))), new Jo(F1, new Arr(new Arr("runa", "pe", (Object) (0.05), (Object) (0.8), (Object) (1.7)), new Arr("fer", "alvo", (Object) (1.92), (Object) (0.8)), new Arr("fer", "alvo", (Object) (4.4), (Object) (1.1)), new Arr("fer", "alvo", (Object) (5.47), (Object) (2.4)))), new Jo(F1, new Arr(new Arr("runa", "peito", (Object) (0.35), (Object) (1.25), (Object) (1.2), new Jo(F2, (Object) (8.))))));
+this.FLA_4351 = 0.;
+this.DELE_4352 = new Jo(F0, new Jo(F1, new Arr(new Arr("runa", "mR", (Object) (0.15), (Object) (0.65), (Object) (0.8)), new Arr("fer", "alvo", (Object) (1.), (Object) (1.3)), new Arr("fer", "mR", (Object) (1.92), (Object) (0.6)))), new Jo(F1, new Arr(new Arr("runa", "peito", (Object) (0.25), (Object) (2.2), (Object) (1.9), new Jo(F2, (Object) (8.))), new Arr("fer", "peito", (Object) (2.6), (Object) (3.)))), new Jo(F1, new Arr(new Arr("runa", "pe", (Object) (0.1), (Object) (0.8), (Object) (1.7)), new Arr("fer", "pe", (Object) (0.5), (Object) (1.8)), new Arr("fer", "pe", (Object) (1.02), (Object) (1.8)))), new Jo(F1, new Arr(new Arr("runa", "pe", (Object) (0.05), (Object) (0.8), (Object) (1.7)), new Arr("fer", "alvo", (Object) (1.92), (Object) (0.8)), new Arr("fer", "alvo", (Object) (4.4), (Object) (1.1)), new Arr("fer", "alvo", (Object) (5.47), (Object) (2.4)))), new Jo(F1, new Arr(new Arr("runa", "peito", (Object) (0.35), (Object) (1.25), (Object) (1.2), new Jo(F2, (Object) (8.))))));
 }
 {
-Js.nada((Fn) (p2.p(this.m_palco.Ganchos_913, ((Fn) (e_, a_) -> this.f_4890((Jo) (Js.arg(a_, 0)))))));
+Js.nada((Fn) (p2.p(this.m_palco.Ganchos_913, ((Fn) (e_, a_) -> this.f_4893((Jo) (Js.arg(a_, 0)))))));
 }
 {
-Js.nada((Fn) (p3.p(this.m_palco.Ganchos_913, ((Fn) (e_, a_) -> this.f_4891()))));
+Js.nada((Fn) (p3.p(this.m_palco.Ganchos_913, ((Fn) (e_, a_) -> this.f_4894()))));
 }
 {
-Js.nada((Fn) (p4.p(this.m_palco.Ganchos_913, ((Fn) (e_, a_) -> this.f_4892(Js.n(Js.arg(a_, 0)),(Jo) (Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))))));
+Js.nada((Fn) (p4.p(this.m_palco.Ganchos_913, ((Fn) (e_, a_) -> this.f_4895(Js.n(Js.arg(a_, 0)),(Jo) (Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))))));
 }
     }
 }

@@ -324,6 +324,11 @@ public final class Teatro {
         }
         return false;
     }
+    /** A arma dele está voando pela cena e o corpo já é dele de novo: a da mão não pode aparecer, senão são duas. Quem diz é a cena (estado.armaFora). */
+    public static boolean armaFora(Entity e) {
+        for (Ato a : ATOS) if (a.e != null && a.cena.dono() == e.getId() && a.agora(1) >= a.soltaEm() && !a.acabou(a.agora(1)) && Js.b(((Jo) a.e.palco.g("st")).g("armaFora"))) return true;
+        return false;
+    }
     /** Onde pisa, no mundo, quem está usando esse golpe agora, e em que instante dele está. */
     public record EmCena(Vec3 pes, double t) {}
     public static List<EmCena> quemFaz(String quem, String golpe, float parcial) {
