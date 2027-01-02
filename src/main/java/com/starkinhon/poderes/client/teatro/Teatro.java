@@ -101,6 +101,9 @@ public final class Teatro {
         a.alvoGente = alvo instanceof AbstractClientPlayer;
         a.pele = pele(dono);
         a.peleAlvo = pele(alvo);
+        // gente0, gente1... = quem empresta a pele pros figurantes
+        List<Tex> figurantes = new ArrayList<>();
+        for (int i = 0; cena.pares().get("gente" + i) instanceof Double g; i++) figurantes.add(pele(mundo.getEntity(g.intValue())));
         double braco = braco(dono), bracoAlvo = braco(alvo);
         a.preso0 = cena.pares().getOrDefault("preso0", 1e9);
         a.preso1 = cena.pares().getOrDefault("preso1", -1.);
@@ -110,7 +113,7 @@ public final class Teatro {
         }
         Terreno terreno = new Terreno(mundo, cena);
         a.piso = Peles.cor(terreno.piso());
-        a.espera = CompletableFuture.supplyAsync(() -> Ensaio.monta(cena, terreno, a.pele, braco, a.peleAlvo, bracoAlvo), OFICINA);
+        a.espera = CompletableFuture.supplyAsync(() -> Ensaio.monta(cena, terreno, a.pele, braco, a.peleAlvo, bracoAlvo, figurantes.toArray(Tex[]::new)), OFICINA);
         ATOS.add(a);
     }
     /** O golpe foi interrompido nesse segundo dele. */
@@ -146,7 +149,36 @@ public final class Teatro {
         a.solta = a.mudou.getOrDefault("solta", a.solta);
         a.mudou.clear();
     }
+    private static final java.util.Map<Integer, double[]> POSES = new java.util.HashMap<>();
+    /** "copia": o corpo do alvo na cena começa na pose em que o jogador estava, parte por parte (c0x.. = lugar, c0a.. = giro, no jeito da cena). */
+    private static void copia(Ato a, AbstractClientPlayer q) {
+        double[] v = POSES.get(q.getId());
+        if (v == null || v[0] < q.level().getGameTime() - 3) {
+            v = new double[38];
+            if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(q) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer r)) return;
+            net.minecraft.client.model.PlayerModel<AbstractClientPlayer> m = r.getModel();
+            m.attackTime = q.getAttackAnim(1);
+            m.riding = q.isPassenger();
+            m.young = false;
+            m.crouching = q.isCrouching();
+            m.prepareMobModel(q, q.walkAnimation.position(), Math.min(1, q.walkAnimation.speed()), 1);
+            m.setupAnim(q, q.walkAnimation.position(), Math.min(1, q.walkAnimation.speed()), q.tickCount, Mth.wrapDegrees(q.yHeadRot - q.yBodyRot), q.getXRot());
+            net.minecraft.client.model.geom.ModelPart[] l = {m.head, m.body, m.rightArm, m.leftArm, m.rightLeg, m.leftLeg};
+            for (int i = 0; i < 6; i++) {
+                double[] z = {l[i].x, 24 - l[i].y, -l[i].z, l[i].xRot, -l[i].yRot, -l[i].zRot};
+                System.arraycopy(z, 0, v, 2 + i * 6, 6);
+            }
+            v[1] = q.yBodyRot;
+        }
+        v[0] = q.level().getGameTime();
+        POSES.put(q.getId(), v);
+        if (a.e.vivos.containsKey("c_ok")) return;
+        for (int i = 0; i < 6; i++) for (int j = 0; j < 6; j++) a.e.vivos.put("c" + i + "xyzabc".charAt(j), v[2 + i * 6 + j]);
+        a.e.vivos.put("c_giro", Math.toRadians(a.cena.giro() - v[1]));
+        a.e.vivos.put("c_ok", 1.);
+    }
     public static void limpa() {
+        POSES.clear();
         for (Ato a : ATOS) desfaz(a);
         ATOS.clear();
     }
@@ -179,6 +211,7 @@ public final class Teatro {
                 }
             }
             double t = a.agora(0);
+            if (a.cena.pares().containsKey("copia") && preso(a, t + .05) && mc.level.getEntity(a.cena.alvo()) instanceof AbstractClientPlayer q) copia(a, q);
             if (a.acabou(t)) {
                 desfaz(a);
                 ATOS.remove(i);

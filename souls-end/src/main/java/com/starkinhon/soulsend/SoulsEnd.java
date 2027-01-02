@@ -52,6 +52,7 @@ public final class SoulsEnd {
         Powers.register(Mestre.poder());
         Powers.register(Trapaceiro.poder());
         Powers.register(Dama.poder());
+        Powers.register(Fim.poder());
         Combat.mates = Grupo::juntos;
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
@@ -63,7 +64,7 @@ public final class SoulsEnd {
             Regras.limpa();
             Trapaceiro.esquece();
         });
-        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Grupo.conta(p); });
+        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.conta(p); Fim.devolve(p); } });
         jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Grupo.sai(p, false); });
         jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
         // quem está oculto não faz barulho nem é achado pelos bichos

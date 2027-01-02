@@ -150,6 +150,6 @@ final class Regras {
         Long antes = ULTIMO.put(new Chave(e.getUUID(), qual), agora);
         if (antes == null || antes != agora) faz.run();
     }
-    static void limpa() { ATE.clear(); GUARDAS.clear(); Barreira.VIVAS.clear(); Dama.limpa(); }
+    static void limpa() { ATE.clear(); GUARDAS.clear(); Barreira.VIVAS.clear(); Dama.limpa(); Fim.limpa(); }
     static void morreu(LivingEntity e) { ATE.keySet().removeIf(k -> k.quem.equals(e.getUUID())); }
 }

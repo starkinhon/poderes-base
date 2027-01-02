@@ -21,15 +21,15 @@ public final class Golpes_desenho {
     }
 
 
-    Num.U8 pinta_6953(double n_1184, double N_1185, Jo M_1186) {
+    Num.U8 pinta_7009(double n_1184, double N_1185, Jo M_1186) {
 return (Num.U8) (Tc.arte(((("r") + Js.s(n_1184)) + ("_")) + Js.s(N_1185), N_1185));
     }
 
-    Num.U8 pintaAnel_6954(double n_1187, double N_1188, Jo M_1189) {
+    Num.U8 pintaAnel_7010(double n_1187, double N_1188, Jo M_1189) {
 return (Num.U8) (Tc.arte(((("a") + Js.s(n_1187)) + ("_")) + Js.s(N_1188), N_1188));
     }
 
-    Jo letras_6955(Jo M_1190) {
+    Jo letras_7011(Jo M_1190) {
 return (new Jo(F2, (Num.U8) (Tc.arte("l", 0.)), (Object) (256.), (Object) (160.)));
     }
 
@@ -38,7 +38,7 @@ return (new Jo(F2, (Num.U8) (Tc.arte("l", 0.)), (Object) (256.), (Object) (160.)
 this.RUNAS_1182 = new Jo(F0, (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.));
 }
 {
-this.Desenho_1183 = new Jo(F1, this.RUNAS_1182, new Jo(), ((Fn) (e_, a_) -> this.pinta_6953(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.pintaAnel_6954(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.letras_6955((Jo) (Js.arg(a_, 0)))));
+this.Desenho_1183 = new Jo(F1, this.RUNAS_1182, new Jo(), ((Fn) (e_, a_) -> this.pinta_7009(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.pintaAnel_7010(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.letras_7011((Jo) (Js.arg(a_, 0)))));
 }
     }
 }

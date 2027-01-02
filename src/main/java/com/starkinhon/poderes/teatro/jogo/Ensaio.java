@@ -40,7 +40,7 @@ public final class Ensaio {
     public static Object chama(Jo o, String k, Object... a) { return ((Fn) o.g(k)).c(o, a); }
 
     /** Demora de 0,1 a 0,5 segundo: chamar fora da linha principal. */
-    public static Ensaio monta(Cena cena, Terreno terreno, Tex pele, double braco, Tex peleAlvo, double bracoAlvo) {
+    public static Ensaio monta(Cena cena, Terreno terreno, Tex pele, double braco, Tex peleAlvo, double bracoAlvo, Tex... figurantes) {
         Elenco.Casa casa;
         Tc.PARES.set(cena.pares());
         try {
@@ -55,11 +55,29 @@ public final class Ensaio {
         if (golpe == null) throw new IllegalArgumentException(cena.quem() + " não tem o golpe " + cena.golpe());
         st.p("pele", pele);
         st.p("braco", braco);
-        st.p("peleR", peleAlvo);
+        // os figurantes da prévia usam a imagem do alvo: ela só entra nele depois de tudo montado, e cada um ganha a dele (ou nenhuma)
+        st.p("peleR", new Tex());
         st.p("bracoR", bracoAlvo);
         st.p("modo", (double) cena.modo());
         st.p("forma", cena.pot() > 1);
-        return new Ensaio(cena, p, m, golpe, oy, Js.n(chama(p, "monta", golpe, (double) cena.pot(), true)));
+        Ensaio e = new Ensaio(cena, p, m, golpe, oy, Js.n(chama(p, "monta", golpe, (double) cena.pot(), true)));
+        veste((Jo) p.g("inim"), peleAlvo);
+        int n = -2;
+        for (Object x : ((com.starkinhon.poderes.teatro.O3) ((com.starkinhon.poderes.teatro.O3) ((Jo) p.g("dono")).g("g")).parent).children.lista())
+            if (((com.starkinhon.poderes.teatro.O3) x).userData.g("base") != null && n++ >= 0 && n - 1 < figurantes.length) veste((com.starkinhon.poderes.teatro.O3) x, figurantes[n - 1]);
+        return e;
+    }
+
+    private static void veste(Jo boneco, Tex pele) { ((Jo) ((com.starkinhon.poderes.teatro.Mat) boneco.g("m")).uniforms.g("uMap")).p("value", pele); }
+    private static void veste(com.starkinhon.poderes.teatro.O3 g, Tex pele) {
+        for (Object x : g.children.lista()) {
+            if (x instanceof com.starkinhon.poderes.teatro.Mesh m && m.material.uniforms.g("uMap") instanceof Jo u && m.material.uniforms.g("uCheio") != null) {
+                // o material é um só pro corpo inteiro
+                u.p("value", pele);
+                return;
+            }
+            veste((com.starkinhon.poderes.teatro.O3) x, pele);
+        }
     }
 
     /** Segundos desde o começo em segundos de golpe: o golpe para um instante em cada pancada. */
