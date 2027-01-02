@@ -132,5 +132,7 @@
   "soulsend.dama.uma_vez": "It only works once per life",
   "soulsend.dama.atordoado": "It only works on someone stunned",
   "soulsend.fim.congelado": "It only works on someone frozen",
-  "soulsend.fim.vazia": "The rune swallowed nothing"
+  "soulsend.fim.vazia": "The rune swallowed nothing",
+  "soulsend.fim.corpo": "There are no bodies nearby",
+  "entity.soulsend.corpo": "Corpse"
 }

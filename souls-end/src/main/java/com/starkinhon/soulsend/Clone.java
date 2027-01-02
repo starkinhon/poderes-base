@@ -30,6 +30,9 @@ import net.minecraft.world.phys.Vec3;
 /** O clone do Trapaceiro. Na tela é desenhado como o player que ele copia; aqui ele anda, pula e ataca feito gente. */
 public final class Clone extends PathfinderMob implements OwnableEntity {
     private static final EntityDataAccessor<Optional<UUID>> QUEM = SynchedEntityData.defineId(Clone.class, EntityDataSerializers.OPTIONAL_UUID);
+    /** O personagem de quem morreu; vazio = é o clone do Trapaceiro. */
+    private static final EntityDataAccessor<String> CARA = SynchedEntityData.defineId(Clone.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> MORTO = SynchedEntityData.defineId(Clone.class, EntityDataSerializers.BOOLEAN);
     private LivingEntity dono;
     /** De quem usou o golpe: é dele o dano. */
     private LivingEntity mestre;
@@ -65,11 +68,32 @@ public final class Clone extends PathfinderMob implements OwnableEntity {
         copia.level().addFreshEntity(c);
         return c;
     }
+    /** Um corpo que o Decreto levantou: luta pelo Fim, e quando acaba cai de novo no mesmo lugar. */
+    static Clone levanta(LivingEntity fim, Corpo de, Vec3 onde, float yRot, int ticks, double vida) {
+        Clone c = new Clone(SoulsEnd.CLONE.get(), fim.level());
+        c.dono = c.mestre = fim;
+        c.fim = ticks;
+        c.forte = true;
+        c.entityData.set(QUEM, Optional.ofNullable(de.quem()));
+        c.entityData.set(CARA, de.cara());
+        c.entityData.set(MORTO, true);
+        c.getAttribute(Attributes.MAX_HEALTH).setBaseValue(vida);
+        c.setHealth((float) vida);
+        c.absMoveTo(onde.x, onde.y, onde.z, yRot, 0);
+        c.yBodyRot = c.yBodyRotO = c.yHeadRot = c.yHeadRotO = yRot;
+        c.lado = c.random.nextBoolean() ? 1 : -1;
+        c.avanca = c.random.nextInt(20);
+        c.setCustomName(net.minecraft.network.chat.Component.literal(de.nome()));
+        fim.level().addFreshEntity(c);
+        return c;
+    }
+    public boolean morto() { return entityData.get(MORTO); }
+    public String cara() { return entityData.get(CARA); }
     private static Vec3 andar(LivingEntity e) { return e instanceof ServerPlayer p ? p.getKnownMovement().multiply(1, 0, 1) : e.getDeltaMovement(); }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
-        b.define(QUEM, Optional.empty());
+        b.define(QUEM, Optional.empty()).define(CARA, "").define(MORTO, false);
     }
     @Override public UUID getOwnerUUID() { return entityData.get(QUEM).orElse(null); }
     @Override public LivingEntity getOwner() { return dono != null ? dono : OwnableEntity.super.getOwner(); }
@@ -91,7 +115,8 @@ public final class Clone extends PathfinderMob implements OwnableEntity {
     private void explode() {
         if (acabou || !(level() instanceof ServerLevel)) return;
         acabou = true;
-        Trapaceiro.quebra(mestre, dono, position(), yBodyRot);
+        if (morto()) Corpo.cai((ServerLevel) level(), quem(), getName().getString(), cara(), position(), yBodyRot, getDeltaMovement().scale(8).add(0, 1, 0), 0, -1);
+        else Trapaceiro.quebra(mestre, dono, position(), yBodyRot);
         discard();
     }
 
@@ -109,7 +134,7 @@ public final class Clone extends PathfinderMob implements OwnableEntity {
         LivingEntity alvo = Combat.inRadius((ServerLevel) level(), position(), 26, mestre).stream().filter(e -> e != dono && !(e instanceof Clone)).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
         Vec3 v = getDeltaMovement();
         // o primeiro meio segundo é a mesma corrida de quem foi copiado
-        if (tickCount < 8 || alvo == null) {
+        if (tickCount < 8 && !morto() || alvo == null) {
             if (alvo == null && tickCount > 30) v = v.scale(.8);
             else if (v.horizontalDistance() > .02) v = new Vec3(v.x, v.y, v.z).normalize().scale(.21).add(0, v.y, 0);
             setDeltaMovement(v.x, getDeltaMovement().y, v.z);
@@ -140,7 +165,7 @@ public final class Clone extends PathfinderMob implements OwnableEntity {
         if (--soco <= 0 && longe < 3 && entra) {
             soco = 11 + random.nextInt(5);
             swing(InteractionHand.MAIN_HAND, true);
-            if (forte) Regras.fere(mestre, alvo, 7, 6, f, .25, .08);
+            if (forte) Regras.fere(mestre, alvo, morto() ? 9 : 7, 6, f, .25, .08);
         }
     }
 

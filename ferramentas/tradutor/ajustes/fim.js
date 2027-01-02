@@ -1,6 +1,6 @@
 // O que o jogo manda pros golpes do Fim. real 1 = no jogo (sem os figurantes da prévia).
 // Soltar a tecla troca a cena de quem segura por outra em que t0 é aquela hora.
-const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js';
+const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js', B = 'golpes/decreto.js', RG = 'golpes/ragdoll.js';
 const REAL = "REAL = THREE.par('real', 0)";
 module.exports = [
   // Z: a distância de quem ele mira
@@ -157,4 +157,28 @@ const noChao = (j, t) => { if (REAL) return v(BV[j].x, chao(BV[j].x, BV[j].z, t)
   [VS, '].map((g, i) => ({ ...g, i })), rel', "].map((g, i) => ({ ...g, i })).slice(0, REAL ? 0 : 5), GR = [0, 1, 2, 3, 4, 5, 6, 7].slice(0, THREE.par('n', 0)).map(i => v(THREE.par('gx' + i, 0), THREE.par('gy' + i, 0), THREE.par('gz' + i, 0))), rel"],
   [VS, 'hol = gs.map(F.Gelo.holo);', 'if (REAL) gs = GR.map(() => P.gente(P.inim.m.uniforms.uMap.value, 4)); hol = gs.map(F.Gelo.holo);'],
   [VS, 'GE.forEach((g, i) => { const b = gs[i]', "if (REAL) GR.forEach((p, i) => { const b = gs[i], d = v(-p.x, 0, -p.z).normalize(); hol[i].uHolo.value = .9 * pa; hol[i].uHc.value.copy(p).add(v(0, 1, 0)); hol[i].uHd.value.copy(d); const on = t < TO + .02 && F.Gelo.copia(b, 'f' + i + '_', p); pel[i].em(on ? pa * (.9 + .08 * sin(t * 9 + i)) : 0); b.g.visible = on; });\n    GE.forEach((g, i) => { const b = gs[i]"],
+
+  // B: n corpos; c{i}x/z = onde a pessoa estava quando morreu (o corpo cai dali igual ao que já está no mundo), c{i}w = rumo, v e g = empurrão e giro,
+  // s = semente, o = quanto o mundo está girado em relação à cena, y = altura do chão dele, p = altura do chão da vaga. lutam 1 = os de verdade assumem
+  [RG, '.multiplyScalar(1.6))), an', '.multiplyScalar(1.6).applyAxisAngle(v(0, 1, 0), o.vira || 0))), an'],
+  [B, 'for (const V2 of [2]) { const V3 = V2 === 2;', `for (const V2 of [2]) { const V3 = V2 === 2, ${REAL};`],
+  [B, 'const MORTOS = V2 ? [', 'const TODOS = V2 ? ['],
+  [B, 'const ALVO = V2 ?', `// no jogo: as vagas são ocupadas da mais perto da câmera pra mais longe
+const ORDEM = [3, 2, 6, 0, 1, 4, 5], MORTOS = (REAL ? ORDEM.slice(0, THREE.par('n', 7)) : [0, 1, 2, 3, 4, 5, 6]).map((k, i) => { const m = TODOS[k], c = 'c' + i; return { ...m, x: THREE.par(c + 'x', m.x), z: THREE.par(c + 'z', m.z), x1: m.x, z1: m.z, cor: REAL ? 0xffffff : m.cor, w: THREE.par(c + 'w', 0), ve: [THREE.par(c + 'vx', m.ve[0]), THREE.par(c + 'vy', m.ve[1]), THREE.par(c + 'vz', m.ve[2])], giro: [THREE.par(c + 'gx', m.giro[0]), THREE.par(c + 'gy', m.giro[1]), THREE.par(c + 'gz', m.giro[2])], sem0: THREE.par(c + 's', 31 + i * 17), vira: THREE.par(c + 'o', 0), y0: THREE.par(c + 'y', 0), y1: THREE.par(c + 'p', 0), quem0: LONGE[k][4] }; });
+// o caminho de quem está do outro lado do Fim desvia dele
+const desvia = (x, z, a, b) => { const dx = a - x, dz = b - z, u = cl(-(x * dx + z * dz) / max(.01, dx * dx + dz * dz)), px = x + dx * u, pz = z + dz * u, d = hypot(px, pz), f = max(0, 2.6 - d) * 2.4 * min(1, 4 * u * (1 - u) + .3), ux = d > .05 ? px / d : 1, uz = d > .05 ? pz / d : 0; return [(x + a) / 2 + ux * f, (z + b) / 2 + uz * f]; };
+const ALVO = V2 ?`],
+  [B, 'if (V3) { const [x, z, a, b, quem] = LONGE[i], dx', 'if (V3) { const D = REAL ? desvia(m.x, m.z, m.x1, m.z1) : [LONGE[i][2], LONGE[i][3]], x = REAL ? m.x : LONGE[i][0], z = REAL ? m.z : LONGE[i][1], a = D[0], b = D[1], quem = m.quem0; m.x = m.x1; m.z = m.z1; const dx'],
+  [B, 'm.sem = 31 + i * 17;', 'm.sem = m.sem0;'],
+  [B, 'm.yaw = atan2(-x, -z) + [.6, -1, 2, .4, -2, 1.3, -.5][i];', 'm.yaw = REAL ? m.w : atan2(-x, -z) + [.6, -1, 2, .4, -2, 1.3, -.5][i];'],
+  [B, 'const corpo = (m, t) => {', `const corpo = (m, t) => { const o = deitado(m, t), h = mx(m.y0, m.y1, PUXA((t - m.arrasta.t0) / (m.arrasta.t1 - m.arrasta.t0))); if (abs(h) < .01) return o; const s = v(0, h, 0), so = q => ({ p: q.p.clone().add(s), q: q.q }); return { body: so(o.body), head: so(o.head), armR: so(o.armR), armL: so(o.armL), legR: so(o.legR), legL: so(o.legL) }; };
+const deitado = (m, t) => {`],
+  [B, 'MORTOS[i].at = t; MORTOS[i].pe', 'if (i >= MORTOS.length) return; MORTOS[i].at = t; MORTOS[i].pe'],
+  [B, "id: 'decreto', runaChao", "id: 'decreto', mortos: MORTOS, runaChao"],
+  [B, 'uCo: { value: MORTOS.map(', 'uCo: { value: TODOS.map('],
+  [B, 'const PERTO = MORTOS[3];', 'const PERTO = MORTOS[REAL ? 0 : 3];'],
+  [B, "[[MORTOS[3].arrasta.t0, 'Arrasta", "[[PERTO.arrasta.t0, 'Arrasta"],
+  [B, 'U.uRaiA.value[i] = 2.6; });', 'U.uRaiA.value[i] = 2.6; }); for (let i = MORTOS.length; i < 7; i++) U.uRai.value[i].set(0, -9, 0, 0);'],
+  // quem levantou já é gente de verdade lutando: some da cena
+  [B, 'cha.manda(); chaM.visible = t > T1;', "if (REAL && THREE.par('lutam', 0) > .5) bs.forEach((b, i) => { b.g.visible = false; for (let j = 0; j < 10; j++) cha.poe('iB', i * 10 + j, [0, 0, 0, 0]); }); cha.manda(); chaM.visible = t > T1;"],
 ];

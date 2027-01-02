@@ -187,8 +187,11 @@ public final class Teatro {
         ATOS.clear();
     }
 
-    private static Tex pele(Entity e) { return e instanceof AbstractClientPlayer p ? Peles.pele(p.getSkin().texture()) : new Tex(); }
-    private static double braco(Entity e) { return e instanceof AbstractClientPlayer p && p.getSkin().model() == PlayerSkin.Model.SLIM ? 3 : 4; }
+    /** A pele de um bicho que não é jogador mas tem corpo de um; null = não tem. */
+    public static java.util.function.Function<Entity, PlayerSkin> molde = e -> null;
+    private static PlayerSkin veste(Entity e) { return e instanceof AbstractClientPlayer p ? p.getSkin() : e == null ? null : molde.apply(e); }
+    private static Tex pele(Entity e) { return veste(e) instanceof PlayerSkin p ? Peles.pele(p.texture()) : new Tex(); }
+    private static double braco(Entity e) { return veste(e) instanceof PlayerSkin p && p.model() == PlayerSkin.Model.SLIM ? 3 : 4; }
 
     private static void desfaz(Ato a) {
         for (Object[] s : a.tocando) ((SomDoGolpe) s[0]).some(8);
@@ -283,6 +286,26 @@ public final class Teatro {
             if (figura(a, e.getId()) && preso(a, t)) return true;
         }
         return false;
+    }
+    private static final String[] CORPO = {"head", "body", "armR", "armL", "legR", "legL"};
+    /** Como a cena está desenhando o corpo do alvo agora: cabeça, tronco, braços e pernas, cada um com lugar no mundo e giro (x, y, z, w); null = não está. */
+    public static double[] corpoDoAlvo(int cena, float parcial) {
+        for (Ato a : ATOS) if (a.cena.id() == cena && a.e != null && preso(a, a.agora(parcial))) {
+            Jo p = (Jo) ((Jo) a.e.palco.g("inim")).g("P");
+            double[] r = new double[42];
+            org.joml.Quaterniond vira = new org.joml.Quaterniond().rotationY(Math.toRadians(-a.cena.giro()));
+            for (int i = 0; i < 6; i++) {
+                O3 o = (O3) p.g(CORPO[i]);
+                com.starkinhon.poderes.teatro.V3 l = o.getWorldPosition(new com.starkinhon.poderes.teatro.V3());
+                com.starkinhon.poderes.teatro.Q q = o.getWorldQuaternion(new com.starkinhon.poderes.teatro.Q());
+                Vec3 m = a.cena.praMundo(l.x, l.y, l.z);
+                org.joml.Quaterniond g = vira.mul(new org.joml.Quaterniond(q.x, q.y, q.z, q.w), new org.joml.Quaterniond());
+                double[] z = {m.x, m.y, m.z, g.x, g.y, g.z, g.w};
+                System.arraycopy(z, 0, r, i * 7, 7);
+            }
+            return r;
+        }
+        return null;
     }
     private static boolean figura(Ato a, int id) {
         for (int i : a.figura) if (i == id) return true;

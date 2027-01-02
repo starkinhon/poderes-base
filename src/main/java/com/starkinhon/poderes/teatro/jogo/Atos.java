@@ -148,6 +148,12 @@ public final class Atos {
             Partitura.Passo p = passo();
             return p == null ? alvo.position() : cena.praMundo(p.alvo().x, p.alvo().y, p.alvo().z);
         }
+        /** Onde a cena deixa o corpo do alvo nesse instante dela; null = ainda não dá pra saber. */
+        public Vec3 lugarAlvo(double t) {
+            Partitura q = partitura;
+            Partitura.Passo p = q == null ? null : q.passo((int) Math.round(q.ensaio.relogio(t) * 20));
+            return p == null ? null : cena.praMundo(p.alvo().x, p.alvo().y, p.alvo().z);
+        }
         public Vec3 lugarDono() {
             Partitura.Passo p = passo();
             return p == null ? cena.origem() : cena.praMundo(p.dono().x, p.dono().y, p.dono().z);

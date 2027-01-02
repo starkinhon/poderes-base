@@ -37,6 +37,8 @@ public final class SoulsEnd {
     private static final DeferredRegister<EntityType<?>> BICHOS = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
     static final Supplier<EntityType<Clone>> CLONE = BICHOS.register("clone", () -> EntityType.Builder.<Clone>of(Clone::new, MobCategory.MISC).sized(.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).updateInterval(1).noSave().noSummon().build("clone"));
 
+    static final Supplier<EntityType<Corpo>> CORPO = BICHOS.register("corpo", () -> EntityType.Builder.<Corpo>of(Corpo::new, MobCategory.MISC).sized(.6f, .3f).clientTrackingRange(10).updateInterval(4).fireImmune().noSave().noSummon().build("corpo"));
+
     public SoulsEnd(IEventBus bus) {
         BICHOS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CLONE.get(), Clone.atributos().build()));
@@ -76,10 +78,12 @@ public final class SoulsEnd {
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
         jogo.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() != null && Ocultos.esta(e.getNewAboutToBeSetTarget())) e.setCanceled(true); });
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Recusa::morre);
+        jogo.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Corpo::morreu);
         jogo.addListener((LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Regras.morreu(p); });
     }
 
     public static EntityType<Clone> tipoClone() { return CLONE.get(); }
+    public static EntityType<Corpo> tipoCorpo() { return CORPO.get(); }
 
     /** As runas do Fim já pintadas (assets/soulsend/arte). */
     private static byte[] runa(String nome) {

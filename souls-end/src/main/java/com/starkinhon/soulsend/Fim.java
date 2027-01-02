@@ -39,7 +39,7 @@ final class Fim {
 
     static Power poder() {
         return new Power("fim", 0x5CFF60, 1, List.of(
-                new Ability(90, 0, Fim::z), new Ability(280, 0, Fim::x), new Ability(300, 0, Fim::c), new Ability(900, 0, Portais::abre)),
+                new Ability(90, 0, Fim::z), new Ability(280, 0, Fim::x), new Ability(300, 0, Fim::c), new Ability(900, 0, Portais::abre), new Ability(2400, 0, Decreto::b)),
                 java.util.Arrays.asList(new Ability(300, 0, Fim::devora), new Ability(3000, 0, Fim::apaga), new Ability(120, 0, Fim::passo), null));
     }
     static boolean segura(LivingEntity c) { return c.getData(ModAttachments.POWER).abilityHeld; }
@@ -128,7 +128,7 @@ final class Fim {
         a.entre(agora, t0 + 2, t -> { if (a.tick() % 2 == 0) a.muda(lugares(a, alvos)); });
         if (leva < 2) a.em(t0 + .42 + .62 * leva, () -> solta(c, a, alvos, t0, leva + 1, batidas));
     }
-    private static double chao(ServerLevel m, Vec3 p) {
+    static double chao(ServerLevel m, Vec3 p) {
         Vec3 de = p.add(0, 1.2, 0);
         var b = m.clip(new ClipContext(de, de.subtract(0, 14, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
         return b.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? p.y : b.getLocation().y;

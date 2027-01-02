@@ -1,5 +1,6 @@
 package com.starkinhon.soulsend.cliente;
 
+import com.starkinhon.soulsend.Corpo;
 import com.starkinhon.soulsend.Ocultos;
 import com.starkinhon.soulsend.SoulsEnd;
 
@@ -14,6 +15,7 @@ import com.starkinhon.soulsend.Personagens;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.bus.api.EventPriority;
@@ -59,6 +61,10 @@ public final class NoCliente {
         });
         bus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) m -> Titulo.esquece()));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(SoulsEnd.tipoClone(), CloneRenderer::new));
+        bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(SoulsEnd.tipoCorpo(), CorpoRenderer::new));
+        bus.addListener((EntityRenderersEvent.AddLayers e) -> { for (var s : e.getSkins()) if (e.getSkin(s) instanceof PlayerRenderer r) r.addLayer(new CloneRenderer.Racha(r)); });
+        // um corpo no chão também empresta a pele pras cenas
+        Teatro.molde = e -> e instanceof Corpo c ? CorpoRenderer.pele(c) : null;
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(EventPriority.HIGHEST, HudLuta::camada);
         jogo.addListener((ClientTickEvent.Post e) -> {
@@ -67,6 +73,8 @@ public final class NoCliente {
             // os golpes de quem está no mesmo mundo também ficam ensaiados, pra não aparecerem atrasados
             if (mc.level != null && mc.level.getGameTime() % 20 == 0) for (var q : mc.level.players()) if (!Personagens.de(q.getUUID()).isEmpty()) Teatro.aquece(Personagens.de(q.getUUID()));
         });
+        // quem o Fim matou já está no chão: o boneco que o jogo deita não aparece
+        jogo.addListener((RenderPlayerEvent.Pre e) -> { if (e.getEntity().isDeadOrDying() && CorpoRenderer.caido(e.getEntity())) e.setCanceled(true); });
         // armadura e item na mão também somem: pro inimigo não sobra nada
         jogo.addListener((RenderPlayerEvent.Pre e) -> { if (Ocultos.visto(e.getEntity()) && !Ocultos.amigo(e.getEntity(), Minecraft.getInstance().player)) e.setCanceled(true); });
         // no duelo da Dama (e no fim dele, com o dedo ainda apertando) o E não abre o inventário

@@ -132,5 +132,7 @@
   "soulsend.dama.uma_vez": "Só dá pra usar uma vez por vida",
   "soulsend.dama.atordoado": "Só funciona em quem está atordoado",
   "soulsend.fim.congelado": "Só funciona em quem está congelado",
-  "soulsend.fim.vazia": "A runa não engoliu nada"
+  "soulsend.fim.vazia": "A runa não engoliu nada",
+  "soulsend.fim.corpo": "Não tem nenhum corpo por perto",
+  "entity.soulsend.corpo": "Corpo"
 }
