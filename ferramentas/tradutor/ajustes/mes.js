@@ -1,6 +1,8 @@
 // O que o jogo manda pros golpes do Mestre Estirado. alvo = distância de quem ele mira, em blocos.
 const Z = 'golpes/z.js', X = 'golpes/x.js', C = 'golpes/c.js', V = 'golpes/v.js', B = 'golpes/b.js';
 module.exports = [
+  // no ar, longe do chão, a cratera não tira bloco nenhum: nada pra sugar
+  [V, 'LD = Array.from({ length: 260 }', 'LD = Array.from({ length: ti.length && 260 }'],
   [Z, 'ZA = 17.2', "ZA = THREE.par('alvo', 17.2)"],
   [X, 'ZA = 14.6', "ZA = THREE.par('alvo', 14.6)"],
   // C: as pancadas de verdade (x0 y0 t0, e pra onde cada uma volta em a0 b0 c0); a quinta é a pesada. Os tiros de treino somem

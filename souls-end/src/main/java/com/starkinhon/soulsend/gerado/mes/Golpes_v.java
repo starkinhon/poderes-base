@@ -359,6 +359,7 @@ return (Object) (((Js.n(b_2566)) < 0.6) ? (p121.d(this.m_mundo.B_8)) : 91.);
     Object monta_3310(Jo P_2567p) {
 final Q3310 q3310 = new Q3310();
 q3310.eu_ = null;
+double dt0;
 q3310.P_2567 = P_2567p;
 this.monta_3310_1(q3310);
 this.monta_3310_2(q3310);
@@ -809,7 +810,7 @@ return Js.SEGUE;
     }
 
     private Object monta_3310_6(final Q3310 q3310) {
-
+double dt0;
 q3310.B_2593.push(new Jo(F22, this.PISO_2499, (Object) (1.2), (Object) (this.CAI_2491 - 0.005), (Object) (0.14), (Object) (0.6), (Object) (1.)), new Jo(F22, this.CE_2497, (Object) (4.), (Object) (this.AB_2492 - 0.02), (Object) (0.22), (Object) (0.8), (Object) (1.)), new Jo(F22, this.CE_2497, (Object) (9.), (Object) (this.EX_2494 - 0.01), (Object) (0.3), (Object) (1.05), (Object) (0.)), new Jo(F22, this.m_golpes_pecas.v_3152(0., 0.8, this.ZC_2496), (Object) (12.), (Object) (this.EX_2494 + 0.01), (Object) (0.36), (Object) (0.7), (Object) (3.)));
 this.on_2528 = Js.novo(p140.g(this.C_2484), q3310.P_2567, q3310.L_2587);
 this.ri_2529 = Js.novo(p141.g(this.C_2484), q3310.P_2567, q3310.R_2588);
@@ -823,7 +824,7 @@ q3310.ti_2619 = ((Arr) (p144.g((Jo) (this.m_palco.fases_580.get(1.))))).filter((
 final Object b_2620 = Js.arg(a3550, 0);
 return (Object) (((Js.n(Js.get(b_2620, 3.))) != 13.) && ((Js.n(Js.get(b_2620, 3.))) != 9.));
 }));
-this.LD_2537 = Js.from(new Jo(F15, (Object) (260.)), ((Fn) (eu3551, a3551) -> {
+this.LD_2537 = Js.from(new Jo(F15, (Object) (Js.b((dt0 = (double) q3310.ti_2619.n)) ? 260. : dt0)), ((Fn) (eu3551, a3551) -> {
 final Arr b_2621 = (Arr) (q3310.ti_2619.get(Math.floor((Js.n(Js.ch(q3310.r_2570))) * ((double) q3310.ti_2619.n))));
 final double x_2622 = (Js.n(b_2621.get(0.))) + 0.5;
 final double z_2623 = (Js.n(b_2621.get(2.))) + 0.5;

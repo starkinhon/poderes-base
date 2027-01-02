@@ -2,7 +2,8 @@ package com.starkinhon.soulsend;
 
 import static com.starkinhon.soulsend.Regras.*;
 
-import com.starkinhon.poderes.combat.Combat;
+import com.starkinhon.poderes.ModAttachments;
+import com.starkinhon.poderes.ModEffects;
 import com.starkinhon.poderes.combat.Stun;
 import com.starkinhon.poderes.teatro.jogo.Atos;
 import com.starkinhon.poderes.teatro.jogo.Atos.Ato;
@@ -41,7 +42,13 @@ final class Sifao {
                 .trecho(0, tf + 2.65).preso(TL, tf + 1.8).certo(t1).solta(t2(d) + 1.25).comeca();
         PacketDistributor.sendToPlayer(p, new Recados.Roubo(v.getName().getString(), dono));
         boolean[] pegou = {false};
-        a.seCortar(() -> PacketDistributor.sendToPlayer(p, new Recados.Roubo("", "")));
+        a.seCortar(() -> {
+            PacketDistributor.sendToPlayer(p, new Recados.Roubo("", ""));
+            // o feixe arrebentou: o alvo volta a se mexer na hora, com todas as técnicas
+            if (!pegou[0]) return;
+            v.removeEffect(ModEffects.ATORDOADO);
+            v.getData(ModAttachments.POWER).realStunUntil = 0;
+        });
         a.em(TL - .05, () -> {
             if (!perto(a, a.ponto(0, alto, longe), 4.5)) {
                 a.corta();
