@@ -218,4 +218,11 @@ const deitado = (m, t) => {`],
   [B, 'U.uRaiA.value[i] = 2.6; });', 'U.uRaiA.value[i] = 2.6; }); for (let i = MORTOS.length; i < 7; i++) U.uRai.value[i].set(0, -9, 0, 0);'],
   // quem levantou já é gente de verdade lutando: some da cena
   [B, 'cha.manda(); chaM.visible = t > T1;', "if (REAL && THREE.par('lutam', 0) > .5) bs.forEach((b, i) => { b.g.visible = false; for (let j = 0; j < 10; j++) cha.poe('iB', i * 10 + j, [0, 0, 0, 0]); }); cha.manda(); chaM.visible = t > T1;"],
+  // ao montar, a prévia passa o golpe inteiro só pra saber onde ficam as mãos e as runas: os raios, que são o mais demorado de contar, esperam a hora deles (as pontas
+  // já sobem pro chão aqui, como subiriam se fossem contados)
+  ['golpes/fim.js', 'const vivas = [];', 'const calados = [], vivas = [];'],
+  ['golpes/fim.js', 'root.Fim = { vivas,', 'root.Fim = { calados, vivas,'],
+  ['golpes/fim.js', 'em(t) { this.j = 0; for (const l of this.L)', 'em(t) { this.j = 0; if (calados.length) { for (const l of this.L) { const q = (t - l.t) / l.dura, ch = l.min ?? .03; if (q < 0 || q >= 1 || (l.min == null && l.fundo)) continue; if (l.a.y < ch) l.a.y = ch; if (l.b.y < ch) l.b.y = ch; } return; } for (const l of this.L)'],
+  ['golpes/mistica.js', "st.ver = 'dono';\n  for (let i = 0; i <= n; i++)", "st.ver = 'dono'; Fim.calados.push(1);\n  for (let i = 0; i <= n; i++)"],
+  ['golpes/mistica.js', 'st.ver = ver; st.t = t0; Fim.vivas.length = 0;', 'st.ver = ver; st.t = t0; Fim.vivas.length = 0; Fim.calados.length = 0;'],
 ];

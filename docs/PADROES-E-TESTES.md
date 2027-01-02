@@ -34,6 +34,12 @@ Compilar não é testar. Todo golpe precisa ser usado no jogo.
 
 Testar contra um servidor separado acha erro que o mundo de um jogador esconde.
 
+### LAN com internet ruim
+
+`ferramentas/lan/rede_ruim.py` fica entre o convidado e o mundo e atrasa, oscila e perde pacotes. No `souls-end`, `-Pmundo=<mundo> -Plan` abre um mundo na LAN sozinho, `-Pporta=25566` manda o convidado pela rede ruim e `-Pmede=<pasta>` anota o tempo de cada tick e em que instante cada golpe está na tela: o ideal é andar um tick por vez, sem pulo. `runServer -Poficina=<personagem>` conta quanto cada golpe demora pra ficar montado.
+
+Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a cada segundo e, com a ligação ruim, ela pula. Cada golpe tem o relógio dele (`Teatro.Ato.anda`).
+
 ### Lista
 
 - [ ] Acertou, errou, acertou dois alvos.

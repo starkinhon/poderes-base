@@ -31,50 +31,50 @@ public final class Gancho {
     }
 
 
-    Object f_7778(Jo n_7045) {
-return this.m_golpes_mistica.monta_7245(this.m_palco.P_1070, n_7045);
+    Object f_7783(Jo n_7049) {
+return this.m_golpes_mistica.monta_7250(this.m_palco.P_1070, n_7049);
     }
 
-    Object f_7779() {
+    Object f_7784() {
 this.m_golpes_fim.todas_1265.tamanho(0.);
 return null;
     }
 
-    Object f_7780(double t_7051, Jo e_7052, Jo n_7053) {
-this.larga_8287(t_7051, n_7053);
-this.m_golpes_mistica.quadro_7246(t_7051, e_7052, this.m_palco.P_1070, n_7053);
-this.m_golpes_fim.luz_7239(this.m_fx.U_738);
+    Object f_7785(double t_7055, Jo e_7056, Jo n_7057) {
+this.larga_8292(t_7055, n_7057);
+this.m_golpes_mistica.quadro_7251(t_7055, e_7056, this.m_palco.P_1070, n_7057);
+this.m_golpes_fim.luz_7244(this.m_fx.U_738);
 return null;
     }
 
-    Object larga_8287(double t_7047, Jo n_7048) {
+    Object larga_8292(double t_7051, Jo n_7052) {
 Object Ot0 = null;
-final double s_7049 = Tc.par("solta", 1000000000.);
-if ((s_7049 > 100000000.)) {
+final double s_7053 = Tc.par("solta", 1000000000.);
+if ((s_7053 > 100000000.)) {
 return null;
 }
-if (!((Js.b(p4.g(n_7048))))) {
-p6.p(n_7048, Js.b((Ot0 = p5.g(n_7048))) ? Ot0 : ((((Fn) (eu8360, a8360) -> {
+if (!((Js.b(p4.g(n_7052))))) {
+p6.p(n_7052, Js.b((Ot0 = p5.g(n_7052))) ? Ot0 : ((((Fn) (eu8365, a8365) -> {
 return (Object) (false);
 }))));
 }
-Js.nada((Fn) (p8.p(n_7048, ((Fn) (eu8361, a8361) -> {
+Js.nada((Fn) (p8.p(n_7052, ((Fn) (eu8366, a8366) -> {
 boolean zt1;
-final Object x_7050 = Js.arg(a8361, 0);
-return (zt1 = (Js.n(x_7050)) >= (s_7049 + 0.1)) ? ((Object) (zt1)) : (p7.c(n_7048, x_7050));
+final Object x_7054 = Js.arg(a8366, 0);
+return (zt1 = (Js.n(x_7054)) >= (s_7053 + 0.1)) ? ((Object) (zt1)) : (p7.c(n_7052, x_7054));
 }))));
 return null;
     }
 
     private void inicio0() {
 {
-Js.nada((Fn) (p1.p(this.m_palco.Ganchos_1110, ((Fn) (e_, a_) -> this.f_7778((Jo) (Js.arg(a_, 0)))))));
+Js.nada((Fn) (p1.p(this.m_palco.Ganchos_1110, ((Fn) (e_, a_) -> this.f_7783((Jo) (Js.arg(a_, 0)))))));
 }
 {
-Js.nada((Fn) (p2.p(this.m_palco.Ganchos_1110, ((Fn) (e_, a_) -> this.f_7779()))));
+Js.nada((Fn) (p2.p(this.m_palco.Ganchos_1110, ((Fn) (e_, a_) -> this.f_7784()))));
 }
 {
-Js.nada((Fn) (p3.p(this.m_palco.Ganchos_1110, ((Fn) (e_, a_) -> this.f_7780(Js.n(Js.arg(a_, 0)),(Jo) (Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))))));
+Js.nada((Fn) (p3.p(this.m_palco.Ganchos_1110, ((Fn) (e_, a_) -> this.f_7785(Js.n(Js.arg(a_, 0)),(Jo) (Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))))));
 }
     }
 }

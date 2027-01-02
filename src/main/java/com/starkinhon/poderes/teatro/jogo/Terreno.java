@@ -76,9 +76,18 @@ public final class Terreno {
         }
         return n.entrySet().stream().max(java.util.Map.Entry.comparingByValue()).map(java.util.Map.Entry::getKey).orElse(Blocks.DIRT.defaultBlockState());
     }
+    /** O que já se sabe de um bloco. Vizinhos quase sempre são iguais: guardar o último poupa a maior parte das perguntas ao jogo. */
+    private record Sabido(BlockState bloco, int numero, boolean chao) {}
+    private Sabido ultimo = new Sabido(null, 0, false);
+    private Sabido sabe(BlockState b) {
+        Sabido u = ultimo;
+        if (u.bloco == b) return u;
+        int n = Paleta.numero(b);
+        return ultimo = new Sabido(b, n, Paleta.firme(n) && !b.is(BlockTags.LOGS) && !b.is(Blocks.BARRIER));
+    }
     private int numero(int x, int y, int z) {
         BlockState b = bloco(x, y, z);
-        return b == null ? 0 : Paleta.numero(b);
+        return b == null || b.isAir() ? 0 : sabe(b).numero;
     }
     /** O bloco do jogo que está no centro do bloco (i, j) do golpe. */
     public int mundoX(int i, int j) { double lx = i + .5, lz = j + .5; return Mth.floor(x0 + lx * c + lz * s); }
@@ -117,7 +126,7 @@ public final class Terreno {
 
     private boolean chaoEm(int x, int y, int z) {
         BlockState b = bloco(x, y, z);
-        return b != null && !b.is(BlockTags.LOGS) && !b.is(Blocks.BARRIER) && Paleta.firme(Paleta.numero(b));
+        return b != null && !b.isAir() && sabe(b).chao;
     }
     /**
      * Altura do chão de cada coluna: começa nos pés de quem usou e anda pros vizinhos, subindo e descendo o que for preciso. Assim a
