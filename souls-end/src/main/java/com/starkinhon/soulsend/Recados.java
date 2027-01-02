@@ -36,6 +36,24 @@ final class Recados {
         @Override public Type<Oculto> type() { return TYPE; }
     }
 
+    /** Cliente: um aperto de E no duelo. */
+    record Aperto() implements CustomPacketPayload {
+        static final Type<Aperto> TYPE = tipo("aperto");
+        static final StreamCodec<ByteBuf, Aperto> CODEC = StreamCodec.unit(new Aperto());
+        @Override public Type<Aperto> type() { return TYPE; }
+    }
+    /** Servidor: o duelo como está. rodada -1 = acabou; venceu: 0 ainda não, 1 a Dama, 2 o outro. dama e outro = entidades. */
+    record Duelo(int dama, int outro, int rodada, int d, int f, int ganhas, int venceu) implements CustomPacketPayload {
+        static final Type<Duelo> TYPE = tipo("duelo");
+        static final StreamCodec<ByteBuf, Duelo> CODEC = StreamCodec.of((b, p) -> {
+            for (int x : new int[]{p.dama, p.outro, p.rodada + 1, p.d, p.f, p.ganhas, p.venceu}) net.minecraft.network.VarInt.write(b, x);
+        }, b -> new Duelo(net.minecraft.network.VarInt.read(b), net.minecraft.network.VarInt.read(b), net.minecraft.network.VarInt.read(b) - 1, net.minecraft.network.VarInt.read(b), net.minecraft.network.VarInt.read(b), net.minecraft.network.VarInt.read(b), net.minecraft.network.VarInt.read(b)));
+        @Override public Type<Duelo> type() { return TYPE; }
+    }
+    /** No cliente: o duelo em que este jogador está, e quando a última notícia chegou (tick do mundo). */
+    static Duelo duelo;
+    static long dueloEm;
+
     static void registra(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
         r.playToClient(DoGrupo.TYPE, DoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> {
@@ -43,6 +61,11 @@ final class Recados {
             Grupo.convite = p.convite;
         }));
         r.playToClient(Oculto.TYPE, Oculto.CODEC, (p, c) -> c.enqueueWork(() -> Ocultos.noCliente(c.player().level(), p.quem, p.ticks)));
+        r.playToClient(Duelo.TYPE, Duelo.CODEC, (p, c) -> c.enqueueWork(() -> {
+            duelo = p;
+            dueloEm = c.player().level().getGameTime();
+        }));
+        r.playToServer(Aperto.TYPE, Aperto.CODEC, (p, c) -> c.enqueueWork(() -> Dama.aperta((ServerPlayer) c.player())));
         r.playToServer(BotaoDoGrupo.TYPE, BotaoDoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> Grupo.botao((ServerPlayer) c.player(), p.o, p.nome)));
     }
 }

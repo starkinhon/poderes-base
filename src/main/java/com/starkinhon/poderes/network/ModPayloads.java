@@ -82,6 +82,19 @@ public final class ModPayloads {
         }
     }
 
+    // Server -> client: numbers of a running scene changed (a hit on a barrier, a press in a duel).
+    public record CenaMuda(int id, java.util.Map<String, Double> pares) implements CustomPacketPayload {
+        public static final Type<CenaMuda> TYPE = payloadType("cena_muda");
+        public static final StreamCodec<ByteBuf, CenaMuda> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, CenaMuda::id,
+                ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.DOUBLE), CenaMuda::pares, CenaMuda::new);
+
+        @Override
+        public Type<CenaMuda> type() {
+            return TYPE;
+        }
+    }
+
     // Client -> server: the player started a standard move (Movement.Kind index) with this move input.
     public record UseMovement(int kind, float forward, float strafe) implements CustomPacketPayload {
         public static final Type<UseMovement> TYPE = payloadType("use_movement");
@@ -530,6 +543,8 @@ public final class ModPayloads {
                 () -> ClientHooks.cenaComeca(payload.cena(), payload.idade())));
         registrar.playToClient(CenaCorta.TYPE, CenaCorta.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> ClientHooks.cenaCorta(payload.id(), payload.t())));
+        registrar.playToClient(CenaMuda.TYPE, CenaMuda.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> ClientHooks.cenaMuda(payload.id(), payload.pares())));
         registrar.playToClient(SyncPower.TYPE, SyncPower.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));
         registrar.playToClient(SyncStamina.TYPE, SyncStamina.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));
         registrar.playToClient(SyncCharge.TYPE, SyncCharge.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));

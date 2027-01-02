@@ -25,6 +25,10 @@ public final class ClientHooks {
         com.starkinhon.poderes.client.teatro.Teatro.comeca(cena, idade);
     }
 
+    public static void cenaMuda(int id, java.util.Map<String, Double> pares) {
+        com.starkinhon.poderes.client.teatro.Teatro.muda(id, pares);
+    }
+
     public static void cenaCorta(int id, float t) {
         com.starkinhon.poderes.client.teatro.Teatro.corta(id, t);
     }

@@ -14,6 +14,8 @@ public final class Ensaio {
     public final int oy;
     /** De quando a quando este pedaço vai, em segundos de golpe ("de" e "ate" da cena; sem eles, o golpe inteiro). */
     public final double comeco, fim;
+    /** Os números que o jogo manda, que podem mudar com o golpe no ar (um impacto na barreira, um aperto no duelo). */
+    public final java.util.Map<String, Double> vivos;
     private final double pulou;
     /** As paradas de impacto: {quando, quanto}. */
     private final double[][] paradas;
@@ -24,6 +26,7 @@ public final class Ensaio {
         this.mundo = mundo;
         this.golpe = golpe;
         this.oy = oy;
+        vivos = new java.util.concurrent.ConcurrentHashMap<>(cena.pares());
         comeco = cena.pares().getOrDefault("de", 0.);
         this.fim = Math.min(fim, cena.pares().getOrDefault("ate", fim));
         Object p = golpe.g("paradas");
@@ -78,5 +81,15 @@ public final class Ensaio {
     public double marca(int i) { return Js.n(((Arr) ((Arr) golpe.g("marcas")).a[i]).a[0]); }
 
     /** Monta o instante t. hit = quando quem usou levou um golpe que cortou este, ou negativo. */
-    public Jo quadro(double t, double hit, double noite) { return (Jo) chama(palco, "quadro", t, hit, noite); }
+    public Jo quadro(double t, double hit, double noite) { return pede("quadro", t, hit, noite); }
+    /** A câmera da cena no instante t. */
+    public Jo lente(double t, double hit) { return pede("lente", t, hit, 1., true); }
+    private Jo pede(String k, Object... a) {
+        Tc.PARES.set(vivos);
+        try {
+            return (Jo) chama(palco, k, a);
+        } finally {
+            Tc.PARES.remove();
+        }
+    }
 }

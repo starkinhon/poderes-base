@@ -76,6 +76,8 @@ public final class Teatro {
         double[] piso;
         final List<Object[]> sons = new ArrayList<>();
         final List<Object[]> tocando = new ArrayList<>();
+        /** O que mudou antes de o golpe ficar montado. */
+        final java.util.Map<String, Double> mudou = new java.util.HashMap<>();
 
         /** Segundos desde o começo, no relógio do jogo. */
         double relogio(float parcial) { return Math.max(0, (Minecraft.getInstance().level.getGameTime() - inicio + parcial) / 20.); }
@@ -120,7 +122,29 @@ public final class Teatro {
             }
             a.corte = t;
             for (Object[] s : a.tocando) ((SomDoGolpe) s[0]).some(3);
+            sonsDoCorte(a);
         }
+    }
+    /** O golpe cortado tem sons dele: { nome, quanto depois, volume }. */
+    private static void sonsDoCorte(Ato a) {
+        a.sons.clear();
+        if (a.e != null && a.e.golpe.g("sonsHit") instanceof Arr l) for (Object x : l.lista()) {
+            Object[] s = ((Arr) x).lista();
+            a.sons.add(new Object[]{s[0], a.corte + Js.n(s[1]), s.length > 2 ? s[2] : 1.});
+        }
+    }
+    /** O jogo mudou números de um golpe que está acontecendo. */
+    public static void muda(int id, java.util.Map<String, Double> m) {
+        for (Ato a : ATOS) if (a.cena.id() == id) {
+            a.mudou.putAll(m);
+            aplica(a);
+        }
+    }
+    private static void aplica(Ato a) {
+        if (a.e == null || a.mudou.isEmpty()) return;
+        a.e.vivos.putAll(a.mudou);
+        a.solta = a.mudou.getOrDefault("solta", a.solta);
+        a.mudou.clear();
     }
     public static void limpa() {
         for (Ato a : ATOS) desfaz(a);
@@ -171,6 +195,7 @@ public final class Teatro {
             return false;
         }
         a.solta = a.cena.pares().getOrDefault("solta", a.e.fim);
+        aplica(a);
         a.filme = new Filme(a.e.palco);
         Double troca = a.cena.pares().get("troca");
         if (troca != null) for (Ato b : List.copyOf(ATOS)) if (b.cena.id() == troca.intValue()) {
@@ -180,11 +205,12 @@ public final class Teatro {
         }
         Object s = a.e.golpe.g("sons");
         if (s instanceof Arr l) for (Object x : l.lista()) a.sons.add(((Arr) x).lista());
+        if (a.corte >= 0) sonsDoCorte(a);
         return true;
     }
 
     private static void sons(Ato a, double t) {
-        if (a.corte < 0) {
+        {
             for (int i = a.sons.size() - 1; i >= 0; i--) {
                 Object[] s = a.sons.get(i);
                 // { nome, quando, volume, até quando, fim da carga }: com o último, a carga acaba certinho na pancada
@@ -236,7 +262,7 @@ public final class Teatro {
             Jo st = (Jo) a.e.palco.g("st");
             st.p("yaw", Math.toRadians(-Mth.wrapDegrees(p.getViewYRot(parcial) - a.yaw)));
             st.p("pit", Math.toRadians(a.pit - p.getViewXRot(parcial)));
-            Jo c = (Jo) Ensaio.chama(a.e.palco, "lente", t, a.corte, 1., true);
+            Jo c = a.e.lente(t, a.corte);
             V3 de = (V3) c.g("p"), pra = (V3) c.g("q");
             double treme = Js.n(c.g("a"));
             Vec3 o = a.cena.praMundo(de.x + treme * n(t, 1, 47), de.y + treme * n(t, 4, 53), de.z + treme * n(t, 7, 41)), q = a.cena.praMundo(pra.x, pra.y, pra.z), d = q.subtract(a.cena.praMundo(de.x, de.y, de.z));

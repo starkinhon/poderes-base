@@ -51,6 +51,7 @@ public final class SoulsEnd {
         Powers.register(Vanguarda.poder());
         Powers.register(Mestre.poder());
         Powers.register(Trapaceiro.poder());
+        Powers.register(Dama.poder());
         Combat.mates = Grupo::juntos;
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;

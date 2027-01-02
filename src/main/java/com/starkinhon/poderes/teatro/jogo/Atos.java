@@ -58,6 +58,7 @@ public final class Atos {
         private Runnable aoCortar;
         private int feito = -1;
         private boolean trocado, livre;
+        private final Map<String, Double> vivos;
         private java.util.function.IntPredicate aperta;
         private double soltaEm = -1;
         private Runnable solta;
@@ -70,6 +71,7 @@ public final class Atos {
             this.dono = dono;
             this.alvo = alvo;
             this.certo = certo;
+            vivos = new HashMap<>(cena.pares());
             inicio = mundo.getGameTime();
             cortes = dono.getData(ModAttachments.POWER).interrupts;
         }
@@ -90,6 +92,18 @@ public final class Atos {
             larguem.clear();
             livre = true;
             perto(mundo, cena.origem(), new ModPayloads.CenaCorta(cena.id(), -1));
+        }
+        /** Muda números da cena com ela no ar, pra todo mundo que está vendo. */
+        public void muda(Map<String, Double> m) {
+            vivos.putAll(m);
+            perto(mundo, cena.origem(), new ModPayloads.CenaMuda(cena.id(), Map.copyOf(m)));
+        }
+        /** Quem usou volta a mandar no próprio corpo agora; a cena segue sozinha. */
+        public void devolve() {
+            if (solta == null) return;
+            soltar();
+            soltaEm = -1;
+            muda(Map.of("solta", agora()));
         }
         /** O que fazer quando quem usou aperta de novo a tecla desse golpe (ou qualquer outra dele) enquanto ele acontece. */
         public Ato aoApertar(java.util.function.IntPredicate faz) { aperta = faz; return this; }
@@ -221,7 +235,7 @@ public final class Atos {
             pot = a.cena.pot();
             modo = a.cena.modo();
             alvo = a.alvo;
-            a.cena.pares().forEach(pares::putIfAbsent);
+            a.vivos.forEach(pares::putIfAbsent);
             return this;
         }
         /** Só esses veem e ouvem. */

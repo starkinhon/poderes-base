@@ -32,7 +32,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * vence em dois minutos, e nenhum golpe pega em quem é do grupo. Mora no servidor; o cliente só sabe os nomes.
  */
 public final class Grupo {
-    public static final int MAX = 4;
+    public static final int MAX = 6;
     private static final int CONVITE = 20 * 120;
 
     private record Convite(UUID de, long ate) {}

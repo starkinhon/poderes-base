@@ -92,6 +92,14 @@ final class Regras {
         return () -> GUARDAS.remove(e.getUUID(), g);
     }
     static void dano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (e.getSource().getEntity() instanceof LivingEntity q && q != e.getEntity()) {
+            if (Barreira.barra(q, e.getEntity(), e.getAmount(), e.getSource().getDirectEntity() == q ? null : e.getSource().getDirectEntity())) {
+                e.setCanceled(true);
+                segurou = true;
+                return;
+            }
+            Dama.atacou(q, e);
+        }
         Guarda g = GUARDAS.get(e.getEntity().getUUID());
         if (g == null || !(e.getSource().getEntity() instanceof LivingEntity q) || q == e.getEntity()) return;
         if (g.segura(q, e.getAmount(), e.getSource().getDirectEntity() == q ? null : e.getSource().getDirectEntity())) {
@@ -135,6 +143,13 @@ final class Regras {
         Long t = ATE.get(new Chave(e.getUUID(), qual));
         return t != null && t > e.level().getServer().overworld().getGameTime();
     }
-    static void limpa() { ATE.clear(); GUARDAS.clear(); }
+    private static final Map<Chave, Long> ULTIMO = new HashMap<>();
+    /** Uma coisa que o jogador repete na mão: no máximo uma vez por tick. */
+    static void limita(LivingEntity e, String qual, Runnable faz) {
+        long agora = e.level().getGameTime();
+        Long antes = ULTIMO.put(new Chave(e.getUUID(), qual), agora);
+        if (antes == null || antes != agora) faz.run();
+    }
+    static void limpa() { ATE.clear(); GUARDAS.clear(); Barreira.VIVAS.clear(); Dama.limpa(); }
     static void morreu(LivingEntity e) { ATE.keySet().removeIf(k -> k.quem.equals(e.getUUID())); }
 }
