@@ -76,7 +76,7 @@ final class Trapaceiro {
     private static boolean b(LivingEntity c, ServerLevel m) {
         List<LivingEntity> time = new ArrayList<>();
         time.add(c);
-        if (c instanceof ServerPlayer p) for (ServerPlayer q : Grupo.outros(p)) if (q.level() == m && q.isAlive() && q.distanceToSqr(c) < 64 * 64) time.add(q);
+        for (LivingEntity q : Time.aliados(c)) if (q.level() == m && q.isAlive() && q.distanceToSqr(c) < 64 * 64) time.add(q);
         // explodem um atrás do outro, com os intervalos da prévia
         int[] espera = {0, 3, 5, 7, 10};
         for (int i = 0; i < time.size(); i++) divide(c, time.get(i), 400 + espera[i % 5], true);
@@ -134,7 +134,7 @@ final class Trapaceiro {
 
     private record Lugar(Vec3 onde, float vida, int tick) {}
     private static final Map<UUID, ArrayDeque<Lugar>> RASTRO = new HashMap<>();
-    static void anota(ServerPlayer p) {
+    static void anota(LivingEntity p) {
         if (!p.getData(ModAttachments.POWER).power.endsWith("trapaceiro") || !p.isAlive()) {
             if (!RASTRO.isEmpty()) RASTRO.remove(p.getUUID());
             return;
@@ -177,7 +177,7 @@ final class Trapaceiro {
     private static boolean v(LivingEntity c, ServerLevel m) {
         List<LivingEntity> ini = Combat.inRadius(m, c.position().add(0, 1, 0), 12, c).stream().filter(e -> !(e instanceof Clone)).sorted(Comparator.comparingDouble(e -> e.distanceToSqr(c))).limit(6).toList();
         List<LivingEntity> time = new ArrayList<>();
-        if (c instanceof ServerPlayer p) for (ServerPlayer q : Grupo.outros(p)) if (q.level() == m && q.isAlive() && q.distanceToSqr(c) < 28 * 28 && time.size() < 4) time.add(q);
+        for (LivingEntity q : Time.aliados(c)) if (q.level() == m && q.isAlive() && q.distanceToSqr(c) < 28 * 28 && time.size() < 4) time.add(q);
         // quem o Decreto levantou também é time do Fim
         if (Estoque.ehFim(c)) for (Clone q : m.getEntitiesOfClass(Clone.class, c.getBoundingBox().inflate(25), k -> k.morto() && k.isAlive() && k.mestre() == c)) if (time.size() < 4) time.add(q);
         if (ini.isEmpty() && time.isEmpty()) return false;

@@ -1,19 +1,19 @@
 // Boneco do Minecraft com pé plantado. Unidades: px do modelo (16 = 1 bloco), y pra cima, frente = +z, direita dele = -x.
 // Pose por alvos: o quadril e os PÉS têm lugar no mundo, a perna é que se vira pra ligar os dois. Por isso o pé que
-// apoia não escorrega. Braço e lâmina têm direção (yaw + = pra direita dele, pitch + = pra cima), contada a partir do peito.
+// apoia não escorrega. hy e hr viram e deitam a cabeça; sr e sl esticam o braço. Braço e lâmina têm direção (yaw + = pra direita dele, pitch + = pra cima), contada a partir do peito.
 (function (root) {
 const T = root.THREE || require('three'), D = Math.PI / 180, V = (x, y, z) => new T.Vector3(x, y, z);
 const qE = (x, y, z, o) => new T.Quaternion().setFromEuler(new T.Euler(x * D, y * D, z * D, o || 'YXZ'));
 const dir = (y, p) => V(-Math.sin(y * D) * Math.cos(p * D), Math.sin(p * D), Math.cos(y * D) * Math.cos(p * D));
 const EASE = { linear: u => u, in: u => Math.pow(u, 1.8), out: u => 1 - Math.pow(1 - u, 3), inout: u => u * u * (3 - 2 * u) };
 // quem puxa e quem segue, em ticks: quadril e peito saem antes, a mão esquerda chega depois. Braço e lâmina no tempo exato.
-const LAG = { hip: -0.5, yaw: -0.3, cy: -0.5, lean: -0.3, tilt: -0.3, ra: 0, re: 0, bl: 0, ed: 0, la: 0.6, le: 0.6, hp: -0.6, fr: 0, fl: 0 };
-const BASE = { hip: [0, 12, 0], yaw: 0, cy: 0, lean: 0, tilt: 0, ra: [0, -86], re: 0, bl: [0, -40], ed: [0, -1, 0], la: [0, -86], le: 0, hp: 0, fr: [-2.2, 0, 0], fl: [2.2, 0, 0], face: 0 };
+const LAG = { hip: -0.5, yaw: -0.3, cy: -0.5, lean: -0.3, tilt: -0.3, ra: 0, re: 0, bl: 0, ed: 0, la: 0.6, le: 0.6, hp: -0.6, hy: -0.4, hr: -0.3, sr: 0, sl: 0, fr: 0, fl: 0 };
+const BASE = { hip: [0, 12, 0], yaw: 0, cy: 0, lean: 0, tilt: 0, ra: [0, -86], re: 0, bl: [0, -40], ed: [0, -1, 0], la: [0, -86], le: 0, hp: 0, hy: 0, hr: 0, sr: 1, sl: 1, fr: [-2.2, 0, 0], fl: [2.2, 0, 0], face: 0 };
 function fill(keys) { let p = BASE; return keys.map(k => p = { ...p, ease: 'inout', nome: undefined, ...k }); }
 const mix = (a, b, u) => Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * u) : a + (b - a) * u;
 function chan(ks, c, t) {
   // com as duas mãos no cabo (do salto em diante) a esquerda para de atrasar
-  const solta = c === 'la' || c === 'le' ? Math.max(0, Math.min(1, (57 - t) / 3)) : 1;
+  const solta = ks.junto ? 0 : c === 'la' || c === 'le' ? Math.max(0, Math.min(1, (57 - t) / 3)) : 1;
   t = Math.max(ks[0].t, Math.min(ks[ks.length - 1].t, t - (LAG[c] || 0) * solta));
   let i = 0; while (i < ks.length - 2 && ks[i + 1].t <= t) i++;
   const a = ks[i], b = ks[i + 1], u = EASE[b.ease](Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t))));
@@ -30,7 +30,7 @@ function solve(ks, t) {
   const at = (x, y, z) => V(x, y, z).applyQuaternion(R).add(H), out = { p, H };
   const M = (pos, q) => ({ pos, q });
   out.body = M(at(0, 12, 0), R);
-  out.head = M(at(0, 12, 0), qE(p.hp, chest + 57.3 * Math.sin((face - chest) * D), 0));
+  out.head = M(at(0, 12, 0), qE(p.hp, chest + 57.3 * Math.sin((face - chest) * D) + p.hy, p.hr));
   const limb = (top, d, fwd) => { const y = d.clone().negate().normalize(), x = V().crossVectors(y, fwd).normalize(), z = V().crossVectors(x, y); return M(top, new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z))); };
   for (const [n, f, s] of [['legR', F.r, -1], ['legL', F.l, 1]]) {
     const j = J(s), d0 = j.distanceTo(f), bend = Math.max(0, Math.min(1, (12 - d0) / 4)), fw = V(0, 0, 1).applyQuaternion(HY);
@@ -42,11 +42,11 @@ function solve(ks, t) {
     out[n] = limb(top, d, fw); out[n].foot = f; out[n].hip = j; out[n].gap = out[n].pos.distanceTo(j);
     out[n].knee = j.clone().lerp(f, .5).addScaledVector(fw, 5 * bend);
   }
-  for (const [n, a, e, s] of [['armR', p.ra, p.re, -1], ['armL', p.la, p.le, 1]]) {
+  for (const [n, a, e, s] of [['armR', p.ra, p.re, -1], ['armL', p.la, p.le, 1]]) { const est = n === 'armR' ? p.sr : p.sl;
     const sh = at(s * 5, 10, 0), d = dir(...a).applyQuaternion(Y);
     // ombro que vira cotovelo: o topo do bloco desce e recua um pouco quando o braço dobra
     const top = sh.clone().add(V(0, -1.6, -1.8).applyQuaternion(Y).multiplyScalar(e));
-    out[n] = M(top, Y.clone().multiply(qE(-(90 + a[1]), -a[0], 0))); out[n].sh = sh; out[n].hand = top.clone().addScaledVector(d, 10); out[n].elbow = top.clone().addScaledVector(d, 4.5);
+    out[n] = M(top, Y.clone().multiply(qE(-(90 + a[1]), -a[0], 0))); out[n].sh = sh; out[n].est = est; out[n].hand = top.clone().addScaledVector(d, 10 * est); out[n].elbow = top.clone().addScaledVector(d, 4.5);
   }
   const bx = dir(...p.bl).applyQuaternion(Y), ed = V(...p.ed).applyQuaternion(Y); let by = ed.negate(); by.addScaledVector(bx, -by.dot(bx)); if (by.lengthSq() < 1e-3) by = V(0, 1, 0); by.normalize();
   out.blade = M(out.armR.hand.clone().addScaledVector(dir(...p.ra).applyQuaternion(Y), -.6), new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(bx, by, V().crossVectors(bx, by))));

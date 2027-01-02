@@ -3,6 +3,7 @@ package com.starkinhon.soulsend;
 import static com.starkinhon.soulsend.Regras.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -31,18 +32,14 @@ final class Vanguarda {
     static Power poder() {
         return new Power("vanguarda", 0xC9D6E6, 1, List.of(
                 new Ability(120, 0, Vanguarda::z), new Ability(240, 0, Vanguarda::x).asBeatenCounter(), new Ability(160, 0, Vanguarda::c), new Ability(600, 0, Vanguarda::v),
-                new Ability(500, 0, Vanguarda::b).asCounter()));
+                new Ability(500, 0, Vanguarda::b).asCounter()),
+                // só com o mini machado do Clarão na outra mão (Mini.antes)
+                Arrays.asList(new Ability(240, 0, Vanguarda::osDois), new Ability(300, 0, Vanguarda::bateNoEscudo), null, null, null));
     }
 
     /** O escudo procura até quatro, cada um a no máximo 8 blocos do anterior. */
     private static boolean z(LivingEntity c, ServerLevel m) {
-        List<LivingEntity> quem = new ArrayList<>();
-        LivingEntity p = mira(c, 26);
-        while (p != null && quem.size() < 4) {
-            quem.add(p);
-            LivingEntity de = p;
-            p = Combat.inRadius(m, Combat.center(de), 8, c).stream().filter(e -> !quem.contains(e) && de.hasLineOfSight(e)).min(Comparator.comparingDouble(e -> e.distanceToSqr(de))).orElse(null);
-        }
+        List<LivingEntity> quem = quique(c, m);
         Vec3 eu = c.position(), fim = Combat.raycastPoint(c, 18);
         Vec3 primeiro = quem.isEmpty() ? new Vec3(fim.x, Math.max(eu.y, fim.y - 1.3), fim.z) : quem.get(0).position();
         if (longe(c, primeiro) < 2.5) primeiro = eu.add(Combat.flatLook(c).scale(2.5));
@@ -62,6 +59,60 @@ final class Vanguarda {
             Vec3 o = onde[i], de = i == 0 ? eu : onde[i - 1];
             a.naMarca(2 + i, 0, () -> { if (v.position().distanceToSqr(o) < 16) fere(c, v, 48, 22, o.subtract(de), .55, .15); });
         }
+        return true;
+    }
+
+    private static List<LivingEntity> quique(LivingEntity c, ServerLevel m) {
+        List<LivingEntity> quem = new ArrayList<>();
+        LivingEntity p = mira(c, 26);
+        while (p != null && quem.size() < 4) {
+            quem.add(p);
+            LivingEntity de = p;
+            p = Combat.inRadius(m, Combat.center(de), 8, c).stream().filter(e -> !quem.contains(e) && de.hasLineOfSight(e)).min(Comparator.comparingDouble(e -> e.distanceToSqr(de))).orElse(null);
+        }
+        return quem;
+    }
+
+    /** Shift+Z, com o mini: o escudo vai igual ao do Z e o machado vai atrás, nos mesmos alvos. Os dois voltam pra mão. */
+    private static boolean osDois(LivingEntity c, ServerLevel m) {
+        List<LivingEntity> quem = quique(c, m);
+        Vec3 eu = Atos.pes(c), fim = Combat.raycastPoint(c, 18);
+        Vec3 primeiro = quem.isEmpty() ? new Vec3(fim.x, Math.max(eu.y, fim.y - 1.3), fim.z) : quem.get(0).position();
+        if (longe(c, primeiro) < 2.5) primeiro = eu.add(Combat.flatLook(c).scale(2.5));
+        float giro = giro(eu, primeiro);
+        int n = Math.max(1, quem.size());
+        Atos.Pedido q = Atos.pede(c, "cla", "d").origem(eu).giro(giro).par("real", 1).par("n", n).par("vazio", quem.isEmpty() ? 1 : 0).certo(.75).solta(4.5);
+        Vec3[] onde = new Vec3[n];
+        for (int i = 0; i < n; i++) {
+            onde[i] = i == 0 ? primeiro : quem.get(i).position();
+            Vec3 l = local(eu, giro, onde[i]);
+            q.par("x" + i, l.x).par("y" + i, l.y).par("z" + i, l.z);
+        }
+        if (!quem.isEmpty()) q.alvo(quem.get(0));
+        Ato a = q.comeca();
+        // ele fica esperando os dois voltarem: a hora depende do caminho
+        a.pronto(x -> { if (a.dado("chega") instanceof com.starkinhon.poderes.teatro.Arr h) a.em(com.starkinhon.poderes.teatro.Js.n(h.a[1]) + .15, a::devolve); });
+        for (int i = 0; i < quem.size(); i++) {
+            LivingEntity v = quem.get(i);
+            Vec3 o = onde[i], de = i == 0 ? eu : onde[i - 1];
+            a.naMarca(i, 0, () -> { if (v.position().distanceToSqr(o) < 16) fere(c, v, 48, 22, o.subtract(de), .1, .05); });
+            a.naMarca(n + i, 0, () -> { if (v.position().distanceToSqr(o) < 16) fere(c, v, 8, 16, v.position().subtract(eu), .8, .3); });
+        }
+        return true;
+    }
+
+    /** Shift+X, com o mini: bate o machado no próprio escudo, e a vibração sai em volta dele. */
+    private static boolean bateNoEscudo(LivingEntity c, ServerLevel m) {
+        Vec3 eu = Atos.pes(c);
+        float giro = c.getYRot();
+        List<LivingEntity> perto = Combat.inRadius(m, Combat.center(c), 15, c).stream().sorted(Comparator.comparingDouble(e -> e.distanceToSqr(c))).limit(3).toList();
+        Atos.Pedido q = Atos.pede(c, "cla", "g").origem(eu).giro(giro).par("real", 1).par("n", perto.size()).trecho(0, 4.8).certo(1.2).solta(2.1);
+        for (int i = 0; i < perto.size(); i++) {
+            Vec3 l = local(eu, giro, perto.get(i).position());
+            q.par("x" + i, l.x).par("y" + i, l.y).par("z" + i, l.z);
+        }
+        Ato a = q.comeca();
+        onda(a, 1.4, 1.95, t -> Math.min(15, (t - 1.4) * 34), () -> eu, 5, v -> fere(c, v, 27.5, 22, v.position().subtract(eu), 1.5, .5));
         return true;
     }
 

@@ -98,6 +98,12 @@ final class Bots {
             if (e.getEntity() instanceof ServerPlayer v && !BOTS.isEmpty()) soma("morte " + v.getName().getString() + " por " + (e.getSource().getEntity() == null ? e.getSource().getMsgId() : e.getSource().getEntity().getName().getString()), 1);
         });
     }
+    /** O mini machado: 0 chama ou puxa, 1 devolve, 2 dá pra quem, 3 TAB. */
+    private static int mini(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, String quem) {
+        Entity q = quem.isEmpty() ? null : c.getSource().getServer().getPlayerList().getPlayerByName(quem);
+        com.starkinhon.soulsend.Mini.tecla(BOTS.get(StringArgumentType.getString(c, "nome")).p, IntegerArgumentType.getInteger(c, "o"), q == null ? -1 : q.getId());
+        return 1;
+    }
     private static void soma(String k, double v) { double[] c = CONTA.computeIfAbsent(k, x -> new double[2]); c[0]++; c[1] += v; }
 
     private static void entra(MinecraftServer s, String nome, String cara, Vec3 onde) {
@@ -246,6 +252,7 @@ final class Bots {
                     return 1;
                 }))))
                 .then(Commands.literal("guarda").then(Commands.argument("nome", nome).then(Commands.argument("sim", IntegerArgumentType.integer(0, 1)).executes(c -> { com.starkinhon.poderes.combat.CombatMode.enter(BOTS.get(StringArgumentType.getString(c, "nome")).p); Defense.setGuard(BOTS.get(StringArgumentType.getString(c, "nome")).p, IntegerArgumentType.getInteger(c, "sim") == 1); return 1; }))))
+                .then(Commands.literal("mini").then(Commands.argument("nome", nome).then(Commands.argument("o", IntegerArgumentType.integer(0, 3)).executes(c -> mini(c, "")).then(Commands.argument("quem", nome).executes(c -> mini(c, StringArgumentType.getString(c, "quem")))))))
                 .then(Commands.literal("joga").then(Commands.argument("nome", nome).executes(c -> { BOTS.get(StringArgumentType.getString(c, "nome")).p.drop(true); return 1; })))
                 .then(Commands.literal("mao").then(Commands.argument("nome", nome).then(Commands.argument("lugar", IntegerArgumentType.integer(0, 8)).executes(c -> { BOTS.get(StringArgumentType.getString(c, "nome")).p.getInventory().selected = IntegerArgumentType.getInteger(c, "lugar"); return 1; }))))
                 .then(Commands.literal("agacha").then(Commands.argument("nome", nome).then(Commands.argument("sim", IntegerArgumentType.integer(0, 1)).executes(c -> { BOTS.get(StringArgumentType.getString(c, "nome")).p.setShiftKeyDown(IntegerArgumentType.getInteger(c, "sim") == 1); return 1; }))))
@@ -263,7 +270,7 @@ final class Bots {
                 .then(Commands.literal("armas").then(Commands.argument("nota", StringArgumentType.greedyString()).executes(c -> {
                     StringBuilder t = new StringBuilder();
                     for (Bot b : BOTS.values()) {
-                        t.append(" | ").append(b.nome).append(' ').append(Math.round(b.p.getHealth())).append(" @").append(b.p.blockPosition().toShortString().replace(" ", "")).append(b.p.isAlive() ? "" : " morto").append(" mao=").append(b.p.getInventory().selected).append(':');
+                        t.append(" | ").append(b.nome).append(' ').append(Math.round(b.p.getHealth())).append(" @").append(b.p.blockPosition().toShortString().replace(" ", "")).append(b.p.isAlive() ? "" : " morto").append(' ').append(b.p.getData(ModAttachments.POWER).power).append(" mao=").append(b.p.getInventory().selected).append(':');
                         for (int i = 0; i < b.p.getInventory().getContainerSize(); i++) if (!b.p.getInventory().getItem(i).isEmpty()) t.append(' ').append(i).append('=').append(b.p.getInventory().getItem(i).getItem());
                     }
                     for (var i : c.getSource().getServer().overworld().getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.item.ItemEntity.class), q -> true)) t.append(" | chão ").append(i.getItem().getItem());

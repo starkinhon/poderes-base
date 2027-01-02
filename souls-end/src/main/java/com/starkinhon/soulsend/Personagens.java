@@ -15,6 +15,7 @@ import com.starkinhon.poderes.power.PowerLogic;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -34,14 +35,16 @@ public final class Personagens {
     static void soube(Map<UUID, String> m) { SEI.putAll(m); }
     public static void esquece() { SEI.clear(); }
 
-    static String qual(ServerPlayer p) { return poder(p); }
-    private static String poder(ServerPlayer p) {
-        String s = p.getData(ModAttachments.POWER).power;
+    /** Quem luta feito gente: jogador, ou um dos seis lutando sozinho. */
+    static boolean gente(net.minecraft.world.entity.Entity e) { return e instanceof ServerPlayer || e instanceof Lutador; }
+    static String qual(LivingEntity p) { return poder(p); }
+    private static String poder(LivingEntity p) {
+        String s = Mini.sem(p.getData(ModAttachments.POWER).power);
         return Estoque.ehFim(s) ? "fim" : SEIS.contains(s) ? s : "";
     }
     /** No cliente, na hora: do próprio jogador vale o que ele veste agora, dos outros o que o servidor contou. */
     static String noCliente(Player p) {
-        String s = p.getData(ModAttachments.POWER).power;
+        String s = Mini.sem(p.getData(ModAttachments.POWER).power);
         return Estoque.ehFim(s) ? "fim" : SEIS.contains(s) ? s : p.isLocalPlayer() ? "" : de(p.getUUID());
     }
     /** "" = volta a não ser nenhum dos seis. false = agora não dá. */

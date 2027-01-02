@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** O que o cliente e o servidor contam um pro outro. */
-final class Recados {
+public final class Recados {
     private Recados() {}
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> tipo(String n) { return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, n)); }
@@ -98,6 +98,22 @@ final class Recados {
         @Override public Type<TrocaKit> type() { return TYPE; }
     }
 
+    /** Servidor: um dos que lutam sozinhos falou isso (a chave do texto, depois de soulsend.fala.). */
+    public record Frase(int quem, String chave) implements CustomPacketPayload {
+        static final Type<Frase> TYPE = tipo("frase");
+        static final StreamCodec<ByteBuf, Frase> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Frase::quem, ByteBufCodecs.STRING_UTF8, Frase::chave, Frase::new);
+        @Override public Type<Frase> type() { return TYPE; }
+    }
+    /** No cliente: o que cada um está falando, e desde quando (tick do mundo). */
+    public record Dita(String chave, long desde) {}
+    public static final java.util.Map<Integer, Dita> DITAS = new java.util.HashMap<>();
+    /** Cliente: uma tecla do mini machado (Mini.CHAMA...); quem = a entidade que recebe, ou -1. */
+    record DoMini(int o, int quem) implements CustomPacketPayload {
+        static final Type<DoMini> TYPE = tipo("mini");
+        static final StreamCodec<ByteBuf, DoMini> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, DoMini::o, ByteBufCodecs.VAR_INT, DoMini::quem, DoMini::new);
+        @Override public Type<DoMini> type() { return TYPE; }
+    }
+
     static void registra(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
         r.playToClient(DoGrupo.TYPE, DoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> {
@@ -105,6 +121,7 @@ final class Recados {
             Grupo.convite = p.convite;
         }));
         r.playToClient(Oculto.TYPE, Oculto.CODEC, (p, c) -> c.enqueueWork(() -> Ocultos.noCliente(c.player().level(), p.quem, p.ticks)));
+        r.playToClient(Frase.TYPE, Frase.CODEC, (p, c) -> c.enqueueWork(() -> DITAS.put(p.quem, new Dita(p.chave, c.player().level().getGameTime()))));
         r.playToClient(Duelo.TYPE, Duelo.CODEC, (p, c) -> c.enqueueWork(() -> {
             duelo = p;
             dueloEm = c.player().level().getGameTime();
@@ -119,6 +136,7 @@ final class Recados {
             if (p.joga) Estoque.joga((ServerPlayer) c.player(), p.kit);
             else Estoque.usa((ServerPlayer) c.player(), p.kit);
         }));
+        r.playToServer(DoMini.TYPE, DoMini.CODEC, (p, c) -> c.enqueueWork(() -> Mini.tecla((ServerPlayer) c.player(), p.o, p.quem)));
         r.playToServer(Aperto.TYPE, Aperto.CODEC, (p, c) -> c.enqueueWork(() -> Dama.aperta((ServerPlayer) c.player())));
         r.playToServer(BotaoDoGrupo.TYPE, BotaoDoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> Grupo.botao((ServerPlayer) c.player(), p.o, p.nome)));
     }

@@ -41,11 +41,11 @@ public final class Estoque {
     static void registra() {
         for (String d : DONOS) {
             Power p = Powers.get(d), fim = Powers.get("fim");
-            Powers.register(new Power("fim_" + d, fim.color(), fim.meleeMultiplier(), p.abilities(), p.shiftAbilities()));
+            Powers.register(new Power("fim_" + d, fim.color(), fim.meleeMultiplier(), p.abilities(), d.equals("vanguarda") ? List.of() : p.shiftAbilities())); // os Shifts do Vanguarda pedem o mini machado do Clarão
         }
     }
     public static boolean ehFim(String poder) { return poder.equals("fim") || poder.startsWith("fim_"); }
-    static boolean ehFim(LivingEntity e) { return ehFim(e.getData(ModAttachments.POWER).power); }
+    static boolean ehFim(LivingEntity e) { return ehFim(Mini.sem(e.getData(ModAttachments.POWER).power)); }
     /** O kit roubado que está nas teclas; "" = o dele mesmo. */
     public static String ativo(String poder) { return poder.startsWith("fim_") ? poder.substring(4) : ""; }
 
@@ -55,20 +55,20 @@ public final class Estoque {
     private static final Map<UUID, Map<String, Recarga>> RECARGAS = new HashMap<>();
 
     /** Fica com o jogador mesmo depois de morrer ou sair do mundo. */
-    static List<String> tem(ServerPlayer p) {
+    static List<String> tem(LivingEntity p) {
         List<String> r = new ArrayList<>();
         for (Tag t : p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getList(GUARDADO, Tag.TAG_STRING)) if (DONOS.contains(t.getAsString())) r.add(t.getAsString());
         return r;
     }
-    private static void guarda(ServerPlayer p, List<String> l) {
+    private static void guarda(LivingEntity p, List<String> l) {
         CompoundTag c = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         ListTag t = new ListTag();
         for (String s : l) t.add(StringTag.valueOf(s));
         c.put(GUARDADO, t);
         p.getPersistentData().put(Player.PERSISTED_NBT_TAG, c);
-        entrou(p);
+        if (p instanceof ServerPlayer q) entrou(q);
     }
-    static void ganha(ServerPlayer p, String dono) {
+    static void ganha(LivingEntity p, String dono) {
         List<String> l = tem(p);
         // o último roubado é o que o toque no TAB traz
         l.remove(dono);
@@ -77,7 +77,7 @@ public final class Estoque {
     }
     static void entrou(ServerPlayer p) { PacketDistributor.sendToPlayer(p, new Recados.Kits(tem(p))); }
 
-    private static boolean ocupado(ServerPlayer p) {
+    static boolean ocupado(ServerPlayer p) {
         PowerData d = p.getData(ModAttachments.POWER);
         return !p.isAlive() || p.isSpectator() || d.busyTicks > 0 || Atos.vivos().stream().anyMatch(a -> a.dono == p && a.mandaNoCorpo());
     }
@@ -96,18 +96,20 @@ public final class Estoque {
         if (!kit.isEmpty()) ganha(p, kit);
         poe(p, kit);
     }
-    static void poe(ServerPlayer p, String kit) {
+    static void poe(LivingEntity p, String kit) { veste(p, kit.isEmpty() ? "fim" : "fim_" + kit); }
+    /** Troca de poder guardando a recarga do que sai. */
+    static void veste(LivingEntity p, String poder) {
         PowerData d = p.getData(ModAttachments.POWER);
-        long agora = p.server.overworld().getGameTime();
+        long agora = p.getServer().overworld().getGameTime();
         Map<String, Recarga> m = RECARGAS.computeIfAbsent(p.getUUID(), k -> new LinkedHashMap<>());
-        m.put(ativo(d.power), new Recarga(d.cooldowns.clone(), agora));
-        Recarga r = m.get(kit);
+        m.put(d.power, new Recarga(d.cooldowns.clone(), agora));
+        Recarga r = m.get(poder);
         for (int i = 0; i < d.cooldowns.length; i++) if (!PowerLogic.isBaseAttack(i)) {
             int f = r == null ? 0 : r.falta[i];
             d.cooldowns[i] = f > PowerData.SPENT / 2 ? f : (int) Math.max(0, f - (agora - (r == null ? 0 : r.quando)));
         }
-        d.power = kit.isEmpty() ? "fim" : "fim_" + kit;
-        PowerLogic.sync(p);
+        d.power = poder;
+        if (p instanceof ServerPlayer q) PowerLogic.sync(q);
     }
     /** A cópia quebra; o dono já tinha recuperado a dele. */
     static void joga(ServerPlayer p, String kit) {
@@ -117,13 +119,14 @@ public final class Estoque {
         l.remove(kit);
         guarda(p, l);
         Map<String, Recarga> m = RECARGAS.get(p.getUUID());
-        if (m != null) m.remove(kit);
+        if (m != null) m.remove("fim_" + kit);
         Sifao.descarta(p, kit);
     }
-    static void morreu(ServerPlayer p) { RECARGAS.remove(p.getUUID()); }
+    static void morreu(LivingEntity p) { RECARGAS.remove(p.getUUID()); }
     static void limpa() {
         RECARGAS.clear();
         SELADOS.clear();
+        BICHOS.clear();
         QUERENDO.clear();
     }
 
@@ -131,13 +134,18 @@ public final class Estoque {
 
     private static final Map<UUID, Long> SELADOS = new HashMap<>();
 
-    static void sela(ServerPlayer v, int ticks) {
-        long ate = v.server.overworld().getGameTime() + ticks;
+    /** Os selados que não são jogadores. */
+    private static final Map<UUID, Lutador> BICHOS = new HashMap<>();
+    private static LivingEntity selado(MinecraftServer s, UUID u) { return BICHOS.get(u) instanceof Lutador l ? l.isRemoved() ? null : l : s.getPlayerList().getPlayer(u); }
+
+    static void sela(LivingEntity v, int ticks) {
+        if (v instanceof Lutador l) BICHOS.put(l.getUUID(), l);
+        long ate = v.getServer().overworld().getGameTime() + ticks;
         SELADOS.put(v.getUUID(), ate);
         PowerData d = v.getData(ModAttachments.POWER);
         for (int i = 0; i < d.cooldowns.length; i++) if (!PowerLogic.isBaseAttack(i) && d.cooldowns[i] < PowerData.SPENT / 2) d.cooldowns[i] = Math.max(d.cooldowns[i], ticks);
-        PowerLogic.sync(v);
-        for (ServerPlayer q : v.server.getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(q, new Recados.Selo(v.getId(), ticks));
+        if (v instanceof ServerPlayer p) PowerLogic.sync(p);
+        for (ServerPlayer q : v.getServer().getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(q, new Recados.Selo(v.getId(), ticks));
     }
     static boolean selado(LivingEntity v) { return SELADOS.containsKey(v.getUUID()); }
     /** Uma tecla de golpe de quem está selado: a técnica acende na mão e enferruja. */
@@ -157,18 +165,23 @@ public final class Estoque {
         if (SELADOS.isEmpty()) return;
         long agora = s.overworld().getGameTime();
         for (UUID u : List.copyOf(SELADOS.keySet())) {
-            ServerPlayer p = s.getPlayerList().getPlayer(u);
-            if (p == null) continue;
+            LivingEntity p = selado(s, u);
+            if (p == null) {
+                if (BICHOS.remove(u) != null) SELADOS.remove(u);
+                continue;
+            }
             if (!p.isAlive()) solta(p);
             else if (agora >= SELADOS.get(u)) {
                 SELADOS.remove(u);
+                BICHOS.remove(u);
                 Sifao.recupera(p);
             }
         }
     }
-    private static void solta(ServerPlayer p) {
+    private static void solta(LivingEntity p) {
         SELADOS.remove(p.getUUID());
-        for (ServerPlayer q : p.server.getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(q, new Recados.Selo(p.getId(), 0));
+        BICHOS.remove(p.getUUID());
+        for (ServerPlayer q : p.getServer().getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(q, new Recados.Selo(p.getId(), 0));
     }
 
     /** /soulsend kit: pra treinar sem ter de quem roubar. */

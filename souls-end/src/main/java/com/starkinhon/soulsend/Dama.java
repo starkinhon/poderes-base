@@ -210,7 +210,7 @@ final class Dama {
                 Vec3 dir = new Vec3(v.getX() - c.getX(), 0, v.getZ() - c.getZ());
                 if (dir.lengthSqr() < .01) dir = Combat.flatLook(c);
                 if (inimigo) fere(c, v, 26, 14, dir, forca, sobe);
-                else if (v instanceof ServerPlayer) Combat.push(v, dir, forca, sobe);
+                else if (Personagens.gente(v)) Combat.push(v, dir, forca, sobe);
             }
         });
     }
@@ -317,7 +317,7 @@ final class Dama {
             return false;
         }
         double longe = Math.max(3.2, longe(c, alvo));
-        boolean gente = alvo instanceof ServerPlayer, fim = Estoque.ehFim(alvo);
+        boolean gente = Personagens.gente(alvo), fim = Estoque.ehFim(alvo);
         Duelo d = new Duelo();
         d.dama = c;
         d.outro = alvo;

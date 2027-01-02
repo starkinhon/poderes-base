@@ -118,7 +118,7 @@ public final class CloneRenderer extends EntityRenderer<Clone> {
         UUID id = c.quem();
         if (mc.getConnection() == null || id == null && !c.morto()) return null;
         PlayerInfo info = id == null ? null : mc.getConnection().getPlayerInfo(id);
-        if (info == null && !c.morto()) return null;
+        if (info == null && !c.morto() && c.cara().isEmpty()) return null;
         // o morto pode já ter saído do servidor: o corpo dele continua
         s = new Sosia((ClientLevel) c.level(), info != null ? info.getProfile() : new GameProfile(id != null ? id : c.getUUID(), c.getName().getString()));
         s.morto = c.morto();

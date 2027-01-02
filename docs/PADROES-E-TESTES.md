@@ -53,10 +53,23 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 - Escudo emprestado: agachado + botão direito em alguém do grupo, ou jogar no chão (só o grupo pega; em 12 s volta). Agachado + qualquer golpe chama de volta. Quem pegou morreu, saiu do jogo ou do grupo: volta sozinho.
 - Sem o escudo, o Vanguarda só usa o C, que vira corrida de ombro. Os outros quatro dependem dele do começo ao fim.
 - Defender com o escudo na mão (tecla de defender ou botão direito): a barra gasta 35% e passa 40% do dano que passaria. Vale pra quem estiver com ele.
-- O machado grande nunca é emprestado. Pra uma segunda arma que troca de mão, é mais um item em `Arma` com `presta`.
+- O machado grande nunca é emprestado; quem troca de mão é o mini machado.
 - Cada arma tem um número; só vale o último entregue. Cópia ou arma velha some quando alguém pega nela, então não tem como ficar com duas nem perder de vez.
 - Os modelos saem de `node souls-end/ferramentas/armas.js`, do mesmo desenho das prévias.
 - Teste com bots: `/bot empresta`, `joga`, `dobra`, `bau`, `guarda`, `armas`.
+
+### O mini machado
+
+`Mini.java` (regras), `GolpesMini.java` (golpes) e `cliente/TeclaMini.java` (teclas).
+
+- H (Clarão): chama o mini do céu, na mão esquerda. Com ele na mão de um aliado, puxa de volta. Shift+H devolve pro céu.
+- Dar: segurar o botão esquerdo olhando pra alguém do grupo, a até 24 blocos. Conta onde o botão desceu: em cima do aliado é entrega e não sai soco; em qualquer outro lugar é o combo de sempre.
+- Fica com quem recebeu até o Clarão puxar. Volta sozinho se um dos dois morrer, sair do jogo ou do grupo, ou se o dono trocar de personagem. Jogado no chão ou guardado no baú, volta pra mão.
+- TAB troca entre as técnicas da pessoa e as do mini (Z rajada, X salto, C lançamento). No Fim, toque troca e segurar abre a roda dos kits roubados. As recargas de cada lado são guardadas.
+- O Vanguarda fica com o escudo na esquerda e o mini na direita, e só assim tem Shift+Z (joga os dois) e Shift+X (machadada no escudo).
+- Cada um com o mini vira o poder `mini_<personagem>`. Quem pergunta "é o Fim?" usa `Estoque.ehFim`, que conta esse também.
+- Ícones e fotos dos golpes dele saíram do jogo: no roteiro, `limpo` esconde a tela e `foto` tira.
+- Teste com bots: `/bot mini <nome> <0 chama, 1 devolve, 2 entrega, 3 troca> [pra quem]`.
 
 ### Shift+V do Fim
 
@@ -68,7 +81,17 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 
 ### Modo chefe
 
-`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 4 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 6 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+
+### Os seis lutando sozinhos
+
+`/soulsend luta caotico [tier]` põe os seis brigando cada um por si. `/soulsend luta normal [tier] [vidas]` põe os cinco em equipe contra o Fim, que entra dois tiers acima e com a vida em dobro. `/soulsend luta para` tira todos. Um por vez: o ovo de cada um (aba de ovos) ou `/summon soulsend:<fim, clarao, vanguarda, mestre, trapaceiro, dama>`; `/soulsend modo caotico|normal` diz como eles se tratam. Um jogador com um dos seis fica do lado do personagem dele; no criativo ninguém bate nele.
+
+- `Lutador` é o corpo, com as regras de um jogador (vida por tier, recarga, carga da ult). `Cabeca` é o laço: ver, fugir, escolher o golpe, andar. `Jogadas` é o jeito de cada um: a nota de cada golpe, de onde ele luta e como se defende. `Perigo` é a tabela dos golpes que dá pra ver chegando. `Time` é o modo, a luta pronta e o que o time combina.
+- Golpe novo ou com outra hora: acertar a nota em `Jogadas` e a linha em `Perigo`.
+- Personalidade: `Humor` muda o jeito de lutar (o Vanguarda se enfurece quando um aliado cai, o Fim brinca quando está ganhando), `Voz` cuida dos gestos e das falas, e `cliente/Balao` desenha a frase. `/soulsend personalidade liga|desliga` vale pros três e fica salvo no mundo; desligada, eles só lutam.
+- Frase nova: o texto em `soulsend.fala.<quem>.<momento>.<número>` no lang e a quantidade em `Voz.FRASES`. Se alguém responde, a linha em `Voz.RESPONDE` e o texto com `.resposta`. Gesto: mudar em `ferramentas/folha-de-poses/gestos.js` e rodar `gestos_json.js`; a duração fica em `Voz.DURA`. Pra conferir em foto, `/gesto <gesto> <frase>` no jogo de desenvolvimento.
+- `runServer "-Pringue=normal,normal,caotico"` faz lutas inteiras sem ninguém, umas 20 vezes mais rápido, e diz no log quem ganhou e o que cada um fez. Mexeu num número, rodar umas cinco de cada.
 
 ### Contador de efeito
 

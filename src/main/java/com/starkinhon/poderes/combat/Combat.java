@@ -198,8 +198,18 @@ public final class Combat {
         target.invulnerableTime = 0;
         DamageSource source = attacker instanceof Player player
                 ? attacker.damageSources().playerAttack(player)
-                : attacker.damageSources().mobAttack(attacker);
+                : attacker instanceof FightsLikePlayer ? even(attacker) : attacker.damageSources().mobAttack(attacker);
         return target.hurt(source, damage);
+    }
+
+    // A mob that stands for a player hurts the same at any difficulty, as a player would.
+    private static DamageSource even(LivingEntity attacker) {
+        return new DamageSource(attacker.damageSources().mobAttack(attacker).typeHolder(), attacker) {
+            @Override
+            public boolean scalesWithDifficulty() {
+                return false;
+            }
+        };
     }
 
     // A blow that ignores every defense (Sukuna's World Cutting Slash): no guard, parry, Escudo, intangibility or other

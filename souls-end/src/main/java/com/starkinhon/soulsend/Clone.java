@@ -64,6 +64,7 @@ public final class Clone extends PathfinderMob implements OwnableEntity {
             c.setItemSlot(s, copia.getItemBySlot(s).copy());
             c.setDropChance(s, 0);
         }
+        if (copia instanceof Lutador l) c.entityData.set(CARA, l.personagem());
         c.setCustomName(copia.getName());
         copia.level().addFreshEntity(c);
         return c;

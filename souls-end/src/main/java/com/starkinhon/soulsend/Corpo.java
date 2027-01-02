@@ -75,7 +75,8 @@ public final class Corpo extends Entity {
     }
     /** Quem morre pelo Fim, por qualquer golpe dele, deixa o corpo. */
     static void morreu(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer v) || !(e.getSource().getEntity() instanceof LivingEntity c) || c == v || !Estoque.ehFim(c)) return;
+        if (!Personagens.gente(e.getEntity()) || !(e.getSource().getEntity() instanceof LivingEntity c) || c == e.getEntity() || !Estoque.ehFim(c)) return;
+        LivingEntity v = e.getEntity();
         // uma cena ainda está mostrando esse corpo
         Atos.Ato a = Atos.vivos().stream().filter(q -> q.alvo == v && q.cena.pares().getOrDefault("preso1", -1.) > q.agora()).findFirst().orElse(null);
         double ate = a == null ? 0 : a.cena.pares().get("preso1");
@@ -84,7 +85,7 @@ public final class Corpo extends Entity {
         Vec3 d = v.position().subtract(c.position()).multiply(1, 0, 1).normalize();
         // o que ele estava voando, mais um tranco pra longe do Fim; se foi solto por uma cena, só despenca
         Vec3 anda = v.getDeltaMovement().scale(10), empurra = espera > 0 ? d.scale(.6).add(0, .6, 0) : d.scale(3.4).add(limita(anda.x), 3.2, limita(anda.z));
-        cai(v.serverLevel(), v.getUUID(), v.getGameProfile().getName(), v.getData(ModAttachments.POWER).power, onde == null ? v.position() : onde, v.yBodyRot, empurra, espera, a == null ? -1 : a.cena.id());
+        cai((ServerLevel) v.level(), v.getUUID(), v.getName().getString(), Mini.sem(v.getData(ModAttachments.POWER).power), onde == null ? v.position() : onde, v.yBodyRot, empurra, espera, a == null ? -1 : a.cena.id());
     }
     private static double limita(double x) { return Math.max(-5, Math.min(5, x)); }
     static List<Corpo> perto(ServerLevel m, Vec3 o, double r) {

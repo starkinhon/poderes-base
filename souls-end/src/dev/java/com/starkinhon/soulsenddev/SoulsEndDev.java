@@ -25,10 +25,20 @@ public final class SoulsEndDev {
         Medida.liga();
         Oficina.liga();
         Bots.liga();
+        Ringue.liga();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) p.server.getPlayerList().op(p.getGameProfile());
         });
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) ->
+        // /gesto <gesto> <frase>: todos que lutam sozinhos fazem esse gesto e falam essa frase, pra conferir em foto
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> e.getDispatcher().register(net.minecraft.commands.Commands.literal("gesto").then(net.minecraft.commands.Commands.argument("gesto", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .then(net.minecraft.commands.Commands.argument("frase", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    for (var q : c.getSource().getLevel().getAllEntities()) if (q instanceof com.starkinhon.soulsend.Lutador l) {
+                        com.starkinhon.poderes.combat.Fx.animation(l, "gesto." + com.mojang.brigadier.arguments.StringArgumentType.getString(c, "gesto"));
+                        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(l, new com.starkinhon.soulsend.Recados.Frase(l.getId(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "frase")));
+                    }
+                    return 1;
+                })))));
+        if (System.getProperty("soulsend.ringue") == null) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) ->
                 LOG.info("[DANO] {} levou {} de {}", e.getEntity().getName().getString(), e.getNewDamage(), e.getSource().getMsgId()));
         if (FMLEnvironment.dist.isClient() && System.getProperty("soulsend.teste") != null) Cliente.liga();
     }
@@ -76,6 +86,7 @@ public final class SoulsEndDev {
                     case "aperta" -> mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 69, 0, 1, 0);
                     case "fim" -> mc.stop();
                     case "fecha" -> mc.setScreen(null);
+                    case "limpo" -> mc.options.hideGui = !mc.options.hideGui;
                     // clica x y: na tela aberta, contado em 640x360
                     case "clica" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseClicked(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360, 0); }
                     case "mouse" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseMoved(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360); }

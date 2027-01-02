@@ -34,7 +34,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 final class Chefe {
     private Chefe() {}
     static final int VIDAS = 3;
-    private static final int FOLEGO = 80;
+    private static final int FOLEGO = 120;
     /** Personagem -> as teclas que não param: no Fim, as de fuga e defesa (Shift+Z engole os tiros, Shift+C é o passo); nos outros, o Z. */
     private static final Map<String, Set<Integer>> MESMO_PRESO = Map.of("fim", Set.of(PowerData.SLOT_SHIFT, PowerData.SLOT_SHIFT + 2));
     private static final double EMPURRA = .5;
@@ -48,7 +48,7 @@ final class Chefe {
         PowerLogic.evenStunned = Chefe::reage;
         Combat.weight = e -> de(e) == null ? 1 : EMPURRA;
     }
-    private static Dados de(Entity e) { return CHEFES.isEmpty() || !(e instanceof ServerPlayer) ? null : CHEFES.get(e.getUUID()); }
+    private static Dados de(Entity e) { return CHEFES.isEmpty() || !Personagens.gente(e) ? null : CHEFES.get(e.getUUID()); }
     /** Quantas vidas ele vale: o que tira uma parte da vida toda é dividido por isso. */
     static int vidas(LivingEntity e) { Dados d = de(e); return d == null ? 1 : d.vidas; }
 
@@ -66,11 +66,11 @@ final class Chefe {
     }
     private static boolean reage(LivingEntity e, int tecla) {
         Dados d = de(e);
-        return d != null && MESMO_PRESO.getOrDefault(e.getData(ModAttachments.POWER).power, Set.of(0)).contains(tecla) && e.level().getGameTime() >= d.cena;
+        return d != null && MESMO_PRESO.getOrDefault(Mini.sem(e.getData(ModAttachments.POWER).power), Set.of(0)).contains(tecla) && e.level().getGameTime() >= d.cena;
     }
 
     /** vidas 0 = desliga. */
-    static void liga(ServerPlayer p, int vidas) {
+    static void liga(LivingEntity p, int vidas) {
         if (vidas <= 0) CHEFES.remove(p.getUUID());
         else {
             Dados d = new Dados();
@@ -79,9 +79,9 @@ final class Chefe {
         }
         veste(p);
         p.setHealth(p.getMaxHealth());
-        p.server.getPlayerList().broadcastSystemMessage(Component.translatable("soulsend.chefe." + (vidas > 0 ? "ligou" : "desligou"), p.getDisplayName(), vidas).withStyle(ChatFormatting.GOLD), false);
+        if (p instanceof ServerPlayer) p.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("soulsend.chefe." + (vidas > 0 ? "ligou" : "desligou"), p.getDisplayName(), vidas).withStyle(ChatFormatting.GOLD), false);
     }
-    private static void veste(ServerPlayer p) {
+    private static void veste(LivingEntity p) {
         var a = p.getAttribute(Attributes.MAX_HEALTH);
         double quer = vidas(p) - 1, tem = a.getModifier(VIDA) instanceof AttributeModifier m ? m.amount() : 0;
         if (quer == tem) return;
@@ -94,5 +94,6 @@ final class Chefe {
     static void tick(MinecraftServer s) {
         for (UUID id : CHEFES.keySet()) if (s.getPlayerList().getPlayer(id) instanceof ServerPlayer p && p.isAlive()) veste(p);
     }
+    static void esquece(LivingEntity e) { CHEFES.remove(e.getUUID()); }
     static void limpa() { CHEFES.clear(); }
 }

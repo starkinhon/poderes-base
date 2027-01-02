@@ -17,7 +17,7 @@ const slim = w => ({ head: [[-4, -8, -4, 8, 8, 8, 0, 0], [-4, -8, -4, 8, 8, 8, 3
   armR: [[1 - w, -2, -2, w, 12, 4, 40, 16], [1 - w, -2, -2, w, 12, 4, 40, 32]], armL: [[-1, -2, -2, w, 12, 4, 32, 48], [-1, -2, -2, w, 12, 4, 48, 48]],
   legR: [[-2, 0, -2, 4, 12, 4, 0, 16], [-2, 0, -2, 4, 12, 4, 0, 32]], legL: [[-2, 0, -2, 4, 12, 4, 16, 48], [-2, 0, -2, 4, 12, 4, 0, 48]] });
 function boneco(mat, w, capas) { const g = new T.Group(), D = slim(w), P = {}; for (const k in D) { P[k] = new T.Group(); D[k].slice(0, capas ? 2 : 1).forEach((a, i) => P[k].add(caixa(...a, i ? (k === 'head' ? .5 : .25) : 0, mat))); g.add(P[k]); }
-  return { g, P, pose(s) { for (const k in P) { P[k].position.copy(s[k].pos); P[k].quaternion.copy(s[k].q); } } }; }
+  return { g, P, pose(s) { for (const k in P) { P[k].position.copy(s[k].pos); P[k].quaternion.copy(s[k].q); P[k].scale.y = s[k].est || 1; } } }; }
 function lamina(data, tex) { const n = data.length / 8, P = [], U = [], N = []; for (let i = 0; i < n; i++) { const o = i * 8; P.push(data[o] * 16 / .9375 + 3, data[o + 1] * 17, data[o + 2] * 17); U.push(data[o + 3], data[o + 4]); N.push(data[o + 5], data[o + 6], data[o + 7]); }
   const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); const m = new T.Mesh(G, new T.MeshLambertMaterial({ map: tex, side: T.DoubleSide, alphaTest: .3 })); m.castShadow = true; return m; }
 const COR = { E: 0x2f8cff, D: 0xff8a1f, C: 0xffffff, A: 0xff4fb0 };

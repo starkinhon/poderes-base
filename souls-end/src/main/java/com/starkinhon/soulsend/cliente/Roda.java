@@ -13,6 +13,8 @@ import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.client.Keybinds;
 import com.starkinhon.soulsend.Estoque;
 import com.starkinhon.soulsend.Kit;
+import com.starkinhon.soulsend.Mini;
+import com.starkinhon.soulsend.Apertos;
 
 import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
@@ -47,6 +49,8 @@ final class Roda extends Screen {
     private static String poder() { var p = Minecraft.getInstance().player; return p == null ? "" : p.getData(ModAttachments.POWER).power; }
     private static String ativo() { return Estoque.ativo(poder()); }
     static boolean minha() { return Estoque.ehFim(poder()); }
+    /** Está com o mini machado de um aliado: o TAB troca entre as técnicas dele e as do mini. */
+    static boolean comMini(Minecraft mc) { return mc.player != null && !poder().isEmpty() && Mini.emprestado(mc.player); }
     private static boolean tem(String k) { return k.isEmpty() || Kit.meus.contains(k); }
     static String nome(String k) { return Component.translatable(k.isEmpty() ? "soulsend.roda.meu" : "power.poderes." + k).getString(); }
 
@@ -62,20 +66,25 @@ final class Roda extends Screen {
         }
         boolean toque = false;
         while (TAB.consumeClick()) toque = true;
-        if (mc.screen != null || mc.player == null || !minha() || mc.player.isSpectator()) {
+        boolean mini = comMini(mc);
+        if (mc.screen != null || mc.player == null || !minha() && !mini || mc.player.isSpectator()) {
             desde = 0;
             return;
         }
         double t = Util.getMillis();
         if (TAB.isDown()) {
             if (desde == 0) desde = t;
-            else if (desde > 0 && t - desde >= SEGURA) {
+            else if (desde > 0 && minha() && t - desde >= SEGURA) {
                 desde = 0;
                 mc.setScreen(new Roda());
             }
         } else if (desde > 0 || toque) {
             desde = 0;
-            alterna(mc);
+            if (mini) {
+                // com o mini emprestado, o toque é dele; a roda do Fim continua em segurar
+                Apertos.mini(3, -1);
+                toca("clica", -8);
+            } else alterna(mc);
         } else desde = 0;
     }
     private static void alterna(Minecraft mc) {
