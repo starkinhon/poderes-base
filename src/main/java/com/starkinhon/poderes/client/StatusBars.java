@@ -37,6 +37,10 @@ public final class StatusBars {
         if (player == null || minecraft.options.hideGui) {
             return;
         }
+        boolean host = com.starkinhon.poderes.power.Anfitriao.atual.tem();
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(player)) {
+            return;
+        }
         PowerData data = player.getData(ModAttachments.POWER);
         boolean combat = data.hasPower() && data.combat;
         ResourceLocation name = event.getName();
@@ -61,7 +65,7 @@ public final class StatusBars {
             Barras.ult(event.getGuiGraphics(), Mth.clamp(data.ult / PowerData.MAX_ULT, 0, 1), Powers.get(data.power).color());
         } else if (combat && name.equals(VanillaGuiLayers.EXPERIENCE_LEVEL)) {
             event.setCanceled(true);
-        } else if (name.equals(VanillaGuiLayers.PLAYER_HEALTH) && player.getMaxHealth() > 20.5f && minecraft.gameMode != null
+        } else if (!host && name.equals(VanillaGuiLayers.PLAYER_HEALTH) && player.getMaxHealth() > 20.5f && minecraft.gameMode != null
                 && minecraft.gameMode.canHurtPlayer()) {
             event.setCanceled(true);
             hearts(event.getGuiGraphics(), minecraft, player);

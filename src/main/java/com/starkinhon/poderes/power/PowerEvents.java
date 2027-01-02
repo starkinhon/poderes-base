@@ -104,6 +104,11 @@ public final class PowerEvents {
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(player)) {
+                // the host's: only what this mod had put on the body comes off
+                Tiers.apply(player);
+                return;
+            }
             Tasks.as(player, () -> {
                 PowerLogic.tick(player);
                 Movement.tick(player);
@@ -144,6 +149,9 @@ public final class PowerEvents {
 
     // In combat mode, left click runs the punch combo instead of the vanilla hit.
     private static void onAttack(AttackEntityEvent event) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(event.getEntity())) {
+            return;
+        }
         if (Freeze.isFrozen(event.getEntity()) || !Stun.canAttack(event.getEntity())) {
             event.setCanceled(true);
             return;
@@ -178,7 +186,7 @@ public final class PowerEvents {
         PowerData victimData = victim.getData(ModAttachments.POWER);
         victimData.foughtId = attacker.getId();
         victimData.foughtAt = now;
-        if (!Combat.quiet() && !Defense.blockedThisTick(victim)) {
+        if (!Combat.quiet() && com.starkinhon.poderes.power.Anfitriao.atual.nosso(victim) && !Defense.blockedThisTick(victim)) {
             Stun.cooldown(victim, ComboSpec.get().cooldownAoApanharTicks());
         }
     }
@@ -212,6 +220,10 @@ public final class PowerEvents {
         }
         Defense.onIncomingDamage(victim, event);
         if (event.isCanceled()) {
+            return;
+        }
+        if (Tiers.host(victim)) {
+            // the host's shield and resistance already count for this body
             return;
         }
         // The target's shield against a lower tier, then its resistance.

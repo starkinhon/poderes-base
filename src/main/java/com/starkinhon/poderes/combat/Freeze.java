@@ -90,6 +90,11 @@ public final class Freeze {
         if (entity == null || entity.level().isClientSide()) {
             return false;
         }
+        return holds(entity) || com.starkinhon.poderes.power.Anfitriao.atual.preso(entity);
+    }
+
+    // Held by a move of this mod (not of the host's).
+    public static boolean holds(Entity entity) {
         return HELD.containsKey(entity);
     }
 

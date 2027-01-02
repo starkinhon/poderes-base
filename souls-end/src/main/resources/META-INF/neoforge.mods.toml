@@ -31,6 +31,14 @@ config="soulsend.mixins.json"
 [[dependencies.soulsend]]
     modId="poderes"
     type="required"
-    versionRange="[0.1.2,)"
+    versionRange="[0.1.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Com o Souls: Battlegrounds junto, os seis aparecem numa aba do Livro das Almas dele
+[[dependencies.soulsend]]
+    modId="soulsbattlegrounds"
+    type="optional"
+    versionRange="[2.0.0,)"
     ordering="AFTER"
     side="BOTH"

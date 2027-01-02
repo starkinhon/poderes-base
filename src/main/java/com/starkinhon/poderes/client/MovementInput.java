@@ -30,6 +30,14 @@ public final class MovementInput {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         Options options = minecraft.options;
+        if (player != null && !com.starkinhon.poderes.power.Anfitriao.atual.nosso(player)) {
+            // the host moves its own fighters and needs these clicks
+            SuperJumpClient.reset();
+            jumpWasDown = options.keyJump.isDown();
+            sprintWasDown = options.keySprint.isDown();
+            dashWasDown = Keybinds.DASH.isDown();
+            return;
+        }
         boolean down = options.keyJump.isDown();
         boolean pressed = down && !jumpWasDown;
         jumpWasDown = down;

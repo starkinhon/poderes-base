@@ -88,7 +88,8 @@ public final class ShoulderCam {
 
     // Whether the combat camera can run at all (turned on, and no other camera mod in charge).
     public static boolean enabled() {
-        return FxConfig.get(FxConfig.COMBAT_CAMERA) && !shoulderSurfingLoaded();
+        // the host has this same camera, with its own settings, for everyone
+        return !com.starkinhon.poderes.power.Anfitriao.atual.tem() && FxConfig.get(FxConfig.COMBAT_CAMERA) && !shoulderSurfingLoaded();
     }
 
     // Called at the start of every camera setup: nothing is placed until apply says so.

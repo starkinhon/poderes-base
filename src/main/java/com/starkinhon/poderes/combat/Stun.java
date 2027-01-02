@@ -31,6 +31,10 @@ public final class Stun {
     // full: the whole length on bosses too (no boss resistance), for the stuns meant to land in full (Gojo's Expansão de
     // 0,2 s).
     public static void apply(LivingEntity target, int ticks, boolean full) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
+            com.starkinhon.poderes.power.Anfitriao.atual.atordoa(target, ticks, full);
+            return;
+        }
         // a guard that just blocked the hit this stun comes with keeps standing (Defense.absorbsStun)
         if (Defense.absorbsStun(target)) {
             return;
@@ -71,6 +75,10 @@ public final class Stun {
     }
 
     public static void cooldown(LivingEntity target, int ticks) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
+            com.starkinhon.poderes.power.Anfitriao.atual.esfria(target, ticks);
+            return;
+        }
         if (ticks > 0) {
             target.addEffect(new MobEffectInstance(ModEffects.COOLDOWN, ticks, 0, false, false, true));
         }
@@ -82,11 +90,17 @@ public final class Stun {
 
     // Stunned by a real stun (not the punches' short one), still going.
     public static boolean real(LivingEntity entity) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(entity)) {
+            return com.starkinhon.poderes.power.Anfitriao.atual.atordoado(entity, true);
+        }
         return entity.hasEffect(ModEffects.ATORDOADO)
                 && entity.getData(ModAttachments.POWER).realStunUntil > entity.level().getGameTime();
     }
 
     public static boolean is(Entity entity) {
+        if (entity instanceof LivingEntity other && !com.starkinhon.poderes.power.Anfitriao.atual.nosso(entity)) {
+            return com.starkinhon.poderes.power.Anfitriao.atual.atordoado(other, false);
+        }
         return entity instanceof LivingEntity living && living.hasEffect(ModEffects.ATORDOADO);
     }
 }

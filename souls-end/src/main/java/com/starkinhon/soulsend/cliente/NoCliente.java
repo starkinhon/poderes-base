@@ -12,6 +12,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.starkinhon.poderes.client.teatro.Teatro;
 import com.starkinhon.soulsend.Personagens;
+import com.starkinhon.soulsend.Dupla;
+import com.starkinhon.poderes.client.TeclasDoAnfitriao;
+import com.starkinhon.poderes.power.Anfitriao;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -43,7 +46,10 @@ import net.neoforged.neoforge.common.NeoForge;
 /** A parte do mod que só existe na tela. */
 @Mod(value = SoulsEnd.ID, dist = Dist.CLIENT)
 public final class NoCliente {
-    static final KeyMapping TELA = new KeyMapping("key.soulsend.personagens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.soulsend");
+    // antes de qualquer tecla existir: junto do Souls são as dele
+    static { if (Dupla.junto()) LivroDoSouls.entra(); }
+    /** Junto do Souls é a tecla da alma dele (H), que pros seis não faria nada. */
+    static final KeyMapping TELA = Dupla.junto() ? TeclasDoAnfitriao.de.apply("stretch_sword") : new KeyMapping("key.soulsend.personagens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.soulsend");
 
     /** O nome que os golpes de cada poder têm no Elenco; os roubados são os mesmos, com um r na frente. */
     private static String palco(String poder) {
@@ -53,7 +59,7 @@ public final class NoCliente {
     private static ResourceLocation id(String n) { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, n); }
 
     public NoCliente(IEventBus bus) {
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TELA); e.register(Roda.TAB); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { if (!Dupla.junto()) e.register(TELA); e.register(Roda.TAB); });
         bus.addListener((RegisterGuiLayersEvent e) -> {
             e.registerAboveAll(id("fala"), Fala::desenha);
             e.registerAboveAll(id("luta"), HudLuta::desenha);
@@ -79,7 +85,7 @@ public final class NoCliente {
         jogo.addListener(Fala::camera);
         jogo.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
-            while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
+            if (mc.player == null || Anfitriao.atual.nosso(mc.player)) while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
             // os golpes de quem está no mesmo mundo também ficam ensaiados, pra não aparecerem atrasados
             if (mc.level != null && mc.level.getGameTime() % 20 == 0) for (var q : mc.level.players()) if (!Personagens.de(q.getUUID()).isEmpty()) Teatro.aquece(palco(Personagens.de(q.getUUID())));
             // e os kits que o Fim já tem, pra trocar no TAB sem esperar

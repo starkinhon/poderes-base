@@ -4,7 +4,7 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-version = '0.3.0'
+version = '0.4.0'
 group = 'com.starkinhon.soulsend'
 
 base {
@@ -16,6 +16,8 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 sourceSets {
     // Só teste; nunca entra no jar
     dev
+    // As assinaturas do Souls: Battlegrounds que a ponte chama (NoSouls, LivroDoSouls); nunca entram no jar
+    souls
 }
 
 def baseDoMod = project(':')
@@ -66,8 +68,10 @@ neoForge {
 }
 
 neoForge.addModdingDependenciesTo(sourceSets.dev)
+neoForge.addModdingDependenciesTo(sourceSets.souls)
 
 dependencies {
+    compileOnly sourceSets.souls.output
     devImplementation sourceSets.main.output
     devImplementation baseDoMod
     implementation baseDoMod

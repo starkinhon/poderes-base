@@ -51,7 +51,8 @@ public final class Keybinds {
     }
 
     private static KeyMapping key(String name, int defaultKey) {
-        return new KeyMapping("key.poderes." + name, InputConstants.Type.KEYSYM, defaultKey, CATEGORY);
+        KeyMapping host = TeclasDoAnfitriao.de.apply(name);
+        return host != null ? host : new KeyMapping("key.poderes." + name, InputConstants.Type.KEYSYM, defaultKey, CATEGORY);
     }
 
     /** The key of a skill slot (PowerData), as the player has it set; Shift variants answer with the key alone. */
@@ -74,6 +75,18 @@ public final class Keybinds {
     public static void tick() {
         Minecraft minecraft = Minecraft.getInstance();
         boolean ready = minecraft.player != null && minecraft.screen == null;
+        if (minecraft.player != null && !com.starkinhon.poderes.power.Anfitriao.atual.nosso(minecraft.player)) {
+            // the keys are the host's now: nothing is read, and what was held counts as let go
+            for (int i = 0; i < WAS_DOWN.length; i++) {
+                WAS_DOWN[i] = true;
+            }
+            if (abilityHeld && minecraft.getConnection() != null) {
+                abilityHeld = false;
+                PacketDistributor.sendToServer(new ModPayloads.AbilityHold(false));
+            }
+            BaseAttacks.holdKey(false);
+            return;
+        }
         // Down before the use, so a charged skill knows the key is held from its first tick.
         boolean held = ready && (EXTRA_ABILITY.isDown() || ABILITIES.stream().anyMatch(KeyMapping::isDown));
         if (held != abilityHeld && minecraft.getConnection() != null) {

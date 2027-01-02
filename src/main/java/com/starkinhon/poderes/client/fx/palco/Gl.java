@@ -82,6 +82,10 @@ final class Gl {
         ESPERA.clear();
         QUEBRADAS.clear();
         for (ResourceLocation arquivo : arquivos.listResources("fx", id -> id.getPath().endsWith(".fsh")).keySet()) {
+            if (arquivo.getNamespace().equals("soulsbattlegrounds")) {
+                // Souls: Battlegrounds keeps its own hundreds of them in the same folder and runs them itself
+                continue;
+            }
             String p = arquivo.getPath();
             pede(arquivo.withPath(p.substring(3, p.length() - 4)));
         }
