@@ -307,6 +307,23 @@ final class Jogadas {
             default -> { return false; }
         }
     }
+    /** O Shift+V do Fim, que sai até agarrado: pra quem segura ele, e pra quando cercam ele atordoado. */
+    static boolean escapa(Cabeca b) {
+        Lutador eu = b.eu;
+        PowerData d = eu.dados();
+        // ninguém acha a saída no mesmo instante em que é pego
+        if (!d.power.equals("fim") || Estoque.selado(eu) || b.sorte.nextInt(8) != 0) return false;
+        boolean fraco = eu.getHealth() <= eu.getMaxHealth() * Casca.NO_FIM && !Recusa.gasta(eu);
+        if (!fraco && d.cooldowns[PowerData.SLOT_SHIFT_ULT] > 0) return false;
+        boolean agarrado = Atos.vivos().stream().anyMatch(a -> a.dono != eu && a.segura(eu));
+        if (!agarrado && !(Stun.real(eu) && b.perto(6.5) >= 2) || Recusa.acontece(eu) || Dama.noDuelo(eu)) return false;
+        if (fraco) Recusa.comeca(eu);
+        else {
+            Casca.usa(eu, b.mundo());
+            d.cooldowns[PowerData.SLOT_SHIFT_ULT] = Casca.RECARGA;
+        }
+        return true;
+    }
     /** Atordoado ou no meio de uma sequência de socos: só o que sai mesmo assim. */
     static void apanhando(Cabeca b) {
         LivingEntity q = b.quemBateu(25);

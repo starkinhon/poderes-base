@@ -101,6 +101,11 @@ final class Cabeca {
         semVer = vejo ? 0 : semVer + 1;
         if (durante != null && agora() < duranteAte) durante.run();
         else durante = null;
+        if (Jogadas.escapa(this)) {
+            larga();
+            durante = null;
+            return;
+        }
         if (Freeze.isFrozen(eu)) {
             // a cena manda no corpo; o olhar continua nele
             if (durante == null) encara(Combat.center(alvo), 14);
