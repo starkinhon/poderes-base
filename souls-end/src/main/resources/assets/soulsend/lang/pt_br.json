@@ -128,6 +128,7 @@
   "soulsend.grupo.sem_convite": "Esse convite não vale mais",
   "soulsend.grupo.entrou": "%s entrou no grupo.",
   "soulsend.grupo.recusou": "%s recusou o convite.",
+  "soulsend.grupo.voltou": "%s voltou pro grupo.",
   "soulsend.grupo.saiu": "%s saiu do grupo.",
   "soulsend.grupo.voce_saiu": "Você saiu do grupo",
   "soulsend.dama.uma_vez": "Só dá pra usar uma vez por vida",

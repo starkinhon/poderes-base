@@ -18,4 +18,6 @@ module.exports = [
   [V, 'v(1.6, 0, -8.8)];', "v(1.6, 0, -8.8)].slice(0, THREE.par('n', 6)).map((a, i) => v(THREE.par('x' + i, a.x), 0, THREE.par('z' + i, a.z))), PLACA = THREE.par('placa', 1);"],
   [V, ".map(([s, n, x, z, vida], i) => ({ s, n, p: v(x, 0, z), vida,", ".slice(0, THREE.par('na', 4)).map(([s, n, x, z, vida], i) => { x = THREE.par('a' + i, x); z = THREE.par('c' + i, z); return [s, n, x, z, vida]; }).map(([s, n, x, z, vida], i) => ({ s, n, p: v(x, 0, z), vida,"],
   [V, 'pl[i].em(a.p.clone().setY(.25), e.cp, cura(a, t));', 'if (PLACA) pl[i].em(a.p.clone().setY(.25), e.cp, cura(a, t)); else pl[i].m.visible = false;'],
+  // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
+  ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

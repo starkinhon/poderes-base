@@ -61,6 +61,9 @@ neoForge {
             if (project.hasProperty('oficina')) {
                 systemProperty 'soulsend.oficina', project.property('oficina').toString()
             }
+            if (project.hasProperty('bots')) {
+                systemProperty 'soulsend.bots', project.property('bots').toString()
+            }
             if (project.hasProperty('lan')) {
                 systemProperty 'soulsend.lan', 'true'
             }

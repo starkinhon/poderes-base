@@ -9,4 +9,6 @@ module.exports = [
   // onde ficam os raios parados no chão, pro dano ser nos mesmos lugares
   ['golpes/v.js', 'for (let i = 0, n = 0; n < NFO && i < 400; i++)', 'this.focos = []; for (let i = 0, n = 0; n < NFO && i < 400; i++)'],
   ['golpes/v.js', 'if (i % 6 === 5) n++; continue; } n++;', 'if (i % 6 === 5) n++; continue; } n++; this.focos.push([x, z]);'],
+  // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
+  ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

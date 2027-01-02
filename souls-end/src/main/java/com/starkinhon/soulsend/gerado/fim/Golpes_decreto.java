@@ -2084,7 +2084,7 @@ this.LONGE_4869 = new Arr(new Arr((Object) (6.5), (Object) (12.2), (Object) (4.6
 }
 {
 this.ORDEM_4872 = new Arr((Object) (3.), (Object) (2.), (Object) (6.), (Object) (0.), (Object) (1.), (Object) (4.), (Object) (5.));
-this.MORTOS_4873 = (((Js.b(this.REAL_4814)) ? (this.ORDEM_4872.slice(0., Tc.par("n", 7.))) : (new Arr((Object) (0.), (Object) (1.), (Object) (2.), (Object) (3.), (Object) (4.), (Object) (5.), (Object) (6.))))).map(((Fn) (eu7548, a7548) -> {
+this.MORTOS_4873 = (((Js.b(this.REAL_4814)) ? (this.ORDEM_4872.slice(0., Math.max(1., Tc.par("n", 7.)))) : (new Arr((Object) (0.), (Object) (1.), (Object) (2.), (Object) (3.), (Object) (4.), (Object) (5.), (Object) (6.))))).map(((Fn) (eu7548, a7548) -> {
 final Object k_4874 = Js.arg(a7548, 0);
 final Object i_4875 = Js.arg(a7548, 1);
 final Jo m_4876 = (Jo) (Js.get(this.TODOS_4866, k_4874));

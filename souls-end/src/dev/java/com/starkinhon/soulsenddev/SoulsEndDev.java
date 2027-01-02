@@ -24,6 +24,7 @@ public final class SoulsEndDev {
     public SoulsEndDev(IEventBus bus) {
         Medida.liga();
         Oficina.liga();
+        Bots.liga();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) p.server.getPlayerList().op(p.getGameProfile());
         });

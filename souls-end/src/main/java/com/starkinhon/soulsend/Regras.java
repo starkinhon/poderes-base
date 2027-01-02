@@ -93,6 +93,8 @@ final class Regras {
         return () -> GUARDAS.remove(e.getUUID(), g);
     }
     static void dano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        // fora do mundo o jogo tira 4 de vida por vez: com a vida dos tiers era mais de um minuto caindo no vazio
+        if (e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD) && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer) e.setAmount(Math.max(e.getAmount(), e.getEntity().getMaxHealth() * .2f));
         if (e.getSource().getEntity() instanceof LivingEntity q && q != e.getEntity()) {
             Recusa.briga(q);
             Recusa.briga(e.getEntity());

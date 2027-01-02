@@ -128,6 +128,7 @@
   "soulsend.grupo.sem_convite": "That invite is no longer valid",
   "soulsend.grupo.entrou": "%s joined the group.",
   "soulsend.grupo.recusou": "%s declined the invite.",
+  "soulsend.grupo.voltou": "%s is back in the group.",
   "soulsend.grupo.saiu": "%s left the group.",
   "soulsend.grupo.voce_saiu": "You left the group",
   "soulsend.dama.uma_vez": "It only works once per life",

@@ -118,7 +118,7 @@ public final class Atos {
             if (alvo != null) em(t0, () -> {
                 if (livre) return;
                 // a folga cobre as paradas de impacto; quem solta é a hora t1
-                Runnable larga = Freeze.holdLookFree(alvo, (int) Math.ceil((t1 - t0) * 20) + 60, age -> lugarAlvo());
+                Runnable larga = Freeze.holdLookFree(alvo, (int) Math.ceil((t1 - t0) * 20) + 60, age -> firme(alvo, lugarAlvo()));
                 larguem.add(larga);
                 em(t1, larga);
             });
@@ -130,7 +130,7 @@ public final class Atos {
             return em(t0, () -> {
                 Runnable larga = Freeze.holdLookFree(quem, (int) Math.ceil((t1 - t0) * 20) + 60, age -> {
                     Vec3 l = onde.apply(Math.min(agora(), t1));
-                    return ponto(l.x, l.y, l.z);
+                    return firme(quem, ponto(l.x, l.y, l.z));
                 });
                 larguem.add(larga);
                 em(t1, larga);
@@ -285,9 +285,10 @@ public final class Atos {
                     PoderesMod.LOGGER.error("O golpe {} {} não montou no servidor", quem, golpe, e);
                 }
             });
-            if (solta > pares.getOrDefault("de", 0.)) a.solta = Freeze.holdLookFree(dono, (int) Math.ceil((solta - pares.getOrDefault("de", 0.)) * 20) + 60, age -> a.lugarDono());
+            if (solta > pares.getOrDefault("de", 0.)) a.solta = Freeze.holdLookFree(dono, (int) Math.ceil((solta - pares.getOrDefault("de", 0.)) * 20) + 60, age -> firme(dono, a.lugarDono()));
             a.soltaEm = solta;
-            if (pares.containsKey("preso0")) a.prende(pares.get("preso0"), pares.get("preso1"));
+            // uma hora depois do fim (99) quer dizer "não segura ninguém": marcada, ela deixava o golpe vivo até lá e puxava o alvo de volta
+            if (pares.containsKey("preso0") && pares.get("preso0") < pares.getOrDefault("ate", 99.)) a.prende(pares.get("preso0"), pares.get("preso1"));
             VIVOS.add(a);
             Tasks.addLasting(age -> {
                 boolean fim = a.passa();
@@ -319,6 +320,25 @@ public final class Atos {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int i = 0; i < 6; i++) if (!e.level().getBlockState(p.set(e.getBlockX(), y - 1 - i, e.getBlockZ())).getCollisionShape(e.level(), p).isEmpty()) return new Vec3(e.getX(), y - i, e.getZ());
         return new Vec3(e.getX(), y, e.getZ());
+    }
+
+    /**
+     * A cena fecha no buraco que ela mesma cava, e o bloco que não quebra continua lá: no mundo plano a cratera do Clarão passa da
+     * rocha-matriz, e quem parava no fundo dela caía pra fora do mundo. Aqui ninguém é levado pra baixo do último chão que não quebra.
+     */
+    private static Vec3 firme(LivingEntity e, Vec3 p) {
+        Level l = e.level();
+        int fundo = l.getMinBuildHeight();
+        if (p.y >= fundo + 8) return p;
+        double piso = fundo;
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        double w = e.getBbWidth() / 2 - 1e-4;
+        for (int i = 0; i < 4; i++) for (int y = fundo + 7; y + 1 > piso; y--) {
+            q.set(Mth.floor(p.x + (i % 2 == 0 ? -w : w)), y, Mth.floor(p.z + (i < 2 ? -w : w)));
+            BlockState b = l.getBlockState(q);
+            if (b.getDestroySpeed(l, q) < 0 && !b.getCollisionShape(l, q).isEmpty()) piso = y + 1;
+        }
+        return p.y >= piso ? p : new Vec3(p.x, piso, p.z);
     }
 
     private static void perto(ServerLevel mundo, Vec3 o, net.minecraft.network.protocol.common.custom.CustomPacketPayload p) {

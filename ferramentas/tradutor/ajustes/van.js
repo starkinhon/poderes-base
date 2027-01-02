@@ -43,4 +43,6 @@ module.exports = [
   [V, 'C.baque(t, tMuro, .12, 6)', "C.baque(t, tMuro, .12 * THREE.par('muro', 1), 6)"],
   [V, '  estado(t, e) { const T = t / k;', '  lugares(t) { const s = cenaDe().em(t / k), y = b => max(0, b.H.y - 12.5) * S; return [s.A.H.x * S, y(s.A), s.A.H.z * S, s.B.H.x * S, y(s.B), s.B.H.z * S]; },\n  estado(t, e) { const T = t / k;'],
   [B, '  estado(t, e) { const q = t / k - SO;', '  lugares(t) { const s = L.em(t / k), y = b => max(0, b.H.y - 12.5) * S; return [s.A.H.x * S, y(s.A), s.A.H.z * S, s.B.H.x * S, y(s.B), s.B.H.z * S]; },\n  estado(t, e) { const q = t / k - SO;'],
+  // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
+  ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

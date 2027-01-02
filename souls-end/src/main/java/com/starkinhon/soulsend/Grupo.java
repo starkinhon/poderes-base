@@ -28,8 +28,9 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * O grupo de amigos, com as mesmas regras do grupo do Livro dos Desafios do Souls: até quatro, convite que o outro aceita e que
- * vence em dois minutos, e nenhum golpe pega em quem é do grupo. Mora no servidor; o cliente só sabe os nomes.
+ * O grupo de amigos, com as mesmas regras do grupo do Livro dos Desafios do Souls: convite que o outro aceita e que
+ * vence em dois minutos, e nenhum golpe pega em quem é do grupo. Quem cai do jogo continua no grupo e volta
+ * nele; o lugar só é dado a outro se o grupo estiver cheio. Mora no servidor; o cliente só sabe os nomes.
  */
 public final class Grupo {
     public static final int MAX = 6;
@@ -84,7 +85,7 @@ public final class Grupo {
             avisa(de, "ja_esta", para.getDisplayName());
             return;
         }
-        if (g != null && g.size() >= MAX) {
+        if (g != null && gente(de.server, g).size() >= MAX) {
             avisa(de, "cheio", MAX);
             return;
         }
@@ -106,6 +107,14 @@ public final class Grupo {
         }
         CONVITES.remove(p.getUUID());
         List<UUID> g = GRUPOS.get(de.getUUID());
+        if (g != null && g.size() >= MAX) {
+            // quem caiu do jogo dá o lugar
+            UUID fora = g.stream().filter(id -> jogador(p.server, id) == null).findFirst().orElse(null);
+            if (fora != null) {
+                g.remove(fora);
+                GRUPOS.remove(fora);
+            }
+        }
         if (g != null && g.size() >= MAX) {
             avisa(p, "cheio", MAX);
             conta(p);
@@ -134,7 +143,7 @@ public final class Grupo {
         if (de != null) de.displayClientMessage(texto("recusou", p.getDisplayName()), false);
     }
 
-    /** Sai do grupo (pelo menu, ou saindo do jogo). Grupo de um só não é grupo. */
+    /** Sai do grupo. Grupo de um só não é grupo. */
     public static void sai(ServerPlayer p, boolean avisar) {
         CONVITES.remove(p.getUUID());
         List<UUID> g = GRUPOS.remove(p.getUUID());
@@ -147,6 +156,21 @@ public final class Grupo {
         }
         if (avisar) avisa(p, "voce_saiu");
         conta(p);
+    }
+    /** Saiu do jogo, ou a internet caiu: o lugar dele no grupo fica guardado, e os outros só param de ver o nome. */
+    static void caiu(ServerPlayer p) {
+        CONVITES.remove(p.getUUID());
+        List<UUID> g = GRUPOS.get(p.getUUID());
+        // ainda aparece na lista do servidor nesta hora
+        if (g != null) p.server.tell(new net.minecraft.server.TickTask(p.server.getTickCount() + 1, () -> gente(p.server, g).forEach(Grupo::conta)));
+    }
+    static void voltou(ServerPlayer p) {
+        conta(p);
+        List<UUID> g = GRUPOS.get(p.getUUID());
+        if (g != null) for (ServerPlayer q : gente(p.server, g)) if (q != p) {
+            q.sendSystemMessage(texto("voltou", p.getDisplayName()).withStyle(ChatFormatting.GREEN));
+            conta(q);
+        }
     }
     private static List<ServerPlayer> gente(MinecraftServer s, List<UUID> g) { return g.stream().map(id -> jogador(s, id)).filter(java.util.Objects::nonNull).toList(); }
 

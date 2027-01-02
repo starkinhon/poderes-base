@@ -108,333 +108,337 @@ public final class Golpes_pecas {
     private static final Ps p95 = new Ps("value");
     private static final Ps p96 = new Ps("uRaiA");
     private static final Ps p97 = new Ps("value");
-    private static final Ps p98 = new Ps("map");
-    private static final Ps p99 = new Ps("t");
-    private static final Ps p100 = new Ps("ini");
-    private static final Ps p101 = new Ps("map");
-    private static final Ps p102 = new Ps("t");
-    private static final Ps p103 = new Ps("dura");
-    private static final Ps p104 = new Ps("fim");
-    private static final Ps p105 = new Ps("q");
-    private static final Ps p106 = new Ps("forEach");
-    private static final Ps p107 = new Ps("map");
-    private static final Ps p108 = new Ps("q");
-    private static final Ps p109 = new Ps("m");
-    private static final Ps p110 = new Ps("q");
-    private static final Ps p111 = new Ps("uK");
-    private static final Ps p112 = new Ps("value");
-    private static final Ps p113 = new Ps("ini");
-    private static final Ps p114 = new Ps("fim");
-    private static final Ps p115 = new Ps("m");
-    private static final Ps p116 = new Ps("visible");
-    private static final Ps p117 = new Ps("p");
-    private static final Ps p118 = new Ps("p");
-    private static final Ps p119 = new Ps("p");
-    private static final Ps p120 = new Ps("t");
-    private static final Ps p121 = new Ps("v");
-    private static final Ps p122 = new Ps("v");
-    private static final Ps p123 = new Ps("v");
-    private static final Ps p124 = new Ps("dura");
-    private static final Ps p125 = new Ps("g");
-    private static final Ps p126 = new Ps("cai");
-    private static final Ps p127 = new Ps("sem");
-    private static final Ps p128 = new Ps("estica");
-    private static final Ps p129 = new Ps("cor");
-    private static final Ps p130 = new Ps("freio");
-    private static final Ps p131 = new Ps("faisV");
-    private static final Ps p132 = new Ps("faisF");
-    private static final Ps p133 = new Ps("poV");
-    private static final Ps p134 = new Ps("poF");
-    private static final Ps p135 = new Ps("laV");
-    private static final Ps p136 = new Ps("laF");
-    private static final Ps p137 = new Ps("p");
-    private static final Ps p138 = new Ps("p");
-    private static final Ps p139 = new Ps("p");
-    private static final Ps p140 = new Ps("t");
-    private static final Ps p141 = new Ps("r");
-    private static final Ps p142 = new Ps("dura");
-    private static final Ps p143 = new Ps("f");
-    private static final Ps p144 = new Ps("cor");
-    private static final Ps p145 = new Ps("clarV");
-    private static final Ps p146 = new Ps("clarF");
-    private static final Ps p147 = new Ps("sem");
+    private static final Ps p98 = new Ps("ini");
+    private static final Ps p99 = new Ps("fim");
+    private static final Ps p100 = new Ps("q");
+    private static final Ps p101 = new Ps("m");
+    private static final Ps p102 = new Ps("map");
+    private static final Ps p103 = new Ps("t");
+    private static final Ps p104 = new Ps("ini");
+    private static final Ps p105 = new Ps("map");
+    private static final Ps p106 = new Ps("t");
+    private static final Ps p107 = new Ps("dura");
+    private static final Ps p108 = new Ps("fim");
+    private static final Ps p109 = new Ps("q");
+    private static final Ps p110 = new Ps("forEach");
+    private static final Ps p111 = new Ps("map");
+    private static final Ps p112 = new Ps("q");
+    private static final Ps p113 = new Ps("m");
+    private static final Ps p114 = new Ps("q");
+    private static final Ps p115 = new Ps("uK");
+    private static final Ps p116 = new Ps("value");
+    private static final Ps p117 = new Ps("ini");
+    private static final Ps p118 = new Ps("fim");
+    private static final Ps p119 = new Ps("m");
+    private static final Ps p120 = new Ps("visible");
+    private static final Ps p121 = new Ps("p");
+    private static final Ps p122 = new Ps("p");
+    private static final Ps p123 = new Ps("p");
+    private static final Ps p124 = new Ps("t");
+    private static final Ps p125 = new Ps("v");
+    private static final Ps p126 = new Ps("v");
+    private static final Ps p127 = new Ps("v");
+    private static final Ps p128 = new Ps("dura");
+    private static final Ps p129 = new Ps("g");
+    private static final Ps p130 = new Ps("cai");
+    private static final Ps p131 = new Ps("sem");
+    private static final Ps p132 = new Ps("estica");
+    private static final Ps p133 = new Ps("cor");
+    private static final Ps p134 = new Ps("freio");
+    private static final Ps p135 = new Ps("faisV");
+    private static final Ps p136 = new Ps("faisF");
+    private static final Ps p137 = new Ps("poV");
+    private static final Ps p138 = new Ps("poF");
+    private static final Ps p139 = new Ps("laV");
+    private static final Ps p140 = new Ps("laF");
+    private static final Ps p141 = new Ps("p");
+    private static final Ps p142 = new Ps("p");
+    private static final Ps p143 = new Ps("p");
+    private static final Ps p144 = new Ps("t");
+    private static final Ps p145 = new Ps("r");
+    private static final Ps p146 = new Ps("dura");
+    private static final Ps p147 = new Ps("f");
     private static final Ps p148 = new Ps("cor");
-    private static final Ps p149 = new Ps("leque");
-    private static final Ps p150 = new Ps("q");
-    private static final Ps p151 = new Ps("muroV");
-    private static final Ps p152 = new Ps("muroF");
-    private static final Ps p153 = new Ps("ordem");
-    private static final Ps p154 = new Ps("m");
-    private static final Ps p155 = new Ps("q");
-    private static final Ps p156 = new Ps("m");
-    private static final Ps p157 = new Ps("dura");
+    private static final Ps p149 = new Ps("clarV");
+    private static final Ps p150 = new Ps("clarF");
+    private static final Ps p151 = new Ps("sem");
+    private static final Ps p152 = new Ps("cor");
+    private static final Ps p153 = new Ps("leque");
+    private static final Ps p154 = new Ps("q");
+    private static final Ps p155 = new Ps("muroV");
+    private static final Ps p156 = new Ps("muroF");
+    private static final Ps p157 = new Ps("ordem");
     private static final Ps p158 = new Ps("m");
-    private static final Ps p159 = new Ps("uCe");
-    private static final Ps p160 = new Ps("value");
-    private static final Ps p161 = new Ps("c");
-    private static final Ps p162 = new Ps("uRa");
-    private static final Ps p163 = new Ps("r");
+    private static final Ps p159 = new Ps("q");
+    private static final Ps p160 = new Ps("m");
+    private static final Ps p161 = new Ps("dura");
+    private static final Ps p162 = new Ps("m");
+    private static final Ps p163 = new Ps("uCe");
     private static final Ps p164 = new Ps("value");
-    private static final Ps p165 = new Ps("uK");
-    private static final Ps p166 = new Ps("value");
-    private static final Ps p167 = new Ps("uDur");
-    private static final Ps p168 = new Ps("dura");
-    private static final Ps p169 = new Ps("value");
-    private static final Ps p170 = new Ps("uAltu");
-    private static final Ps p171 = new Ps("alt");
-    private static final Ps p172 = new Ps("value");
-    private static final Ps p173 = new Ps("uForca");
-    private static final Ps p174 = new Ps("f");
-    private static final Ps p175 = new Ps("value");
-    private static final Ps p176 = new Ps("sem");
-    private static final Ps p177 = new Ps("cor");
-    private static final Ps p178 = new Ps("ach");
-    private static final Ps p179 = new Ps("q");
-    private static final Ps p180 = new Ps("cupV");
-    private static final Ps p181 = new Ps("cupF");
-    private static final Ps p182 = new Ps("ordem");
-    private static final Ps p183 = new Ps("m");
-    private static final Ps p184 = new Ps("q");
-    private static final Ps p185 = new Ps("dura");
-    private static final Ps p186 = new Ps("m");
-    private static final Ps p187 = new Ps("visible");
-    private static final Ps p188 = new Ps("uCe");
-    private static final Ps p189 = new Ps("value");
-    private static final Ps p190 = new Ps("c");
-    private static final Ps p191 = new Ps("uRa");
-    private static final Ps p192 = new Ps("r");
+    private static final Ps p165 = new Ps("c");
+    private static final Ps p166 = new Ps("uRa");
+    private static final Ps p167 = new Ps("r");
+    private static final Ps p168 = new Ps("value");
+    private static final Ps p169 = new Ps("uK");
+    private static final Ps p170 = new Ps("value");
+    private static final Ps p171 = new Ps("uDur");
+    private static final Ps p172 = new Ps("dura");
+    private static final Ps p173 = new Ps("value");
+    private static final Ps p174 = new Ps("uAltu");
+    private static final Ps p175 = new Ps("alt");
+    private static final Ps p176 = new Ps("value");
+    private static final Ps p177 = new Ps("uForca");
+    private static final Ps p178 = new Ps("f");
+    private static final Ps p179 = new Ps("value");
+    private static final Ps p180 = new Ps("sem");
+    private static final Ps p181 = new Ps("cor");
+    private static final Ps p182 = new Ps("ach");
+    private static final Ps p183 = new Ps("q");
+    private static final Ps p184 = new Ps("cupV");
+    private static final Ps p185 = new Ps("cupF");
+    private static final Ps p186 = new Ps("ordem");
+    private static final Ps p187 = new Ps("m");
+    private static final Ps p188 = new Ps("q");
+    private static final Ps p189 = new Ps("dura");
+    private static final Ps p190 = new Ps("m");
+    private static final Ps p191 = new Ps("visible");
+    private static final Ps p192 = new Ps("uCe");
     private static final Ps p193 = new Ps("value");
-    private static final Ps p194 = new Ps("uK");
-    private static final Ps p195 = new Ps("value");
-    private static final Ps p196 = new Ps("uDur");
-    private static final Ps p197 = new Ps("dura");
-    private static final Ps p198 = new Ps("value");
-    private static final Ps p199 = new Ps("uForca");
-    private static final Ps p200 = new Ps("f");
-    private static final Ps p201 = new Ps("value");
-    private static final Ps p202 = new Ps("g");
-    private static final Ps p203 = new Ps("A");
-    private static final Ps p204 = new Ps("A");
-    private static final Ps p205 = new Ps("A");
-    private static final Ps p206 = new Ps("A");
-    private static final Ps p207 = new Ps("cordV");
-    private static final Ps p208 = new Ps("cordF");
-    private static final Ps p209 = new Ps("ms");
-    private static final Ps p210 = new Ps("ms");
-    private static final Ps p211 = new Ps("n");
-    private static final Ps p212 = new Ps("m");
-    private static final Ps p213 = new Ps("A");
-    private static final Ps p214 = new Ps("forEach");
-    private static final Ps p215 = new Ps("p");
-    private static final Ps p216 = new Ps("p");
-    private static final Ps p217 = new Ps("r");
-    private static final Ps p218 = new Ps("p");
-    private static final Ps p219 = new Ps("position");
-    private static final Ps p220 = new Ps("aN");
-    private static final Ps p221 = new Ps("aQ");
-    private static final Ps p222 = new Ps("position");
-    private static final Ps p223 = new Ps("aN");
-    private static final Ps p224 = new Ps("aQ");
-    private static final Ps p225 = new Ps("q");
-    private static final Ps p226 = new Ps("q");
-    private static final Ps p227 = new Ps("discoV");
-    private static final Ps p228 = new Ps("discoF");
-    private static final Ps p229 = new Ps("m");
-    private static final Ps p230 = new Ps("m");
-    private static final Ps p231 = new Ps("f");
-    private static final Ps p232 = new Ps("visible");
-    private static final Ps p233 = new Ps("q");
-    private static final Ps p234 = new Ps("uCe");
-    private static final Ps p235 = new Ps("value");
-    private static final Ps p236 = new Ps("c");
-    private static final Ps p237 = new Ps("uX");
-    private static final Ps p238 = new Ps("value");
-    private static final Ps p239 = new Ps("x");
-    private static final Ps p240 = new Ps("uY");
-    private static final Ps p241 = new Ps("value");
-    private static final Ps p242 = new Ps("y");
-    private static final Ps p243 = new Ps("uRa");
-    private static final Ps p244 = new Ps("r");
+    private static final Ps p194 = new Ps("c");
+    private static final Ps p195 = new Ps("uRa");
+    private static final Ps p196 = new Ps("r");
+    private static final Ps p197 = new Ps("value");
+    private static final Ps p198 = new Ps("uK");
+    private static final Ps p199 = new Ps("value");
+    private static final Ps p200 = new Ps("uDur");
+    private static final Ps p201 = new Ps("dura");
+    private static final Ps p202 = new Ps("value");
+    private static final Ps p203 = new Ps("uForca");
+    private static final Ps p204 = new Ps("f");
+    private static final Ps p205 = new Ps("value");
+    private static final Ps p206 = new Ps("g");
+    private static final Ps p207 = new Ps("A");
+    private static final Ps p208 = new Ps("A");
+    private static final Ps p209 = new Ps("A");
+    private static final Ps p210 = new Ps("A");
+    private static final Ps p211 = new Ps("cordV");
+    private static final Ps p212 = new Ps("cordF");
+    private static final Ps p213 = new Ps("ms");
+    private static final Ps p214 = new Ps("ms");
+    private static final Ps p215 = new Ps("n");
+    private static final Ps p216 = new Ps("m");
+    private static final Ps p217 = new Ps("A");
+    private static final Ps p218 = new Ps("forEach");
+    private static final Ps p219 = new Ps("p");
+    private static final Ps p220 = new Ps("p");
+    private static final Ps p221 = new Ps("r");
+    private static final Ps p222 = new Ps("p");
+    private static final Ps p223 = new Ps("position");
+    private static final Ps p224 = new Ps("aN");
+    private static final Ps p225 = new Ps("aQ");
+    private static final Ps p226 = new Ps("position");
+    private static final Ps p227 = new Ps("aN");
+    private static final Ps p228 = new Ps("aQ");
+    private static final Ps p229 = new Ps("q");
+    private static final Ps p230 = new Ps("q");
+    private static final Ps p231 = new Ps("discoV");
+    private static final Ps p232 = new Ps("discoF");
+    private static final Ps p233 = new Ps("m");
+    private static final Ps p234 = new Ps("m");
+    private static final Ps p235 = new Ps("f");
+    private static final Ps p236 = new Ps("visible");
+    private static final Ps p237 = new Ps("q");
+    private static final Ps p238 = new Ps("uCe");
+    private static final Ps p239 = new Ps("value");
+    private static final Ps p240 = new Ps("c");
+    private static final Ps p241 = new Ps("uX");
+    private static final Ps p242 = new Ps("value");
+    private static final Ps p243 = new Ps("x");
+    private static final Ps p244 = new Ps("uY");
     private static final Ps p245 = new Ps("value");
-    private static final Ps p246 = new Ps("uGi");
-    private static final Ps p247 = new Ps("gi");
-    private static final Ps p248 = new Ps("value");
-    private static final Ps p249 = new Ps("uVel");
-    private static final Ps p250 = new Ps("vel");
-    private static final Ps p251 = new Ps("value");
-    private static final Ps p252 = new Ps("uForca");
-    private static final Ps p253 = new Ps("f");
-    private static final Ps p254 = new Ps("value");
-    private static final Ps p255 = new Ps("armaViva");
-    private static final Ps p256 = new Ps("P");
-    private static final Ps p257 = new Ps("q");
-    private static final Ps p258 = new Ps("g");
-    private static final Ps p259 = new Ps("armaV");
-    private static final Ps p260 = new Ps("armaF");
-    private static final Ps p261 = new Ps("n");
-    private static final Ps p262 = new Ps("n");
-    private static final Ps p263 = new Ps("nucV");
-    private static final Ps p264 = new Ps("nucF");
+    private static final Ps p246 = new Ps("y");
+    private static final Ps p247 = new Ps("uRa");
+    private static final Ps p248 = new Ps("r");
+    private static final Ps p249 = new Ps("value");
+    private static final Ps p250 = new Ps("uGi");
+    private static final Ps p251 = new Ps("gi");
+    private static final Ps p252 = new Ps("value");
+    private static final Ps p253 = new Ps("uVel");
+    private static final Ps p254 = new Ps("vel");
+    private static final Ps p255 = new Ps("value");
+    private static final Ps p256 = new Ps("uForca");
+    private static final Ps p257 = new Ps("f");
+    private static final Ps p258 = new Ps("value");
+    private static final Ps p259 = new Ps("armaViva");
+    private static final Ps p260 = new Ps("P");
+    private static final Ps p261 = new Ps("q");
+    private static final Ps p262 = new Ps("g");
+    private static final Ps p263 = new Ps("armaV");
+    private static final Ps p264 = new Ps("armaF");
     private static final Ps p265 = new Ps("n");
-    private static final Ps p266 = new Ps("g");
-    private static final Ps p267 = new Ps("n");
-    private static final Ps p268 = new Ps("g");
-    private static final Ps p269 = new Ps("g");
-    private static final Ps p270 = new Ps("pt");
-    private static final Ps p271 = new Ps("g");
-    private static final Ps p272 = new Ps("q");
-    private static final Ps p273 = new Ps("uCarga");
-    private static final Ps p274 = new Ps("value");
+    private static final Ps p266 = new Ps("n");
+    private static final Ps p267 = new Ps("nucV");
+    private static final Ps p268 = new Ps("nucF");
+    private static final Ps p269 = new Ps("n");
+    private static final Ps p270 = new Ps("g");
+    private static final Ps p271 = new Ps("n");
+    private static final Ps p272 = new Ps("g");
+    private static final Ps p273 = new Ps("g");
+    private static final Ps p274 = new Ps("pt");
     private static final Ps p275 = new Ps("g");
-    private static final Ps p276 = new Ps("g");
-    private static final Ps p277 = new Ps("g");
-    private static final Ps p278 = new Ps("blade");
-    private static final Ps p279 = new Ps("q");
+    private static final Ps p276 = new Ps("q");
+    private static final Ps p277 = new Ps("uCarga");
+    private static final Ps p278 = new Ps("value");
+    private static final Ps p279 = new Ps("g");
     private static final Ps p280 = new Ps("g");
     private static final Ps p281 = new Ps("g");
     private static final Ps p282 = new Ps("blade");
-    private static final Ps p283 = new Ps("pos");
+    private static final Ps p283 = new Ps("q");
     private static final Ps p284 = new Ps("g");
-    private static final Ps p285 = new Ps("P");
-    private static final Ps p286 = new Ps("S");
-    private static final Ps p287 = new Ps("g");
+    private static final Ps p285 = new Ps("g");
+    private static final Ps p286 = new Ps("blade");
+    private static final Ps p287 = new Ps("pos");
     private static final Ps p288 = new Ps("g");
-    private static final Ps p289 = new Ps("q");
-    private static final Ps p290 = new Ps("uCarga");
-    private static final Ps p291 = new Ps("value");
+    private static final Ps p289 = new Ps("P");
+    private static final Ps p290 = new Ps("S");
+    private static final Ps p291 = new Ps("g");
     private static final Ps p292 = new Ps("g");
-    private static final Ps p293 = new Ps("g");
-    private static final Ps p294 = new Ps("P");
-    private static final Ps p295 = new Ps("S");
+    private static final Ps p293 = new Ps("q");
+    private static final Ps p294 = new Ps("uCarga");
+    private static final Ps p295 = new Ps("value");
     private static final Ps p296 = new Ps("g");
-    private static final Ps p297 = new Ps("P");
-    private static final Ps p298 = new Ps("S");
-    private static final Ps p299 = new Ps("g");
+    private static final Ps p297 = new Ps("g");
+    private static final Ps p298 = new Ps("P");
+    private static final Ps p299 = new Ps("S");
     private static final Ps p300 = new Ps("g");
-    private static final Ps p301 = new Ps("ponto");
-    private static final Ps p302 = new Ps("ponto");
-    private static final Ps p303 = new Ps("ponto");
+    private static final Ps p301 = new Ps("P");
+    private static final Ps p302 = new Ps("S");
+    private static final Ps p303 = new Ps("g");
     private static final Ps p304 = new Ps("g");
-    private static final Ps p305 = new Ps("position");
-    private static final Ps p306 = new Ps("position");
-    private static final Ps p307 = new Ps("q");
-    private static final Ps p308 = new Ps("capaV");
-    private static final Ps p309 = new Ps("capaF");
-    private static final Ps p310 = new Ps("m");
-    private static final Ps p311 = new Ps("m");
-    private static final Ps p312 = new Ps("m");
-    private static final Ps p313 = new Ps("q");
-    private static final Ps p314 = new Ps("uMonta");
-    private static final Ps p315 = new Ps("value");
-    private static final Ps p316 = new Ps("q");
-    private static final Ps p317 = new Ps("uForca");
-    private static final Ps p318 = new Ps("value");
-    private static final Ps p319 = new Ps("g");
-    private static final Ps p320 = new Ps("P");
-    private static final Ps p321 = new Ps("body");
-    private static final Ps p322 = new Ps("g");
-    private static final Ps p323 = new Ps("position");
-    private static final Ps p324 = new Ps("g");
-    private static final Ps p325 = new Ps("position");
+    private static final Ps p305 = new Ps("ponto");
+    private static final Ps p306 = new Ps("ponto");
+    private static final Ps p307 = new Ps("ponto");
+    private static final Ps p308 = new Ps("g");
+    private static final Ps p309 = new Ps("position");
+    private static final Ps p310 = new Ps("position");
+    private static final Ps p311 = new Ps("q");
+    private static final Ps p312 = new Ps("capaV");
+    private static final Ps p313 = new Ps("capaF");
+    private static final Ps p314 = new Ps("m");
+    private static final Ps p315 = new Ps("m");
+    private static final Ps p316 = new Ps("m");
+    private static final Ps p317 = new Ps("q");
+    private static final Ps p318 = new Ps("uMonta");
+    private static final Ps p319 = new Ps("value");
+    private static final Ps p320 = new Ps("q");
+    private static final Ps p321 = new Ps("uForca");
+    private static final Ps p322 = new Ps("value");
+    private static final Ps p323 = new Ps("g");
+    private static final Ps p324 = new Ps("P");
+    private static final Ps p325 = new Ps("body");
     private static final Ps p326 = new Ps("g");
-    private static final Ps p327 = new Ps("P");
-    private static final Ps p328 = new Ps("map");
-    private static final Ps p329 = new Ps("x");
-    private static final Ps p330 = new Ps("z");
-    private static final Ps p331 = new Ps("x");
-    private static final Ps p332 = new Ps("z");
-    private static final Ps p333 = new Ps("L");
-    private static final Ps p334 = new Ps("L");
-    private static final Ps p335 = new Ps("m");
-    private static final Ps p336 = new Ps("m");
-    private static final Ps p337 = new Ps("m");
+    private static final Ps p327 = new Ps("position");
+    private static final Ps p328 = new Ps("g");
+    private static final Ps p329 = new Ps("position");
+    private static final Ps p330 = new Ps("g");
+    private static final Ps p331 = new Ps("P");
+    private static final Ps p332 = new Ps("map");
+    private static final Ps p333 = new Ps("x");
+    private static final Ps p334 = new Ps("z");
+    private static final Ps p335 = new Ps("x");
+    private static final Ps p336 = new Ps("z");
+    private static final Ps p337 = new Ps("L");
     private static final Ps p338 = new Ps("L");
-    private static final Ps p339 = new Ps("t");
-    private static final Ps p340 = new Ps("h");
-    private static final Ps p341 = new Ps("a");
-    private static final Ps p342 = new Ps("y");
-    private static final Ps p343 = new Ps("y");
-    private static final Ps p344 = new Ps("y");
-    private static final Ps p345 = new Ps("P");
-    private static final Ps p346 = new Ps("matriz");
-    private static final Ps p347 = new Ps("m");
-    private static final Ps p348 = new Ps("x");
-    private static final Ps p349 = new Ps("z");
-    private static final Ps p350 = new Ps("a");
-    private static final Ps p351 = new Ps("a");
-    private static final Ps p352 = new Ps("a");
-    private static final Ps p353 = new Ps("a");
-    private static final Ps p354 = new Ps("s");
-    private static final Ps p355 = new Ps("m");
-    private static final Ps p356 = new Ps("ceu");
-    private static final Ps p357 = new Ps("ceuD");
-    private static final Ps p358 = new Ps("vol");
-    private static final Ps p359 = new Ps("p");
-    private static final Ps p360 = new Ps("p");
-    private static final Ps p361 = new Ps("p");
-    private static final Ps p362 = new Ps("t");
-    private static final Ps p363 = new Ps("v");
-    private static final Ps p364 = new Ps("v");
-    private static final Ps p365 = new Ps("v");
-    private static final Ps p366 = new Ps("dura");
-    private static final Ps p367 = new Ps("g");
-    private static final Ps p368 = new Ps("s");
-    private static final Ps p369 = new Ps("position");
-    private static final Ps p370 = new Ps("x");
-    private static final Ps p371 = new Ps("y");
-    private static final Ps p372 = new Ps("z");
-    private static final Ps p373 = new Ps("x");
-    private static final Ps p374 = new Ps("y");
-    private static final Ps p375 = new Ps("z");
-    private static final Ps p376 = new Ps("c");
-    private static final Ps p377 = new Ps("e");
-    private static final Ps p378 = new Ps("o");
-    private static final Ps p379 = new Ps("liga");
-    private static final Ps p380 = new Ps("passos");
-    private static final Ps p381 = new Ps("u");
-    private static final Ps p382 = new Ps("uNv");
-    private static final Ps p383 = new Ps("value");
-    private static final Ps p384 = new Ps("u");
-    private static final Ps p385 = new Ps("uNk");
-    private static final Ps p386 = new Ps("value");
-    private static final Ps p387 = new Ps("u");
-    private static final Ps p388 = new Ps("uVS");
-    private static final Ps p389 = new Ps("value");
-    private static final Ps p390 = new Ps("u");
-    private static final Ps p391 = new Ps("uPiso");
-    private static final Ps p392 = new Ps("value");
-    private static final Ps p393 = new Ps("uOuro");
-    private static final Ps p394 = new Ps("value");
-    private static final Ps p395 = new Ps("uCorL");
+    private static final Ps p339 = new Ps("m");
+    private static final Ps p340 = new Ps("m");
+    private static final Ps p341 = new Ps("m");
+    private static final Ps p342 = new Ps("L");
+    private static final Ps p343 = new Ps("t");
+    private static final Ps p344 = new Ps("h");
+    private static final Ps p345 = new Ps("a");
+    private static final Ps p346 = new Ps("y");
+    private static final Ps p347 = new Ps("y");
+    private static final Ps p348 = new Ps("y");
+    private static final Ps p349 = new Ps("P");
+    private static final Ps p350 = new Ps("matriz");
+    private static final Ps p351 = new Ps("m");
+    private static final Ps p352 = new Ps("x");
+    private static final Ps p353 = new Ps("z");
+    private static final Ps p354 = new Ps("a");
+    private static final Ps p355 = new Ps("a");
+    private static final Ps p356 = new Ps("a");
+    private static final Ps p357 = new Ps("a");
+    private static final Ps p358 = new Ps("s");
+    private static final Ps p359 = new Ps("m");
+    private static final Ps p360 = new Ps("ceu");
+    private static final Ps p361 = new Ps("ceuD");
+    private static final Ps p362 = new Ps("vol");
+    private static final Ps p363 = new Ps("p");
+    private static final Ps p364 = new Ps("p");
+    private static final Ps p365 = new Ps("p");
+    private static final Ps p366 = new Ps("t");
+    private static final Ps p367 = new Ps("v");
+    private static final Ps p368 = new Ps("v");
+    private static final Ps p369 = new Ps("v");
+    private static final Ps p370 = new Ps("dura");
+    private static final Ps p371 = new Ps("g");
+    private static final Ps p372 = new Ps("s");
+    private static final Ps p373 = new Ps("position");
+    private static final Ps p374 = new Ps("x");
+    private static final Ps p375 = new Ps("y");
+    private static final Ps p376 = new Ps("z");
+    private static final Ps p377 = new Ps("x");
+    private static final Ps p378 = new Ps("y");
+    private static final Ps p379 = new Ps("z");
+    private static final Ps p380 = new Ps("c");
+    private static final Ps p381 = new Ps("e");
+    private static final Ps p382 = new Ps("o");
+    private static final Ps p383 = new Ps("liga");
+    private static final Ps p384 = new Ps("passos");
+    private static final Ps p385 = new Ps("u");
+    private static final Ps p386 = new Ps("uNv");
+    private static final Ps p387 = new Ps("value");
+    private static final Ps p388 = new Ps("u");
+    private static final Ps p389 = new Ps("uNk");
+    private static final Ps p390 = new Ps("value");
+    private static final Ps p391 = new Ps("u");
+    private static final Ps p392 = new Ps("uVS");
+    private static final Ps p393 = new Ps("value");
+    private static final Ps p394 = new Ps("u");
+    private static final Ps p395 = new Ps("uPiso");
     private static final Ps p396 = new Ps("value");
-    private static final Ps p397 = new Ps("uCorL2");
+    private static final Ps p397 = new Ps("uOuro");
     private static final Ps p398 = new Ps("value");
-    private static final Ps p399 = new Ps("uAmb");
+    private static final Ps p399 = new Ps("uCorL");
     private static final Ps p400 = new Ps("value");
-    private static final Ps p401 = new Ps("uFogE");
+    private static final Ps p401 = new Ps("uCorL2");
     private static final Ps p402 = new Ps("value");
-    private static final Ps p403 = new Ps("uOndaC");
+    private static final Ps p403 = new Ps("uAmb");
     private static final Ps p404 = new Ps("value");
-    private static final Ps p405 = new Ps("uQ1");
+    private static final Ps p405 = new Ps("uFogE");
     private static final Ps p406 = new Ps("value");
-    private static final Ps p407 = new Ps("uQ2");
+    private static final Ps p407 = new Ps("uOndaC");
     private static final Ps p408 = new Ps("value");
-    private static final Ps p409 = new Ps("uDes");
+    private static final Ps p409 = new Ps("uQ1");
     private static final Ps p410 = new Ps("value");
-    private static final Ps p411 = new Ps("n");
-    private static final Ps p412 = new Ps("de");
-    private static final Ps p413 = new Ps("ate");
-    private static final Ps p414 = new Ps("larg");
-    private static final Ps p415 = new Ps("fundo");
-    private static final Ps p416 = new Ps("sem");
-    private static final Ps p417 = new Ps("rumo");
-    private static final Ps p418 = new Ps("abre");
-    private static final Ps p419 = new Ps("p");
-    private static final Ps p420 = new Ps("p");
-    private static final Ps p421 = new Ps("p");
-    private static final Ps p422 = new Ps("e0");
-    private static final Ps p423 = new Ps("e0");
-    private static final Ps p424 = new Ps("w");
+    private static final Ps p411 = new Ps("uQ2");
+    private static final Ps p412 = new Ps("value");
+    private static final Ps p413 = new Ps("uDes");
+    private static final Ps p414 = new Ps("value");
+    private static final Ps p415 = new Ps("n");
+    private static final Ps p416 = new Ps("de");
+    private static final Ps p417 = new Ps("ate");
+    private static final Ps p418 = new Ps("larg");
+    private static final Ps p419 = new Ps("fundo");
+    private static final Ps p420 = new Ps("sem");
+    private static final Ps p421 = new Ps("rumo");
+    private static final Ps p422 = new Ps("abre");
+    private static final Ps p423 = new Ps("p");
+    private static final Ps p424 = new Ps("p");
+    private static final Ps p425 = new Ps("p");
+    private static final Ps p426 = new Ps("e0");
+    private static final Ps p427 = new Ps("e0");
+    private static final Ps p428 = new Ps("w");
     private static final Forma F0 = Forma.de("uK");
     private static final Forma F1 = Forma.de("value");
     private static final Forma F2 = Forma.de("CAPA");
@@ -623,15 +627,15 @@ return "#define " + k_979 + " " + Js.s(x_980) + "\n";
     }
 
     Arr iA_3157(Jo l_1094) {
-return new Arr((Object) (((V3) (p359.g(l_1094))).x), (Object) (((V3) (p360.g(l_1094))).y), (Object) (((V3) (p361.g(l_1094))).z), (Object) (p362.d(l_1094)));
+return new Arr((Object) (((V3) (p363.g(l_1094))).x), (Object) (((V3) (p364.g(l_1094))).y), (Object) (((V3) (p365.g(l_1094))).z), (Object) (p366.d(l_1094)));
     }
 
     Arr iB_3158(Jo l_1095) {
-return new Arr((Object) (((V3) (p363.g(l_1095))).x), (Object) (((V3) (p364.g(l_1095))).y), (Object) (((V3) (p365.g(l_1095))).z), (Object) (p366.d(l_1095)));
+return new Arr((Object) (((V3) (p367.g(l_1095))).x), (Object) (((V3) (p368.g(l_1095))).y), (Object) (((V3) (p369.g(l_1095))).z), (Object) (p370.d(l_1095)));
     }
 
     Arr iC_3159(Jo l_1096) {
-return new Arr(Js.junta((Object) (p367.d(l_1096)), Js.esp((Arr) (p368.g(l_1096)))));
+return new Arr(Js.junta((Object) (p371.d(l_1096)), Js.esp((Arr) (p372.g(l_1096)))));
     }
 
     Mesh so_3166(Jo P_1109, Geo geo_1110, String V_1111, String F_1112, Jo q_1113, double ord_1114, Object o_1115p) {
@@ -643,7 +647,7 @@ return m_1116;
 
     Geo grade_3167(double n_999, double m_1000) {
 final Geo g_1001 = Geo.plano(1., 1., n_999, m_1000);
-final At p_1002 = (At) (p369.g(g_1001.attributes));
+final At p_1002 = (At) (p373.g(g_1001.attributes));
 {
 double i_1003 = 0.;
 for (; (i_1003 < p_1002.count); i_1003 = i_1003 + 1.) {
@@ -680,25 +684,25 @@ final double passos_1353 = passos_1353p == null ? 34. : (Js.n(passos_1353p));
 if (((q_1349 <= 0.) || (q_1349 >= dura_1350))) {
 return null;
 }
-Js.b(p379.p(vol_1346, (Object) (true)));
-p380.pd(vol_1346, passos_1353);
-Js.nada(((V4) (p383.g((Jo) (p382.g((Jo) (p381.g(vol_1346))))))).set(c_1347.x, c_1347.y, c_1347.z, R_1348));
-Js.nada(((V4) (p386.g((Jo) (p385.g((Jo) (p384.g(vol_1346))))))).set(q_1349, dura_1350, luz_1351, sobe_1352));
-Js.nada(((V4) (p389.g((Jo) (p388.g((Jo) (p387.g(vol_1346))))))).set(c_1347.x, c_1347.y + (R_1348 * 0.25), c_1347.z, R_1348 * 1.15));
-p392.pd((Jo) (p391.g((Jo) (p390.g(vol_1346)))), c_1347.y - 1.);
+Js.b(p383.p(vol_1346, (Object) (true)));
+p384.pd(vol_1346, passos_1353);
+Js.nada(((V4) (p387.g((Jo) (p386.g((Jo) (p385.g(vol_1346))))))).set(c_1347.x, c_1347.y, c_1347.z, R_1348));
+Js.nada(((V4) (p390.g((Jo) (p389.g((Jo) (p388.g(vol_1346))))))).set(q_1349, dura_1350, luz_1351, sobe_1352));
+Js.nada(((V4) (p393.g((Jo) (p392.g((Jo) (p391.g(vol_1346))))))).set(c_1347.x, c_1347.y + (R_1348 * 0.25), c_1347.z, R_1348 * 1.15));
+p396.pd((Jo) (p395.g((Jo) (p394.g(vol_1346)))), c_1347.y - 1.);
 return null;
     }
 
     Object lugar_3202(Jo U_1355) {
-p394.pd((Jo) (p393.g(U_1355)), 0.);
-Js.nada(((Co) (p396.g((Jo) (p395.g(U_1355))))).setRGB(0.22, 0.66, 1.18));
-Js.nada(((Co) (p398.g((Jo) (p397.g(U_1355))))).setRGB(0.24, 0.6, 1.2));
-Js.nada(((Co) (p400.g((Jo) (p399.g(U_1355))))).setRGB(0.27, 0.32, 0.44));
-Js.nada(((Co) (p402.g((Jo) (p401.g(U_1355))))).setRGB(0.07, 0.1, 0.165));
-Js.nada(((Co) (p404.g((Jo) (p403.g(U_1355))))).setRGB(0.25, 0.75, 1.2));
-Js.nada(((Co) (p406.g((Jo) (p405.g(U_1355))))).setRGB(0.02, 0.16, 0.85));
-Js.nada(((Co) (p408.g((Jo) (p407.g(U_1355))))).setRGB(0.65, 1.45, 1.75));
-p410.pd((Jo) (p409.g(U_1355)), 0.28);
+p398.pd((Jo) (p397.g(U_1355)), 0.);
+Js.nada(((Co) (p400.g((Jo) (p399.g(U_1355))))).setRGB(0.22, 0.66, 1.18));
+Js.nada(((Co) (p402.g((Jo) (p401.g(U_1355))))).setRGB(0.24, 0.6, 1.2));
+Js.nada(((Co) (p404.g((Jo) (p403.g(U_1355))))).setRGB(0.27, 0.32, 0.44));
+Js.nada(((Co) (p406.g((Jo) (p405.g(U_1355))))).setRGB(0.07, 0.1, 0.165));
+Js.nada(((Co) (p408.g((Jo) (p407.g(U_1355))))).setRGB(0.25, 0.75, 1.2));
+Js.nada(((Co) (p410.g((Jo) (p409.g(U_1355))))).setRGB(0.02, 0.16, 0.85));
+Js.nada(((Co) (p412.g((Jo) (p411.g(U_1355))))).setRGB(0.65, 1.45, 1.75));
+p414.pd((Jo) (p413.g(U_1355)), 0.28);
 return null;
     }
 
@@ -708,14 +712,14 @@ q3203.eu_ = null;
 Object Ot0 = null;
 q3203.M_1357 = M_1357p;
 q3203.c_1358 = c_1358p;
-q3203.n_1359 = Js.n(p411.g(a3203_2));
-q3203.de_1360 = Js.n(p412.g(a3203_2));
-q3203.ate_1361 = Js.n(p413.g(a3203_2));
-q3203.larg_1362 = Js.n(p414.g(a3203_2));
-q3203.fundo_1363 = Js.n(p415.g(a3203_2));
-q3203.sem_1364 = Js.n(p416.g(a3203_2));
-q3203.rumo_1365 = p417.g(a3203_2);
-q3203.abre_1366 = (Ot0 = p418.g(a3203_2)) == null ? Math.PI : (Js.n(Ot0));
+q3203.n_1359 = Js.n(p415.g(a3203_2));
+q3203.de_1360 = Js.n(p416.g(a3203_2));
+q3203.ate_1361 = Js.n(p417.g(a3203_2));
+q3203.larg_1362 = Js.n(p418.g(a3203_2));
+q3203.fundo_1363 = Js.n(p419.g(a3203_2));
+q3203.sem_1364 = Js.n(p420.g(a3203_2));
+q3203.rumo_1365 = p421.g(a3203_2);
+q3203.abre_1366 = (Ot0 = p422.g(a3203_2)) == null ? Math.PI : (Js.n(Ot0));
 this.fendas_3203_1(q3203);
 return (Fn) (this.fendas_3203_2(q3203));
     }
@@ -844,14 +848,14 @@ return Js.SEGUE;
 
     private Object em_3193_1(final Q3193 q3193) {
 
-Js.nada(((Mesh) (p311.g(q3193.eu_))).visible = (Js.n(q3193.monta_1293)) > 0.005);
-if (!((((Mesh) (p312.g(q3193.eu_))).visible))) {
+Js.nada(((Mesh) (p315.g(q3193.eu_))).visible = (Js.n(q3193.monta_1293)) > 0.005);
+if (!((((Mesh) (p316.g(q3193.eu_))).visible))) {
 return null;
 }
-p315.p((Jo) (p314.g((Jo) (p313.g(q3193.eu_)))), q3193.monta_1293);
-p318.pd((Jo) (p317.g((Jo) (p316.g(q3193.eu_)))), q3193.forca_1295);
-Js.nada(((O3) (p319.g(q3193.b_1291))).updateWorldMatrix(true, true));
-q3193.B_1299 = (O3) (p321.g((Jo) (p320.g(q3193.b_1291))));
+p319.p((Jo) (p318.g((Jo) (p317.g(q3193.eu_)))), q3193.monta_1293);
+p322.pd((Jo) (p321.g((Jo) (p320.g(q3193.eu_)))), q3193.forca_1295);
+Js.nada(((O3) (p323.g(q3193.b_1291))).updateWorldMatrix(true, true));
+q3193.B_1299 = (O3) (p325.g((Jo) (p324.g(q3193.b_1291))));
 q3193.R_1300 = q3193.B_1299.localToWorld(this.v_3126(-5.2, 0.2, -2.6));
 q3193.E_1301 = q3193.B_1299.localToWorld(this.v_3126(5.2, 0.2, -2.6));
 q3193.lado_1302 = (q3193.E_1301.clone()).sub(q3193.R_1300);
@@ -861,7 +865,7 @@ if (((q3193.th_1304.lengthSq()) < 0.01)) {
 q3193.th_1304.set(0., 0., -1.);
 }
 q3193.th_1304.normalize();
-q3193.p_1305 = ((At) (p323.g(((Geo) (p322.g(q3193.eu_))).attributes))).array;
+q3193.p_1305 = ((At) (p327.g(((Geo) (p326.g(q3193.eu_))).attributes))).array;
 q3193.k_1306 = 0.;
 return Js.SEGUE;
     }
@@ -909,8 +913,8 @@ return null;
 }));
 }
 }
-Js.nada(((At) (p325.g(((Geo) (p324.g(q3193.eu_))).attributes))).needsUpdate = true);
-Js.nada(((Geo) (p326.g(q3193.eu_))).computeVertexNormals());
+Js.nada(((At) (p329.g(((Geo) (p328.g(q3193.eu_))).attributes))).needsUpdate = true);
+Js.nada(((Geo) (p330.g(q3193.eu_))).computeVertexNormals());
 return Js.SEGUE;
     }
 
@@ -1051,7 +1055,7 @@ final Jo b_1243 = (Jo) (l3833.a[i3833]);
 final Arr l3834 = q3184.FS_1242;
 for (int i3834 = 0; i3834 < l3834.n; i3834++) {
 final Arr n_1244 = (Arr) (l3834.a[i3834]);
-if ((q3184.V_1191.has((String) (Js.ch(q3184.k_1192, (Object) ((p370.d(b_1243)) + (Js.n(n_1244.get(0.)))), (Object) ((p371.d(b_1243)) + (Js.n(n_1244.get(1.)))), (Object) ((p372.d(b_1243)) + (Js.n(n_1244.get(2.))))))))) {
+if ((q3184.V_1191.has((String) (Js.ch(q3184.k_1192, (Object) ((p374.d(b_1243)) + (Js.n(n_1244.get(0.)))), (Object) ((p375.d(b_1243)) + (Js.n(n_1244.get(1.)))), (Object) ((p376.d(b_1243)) + (Js.n(n_1244.get(2.))))))))) {
 continue;
 }
 final double i_1245 = n_1244.findIndex(((Fn) (eu3441, a3441) -> {
@@ -1068,7 +1072,7 @@ for (int i3835 = 0; i3835 < l3835.n; i3835++) {
 final Object d3836 = l3835.a[i3835];
 final double A_1251 = Js.n(Js.get(d3836, 0.));
 final double B_1252 = Js.n(Js.get(d3836, 1.));
-final Arr p_1253 = new Arr((Object) (p373.d(b_1243)), (Object) (p374.d(b_1243)), (Object) (p375.d(b_1243)));
+final Arr p_1253 = new Arr((Object) (p377.d(b_1243)), (Object) (p378.d(b_1243)), (Object) (p379.d(b_1243)));
 if ((s_1249 > 0.)) {
 p_1253.put(i_1245, Js.soma(Js.get(p_1253, i_1245), (Object) (1.)));
 }
@@ -1076,11 +1080,11 @@ p_1253.put(u_1247, Js.soma(Js.get(p_1253, u_1247), (Object) (A_1251)));
 p_1253.put(w_1248, Js.soma(Js.get(p_1253, w_1248), (Object) (B_1252)));
 q3184.Po_1237.push(Js.junta(Js.esp(p_1253)));
 q3184.No_1238.push(Js.junta(Js.esp(n_1244)));
-q3184.Co_1239.push(Js.junta(Js.esp(((Arr) (p376.g(b_1243))).map(((Fn) (eu3444, a3444) -> {
+q3184.Co_1239.push(Js.junta(Js.esp(((Arr) (p380.g(b_1243))).map(((Fn) (eu3444, a3444) -> {
 final Object x_1254 = Js.arg(a3444, 0);
 return (Object) (((Js.n(x_1254)) / 255.));
 })))));
-q3184.Eo_1240.push((Object) (p377.d(b_1243)), (Object) (p378.d(b_1243)));
+q3184.Eo_1240.push((Object) (p381.d(b_1243)), (Object) (p382.d(b_1243)));
 }
 }
 q3184.I_1241.push((Object) (q_1250), (Object) (q_1250 + 1.), (Object) (q_1250 + 2.), (Object) (q_1250), (Object) (q_1250 + 2.), (Object) (q_1250 + 3.));
@@ -1152,22 +1156,22 @@ double f_1386 = 0.;
 final Arr l3837 = q3203.L_1368;
 for (int i3837 = 0; i3837 < l3837.n; i3837++) {
 final Jo l_1387 = (Jo) (l3837.a[i3837]);
-final double N_1388 = ((double) ((Arr) (p419.g(l_1387))).n) - 1.;
+final double N_1388 = ((double) ((Arr) (p423.g(l_1387))).n) - 1.;
 {
 double k_1389 = 0.;
 for (; (k_1389 < N_1388); k_1389 = k_1389 + 1.) {
-final Arr d3838 = (Arr) (((Arr) (p420.g(l_1387))).get(k_1389));
+final Arr d3838 = (Arr) (((Arr) (p424.g(l_1387))).get(k_1389));
 final double ax_1390 = Js.n(d3838.get(0.));
 final double az_1391 = Js.n(d3838.get(1.));
-final Arr d3839 = (Arr) (((Arr) (p421.g(l_1387))).get(k_1389 + 1.));
+final Arr d3839 = (Arr) (((Arr) (p425.g(l_1387))).get(k_1389 + 1.));
 final double bx_1392 = Js.n(d3839.get(0.));
 final double bz_1393 = Js.n(d3839.get(1.));
 final double dx_1394 = bx_1392 - ax_1390;
 final double dz_1395 = bz_1393 - az_1391;
 final double u_1396 = this.m_palco.cl_3075(((((((Js.n(X_1384)) - ax_1390)) * dx_1394) + ((((Js.n(Zz_1385)) - az_1391)) * dz_1395))) / (((dx_1394 * dx_1394) + (dz_1395 * dz_1395))), (Object) null, (Object) null);
 final double d_1397 = Js.hypot(((Js.n(X_1384)) - ax_1390) - (dx_1394 * u_1396), ((Js.n(Zz_1385)) - az_1391) - (dz_1395 * u_1396));
-final double e_1398 = (p422.d(l_1387)) + ((((1. - (p423.d(l_1387)))) * (k_1389 + u_1396)) / N_1388);
-final double w_1399 = (p424.d(l_1387)) * ((1. - (0.8 * e_1398)));
+final double e_1398 = (p426.d(l_1387)) + ((((1. - (p427.d(l_1387)))) * (k_1389 + u_1396)) / N_1388);
+final double w_1399 = (p428.d(l_1387)) * ((1. - (0.8 * e_1398)));
 if ((d_1397 < w_1399)) {
 f_1386 = Math.max(f_1386, ((q3203.fundo_1363 * ((1. - (0.75 * e_1398)))) * (Math.sqrt(1. - ((d_1397 * d_1397) / (w_1399 * w_1399))))) + 0.6);
 }
@@ -1283,21 +1287,28 @@ final Object at_1066 = Js.arg(a3144, 3);
 final Object capas_1067 = Js.arg(a3144, 4);
 final Object vS_1068 = Js.arg(a3144, 5);
 final Object fS_1069 = Js.arg(a3144, 6);
-p100.pd(eu3144, Js.minDe(Js.junta(Js.esp((Arr) (p98.c(L_1064, ((Fn) (eu3145, a3145) -> {
+if (!((Js.b(Js.tam(L_1064))))) {
+p98.pd(eu3144, 1000000000.);
+p99.pd(eu3144, -1000000000.);
+Js.nada((Jo) (p100.p(eu3144, new Jo(F0, new Jo(F1, (Object) (-9.))))));
+Js.nada((Arr) (p101.p(eu3144, new Arr())));
+return null;
+}
+p104.pd(eu3144, Js.minDe(Js.junta(Js.esp((Arr) (p102.c(L_1064, ((Fn) (eu3145, a3145) -> {
 final Object l_1070 = Js.arg(a3145, 0);
-return (Object) (p99.d(l_1070));
+return (Object) (p103.d(l_1070));
 })))))));
-p104.pd(eu3144, Js.maxDe(Js.junta(Js.esp((Arr) (p101.c(L_1064, ((Fn) (eu3146, a3146) -> {
+p108.pd(eu3144, Js.maxDe(Js.junta(Js.esp((Arr) (p105.c(L_1064, ((Fn) (eu3146, a3146) -> {
 final Object l_1071 = Js.arg(a3146, 0);
-return (Object) ((p102.d(l_1071)) + (p103.d(l_1071)));
+return (Object) ((p106.d(l_1071)) + (p107.d(l_1071)));
 })))))));
-Js.nada((Jo) (p105.p(eu3144, new Jo(F0, new Jo(F1, (Object) (-9.))))));
+Js.nada((Jo) (p109.p(eu3144, new Jo(F0, new Jo(F1, (Object) (-9.))))));
 final Jo A_1072 = new Jo();
 for (String s3802 : Js.nomes(at_1066)) {
 final String k_1073 = s3802;
 final double n_1074 = (double) ((Arr) (Js.chama(at_1066, k_1073, (Jo) (Js.get(L_1064, 0.)), (Object) (0.)))).n;
 final Num.F32 a_1075 = new Num.F32((Object) ((Js.tam(L_1064)) * n_1074));
-p106.c(L_1064, ((Fn) (eu3148, a3148) -> {
+p110.c(L_1064, ((Fn) (eu3148, a3148) -> {
 final Object l_1076 = Js.arg(a3148, 0);
 final Object i_1077 = Js.arg(a3148, 1);
 return a_1075.set((Arr) (Js.chama(at_1066, k_1073, l_1076, i_1077)), (Js.n(i_1077)) * n_1074);
@@ -1305,22 +1316,22 @@ return a_1075.set((Arr) (Js.chama(at_1066, k_1073, l_1076, i_1077)), (Js.n(i_107
 Js.nada((At) (Js.put(A_1072, k_1073, At.copia(a_1075, n_1074))));
 }
 final Geo g_1078 = this.inst_3131((Geo) (geo_1065), A_1072, Js.tam(L_1064));
-Js.nada((Arr) (p109.p(eu3144, (Arr) (p107.c(capas_1067, ((Fn) (eu3149, a3149) -> {
+Js.nada((Arr) (p113.p(eu3144, (Arr) (p111.c(capas_1067, ((Fn) (eu3149, a3149) -> {
 final Object a3149_0 = Js.arg(a3149, 0);
 final double c_1079 = Js.n(Js.get(a3149_0, 0.));
 final double ord_1080 = Js.n(Js.get(a3149_0, 1.));
 final Jo o_1081 = (Jo) (Js.get(a3149_0, 2.));
-return this.m_palco.bota_3090(g_1078, this.m_fx.mat_3067(new Jo().com("vertexShader", this.def_3134((String) (vS_1068), new Jo(F2, (Object) (c_1079)))).com("fragmentShader", this.def_3134((String) (fS_1069), new Jo(F2, (Object) (c_1079)))).com("uniforms", (Jo) (p108.g(eu3144))).copiaDe(o_1081)), (Object) (ord_1080), (Object) null);
+return this.m_palco.bota_3090(g_1078, this.m_fx.mat_3067(new Jo().com("vertexShader", this.def_3134((String) (vS_1068), new Jo(F2, (Object) (c_1079)))).com("fragmentShader", this.def_3134((String) (fS_1069), new Jo(F2, (Object) (c_1079)))).com("uniforms", (Jo) (p112.g(eu3144))).copiaDe(o_1081)), (Object) (ord_1080), (Object) null);
 }))))));
 return null;
 }))
 .m("em", ((Fn) (eu3150, a3150) -> {
 final Object t_1082 = Js.arg(a3150, 0);
-p112.p((Jo) (p111.g((Jo) (p110.g(eu3150)))), t_1082);
-final boolean o_1083 = ((Js.n(t_1082)) > (p113.d(eu3150))) && ((Js.n(t_1082)) < (p114.d(eu3150)));
-Js.nada(((Arr) (p115.g(eu3150))).forEach(((Fn) (eu3151, a3151) -> {
+p116.p((Jo) (p115.g((Jo) (p114.g(eu3150)))), t_1082);
+final boolean o_1083 = ((Js.n(t_1082)) > (p117.d(eu3150))) && ((Js.n(t_1082)) < (p118.d(eu3150)));
+Js.nada(((Arr) (p119.g(eu3150))).forEach(((Fn) (eu3151, a3151) -> {
 final Object m_1084 = Js.arg(a3151, 0);
-return (Object) (Js.b(p116.p(m_1084, (Object) (o_1083))));
+return (Object) (Js.b(p120.p(m_1084, (Object) (o_1083))));
 })));
 return null;
 }));
@@ -1332,23 +1343,23 @@ final Object P_1086 = Js.arg(a3152, 0);
 final Object L_1087 = Js.arg(a3152, 1);
 Js.nada(((Classe) this.Lista_1062).inicia(eu3152, P_1086, L_1087, Geo.octaedro(1., 0.), new Jo(F3, ((Fn) (eu3153, a3153) -> {
 final Object l_1088 = Js.arg(a3153, 0);
-return new Arr((Object) (((V3) (p117.g(l_1088))).x), (Object) (((V3) (p118.g(l_1088))).y), (Object) (((V3) (p119.g(l_1088))).z), (Object) (p120.d(l_1088)));
+return new Arr((Object) (((V3) (p121.g(l_1088))).x), (Object) (((V3) (p122.g(l_1088))).y), (Object) (((V3) (p123.g(l_1088))).z), (Object) (p124.d(l_1088)));
 }), ((Fn) (eu3154, a3154) -> {
 final Object l_1089 = Js.arg(a3154, 0);
-return new Arr((Object) (((V3) (p121.g(l_1089))).x), (Object) (((V3) (p122.g(l_1089))).y), (Object) (((V3) (p123.g(l_1089))).z), (Object) (p124.d(l_1089)));
+return new Arr((Object) (((V3) (p125.g(l_1089))).x), (Object) (((V3) (p126.g(l_1089))).y), (Object) (((V3) (p127.g(l_1089))).z), (Object) (p128.d(l_1089)));
 }), ((Fn) (eu3155, a3155) -> {
 double dt17;
 Object Ot18 = null;
 Object Ot19 = null;
 final Object l_1090 = Js.arg(a3155, 0);
 final Object i_1091 = Js.arg(a3155, 1);
-return new Arr((Object) (p125.d(l_1090)), (Object) (!Double.isNaN((dt17 = p126.d(l_1090))) ? dt17 : 9.), (Ot18 = p127.g(l_1090)) != null ? Ot18 : ((Object) ((((Js.n(i_1091)) * 0.618)) % 1.)), (Object) ((Ot19 = p128.g(l_1090)) != null ? (Js.n(Ot19)) : 1.));
+return new Arr((Object) (p129.d(l_1090)), (Object) (!Double.isNaN((dt17 = p130.d(l_1090))) ? dt17 : 9.), (Ot18 = p131.g(l_1090)) != null ? Ot18 : ((Object) ((((Js.n(i_1091)) * 0.618)) % 1.)), (Object) ((Ot19 = p132.g(l_1090)) != null ? (Js.n(Ot19)) : 1.));
 }), ((Fn) (eu3156, a3156) -> {
 Object Ot20 = null;
 Object Ot21 = null;
 final Object l_1092 = Js.arg(a3156, 0);
-return new Arr((Object) (Js.b((Ot20 = p129.g(l_1092))) ? (Js.n(Ot20)) : 0.), (Object) ((Ot21 = p130.g(l_1092)) != null ? (Js.n(Ot21)) : 2.4));
-})), new Arr(new Arr((Object) (1.), (Object) (6.), new Jo().copiaDe(this.m_palco.ALFA_732)), new Arr((Object) (0.), (Object) (0.), new Jo())), (String) (p131.g(this.Z_953)), (String) (p132.g(this.Z_953))));
+return new Arr((Object) (Js.b((Ot20 = p133.g(l_1092))) ? (Js.n(Ot20)) : 0.), (Object) ((Ot21 = p134.g(l_1092)) != null ? (Js.n(Ot21)) : 2.4));
+})), new Arr(new Arr((Object) (1.), (Object) (6.), new Jo().copiaDe(this.m_palco.ALFA_732)), new Arr((Object) (0.), (Object) (0.), new Jo())), (String) (p135.g(this.Z_953)), (String) (p136.g(this.Z_953))));
 return null;
 }));
 }
@@ -1360,7 +1371,7 @@ this.Poeiras_1097 = new Classe(this.Lista_1062)
 .faz(((Fn) (eu3160, a3160) -> {
 final Object P_1098 = Js.arg(a3160, 0);
 final Object L_1099 = Js.arg(a3160, 1);
-Js.nada(((Classe) this.Lista_1062).inicia(eu3160, P_1098, L_1099, Geo.esfera(1., 16., 12.), this.terr_1093, new Arr(new Arr((Object) (0.), (Object) (0.), new Jo())), (String) (p133.g(this.Z_953)), (String) (p134.g(this.Z_953))));
+Js.nada(((Classe) this.Lista_1062).inicia(eu3160, P_1098, L_1099, Geo.esfera(1., 16., 12.), this.terr_1093, new Arr(new Arr((Object) (0.), (Object) (0.), new Jo())), (String) (p137.g(this.Z_953)), (String) (p138.g(this.Z_953))));
 return null;
 }));
 }
@@ -1369,7 +1380,7 @@ this.Lascas_1100 = new Classe(this.Lista_1062)
 .faz(((Fn) (eu3161, a3161) -> {
 final Object P_1101 = Js.arg(a3161, 0);
 final Object L_1102 = Js.arg(a3161, 1);
-Js.nada(((Classe) this.Lista_1062).inicia(eu3161, P_1101, L_1102, Geo.caixa(2., 2., 2.), this.terr_1093, new Arr(new Arr((Object) (0.), (Object) (0.), new Jo())), (String) (p135.g(this.Z_953)), (String) (p136.g(this.Z_953))));
+Js.nada(((Classe) this.Lista_1062).inicia(eu3161, P_1101, L_1102, Geo.caixa(2., 2., 2.), this.terr_1093, new Arr(new Arr((Object) (0.), (Object) (0.), new Jo())), (String) (p139.g(this.Z_953)), (String) (p140.g(this.Z_953))));
 return null;
 }));
 }
@@ -1380,13 +1391,13 @@ final Object P_1104 = Js.arg(a3162, 0);
 final Object L_1105 = Js.arg(a3162, 1);
 Js.nada(((Classe) this.Lista_1062).inicia(eu3162, P_1104, L_1105, Geo.esfera(1., 40., 24.), new Jo(F5, ((Fn) (eu3163, a3163) -> {
 final Object l_1106 = Js.arg(a3163, 0);
-return new Arr((Object) (((V3) (p137.g(l_1106))).x), (Object) (((V3) (p138.g(l_1106))).y), (Object) (((V3) (p139.g(l_1106))).z), (Object) (p140.d(l_1106)));
+return new Arr((Object) (((V3) (p141.g(l_1106))).x), (Object) (((V3) (p142.g(l_1106))).y), (Object) (((V3) (p143.g(l_1106))).z), (Object) (p144.d(l_1106)));
 }), ((Fn) (eu3164, a3164) -> {
 Object Ot22 = null;
 Object Ot23 = null;
 final Object l_1107 = Js.arg(a3164, 0);
-return new Arr((Object) (p141.d(l_1107)), (Object) (p142.d(l_1107)), (Object) ((Ot22 = p143.g(l_1107)) != null ? (Js.n(Ot22)) : 1.), (Object) (Js.b((Ot23 = p144.g(l_1107))) ? (Js.n(Ot23)) : 0.));
-})), new Arr(new Arr((Object) (0.), (Object) (9.), new Jo().copiaDe(this.m_palco.ALFA_732).com("side", (Object) (Tc.BackSide)))), (String) (p145.g(this.Z_953)), (String) (p146.g(this.Z_953))));
+return new Arr((Object) (p145.d(l_1107)), (Object) (p146.d(l_1107)), (Object) ((Ot22 = p147.g(l_1107)) != null ? (Js.n(Ot22)) : 1.), (Object) (Js.b((Ot23 = p148.g(l_1107))) ? (Js.n(Ot23)) : 0.));
+})), new Arr(new Arr((Object) (0.), (Object) (9.), new Jo().copiaDe(this.m_palco.ALFA_732).com("side", (Object) (Tc.BackSide)))), (String) (p149.g(this.Z_953)), (String) (p150.g(this.Z_953))));
 return null;
 }));
 }
@@ -1399,25 +1410,25 @@ double dt26;
 Object Ot27 = null;
 final Object P_1118 = Js.arg(a3165, 0);
 final Jo o_1119 = Js.arg(a3165, 1) == null ? (new Jo()) : ((Jo) (Js.arg(a3165, 1)));
-final Jo q_1120 = (Jo) (p150.p(eu3165, new Jo(F6, new Jo(F1, this.v_3126(0., 0., 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (Js.b((dt24 = p147.d(o_1119))) ? dt24 : 0.)), new Jo(F1, (Object) (Js.b((Ot25 = p148.g(o_1119))) ? (Js.n(Ot25)) : 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (!Double.isNaN((dt26 = p149.d(o_1119))) ? dt26 : 1.)))));
-Js.nada((Mesh) (p154.p(eu3165, this.so_3166((Jo) (P_1118), this.grade_3167(260., 12.), (String) (p151.g(this.Z_953)), (String) (p152.g(this.Z_953)), q_1120, (Ot27 = p153.g(o_1119)) != null ? (Js.n(Ot27)) : 5., new Jo(F7, (Object) (Tc.DoubleSide))))));
+final Jo q_1120 = (Jo) (p154.p(eu3165, new Jo(F6, new Jo(F1, this.v_3126(0., 0., 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (Js.b((dt24 = p151.d(o_1119))) ? dt24 : 0.)), new Jo(F1, (Object) (Js.b((Ot25 = p152.g(o_1119))) ? (Js.n(Ot25)) : 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (!Double.isNaN((dt26 = p153.d(o_1119))) ? dt26 : 1.)))));
+Js.nada((Mesh) (p158.p(eu3165, this.so_3166((Jo) (P_1118), this.grade_3167(260., 12.), (String) (p155.g(this.Z_953)), (String) (p156.g(this.Z_953)), q_1120, (Ot27 = p157.g(o_1119)) != null ? (Js.n(Ot27)) : 5., new Jo(F7, (Object) (Tc.DoubleSide))))));
 return null;
 }))
 .m("em", ((Fn) (eu3168, a3168) -> {
 double dt28;
 final Object k_1121 = Js.arg(a3168, 0);
 final Object o_1122 = Js.arg(a3168, 1);
-final Jo q_1123 = (Jo) (p155.g(eu3168));
-Js.nada(((Mesh) (p156.g(eu3168))).visible = ((Js.n(k_1121)) > 0.) && ((Js.n(k_1121)) < (p157.d(o_1122))));
-if (!((((Mesh) (p158.g(eu3168))).visible))) {
+final Jo q_1123 = (Jo) (p159.g(eu3168));
+Js.nada(((Mesh) (p160.g(eu3168))).visible = ((Js.n(k_1121)) > 0.) && ((Js.n(k_1121)) < (p161.d(o_1122))));
+if (!((((Mesh) (p162.g(eu3168))).visible))) {
 return null;
 }
-Js.nada(((V3) (p160.g((Jo) (p159.g(q_1123))))).copy((V3) (p161.g(o_1122))));
-p164.pd((Jo) (p162.g(q_1123)), p163.d(o_1122));
-p166.p((Jo) (p165.g(q_1123)), k_1121);
-p169.pd((Jo) (p167.g(q_1123)), p168.d(o_1122));
-p172.pd((Jo) (p170.g(q_1123)), p171.d(o_1122));
-p175.pd((Jo) (p173.g(q_1123)), !Double.isNaN((dt28 = p174.d(o_1122))) ? dt28 : 1.);
+Js.nada(((V3) (p164.g((Jo) (p163.g(q_1123))))).copy((V3) (p165.g(o_1122))));
+p168.pd((Jo) (p166.g(q_1123)), p167.d(o_1122));
+p170.p((Jo) (p169.g(q_1123)), k_1121);
+p173.pd((Jo) (p171.g(q_1123)), p172.d(o_1122));
+p176.pd((Jo) (p174.g(q_1123)), p175.d(o_1122));
+p179.pd((Jo) (p177.g(q_1123)), !Double.isNaN((dt28 = p178.d(o_1122))) ? dt28 : 1.);
 return null;
 }));
 }
@@ -1432,13 +1443,13 @@ Object Ot30 = null;
 Object Ot31 = null;
 final Object P_1125 = Js.arg(a3169, 0);
 final Jo o_1126 = Js.arg(a3169, 1) == null ? (new Jo()) : ((Jo) (Js.arg(a3169, 1)));
-final Jo q_1127 = (Jo) (p179.p(eu3169, new Jo(F8, new Jo(F1, this.v_3126(0., 0., 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (Js.b((dt29 = p176.d(o_1126))) ? dt29 : 0.)), new Jo(F1, (Object) (Js.b((Ot30 = p177.g(o_1126))) ? (Js.n(Ot30)) : 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) ((Ot31 = p178.g(o_1126)) != null ? (Js.n(Ot31)) : 1.)))));
+final Jo q_1127 = (Jo) (p183.p(eu3169, new Jo(F8, new Jo(F1, this.v_3126(0., 0., 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (Js.b((dt29 = p180.d(o_1126))) ? dt29 : 0.)), new Jo(F1, (Object) (Js.b((Ot30 = p181.g(o_1126))) ? (Js.n(Ot30)) : 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) ((Ot31 = p182.g(o_1126)) != null ? (Js.n(Ot31)) : 1.)))));
 final Geo g_1128 = Geo.esfera(1., 96., 40., 0., this.TAU_974, 0., Math.PI / 2.);
-Js.nada((Arr) (p183.p(eu3169, (new Arr((Object) (Tc.BackSide), (Object) (Tc.FrontSide))).map(((Fn) (eu3170, a3170) -> {
+Js.nada((Arr) (p187.p(eu3169, (new Arr((Object) (Tc.BackSide), (Object) (Tc.FrontSide))).map(((Fn) (eu3170, a3170) -> {
 Object Ot32 = null;
 final Object s_1129 = Js.arg(a3170, 0);
 final Object i_1130 = Js.arg(a3170, 1);
-return this.so_3166((Jo) (P_1125), g_1128, (String) (p180.g(this.Z_953)), (String) (p181.g(this.Z_953)), q_1127, Js.n(Js.soma((Object) (((Ot32 = p182.g(o_1126)) != null ? (Js.n(Ot32)) : 4.)), i_1130)), new Jo(F7, s_1129));
+return this.so_3166((Jo) (P_1125), g_1128, (String) (p184.g(this.Z_953)), (String) (p185.g(this.Z_953)), q_1127, Js.n(Js.soma((Object) (((Ot32 = p186.g(o_1126)) != null ? (Js.n(Ot32)) : 4.)), i_1130)), new Jo(F7, s_1129));
 })))));
 return null;
 }))
@@ -1446,20 +1457,20 @@ return null;
 double dt33;
 final Object k_1131 = Js.arg(a3171, 0);
 final Object o_1132 = Js.arg(a3171, 1);
-final Jo q_1133 = (Jo) (p184.g(eu3171));
-final boolean vê_1134 = ((Js.n(k_1131)) > 0.) && ((Js.n(k_1131)) < (p185.d(o_1132)));
-Js.nada(((Arr) (p186.g(eu3171))).forEach(((Fn) (eu3172, a3172) -> {
+final Jo q_1133 = (Jo) (p188.g(eu3171));
+final boolean vê_1134 = ((Js.n(k_1131)) > 0.) && ((Js.n(k_1131)) < (p189.d(o_1132)));
+Js.nada(((Arr) (p190.g(eu3171))).forEach(((Fn) (eu3172, a3172) -> {
 final Object m_1135 = Js.arg(a3172, 0);
-return (Object) (Js.b(p187.p(m_1135, (Object) (vê_1134))));
+return (Object) (Js.b(p191.p(m_1135, (Object) (vê_1134))));
 })));
 if (!((vê_1134))) {
 return null;
 }
-Js.nada(((V3) (p189.g((Jo) (p188.g(q_1133))))).copy((V3) (p190.g(o_1132))));
-p193.pd((Jo) (p191.g(q_1133)), p192.d(o_1132));
-p195.p((Jo) (p194.g(q_1133)), k_1131);
-p198.pd((Jo) (p196.g(q_1133)), p197.d(o_1132));
-p201.pd((Jo) (p199.g(q_1133)), !Double.isNaN((dt33 = p200.d(o_1132))) ? dt33 : 1.);
+Js.nada(((V3) (p193.g((Jo) (p192.g(q_1133))))).copy((V3) (p194.g(o_1132))));
+p197.pd((Jo) (p195.g(q_1133)), p196.d(o_1132));
+p199.p((Jo) (p198.g(q_1133)), k_1131);
+p202.pd((Jo) (p200.g(q_1133)), p201.d(o_1132));
+p205.pd((Jo) (p203.g(q_1133)), !Double.isNaN((dt33 = p204.d(o_1132))) ? dt33 : 1.);
 return null;
 }));
 }
@@ -1493,31 +1504,31 @@ I_1144.push((Object) (a_1148), (Object) (a_1148 + 1.), b_1149, b_1149, (Object) 
 }
 }
 }
-final Geo g_1150 = (Geo) (p202.p(eu3173, new Geo()));
-Js.nada((Jo) (p203.p(eu3173, new Jo(F10, At.de(new Num.F32((Object) (V_1143 * 3.)), 3.), At.de(new Num.F32((Object) (V_1143 * 3.)), 3.), At.de(new Num.F32((Object) (V_1143 * 4.)), 4.)))));
-for (String s3803 : Js.nomes((Jo) (p204.g(eu3173)))) {
+final Geo g_1150 = (Geo) (p206.p(eu3173, new Geo()));
+Js.nada((Jo) (p207.p(eu3173, new Jo(F10, At.de(new Num.F32((Object) (V_1143 * 3.)), 3.), At.de(new Num.F32((Object) (V_1143 * 3.)), 3.), At.de(new Num.F32((Object) (V_1143 * 4.)), 4.)))));
+for (String s3803 : Js.nomes((Jo) (p208.g(eu3173)))) {
 final String k_1151 = s3803;
-Js.nada(((At) (Js.get((Jo) (p205.g(eu3173)), k_1151))).setUsage(Tc.DynamicDrawUsage));
-g_1150.setAttribute(k_1151, (At) (Js.get((Jo) (p206.g(eu3173)), k_1151)));
+Js.nada(((At) (Js.get((Jo) (p209.g(eu3173)), k_1151))).setUsage(Tc.DynamicDrawUsage));
+g_1150.setAttribute(k_1151, (At) (Js.get((Jo) (p210.g(eu3173)), k_1151)));
 }
 g_1150.setIndex(I_1144);
-Js.nada((Mesh) (p209.p(eu3173, this.so_3166((Jo) (P_1137), g_1150, (String) (p207.g(this.Z_953)), (String) (p208.g(this.Z_953)), new Jo(F11, new Jo(F1, tipo_1141)), ordem_1142, new Jo(F7, (Object) ((Js.eq(tipo_1141, 1.)) ? Tc.DoubleSide : Tc.FrontSide))))));
+Js.nada((Mesh) (p213.p(eu3173, this.so_3166((Jo) (P_1137), g_1150, (String) (p211.g(this.Z_953)), (String) (p212.g(this.Z_953)), new Jo(F11, new Jo(F1, tipo_1141)), ordem_1142, new Jo(F7, (Object) ((Js.eq(tipo_1141, 1.)) ? Tc.DoubleSide : Tc.FrontSide))))));
 return null;
 }))
 .m("em", ((Fn) (eu3175, a3175) -> {
 final Object fios_1152 = Js.arg(a3175, 0);
-Js.nada(((Mesh) (p210.g(eu3175))).visible = !(!((Js.b(fios_1152)))));
+Js.nada(((Mesh) (p214.g(eu3175))).visible = !(!((Js.b(fios_1152)))));
 if (!((Js.b(fios_1152)))) {
 return null;
 }
-final double n_1153 = Js.n(p211.g(eu3175));
-final double m_1154 = Js.n(p212.g(eu3175));
-final Jo A_1155 = (Jo) (p213.g(eu3175));
+final double n_1153 = Js.n(p215.g(eu3175));
+final double m_1154 = Js.n(p216.g(eu3175));
+final Jo A_1155 = (Jo) (p217.g(eu3175));
 final Js.RD k_1156 = new Js.RD(0.);
 final V3 X_1157 = this.v_3126(0., 0., 0.);
 final V3 Y_1158 = this.v_3126(0., 0., 0.);
 final V3 d_1159 = this.v_3126(0., 0., 0.);
-p214.c(fios_1152, ((Fn) (eu3176, a3176) -> {
+p218.c(fios_1152, ((Fn) (eu3176, a3176) -> {
 final Object a3176_0 = Js.arg(a3176, 0);
 final Arr L_1160 = (Arr) (Js.get(a3176_0, 0.));
 final double br_1161 = Js.n(Js.get(a3176_0, 1.));
@@ -1526,8 +1537,8 @@ V3 ux_1163 = (V3) null;
 {
 double i_1164 = 0.;
 for (; (i_1164 < n_1153); i_1164 = i_1164 + 1.) {
-final V3 a_1165 = (V3) (p215.g((Jo) (L_1160.get(Math.max(0., i_1164 - 1.)))));
-final V3 b_1166 = (V3) (p216.g((Jo) (L_1160.get(Math.min(n_1153 - 1., i_1164 + 1.)))));
+final V3 a_1165 = (V3) (p219.g((Jo) (L_1160.get(Math.max(0., i_1164 - 1.)))));
+final V3 b_1166 = (V3) (p220.g((Jo) (L_1160.get(Math.min(n_1153 - 1., i_1164 + 1.)))));
 Js.nada((d_1159.copy(b_1166)).sub(a_1165));
 if (((d_1159.lengthSq()) < (1e-8))) {
 d_1159.set(0., 0., 1.);
@@ -1545,21 +1556,21 @@ for (; (j_1167 <= m_1154); Js.nada((j_1167 = j_1167 + 1.) - 1), Js.nada((k_1156.
 final double an_1168 = (j_1167 / m_1154) * this.TAU_974;
 final double c_1169 = Js.cos(an_1168);
 final double s_1170 = Js.sin(an_1168);
-final double r_1171 = p217.d((Jo) (L_1160.get(i_1164)));
+final double r_1171 = p221.d((Jo) (L_1160.get(i_1164)));
 final double nx_1172 = (X_1157.x * c_1169) + (Y_1158.x * s_1170);
 final double ny_1173 = (X_1157.y * c_1169) + (Y_1158.y * s_1170);
 final double nz_1174 = (X_1157.z * c_1169) + (Y_1158.z * s_1170);
-final V3 p_1175 = (V3) (p218.g((Jo) (L_1160.get(i_1164))));
-Js.nada((((At) (p219.g(A_1155))).array).set(new Arr((Object) (p_1175.x + (nx_1172 * r_1171)), (Object) (p_1175.y + (ny_1173 * r_1171)), (Object) (p_1175.z + (nz_1174 * r_1171))), k_1156.v * 3.));
-Js.nada((((At) (p220.g(A_1155))).array).set(new Arr((Object) (nx_1172), (Object) (ny_1173), (Object) (nz_1174)), k_1156.v * 3.));
-Js.nada((((At) (p221.g(A_1155))).array).set(new Arr((Object) (i_1164 / (n_1153 - 1.)), (Object) (an_1168), (Object) (br_1161), (Object) (cor_1162)), k_1156.v * 4.));
+final V3 p_1175 = (V3) (p222.g((Jo) (L_1160.get(i_1164))));
+Js.nada((((At) (p223.g(A_1155))).array).set(new Arr((Object) (p_1175.x + (nx_1172 * r_1171)), (Object) (p_1175.y + (ny_1173 * r_1171)), (Object) (p_1175.z + (nz_1174 * r_1171))), k_1156.v * 3.));
+Js.nada((((At) (p224.g(A_1155))).array).set(new Arr((Object) (nx_1172), (Object) (ny_1173), (Object) (nz_1174)), k_1156.v * 3.));
+Js.nada((((At) (p225.g(A_1155))).array).set(new Arr((Object) (i_1164 / (n_1153 - 1.)), (Object) (an_1168), (Object) (br_1161), (Object) (cor_1162)), k_1156.v * 4.));
 }
 }
 }
 }
 return null;
 }));
-Js.nada(((At) (p222.g(A_1155))).needsUpdate = ((At) (p223.g(A_1155))).needsUpdate = ((At) (p224.g(A_1155))).needsUpdate = true);
+Js.nada(((At) (p226.g(A_1155))).needsUpdate = ((At) (p227.g(A_1155))).needsUpdate = ((At) (p228.g(A_1155))).needsUpdate = true);
 return null;
 }));
 }
@@ -1571,34 +1582,34 @@ this.Disco_1176 = new Classe(null)
 .faz(((Fn) (eu3178, a3178) -> {
 final Object P_1177 = Js.arg(a3178, 0);
 final Geo g_1178 = Geo.anel(0.001, 1., 72., 10.);
-Js.nada((Arr) (p225.p(eu3178, (new Arr((Object) (0.), (Object) (1.), (Object) (2.))).map(((Fn) (eu3179, a3179) -> {
+Js.nada((Arr) (p229.p(eu3178, (new Arr((Object) (0.), (Object) (1.), (Object) (2.))).map(((Fn) (eu3179, a3179) -> {
 final Object i_1179 = Js.arg(a3179, 0);
 return (new Jo(F12, new Jo(F1, this.v_3126(0., 0., 0.)), new Jo(F1, this.v_3126(1., 0., 0.)), new Jo(F1, this.v_3126(0., 1., 0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (Js.n(Js.get(new Arr((Object) (0.16), (Object) (-0.16), (Object) (0.02)), i_1179)))), new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) ((Js.n(i_1179)) * 7.3)), new Jo(F1, (Object) ((Js.eq(i_1179, 1.)) ? 1. : 0.))));
 })))));
-Js.nada((Arr) (p229.p(eu3178, ((Arr) (p226.g(eu3178))).map(((Fn) (eu3180, a3180) -> {
+Js.nada((Arr) (p233.p(eu3178, ((Arr) (p230.g(eu3178))).map(((Fn) (eu3180, a3180) -> {
 final Object q_1180 = Js.arg(a3180, 0);
 final Object i_1181 = Js.arg(a3180, 1);
-return this.so_3166((Jo) (P_1177), g_1178, (String) (p227.g(this.Z_953)), (String) (p228.g(this.Z_953)), (Jo) (q_1180), Js.n(Js.soma((Object) (6.), i_1181)), new Jo(F7, (Object) (Tc.DoubleSide)));
+return this.so_3166((Jo) (P_1177), g_1178, (String) (p231.g(this.Z_953)), (String) (p232.g(this.Z_953)), (Jo) (q_1180), Js.n(Js.soma((Object) (6.), i_1181)), new Jo(F7, (Object) (Tc.DoubleSide)));
 })))));
 return null;
 }))
 .m("em", ((Fn) (eu3181, a3181) -> {
 final Object o_1182 = Js.arg(a3181, 0);
-Js.nada(((Arr) (p230.g(eu3181))).forEach(((Fn) (eu3182, a3182) -> {
+Js.nada(((Arr) (p234.g(eu3181))).forEach(((Fn) (eu3182, a3182) -> {
 final Object m_1183 = Js.arg(a3182, 0);
 final Object i_1184 = Js.arg(a3182, 1);
-Js.b(p232.p(m_1183, (Object) ((!(!((Js.b(o_1182))))) && ((p231.d(o_1182)) > 0.01))));
+Js.b(p236.p(m_1183, (Object) ((!(!((Js.b(o_1182))))) && ((p235.d(o_1182)) > 0.01))));
 if (!((Js.b(o_1182)))) {
 return null;
 }
-final Jo q_1185 = (Jo) (Js.get((Arr) (p233.g(eu3181)), i_1184));
-Js.nada(((V3) (p235.g((Jo) (p234.g(q_1185))))).copy((V3) (p236.g(o_1182))));
-Js.nada(((V3) (p238.g((Jo) (p237.g(q_1185))))).copy((V3) (p239.g(o_1182))));
-Js.nada(((V3) (p241.g((Jo) (p240.g(q_1185))))).copy((V3) (p242.g(o_1182))));
-p245.pd((Jo) (p243.g(q_1185)), (p244.d(o_1182)) * (Js.n(Js.get(new Arr((Object) (1.), (Object) (0.86), (Object) (0.97)), i_1184))));
-p248.pd((Jo) (p246.g(q_1185)), p247.d(o_1182));
-p251.pd((Jo) (p249.g(q_1185)), p250.d(o_1182));
-p254.pd((Jo) (p252.g(q_1185)), (p253.d(o_1182)) * (Js.n(Js.get(new Arr((Object) (1.), (Object) (0.7), (Object) (0.8)), i_1184))));
+final Jo q_1185 = (Jo) (Js.get((Arr) (p237.g(eu3181)), i_1184));
+Js.nada(((V3) (p239.g((Jo) (p238.g(q_1185))))).copy((V3) (p240.g(o_1182))));
+Js.nada(((V3) (p242.g((Jo) (p241.g(q_1185))))).copy((V3) (p243.g(o_1182))));
+Js.nada(((V3) (p245.g((Jo) (p244.g(q_1185))))).copy((V3) (p246.g(o_1182))));
+p249.pd((Jo) (p247.g(q_1185)), (p248.d(o_1182)) * (Js.n(Js.get(new Arr((Object) (1.), (Object) (0.86), (Object) (0.97)), i_1184))));
+p252.pd((Jo) (p250.g(q_1185)), p251.d(o_1182));
+p255.pd((Jo) (p253.g(q_1185)), p254.d(o_1182));
+p258.pd((Jo) (p256.g(q_1185)), (p257.d(o_1182)) * (Js.n(Js.get(new Arr((Object) (1.), (Object) (0.7), (Object) (0.8)), i_1184))));
 return null;
 })));
 return null;
@@ -1620,44 +1631,44 @@ this.VOX_1256 = (Geo) null;
 this.Arma_1257 = new Classe(null)
 .faz(((Fn) (eu3183, a3183) -> {
 final Object P_1258 = Js.arg(a3183, 0);
-p255.p(this.Cla_1019, eu3183);
+p259.p(this.Cla_1019, eu3183);
 this.VOX_1256 = this.voxArma_3184();
-p256.p(eu3183, P_1258);
-final Jo q_1259 = (Jo) (p257.p(eu3183, new Jo(F13, new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (2.6)), new Jo(F1, (Object) (0.)))));
-Js.nada((O3) (p258.p(eu3183, new O3())));
-final Mesh m_1260 = new Mesh(this.VOX_1256, this.m_fx.mat_3067(new Jo(F14, (String) (p259.g(this.Z_953)), (String) (p260.g(this.Z_953)), q_1259)));
-Js.nada((O3) (p261.p(eu3183, new O3())));
-Js.nada((((O3) (p262.g(eu3183))).position).set(this.CX_1187, 0., 0.));
+p260.p(eu3183, P_1258);
+final Jo q_1259 = (Jo) (p261.p(eu3183, new Jo(F13, new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (2.6)), new Jo(F1, (Object) (0.)))));
+Js.nada((O3) (p262.p(eu3183, new O3())));
+final Mesh m_1260 = new Mesh(this.VOX_1256, this.m_fx.mat_3067(new Jo(F14, (String) (p263.g(this.Z_953)), (String) (p264.g(this.Z_953)), q_1259)));
+Js.nada((O3) (p265.p(eu3183, new O3())));
+Js.nada((((O3) (p266.g(eu3183))).position).set(this.CX_1187, 0., 0.));
 final Geo e_1261 = Geo.esfera(1., 28., 18.);
 Js.nada((new Arr(new Arr((Object) (0.), (Object) (1.)), new Arr((Object) (1.), (Object) (2.5)))).forEach(((Fn) (eu3185, a3185) -> {
 final Object a3185_0 = Js.arg(a3185, 0);
 final double c_1262 = Js.n(Js.get(a3185_0, 0.));
 final double k_1263 = Js.n(Js.get(a3185_0, 1.));
-final Mesh o_1264 = new Mesh(e_1261, this.m_fx.mat_3067(new Jo().com("vertexShader", this.def_3134((String) (p263.g(this.Z_953)), new Jo(F2, (Object) (c_1262)))).com("fragmentShader", this.def_3134((String) (p264.g(this.Z_953)), new Jo(F2, (Object) (c_1262)))).com("uniforms", new Jo().copiaDe(q_1259).com("uRn", new Jo(F1, (Object) (2.6 * k_1263)))).copiaDe(this.m_palco.ALFA_732)));
+final Mesh o_1264 = new Mesh(e_1261, this.m_fx.mat_3067(new Jo().com("vertexShader", this.def_3134((String) (p267.g(this.Z_953)), new Jo(F2, (Object) (c_1262)))).com("fragmentShader", this.def_3134((String) (p268.g(this.Z_953)), new Jo(F2, (Object) (c_1262)))).com("uniforms", new Jo().copiaDe(q_1259).com("uRn", new Jo(F1, (Object) (2.6 * k_1263)))).copiaDe(this.m_palco.ALFA_732)));
 o_1264.frustumCulled = false;
 o_1264.renderOrder = 6. + c_1262;
-Js.nada(((O3) (p265.g(eu3183))).add(o_1264));
+Js.nada(((O3) (p269.g(eu3183))).add(o_1264));
 return null;
 })));
 m_1260.frustumCulled = false;
-Js.nada(((O3) (p266.g(eu3183))).add(m_1260, (O3) (p267.g(eu3183))));
-Js.nada((((O3) (p268.g(eu3183))).scale).setScalar(this.m_cena.S_376));
-Js.nada((this.m_palco.cenaG_3096()).add((O3) (p269.g(eu3183))));
-Js.nada((V3) (p270.p(eu3183, this.v_3126(this.CX_1187, 0., 0.))));
+Js.nada(((O3) (p270.g(eu3183))).add(m_1260, (O3) (p271.g(eu3183))));
+Js.nada((((O3) (p272.g(eu3183))).scale).setScalar(this.m_cena.S_376));
+Js.nada((this.m_palco.cenaG_3096()).add((O3) (p273.g(eu3183))));
+Js.nada((V3) (p274.p(eu3183, this.v_3126(this.CX_1187, 0., 0.))));
 return null;
 }))
 .m("mao", ((Fn) (eu3186, a3186) -> {
 final Object b_1265 = Js.arg(a3186, 0);
 final Object s_1266 = Js.arg(a3186, 1);
 final double carga_1267 = Js.arg(a3186, 2) == null ? 0.2 : (Js.n(Js.arg(a3186, 2)));
-Js.nada(((O3) (p271.g(eu3186))).visible = true);
-p274.pd((Jo) (p273.g((Jo) (p272.g(eu3186)))), carga_1267);
-Js.nada(((O3) (p275.g(b_1265))).updateWorldMatrix(true, true));
-final Q Q_1268 = ((O3) (p276.g(b_1265))).quaternion;
-Js.nada(((((O3) (p277.g(eu3186))).quaternion).copy(Q_1268)).multiply((Q) (p279.g((Jo) (p278.g(s_1266))))));
-Js.nada((((O3) (p280.g(eu3186))).position).copy(((O3) (p281.g(b_1265))).localToWorld(((V3) (p283.g((Jo) (p282.g(s_1266))))).clone())));
-Js.nada((((O3) (p284.g(eu3186))).scale).setScalar(p286.d((Jo) (p285.g(eu3186)))));
-Js.nada(((O3) (p287.g(eu3186))).updateMatrixWorld(true));
+Js.nada(((O3) (p275.g(eu3186))).visible = true);
+p278.pd((Jo) (p277.g((Jo) (p276.g(eu3186)))), carga_1267);
+Js.nada(((O3) (p279.g(b_1265))).updateWorldMatrix(true, true));
+final Q Q_1268 = ((O3) (p280.g(b_1265))).quaternion;
+Js.nada(((((O3) (p281.g(eu3186))).quaternion).copy(Q_1268)).multiply((Q) (p283.g((Jo) (p282.g(s_1266))))));
+Js.nada((((O3) (p284.g(eu3186))).position).copy(((O3) (p285.g(b_1265))).localToWorld(((V3) (p287.g((Jo) (p286.g(s_1266))))).clone())));
+Js.nada((((O3) (p288.g(eu3186))).scale).setScalar(p290.d((Jo) (p289.g(eu3186)))));
+Js.nada(((O3) (p291.g(eu3186))).updateMatrixWorld(true));
 return null;
 }))
 .m("solta", ((Fn) (eu3187, a3187) -> {
@@ -1666,30 +1677,30 @@ final Object x_1270 = Js.arg(a3187, 1);
 final Object y_1271 = Js.arg(a3187, 2);
 final double carga_1272 = Js.arg(a3187, 3) == null ? 1. : (Js.n(Js.arg(a3187, 3)));
 final double esc_1273 = Js.arg(a3187, 4) == null ? 1. : (Js.n(Js.arg(a3187, 4)));
-Js.nada(((O3) (p288.g(eu3187))).visible = true);
-p291.pd((Jo) (p290.g((Jo) (p289.g(eu3187)))), carga_1272);
+Js.nada(((O3) (p292.g(eu3187))).visible = true);
+p295.pd((Jo) (p294.g((Jo) (p293.g(eu3187)))), carga_1272);
 final V3 z_1274 = ((this.v_3126(0., 0., 0.)).crossVectors((V3) (x_1270), (V3) (y_1271))).normalize();
 final V3 Y_1275 = (this.v_3126(0., 0., 0.)).crossVectors(z_1274, (V3) (x_1270));
-Js.nada((((O3) (p292.g(eu3187))).quaternion).setFromRotationMatrix((new M4()).makeBasis((V3) (x_1270), Y_1275, z_1274)));
-Js.nada((((O3) (p293.g(eu3187))).scale).setScalar((p295.d((Jo) (p294.g(eu3187)))) * esc_1273));
-Js.nada(((((O3) (p296.g(eu3187))).position).copy(c_1269)).addScaledVector((V3) (x_1270), ((-this.GI_1276) * (p298.d((Jo) (p297.g(eu3187))))) * esc_1273));
-Js.nada(((O3) (p299.g(eu3187))).updateMatrixWorld(true));
+Js.nada((((O3) (p296.g(eu3187))).quaternion).setFromRotationMatrix((new M4()).makeBasis((V3) (x_1270), Y_1275, z_1274)));
+Js.nada((((O3) (p297.g(eu3187))).scale).setScalar((p299.d((Jo) (p298.g(eu3187)))) * esc_1273));
+Js.nada(((((O3) (p300.g(eu3187))).position).copy(c_1269)).addScaledVector((V3) (x_1270), ((-this.GI_1276) * (p302.d((Jo) (p301.g(eu3187))))) * esc_1273));
+Js.nada(((O3) (p303.g(eu3187))).updateMatrixWorld(true));
 return null;
 }))
 .m("ponto", ((Fn) (eu3188, a3188) -> {
 final Object x_1277 = Js.arg(a3188, 0);
 final double y_1278 = Js.arg(a3188, 1) == null ? 0. : (Js.n(Js.arg(a3188, 1)));
 final double z_1279 = Js.arg(a3188, 2) == null ? 0. : (Js.n(Js.arg(a3188, 2)));
-return ((O3) (p300.g(eu3188))).localToWorld(this.v_3126(Js.n(x_1277), y_1278, z_1279));
+return ((O3) (p304.g(eu3188))).localToWorld(this.v_3126(Js.n(x_1277), y_1278, z_1279));
 }))
 .acesso("miolo", ((Fn) (eu3189, a3189) -> {
-return (V3) (p301.c(eu3189, (Object) (this.CX_1187)));
+return (V3) (p305.c(eu3189, (Object) (this.CX_1187)));
 }), null)
 .acesso("fio", ((Fn) (eu3190, a3190) -> {
-return p302.c(eu3190, (Object) (this.CX_1187), (Object) (-12.));
+return p306.c(eu3190, (Object) (this.CX_1187), (Object) (-12.));
 }), null)
 .acesso("topo", ((Fn) (eu3191, a3191) -> {
-return p303.c(eu3191, (Object) (this.CX_1187 + 11.));
+return p307.c(eu3191, (Object) (this.CX_1187 + 11.));
 }), null);
 }
 {
@@ -1706,8 +1717,8 @@ this.CHh_1281 = 26.;
 this.Capa_1282 = new Classe(null)
 .faz(((Fn) (eu3192, a3192) -> {
 final Object P_1283 = Js.arg(a3192, 0);
-final Geo g_1284 = (Geo) (p304.p(eu3192, Geo.plano(1., 1., this.CW_1280, this.CHh_1281)));
-final double n_1285 = ((At) (p305.g(g_1284.attributes))).count;
+final Geo g_1284 = (Geo) (p308.p(eu3192, Geo.plano(1., 1., this.CW_1280, this.CHh_1281)));
+final double n_1285 = ((At) (p309.g(g_1284.attributes))).count;
 final Num.F32 a_1286 = new Num.F32((Object) (n_1285 * 2.));
 {
 double j_1287 = 0.;
@@ -1722,9 +1733,9 @@ a_1286.set(new Arr((Object) (i_1289 / this.CW_1280), (Object) (j_1287 / this.CHh
 }
 }
 g_1284.setAttribute("aP", At.de(a_1286, 2.));
-Js.nada(((At) (p306.g(g_1284.attributes))).setUsage(Tc.DynamicDrawUsage));
-final Jo q_1290 = (Jo) (p307.p(eu3192, new Jo(F15, new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)))));
-Js.nada((Mesh) (p310.p(eu3192, this.so_3166((Jo) (P_1283), g_1284, (String) (p308.g(this.Z_953)), (String) (p309.g(this.Z_953)), q_1290, 4., new Jo(F7, (Object) (Tc.DoubleSide))))));
+Js.nada(((At) (p310.g(g_1284.attributes))).setUsage(Tc.DynamicDrawUsage));
+final Jo q_1290 = (Jo) (p311.p(eu3192, new Jo(F15, new Jo(F1, (Object) (0.)), new Jo(F1, (Object) (1.)))));
+Js.nada((Mesh) (p314.p(eu3192, this.so_3166((Jo) (P_1283), g_1284, (String) (p312.g(this.Z_953)), (String) (p313.g(this.Z_953)), q_1290, 4., new Jo(F7, (Object) (Tc.DoubleSide))))));
 return null;
 }))
 .m("em", ((Fn) (eu3193, a3193) -> {
@@ -1751,16 +1762,16 @@ this.Pedras_1324 = new Classe(null)
 .faz(((Fn) (eu3195, a3195) -> {
 final Object P_1325 = Js.arg(a3195, 0);
 final Object L_1326 = Js.arg(a3195, 1);
-p327.p(eu3195, P_1325);
+p331.p(eu3195, P_1325);
 final Jo M_1327 = this.m_mundo.Mundo_166;
-Js.nada((Arr) (p333.p(eu3195, (Arr) (p328.c(L_1326, ((Fn) (eu3196, a3196) -> {
+Js.nada((Arr) (p337.p(eu3195, (Arr) (p332.c(L_1326, ((Fn) (eu3196, a3196) -> {
 double dt34;
 final Object l_1328 = Js.arg(a3196, 0);
 final Object i_1329 = Js.arg(a3196, 1);
-final double y_1330 = this.m_mundo.chao_3033(p329.d(l_1328), p330.d(l_1328));
-return new Jo().copiaDe(l_1328).com("y", (Object) (y_1330 + 0.02)).com("b", (Object) (Js.b((dt34 = this.m_mundo.V_43.get(this.m_mundo.idx_3035(Math.floor(p331.d(l_1328)), y_1330 - 1., Math.floor(p332.d(l_1328)))))) ? dt34 : 90.)).com("a", (Object) ((Js.n(i_1329)) * 2.399));
+final double y_1330 = this.m_mundo.chao_3033(p333.d(l_1328), p334.d(l_1328));
+return new Jo().copiaDe(l_1328).com("y", (Object) (y_1330 + 0.02)).com("b", (Object) (Js.b((dt34 = this.m_mundo.V_43.get(this.m_mundo.idx_3035(Math.floor(p335.d(l_1328)), y_1330 - 1., Math.floor(p336.d(l_1328)))))) ? dt34 : 90.)).com("a", (Object) ((Js.n(i_1329)) * 2.399));
 }))))));
-Js.nada((Mesh.Varias) (p335.p(eu3195, this.m_palco.blocos_3091((Arr) (p334.g(eu3195))))));
+Js.nada((Mesh.Varias) (p339.p(eu3195, this.m_palco.blocos_3091((Arr) (p338.g(eu3195))))));
 return null;
 }))
 .m("em", ((Fn) (eu3197, a3197) -> {
@@ -1768,28 +1779,28 @@ final Object t_1331 = Js.arg(a3197, 0);
 final Object cai_1332 = Js.arg(a3197, 1);
 final double fim_1333 = Js.arg(a3197, 2) == null ? 0.9 : (Js.n(Js.arg(a3197, 2)));
 final double q_1334 = (Js.n(t_1331)) - (Js.n(cai_1332));
-Js.nada(((Mesh.Varias) (p336.g(eu3197))).visible = q_1334 < fim_1333);
-if (!((((Mesh.Varias) (p337.g(eu3197))).visible))) {
+Js.nada(((Mesh.Varias) (p340.g(eu3197))).visible = q_1334 < fim_1333);
+if (!((((Mesh.Varias) (p341.g(eu3197))).visible))) {
 return null;
 }
-Js.nada(((Arr) (p338.g(eu3197))).forEach(((Fn) (eu3198, a3198) -> {
+Js.nada(((Arr) (p342.g(eu3197))).forEach(((Fn) (eu3198, a3198) -> {
 final Object l_1335 = Js.arg(a3198, 0);
 final Object i_1336 = Js.arg(a3198, 1);
-final double k_1337 = (Js.n(t_1331)) - (p339.d(l_1335));
+final double k_1337 = (Js.n(t_1331)) - (p343.d(l_1335));
 final double u_1338 = this.m_mundo.su_3031(k_1337 / 1.1);
-final double y0_1339 = ((p340.d(l_1335)) * u_1338) + (0.07 * (Js.sin((k_1337 * 2.1) + (p341.d(l_1335)))));
+final double y0_1339 = ((p344.d(l_1335)) * u_1338) + (0.07 * (Js.sin((k_1337 * 2.1) + (p345.d(l_1335)))));
 final double g_1340 = (q_1334 > 0.) ? ((46. * q_1334) * q_1334) : 0.;
-final double y_1341 = Math.max((p342.d(l_1335)) - 0.1, ((p343.d(l_1335)) + y0_1339) - g_1340);
-final boolean no_1342 = (q_1334 > 0.) && (y_1341 <= (p344.d(l_1335)));
-p346.c((Jo) (p345.g(eu3197)), (Mesh.Varias) (p347.g(eu3197)), i_1336, (Object) (p348.d(l_1335)), (Object) (y_1341), (Object) (p349.d(l_1335)), (Object) ((k_1337 > 0.) ? ((((((q_1334 > 0.) ? 0. : k_1337)) * 0.5) * (Js.sin(p350.d(l_1335)))) + ((p351.d(l_1335)) * u_1338)) : 0.), (Object) ((p352.d(l_1335)) + (k_1337 * 0.4)), (Object) ((0.6 * (Js.cos(p353.d(l_1335)))) * u_1338), (Object) ((k_1337 <= 0.) ? 0. : (((p354.d(l_1335)) * (this.m_mundo.su_3031(k_1337 / 0.25))) * ((no_1342 ? (1. - (this.m_mundo.su_3031((q_1334 - 0.35) / 0.5))) : 1.)))));
+final double y_1341 = Math.max((p346.d(l_1335)) - 0.1, ((p347.d(l_1335)) + y0_1339) - g_1340);
+final boolean no_1342 = (q_1334 > 0.) && (y_1341 <= (p348.d(l_1335)));
+p350.c((Jo) (p349.g(eu3197)), (Mesh.Varias) (p351.g(eu3197)), i_1336, (Object) (p352.d(l_1335)), (Object) (y_1341), (Object) (p353.d(l_1335)), (Object) ((k_1337 > 0.) ? ((((((q_1334 > 0.) ? 0. : k_1337)) * 0.5) * (Js.sin(p354.d(l_1335)))) + ((p355.d(l_1335)) * u_1338)) : 0.), (Object) ((p356.d(l_1335)) + (k_1337 * 0.4)), (Object) ((0.6 * (Js.cos(p357.d(l_1335)))) * u_1338), (Object) ((k_1337 <= 0.) ? 0. : (((p358.d(l_1335)) * (this.m_mundo.su_3031(k_1337 / 0.25))) * ((no_1342 ? (1. - (this.m_mundo.su_3031((q_1334 - 0.35) / 0.5))) : 1.)))));
 return null;
 })));
-Js.nada((((Mesh.Varias) (p355.g(eu3197))).instanceMatrix).needsUpdate = true);
+Js.nada((((Mesh.Varias) (p359.g(eu3197))).instanceMatrix).needsUpdate = true);
 return null;
 }));
 }
 {
-this.Cla_1019 = new Jo(F16, ((Fn) (e_, a_) -> this.v_3126(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),Js.n(Js.arg(a_, 2)))), (Object) (this.TAU_974), this.Arcos_1015, this.Faiscas_1085, this.Poeiras_1097, this.Lascas_1100, this.Claroes_1103, this.Muro_1117, this.Cupula_1124, this.Cordao_1136, this.Disco_1176, this.Arma_1257, this.Capa_1282, this.Pedras_1324, ((Fn) (e_, a_) -> this.ceuU_3199()), ((Fn) (e_, a_) -> this.volU_3200()), ((Fn) (e_, a_) -> this.fumaca_3201((Jo) (Js.arg(a_, 0)),(V3) (Js.arg(a_, 1)),Js.n(Js.arg(a_, 2)),Js.n(Js.arg(a_, 3)),Js.n(Js.arg(a_, 4)),Js.n(Js.arg(a_, 5)),Js.arg(a_, 6),Js.arg(a_, 7))), ((Fn) (e_, a_) -> this.lugar_3202((Jo) (Js.arg(a_, 0)))), ((Fn) (e_, a_) -> this.fendas_3203((Jo) (Js.arg(a_, 0)),(V3) (Js.arg(a_, 1)),Js.arg(a_, 2))), ((Fn) (e_, a_) -> this.cone_3204(Js.arg(a_, 0),(V3) (Js.arg(a_, 1)),Js.n(Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.eixos_3177((V3) (Js.arg(a_, 0)))), ((Fn) (e_, a_) -> this.pele_3205((String) (Js.arg(a_, 0)))), ((Fn) (e_, a_) -> this.chaves_3206((Arr) (Js.arg(a_, 0)))), (Object) (this.CX_1187), new Jo(F17, "Clarão", "clarao", (Object) (1.), "fim", (String) (p356.g(this.Z_953)), (String) (p357.g(this.Z_953)), (String) (p358.g(this.Z_953)), new Arr((Object) (110.), (Object) (220.)), (Object) (true)));
+this.Cla_1019 = new Jo(F16, ((Fn) (e_, a_) -> this.v_3126(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),Js.n(Js.arg(a_, 2)))), (Object) (this.TAU_974), this.Arcos_1015, this.Faiscas_1085, this.Poeiras_1097, this.Lascas_1100, this.Claroes_1103, this.Muro_1117, this.Cupula_1124, this.Cordao_1136, this.Disco_1176, this.Arma_1257, this.Capa_1282, this.Pedras_1324, ((Fn) (e_, a_) -> this.ceuU_3199()), ((Fn) (e_, a_) -> this.volU_3200()), ((Fn) (e_, a_) -> this.fumaca_3201((Jo) (Js.arg(a_, 0)),(V3) (Js.arg(a_, 1)),Js.n(Js.arg(a_, 2)),Js.n(Js.arg(a_, 3)),Js.n(Js.arg(a_, 4)),Js.n(Js.arg(a_, 5)),Js.arg(a_, 6),Js.arg(a_, 7))), ((Fn) (e_, a_) -> this.lugar_3202((Jo) (Js.arg(a_, 0)))), ((Fn) (e_, a_) -> this.fendas_3203((Jo) (Js.arg(a_, 0)),(V3) (Js.arg(a_, 1)),Js.arg(a_, 2))), ((Fn) (e_, a_) -> this.cone_3204(Js.arg(a_, 0),(V3) (Js.arg(a_, 1)),Js.n(Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.eixos_3177((V3) (Js.arg(a_, 0)))), ((Fn) (e_, a_) -> this.pele_3205((String) (Js.arg(a_, 0)))), ((Fn) (e_, a_) -> this.chaves_3206((Arr) (Js.arg(a_, 0)))), (Object) (this.CX_1187), new Jo(F17, "Clarão", "clarao", (Object) (1.), "fim", (String) (p360.g(this.Z_953)), (String) (p361.g(this.Z_953)), (String) (p362.g(this.Z_953)), new Arr((Object) (110.), (Object) (220.)), (Object) (true)));
 }
     }
 }

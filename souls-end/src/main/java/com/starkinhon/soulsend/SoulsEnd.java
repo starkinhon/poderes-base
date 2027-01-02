@@ -83,8 +83,8 @@ public final class SoulsEnd {
             Estoque.limpa();
             Trapaceiro.esquece();
         });
-        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.conta(p); Fim.devolve(p); Personagens.entrou(p); Estoque.entrou(p); } });
-        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.sai(p, false); Personagens.saiu(p); } });
+        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.voltou(p); Fim.devolve(p); Personagens.entrou(p); Estoque.entrou(p); } });
+        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.caiu(p); Personagens.saiu(p); } });
         jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
         // quem está oculto não faz barulho nem é achado pelos bichos
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
