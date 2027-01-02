@@ -34,9 +34,12 @@ public final class Combat {
                 && (allies > 0 || !friendly(owner, entity));
     }
 
-    // Same Minecraft team with its friendly fire off: nothing one does hurts the other.
+    // Extra rule of who is a mate (a group made by another mod). Set once, when that mod loads.
+    public static java.util.function.BiPredicate<Entity, Entity> mates = (a, b) -> false;
+
+    // Same group, or same Minecraft team with its friendly fire off: nothing one does hurts the other.
     public static boolean friendly(Entity a, Entity b) {
-        return a != null && b != null && a != b && a.getTeam() != null && a.isAlliedTo(b) && !a.getTeam().isAllowFriendlyFire();
+        return a != null && b != null && a != b && mates.test(a, b) || a != null && b != null && a != b && a.getTeam() != null && a.isAlliedTo(b) && !a.getTeam().isAllowFriendlyFire();
     }
 
     // Set while a move that is meant to reach a mate too picks its target: Todo's Boogie Woogie swaps a friend (Stark

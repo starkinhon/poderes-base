@@ -12,8 +12,9 @@ public final class Ensaio {
     public final Cena cena;
     public final Jo palco, mundo, golpe;
     public final int oy;
-    /** Quanto o golpe dura, em segundos de golpe. */
-    public final double fim;
+    /** De quando a quando este pedaço vai, em segundos de golpe ("de" e "ate" da cena; sem eles, o golpe inteiro). */
+    public final double comeco, fim;
+    private final double pulou;
     /** As paradas de impacto: {quando, quanto}. */
     private final double[][] paradas;
 
@@ -23,9 +24,13 @@ public final class Ensaio {
         this.mundo = mundo;
         this.golpe = golpe;
         this.oy = oy;
-        this.fim = fim;
+        comeco = cena.pares().getOrDefault("de", 0.);
+        this.fim = Math.min(fim, cena.pares().getOrDefault("ate", fim));
         Object p = golpe.g("paradas");
         paradas = p instanceof Arr a ? java.util.Arrays.stream(a.lista()).map(x -> new double[]{num(x, 0), num(x, 1)}).toArray(double[][]::new) : new double[0][];
+        double q = comeco;
+        for (double[] x : paradas) if (x[0] < comeco) q += x[1];
+        pulou = q;
     }
     private static double num(Object x, int i) { return x instanceof com.starkinhon.poderes.teatro.Num n ? Js.n(n.get(i)) : Js.n(((Arr) x).a[i]); }
 
@@ -56,6 +61,7 @@ public final class Ensaio {
 
     /** Segundos desde o começo em segundos de golpe: o golpe para um instante em cada pancada. */
     public double tempo(double s) {
+        s += pulou;
         for (double[] p : paradas) {
             if (s <= p[0]) break;
             s = Math.max(p[0], s - p[1]);
@@ -66,8 +72,10 @@ public final class Ensaio {
     public double relogio(double t) {
         double s = t;
         for (double[] p : paradas) if (p[0] < t) s += p[1];
-        return s;
+        return s - pulou;
     }
+    /** O instante da marca i da prévia ("Crava", "Pega o inimigo"...). */
+    public double marca(int i) { return Js.n(((Arr) ((Arr) golpe.g("marcas")).a[i]).a[0]); }
 
     /** Monta o instante t. hit = quando quem usou levou um golpe que cortou este, ou negativo. */
     public Jo quadro(double t, double hit, double noite) { return (Jo) chama(palco, "quadro", t, hit, noite); }

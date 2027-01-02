@@ -91,6 +91,20 @@ final class Peles {
         GL12.glTexSubImage3D(GL30.GL_TEXTURE_2D_ARRAY, 0, 0, 0, n, 16, 16, 1, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, b);
         MemoryUtil.memFree(b);
     }
+    /** A cor média de um bloco, de 0 a 1. */
+    static double[] cor(BlockState s) {
+        Minecraft mc = Minecraft.getInstance();
+        TextureAtlasSprite t = mc.getBlockRenderer().getBlockModelShaper().getParticleIcon(s);
+        double r = 0, g = 0, b = 0;
+        int w = t.contents().width(), h = t.contents().height(), n = w * h;
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+            int p = t.getPixelRGBA(0, x, y);
+            r += p & 255;
+            g += p >> 8 & 255;
+            b += p >> 16 & 255;
+        }
+        return new double[]{r / n / 255, g / n / 255, b / n / 255};
+    }
     /** Outro pacote de texturas: as folhas são pintadas de novo. */
     static void esquece() { java.util.Arrays.fill(FEITO, false); }
 }

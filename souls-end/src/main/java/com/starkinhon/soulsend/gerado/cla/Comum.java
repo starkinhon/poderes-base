@@ -111,13 +111,13 @@ final Object r_291 = p2.g(a3051_1);
 final Object l_292 = p3.g(a3051_1);
 final Jo o_293 = new Jo().copiaDe(p_290);
 {
-final Arr l3820 = new Arr(new Arr(r_291, "armR", "ra", "xr"), new Arr(l_292, "armL", "la", "xl"));
-for (int i3820 = 0; i3820 < l3820.n; i3820++) {
-final Object d3821 = l3820.a[i3820];
-final Object alvo_294 = Js.get(d3821, 0.);
-final Object osso_295 = Js.get(d3821, 1.);
-final Object a_296 = Js.get(d3821, 2.);
-final Object x_297 = Js.get(d3821, 3.);
+final Arr l3821 = new Arr(new Arr(r_291, "armR", "ra", "xr"), new Arr(l_292, "armL", "la", "xl"));
+for (int i3821 = 0; i3821 < l3821.n; i3821++) {
+final Object d3822 = l3821.a[i3821];
+final Object alvo_294 = Js.get(d3822, 0.);
+final Object osso_295 = Js.get(d3822, 1.);
+final Object a_296 = Js.get(d3822, 2.);
+final Object x_297 = Js.get(d3822, 3.);
 if (!((Js.b(alvo_294)))) {
 continue;
 }
@@ -164,27 +164,27 @@ final Object forca_321 = (Ot0 = p32.g(a3053_3)) == null ? ((Object) (0.8)) : Ot0
 final Object passo_322 = (Ot1 = p33.g(a3053_3)) == null ? ((Object) (2.5)) : Ot1;
 final Object baixa_323 = (Ot2 = p34.g(a3053_3)) == null ? (new Jo()) : Ot2;
 final Object nomeSegura_324 = (Ot3 = p35.g(a3053_3)) == null ? ("Segura o feixe") : Ot3;
-return new Arr(Js.junta(new Jo().com("t", (Object) (0.)).copiaDe(carga_316), Js.esp(((Js.b(meio_320)) ? (new Arr(new Jo().com("t", (Object) (1.)).copiaDe(meio_320).com("ease", "in"))) : (new Arr()))), new Jo().com("t", (Object) (2.)).com("nome", nome_319).copiaDe(golpe_317).com("xr", (Object) (1.2)).com("xl", (Object) (1.2)).com("ease", (Js.b(meio_320)) ? ("linear") : ("in")), new Jo().com("t", (Object) (5.)).copiaDe(golpe_317).com("hip", new Arr(Js.get(p36.g(golpe_317), 0.), (Object) ((Js.n(Js.get(p37.g(golpe_317), 1.))) - 0.2), (Object) ((Js.n(Js.get(p38.g(golpe_317), 2.))) - 0.9))).com("lean", (Object) ((Js.n(p39.g(golpe_317))) - 3.)).com("ease", "out"), new Jo().com("t", (Object) (9.)).copiaDe(golpe_317).com("ease", "inout"), Js.esp(this.treme_3052(golpe_317, (Object) (9.), segura_318, new Jo(F4, passo_322, forca_321, nomeSegura_324))), new Jo().com("t", Js.soma(segura_318, (Object) (6.))).com("nome", "Baixa os braços").copiaDe(this.BASE_284).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.))).com("fr", p41.c(p40.g(golpe_317), ((Fn) (eu3356, a3356) -> {
-final Object x_325 = Js.arg(a3356, 0);
-final Object i_326 = Js.arg(a3356, 1);
+return new Arr(Js.junta(new Jo().com("t", (Object) (0.)).copiaDe(carga_316), Js.esp(((Js.b(meio_320)) ? (new Arr(new Jo().com("t", (Object) (1.)).copiaDe(meio_320).com("ease", "in"))) : (new Arr()))), new Jo().com("t", (Object) (2.)).com("nome", nome_319).copiaDe(golpe_317).com("xr", (Object) (1.2)).com("xl", (Object) (1.2)).com("ease", (Js.b(meio_320)) ? ("linear") : ("in")), new Jo().com("t", (Object) (5.)).copiaDe(golpe_317).com("hip", new Arr(Js.get(p36.g(golpe_317), 0.), (Object) ((Js.n(Js.get(p37.g(golpe_317), 1.))) - 0.2), (Object) ((Js.n(Js.get(p38.g(golpe_317), 2.))) - 0.9))).com("lean", (Object) ((Js.n(p39.g(golpe_317))) - 3.)).com("ease", "out"), new Jo().com("t", (Object) (9.)).copiaDe(golpe_317).com("ease", "inout"), Js.esp(this.treme_3052(golpe_317, (Object) (9.), segura_318, new Jo(F4, passo_322, forca_321, nomeSegura_324))), new Jo().com("t", Js.soma(segura_318, (Object) (6.))).com("nome", "Baixa os braços").copiaDe(this.BASE_284).com("hip", new Arr((Object) (0.), (Object) (10.4), (Object) (0.))).com("fr", p41.c(p40.g(golpe_317), ((Fn) (eu3373, a3373) -> {
+final Object x_325 = Js.arg(a3373, 0);
+final Object i_326 = Js.arg(a3373, 1);
 return (Object) ((Js.eq(i_326, 2.)) ? ((Js.n(x_325)) * 0.5) : ((Js.n(x_325)) * 0.9));
-}))).com("fl", p43.c(p42.g(golpe_317), ((Fn) (eu3357, a3357) -> {
-final Object x_327 = Js.arg(a3357, 0);
-final Object i_328 = Js.arg(a3357, 1);
+}))).com("fl", p43.c(p42.g(golpe_317), ((Fn) (eu3374, a3374) -> {
+final Object x_327 = Js.arg(a3374, 0);
+final Object i_328 = Js.arg(a3374, 1);
 return (Object) ((Js.eq(i_328, 2.)) ? ((Js.n(x_327)) * 0.5) : ((Js.n(x_327)) * 0.9));
 }))).com("cy", (Object) (-4.)).com("lean", (Object) (10.)).com("ra", new Arr((Object) (14.), (Object) (-48.))).com("la", new Arr((Object) (-14.), (Object) (-48.))).com("hp", (Object) (-4.)).com("ease", "inout").copiaDe(baixa_323), new Jo().com("t", Js.soma(segura_318, (Object) (14.))).copiaDe(this.FIM_283)));
     }
 
     Arr junta_3054(Object partes_332) {
 final Arr r_333 = new Arr();
-p44.c(partes_332, ((Fn) (eu3358, a3358) -> {
+p44.c(partes_332, ((Fn) (eu3375, a3375) -> {
 Object Ot0 = null;
 Object Ot1 = null;
-final Object a3358_0 = Js.arg(a3358, 0);
-final Object c_334 = Js.get(a3358_0, 0.);
-final Object em_335 = Js.get(a3358_0, 1.);
-final Object solta_336 = Js.get(a3358_0, 2.);
-final Object i_337 = Js.arg(a3358, 1);
+final Object a3375_0 = Js.arg(a3375, 0);
+final Object c_334 = Js.get(a3375_0, 0.);
+final Object em_335 = Js.get(a3375_0, 1.);
+final Object solta_336 = Js.get(a3375_0, 2.);
+final Object i_337 = Js.arg(a3375, 1);
 final Object prox_338 = (Ot1 = (Ot0 = Js.get(partes_332, Js.soma(i_337, (Object) (1.)))) == null ? null : Js.get(Ot0, 1.)) != null ? Ot1 : ((Object) (1000000000.));
 final double pula_339 = (((p46.g(c_334)) != null) && (solta_336 != null)) ? (((Js.n(solta_336)) - (Js.n(em_335))) - (Js.n(p45.g(c_334)))) : 0.;
 if ((Js.b(i_337))) {
@@ -192,10 +192,10 @@ while (((Js.b((double) r_333.n)) && ((Js.n(p47.g(r_333.get(((double) r_333.n) - 
 r_333.pop();
 }
 }
-p49.c(p48.g(c_334), ((Fn) (eu3359, a3359) -> {
+p49.c(p48.g(c_334), ((Fn) (eu3376, a3376) -> {
 Object Ot2 = null;
-final Object k_340 = Js.arg(a3359, 0);
-final Object j_341 = Js.arg(a3359, 1);
+final Object k_340 = Js.arg(a3376, 0);
+final Object j_341 = Js.arg(a3376, 1);
 final boolean s_342 = (Js.n(p50.g(k_340))) > (Js.n(((Ot2 = p51.g(c_334)) != null ? Ot2 : ((Object) (1000000000.)))));
 final double t_343 = Js.n(p53.c((Js.soma(Js.soma(p52.g(k_340), em_335), (Object) ((s_342 ? pula_339 : 0.)))), (Object) (2.)));
 if ((t_343 >= (Js.n(prox_338)))) {
@@ -208,14 +208,14 @@ r_333.push((Js.b(j_341)) ? (new Jo().copiaDe(k_340).com("t", (Object) (t_343))) 
 return null;
 }));
 if (((pula_339 > 0.) && ((Js.n(prox_338)) > (Js.n(solta_336))))) {
-final Object m_344 = ((Js.from(p56.g(c_334))).reverse()).find(((Fn) (eu3360, a3360) -> {
-final Object k_345 = Js.arg(a3360, 0);
+final Object m_344 = ((Js.from(p56.g(c_334))).reverse()).find(((Fn) (eu3377, a3377) -> {
+final Object k_345 = Js.arg(a3377, 0);
 return (Object) ((Js.n(p57.g(k_345))) <= (Js.n(p58.g(c_334))));
 }));
 r_333.push(new Jo().copiaDe(m_344).com("nome", null).com("t", solta_336).com("ease", "linear"));
-r_333.sort(((Fn) (eu3361, a3361) -> {
-final Object a_346 = Js.arg(a3361, 0);
-final Object b_347 = Js.arg(a3361, 1);
+r_333.sort(((Fn) (eu3378, a3378) -> {
+final Object a_346 = Js.arg(a3378, 0);
+final Object b_347 = Js.arg(a3378, 1);
 return (Object) ((Js.n(p59.g(a_346))) - (Js.n(p60.g(b_347))));
 }));
 }
@@ -226,8 +226,8 @@ return r_333;
 
     Object depois_3055(Object k_364, Object em_365, Object pula_366p) {
 final double pula_366 = pula_366p == null ? 1. : (Js.n(pula_366p));
-return p62.c(p61.c(k_364, (Object) (pula_366)), ((Fn) (eu3362, a3362) -> {
-final Object o_367 = Js.arg(a3362, 0);
+return p62.c(p61.c(k_364, (Object) (pula_366)), ((Fn) (eu3379, a3379) -> {
+final Object o_367 = Js.arg(a3379, 0);
 return (new Jo().copiaDe(o_367).com("t", (Object) (Js.n(p64.c((Js.soma(p63.g(o_367), em_365)), (Object) (2.))))));
 }));
     }
@@ -235,19 +235,19 @@ return (new Jo().copiaDe(o_367).com("t", (Object) (Js.n(p64.c((Js.soma(p63.g(o_3
     Jo tecnica_3056(Object alma_349, Object id_350, Object nome_351, Object tecla_352, Object partes_353, Object bate_354, Object mais_355p) {
 final Arr mais_355 = mais_355p == null ? (new Arr()) : ((Arr) (mais_355p));
 final Arr chaves_356 = this.junta_3054(partes_353);
-return new Jo(F5, (Js.s(alma_349) + (".")) + Js.s(id_350), nome_351, tecla_352, chaves_356, p65.g(chaves_356.get(((double) chaves_356.n) - 1.)), (new Arr(Js.junta(Js.esp(p66.c(bate_354, ((Fn) (eu3363, a3363) -> {
-final Object a3363_0 = Js.arg(a3363, 0);
-final Object t_357 = Js.get(a3363_0, 0.);
-final Object n_358 = Js.get(a3363_0, 1.);
+return new Jo(F5, (Js.s(alma_349) + (".")) + Js.s(id_350), nome_351, tecla_352, chaves_356, p65.g(chaves_356.get(((double) chaves_356.n) - 1.)), (new Arr(Js.junta(Js.esp(p66.c(bate_354, ((Fn) (eu3380, a3380) -> {
+final Object a3380_0 = Js.arg(a3380, 0);
+final Object t_357 = Js.get(a3380_0, 0.);
+final Object n_358 = Js.get(a3380_0, 1.);
 return (new Jo(F6, t_357, n_358, (Object) (1.)));
-}))), Js.esp(mais_355.map(((Fn) (eu3364, a3364) -> {
-final Object a3364_0 = Js.arg(a3364, 0);
-final Object t_359 = Js.get(a3364_0, 0.);
-final Object n_360 = Js.get(a3364_0, 1.);
+}))), Js.esp(mais_355.map(((Fn) (eu3381, a3381) -> {
+final Object a3381_0 = Js.arg(a3381, 0);
+final Object t_359 = Js.get(a3381_0, 0.);
+final Object n_360 = Js.get(a3381_0, 1.);
 return (new Jo(F7, t_359, n_360));
-})))))).sort(((Fn) (eu3365, a3365) -> {
-final Object a_361 = Js.arg(a3365, 0);
-final Object b_362 = Js.arg(a3365, 1);
+})))))).sort(((Fn) (eu3382, a3382) -> {
+final Object a_361 = Js.arg(a3382, 0);
+final Object b_362 = Js.arg(a3382, 1);
 return (Object) ((Js.n(p67.g(a_361))) - (Js.n(p68.g(b_362))));
 })));
     }
@@ -257,13 +257,13 @@ return p71.g(Js.get(p69.g(c_330), (Js.tam(p70.g(c_330))) - 1.));
     }
 
     Fn exporta_3058(Object C_369) {
-return ((Fn) (eu3366, a3366) -> {
-final Object grava_370 = Js.arg(a3366, 0);
-for (String s3822 : Js.nomes(C_369)) {
-final String n_371 = s3822;
-final Object d3823 = Js.get(C_369, n_371);
-final Object k_372 = p72.g(d3823);
-final Jo o_373 = Js.semNomes(d3823, "k");
+return ((Fn) (eu3383, a3383) -> {
+final Object grava_370 = Js.arg(a3383, 0);
+for (String s3823 : Js.nomes(C_369)) {
+final String n_371 = s3823;
+final Object d3824 = Js.get(C_369, n_371);
+final Object k_372 = p72.g(d3824);
+final Jo o_373 = Js.semNomes(d3824, "k");
 Js.ch(grava_370, n_371, k_372, this.fimDe_3057(Js.get(C_369, n_371)), new Jo().com("enxuga", (Object) (true)).copiaDe(o_373));
 }
 return null;

@@ -473,7 +473,11 @@ public final class ModPayloads {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(UseAbility.TYPE, UseAbility.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                Tasks.as(player, () -> PowerLogic.tryUse(player, payload.slot()));
+                Tasks.as(player, () -> {
+                    if (!com.starkinhon.poderes.teatro.jogo.Atos.tecla(player, payload.slot())) {
+                        PowerLogic.tryUse(player, payload.slot());
+                    }
+                });
             }
         }));
         registrar.playToServer(UseMovement.TYPE, UseMovement.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {

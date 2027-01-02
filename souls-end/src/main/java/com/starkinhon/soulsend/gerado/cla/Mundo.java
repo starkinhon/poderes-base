@@ -121,7 +121,7 @@ return (new Jo(F2, ((((b_63) != null) ? ((Vox) (p1.g(b_63))) : this.V_43)).slice
 
     Fn semente_3029(Object s_10p) {
 final Js.RO<Object> s_10 = new Js.RO<Object>(s_10p);
-return ((Fn) (eu3335, a3335) -> {
+return ((Fn) (eu3352, a3352) -> {
 s_10.v = (Object) ((double) (Js.i32((Js.n(s_10.v))) | Js.i32(0.)));
 s_10.v = (Object) ((double) (Js.i32((Js.n(Js.soma(s_10.v, (Object) (1831565813.))))) | Js.i32(0.)));
 double t_11 = Js.imul((double) (Js.i32((Js.n(s_10.v))) ^ Js.i32(((double) ((Js.i32((Js.n(s_10.v))) & 0xffffffffL) >>> (Js.i32(15.) & 31))))), (double) (Js.i32(1.) | Js.i32((Js.n(s_10.v)))));
@@ -142,7 +142,7 @@ return (u_18 * u_18) * ((3. - (2. * u_18)));
     }
 
     double fbm_3032(Object x_31, Object z_32) {
-return (((this.ruido_3336(x_31, z_32)) * 0.55) + ((this.ruido_3336((Object) (((Js.n(x_31)) * 2.1) + 9.), (Object) ((Js.n(z_32)) * 2.1))) * 0.3)) + ((this.ruido_3336((Object) ((Js.n(x_31)) * 4.3), (Object) (((Js.n(z_32)) * 4.3) + 5.))) * 0.15);
+return (((this.ruido_3353(x_31, z_32)) * 0.55) + ((this.ruido_3353((Object) (((Js.n(x_31)) * 2.1) + 9.), (Object) ((Js.n(z_32)) * 2.1))) * 0.3)) + ((this.ruido_3353((Object) ((Js.n(x_31)) * 4.3), (Object) (((Js.n(z_32)) * 4.3) + 5.))) * 0.15);
     }
 
     double chao_3033(double x_58, double z_59) {
@@ -304,10 +304,10 @@ return (Jo) Js.assign(w_107, new Jo(F3, (Object) (xA_110), (Object) (xB_111 + 1.
 
     double camada_3041(double b_40, double f_41) {
 final double q_42 = Tc.camada(b_40, f_41);
-return (q_42 >= 0.) ? q_42 : (this.camadaP_3337(b_40, f_41));
+return (q_42 >= 0.) ? q_42 : (this.camadaP_3354(b_40, f_41));
     }
 
-    double ruido_3336(Object x_20, Object z_21) {
+    double ruido_3353(Object x_20, Object z_21) {
 final double i_22 = Math.floor(Js.n(x_20));
 final double j_23 = Math.floor(Js.n(z_21));
 final double u_24 = this.su_3031((Js.n(x_20)) - i_22);
@@ -319,7 +319,7 @@ final double d_29 = this.hash_3030(i_22 + 1., j_23 + 1., (Object) null);
 return ((a_26 + ((b_27 - a_26) * u_24)) + ((c_28 - a_26) * v_25)) + ((((((a_26 - b_27) - c_28) + d_29)) * u_24) * v_25);
     }
 
-    double camadaP_3337(double b_36, double f_37) {
+    double camadaP_3354(double b_36, double f_37) {
 Object Ot0 = null;
 Object Ot1 = null;
 final Arr l_38 = (Arr) (Js.get(this.FACE_34, b_36));

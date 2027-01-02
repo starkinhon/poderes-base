@@ -86,6 +86,17 @@ public final class Pincel {
     /** As texturas dos blocos que voam: uma folha por bloco (GL_TEXTURE_2D_ARRAY). */
     public static int blocos;
 
+    /** A poeira e as lascas saem na cor do chão do jogo (PO: escuro, claro, lasca), e não na areia das prévias. */
+    public static boolean poDoJogo;
+    public static final float[] PO = {.5f, .36f, .2f, .9f, .7f, .43f, .62f, .44f, .24f};
+    private static final String[][] AREIA = {{"vec3(.50,.36,.20)", "vec3(.30,.22,.14)"}, {"vec3(.90,.70,.43)", "vec3(.66,.54,.38)"}, {"vec3(.62,.44,.24)", "vec3(.40,.28,.17)"}};
+    private static String po(String f) {
+        if (!poDoJogo) return f;
+        String s = f;
+        for (int i = 0; i < 3; i++) for (String a : AREIA[i]) s = s.replace(a, "uPo[" + i + "]");
+        return s.equals(f) ? f : "uniform vec3 uPo[3];\n" + s;
+    }
+
     private static int ruido, vazia, quadro, ultimoPrograma;
     private static final float[] TMP = new float[64 * 16];
 
@@ -108,7 +119,7 @@ public final class Pincel {
         return PROGRAMAS.computeIfAbsent(k, x -> {
             Programa p = new Programa(m.fragmentShader.substring(Math.max(0, m.fragmentShader.length() - 90)).replace('\n', ' '));
             p.v = parte(GL20.GL_VERTEX_SHADER, VERTICE + (copias ? COPIA : "") + m.vertexShader);
-            p.f = parte(GL20.GL_FRAGMENT_SHADER, PONTO + m.fragmentShader);
+            p.f = parte(GL20.GL_FRAGMENT_SHADER, PONTO + po(m.fragmentShader));
             p.id = GL20.glCreateProgram();
             GL20.glAttachShader(p.id, p.v);
             GL20.glAttachShader(p.id, p.f);
@@ -196,6 +207,7 @@ public final class Pincel {
                     case "viewMatrix" -> manda(u, poe(VISTA));
                     case "projectionMatrix" -> manda(u, poe(PROJ));
                     case "cameraPosition" -> { TMP[0] = (float) cx; TMP[1] = (float) cy; TMP[2] = (float) cz; manda(u, 3); }
+                    case "uPo" -> { System.arraycopy(PO, 0, TMP, 0, 9); manda(u, 9); }
                     default -> { if (u.unidade >= 0) foto(u, null); }
                 }
                 continue;

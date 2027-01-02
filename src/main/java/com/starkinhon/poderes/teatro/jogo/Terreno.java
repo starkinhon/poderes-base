@@ -65,6 +65,17 @@ public final class Terreno {
             return null;
         }
     }
+    /** O bloco que mais aparece no chão na frente de quem usa o golpe. */
+    public BlockState piso() {
+        java.util.Map<BlockState, Integer> n = new java.util.HashMap<>();
+        for (int k = 0; k <= 18; k += 3) for (int i = -3; i <= 3; i += 3) for (int y = 4; y > -12; y--) {
+            int x = mundoX(i, k), z = mundoZ(i, k);
+            if (!chaoEm(x, y0 + y, z)) continue;
+            n.merge(bloco(x, y0 + y, z), 1, Integer::sum);
+            break;
+        }
+        return n.entrySet().stream().max(java.util.Map.Entry.comparingByValue()).map(java.util.Map.Entry::getKey).orElse(Blocks.DIRT.defaultBlockState());
+    }
     private int numero(int x, int y, int z) {
         BlockState b = bloco(x, y, z);
         return b == null ? 0 : Paleta.numero(b);

@@ -19,6 +19,7 @@ final class Comandos {
         var golpe = Commands.argument("golpe", StringArgumentType.word()).executes(c -> cena(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quem"), StringArgumentType.getString(c, "golpe"), 1, 0))
                 .then(Commands.argument("forca", IntegerArgumentType.integer(1, 2)).executes(c -> cena(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quem"), StringArgumentType.getString(c, "golpe"), IntegerArgumentType.getInteger(c, "forca"), 0))
                         .then(Commands.argument("modo", IntegerArgumentType.integer(0, 3)).executes(c -> cena(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quem"), StringArgumentType.getString(c, "golpe"), IntegerArgumentType.getInteger(c, "forca"), IntegerArgumentType.getInteger(c, "modo")))));
+        e.getDispatcher().register(Grupo.comando());
         e.getDispatcher().register(Commands.literal(SoulsEnd.ID).requires(s -> s.hasPermission(2)).then(Commands.literal("cena").then(Commands.argument("quem", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Elenco.nomes(), b)).then(golpe))));
     }
     private static int cena(ServerPlayer p, String quem, String golpe, int forca, int modo) {

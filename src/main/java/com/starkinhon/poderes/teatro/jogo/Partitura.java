@@ -58,6 +58,14 @@ public final class Partitura {
         Jo u = (Jo) ensaio.palco.g("U");
         O3 dono = (O3) ((Jo) ensaio.palco.g("dono")).g("g"), alvo = (O3) ((Jo) ensaio.palco.g("inim")).g("g");
         Passo[] corpo = new Passo[ticks];
+        if (ensaio.comeco > 0) {
+            // o que o golpe já teria quebrado antes deste pedaço não é deste pedaço
+            Jo e = ensaio.quadro(ensaio.comeco, -1, 0);
+            int fase = (int) num(e.g("fase"));
+            double frente = num(e.g("frente"));
+            for (int k = 0; k < Math.min(fase, falta.size()); k++) falta.get(k).clear();
+            if (fase < falta.size() && frente > 0) passou(falta.get(fase), new ArrayList<>(), u, frente);
+        }
         for (int n = 0; n < ticks + ANTES; n++) {
             Jo e = ensaio.quadro(Math.min(ensaio.fim, ensaio.tempo(n / 20.)), -1, 0);
             if (n < ticks) corpo[n] = new Passo(null, null, dono.position.clone(), giro(dono), alvo.position.clone(), giro(alvo));

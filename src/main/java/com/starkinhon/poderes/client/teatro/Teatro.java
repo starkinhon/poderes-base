@@ -56,7 +56,11 @@ public final class Teatro {
         t.setPriority(Thread.NORM_PRIORITY - 1);
         return t;
     });
-    private static final List<Ato> ATOS = new ArrayList<>();
+    private static final List<Ato> ATOS = new ArrayList<>(), TROCADOS = new ArrayList<>();
+    static {
+        Pincel.poDoJogo = true;
+        Pincel.aviso = m -> PoderesMod.LOGGER.error("{}", m);
+    }
     private static final double ENTRA = .22, SAI = .4;
 
     private static final class Ato {
@@ -67,8 +71,9 @@ public final class Teatro {
         Filme filme;
         Tex pele, peleAlvo;
         double corte = -1, solta, preso0, preso1, anterior;
-        boolean alvoGente;
+        boolean alvoGente, emenda;
         float yaw, pit;
+        double[] piso;
         final List<Object[]> sons = new ArrayList<>();
         final List<Object[]> tocando = new ArrayList<>();
 
@@ -102,12 +107,17 @@ public final class Teatro {
             a.pit = mc.player.getXRot();
         }
         Terreno terreno = new Terreno(mundo, cena);
+        a.piso = Peles.cor(terreno.piso());
         a.espera = CompletableFuture.supplyAsync(() -> Ensaio.monta(cena, terreno, a.pele, braco, a.peleAlvo, bracoAlvo), OFICINA);
         ATOS.add(a);
     }
     /** O golpe foi interrompido nesse segundo dele. */
     public static void corta(int id, float t) {
         for (Ato a : ATOS) if (a.cena.id() == id && a.corte < 0) {
+            if (t < 0) {
+                a.preso0 = 1e9;
+                continue;
+            }
             a.corte = t;
             for (Object[] s : a.tocando) ((SomDoGolpe) s[0]).some(3);
         }
@@ -136,6 +146,7 @@ public final class Teatro {
         if (mc.level == null) return;
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
+            if (TROCADOS.contains(a)) continue;
             if (a.e == null) {
                 if (!a.espera.isDone()) continue;
                 if (!pronto(a)) {
@@ -149,6 +160,8 @@ public final class Teatro {
                 ATOS.remove(i);
             } else sons(a, t);
         }
+        ATOS.removeAll(TROCADOS);
+        TROCADOS.clear();
     }
     private static boolean pronto(Ato a) {
         try {
@@ -159,6 +172,12 @@ public final class Teatro {
         }
         a.solta = a.cena.pares().getOrDefault("solta", a.e.fim);
         a.filme = new Filme(a.e.palco);
+        Double troca = a.cena.pares().get("troca");
+        if (troca != null) for (Ato b : List.copyOf(ATOS)) if (b.cena.id() == troca.intValue()) {
+            a.emenda = true;
+            desfaz(b);
+            TROCADOS.add(b);
+        }
         Object s = a.e.golpe.g("sons");
         if (s instanceof Arr l) for (Object x : l.lista()) a.sons.add(((Arr) x).lista());
         return true;
@@ -173,7 +192,7 @@ public final class Teatro {
                 if (carga > 0) q = Math.max(q, ate - carga);
                 if (t + .025 < q) continue;
                 a.sons.remove(i);
-                if (t > q + .6) continue;
+                if (t > q + .6 || q < a.e.comeco - .05) continue;
                 String quem = a.cena.quem();
                 SomDoGolpe som = new SomDoGolpe(ResourceLocation.fromNamespaceAndPath(Elenco.mod(quem), quem + "." + s[0]), (float) Math.min(1, vol * .8), a.cena.dono() == eu() ? null : a.cena.praMundo(0, 1.5, 0));
                 Minecraft.getInstance().getSoundManager().play(som);
@@ -212,7 +231,7 @@ public final class Teatro {
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
             if (a.e == null || a.cena.dono() != p.getId()) continue;
-            double t = a.agora(parcial), solta = a.soltaEm(), peso = suave(a.relogio(parcial) / ENTRA) * (1 - suave((t - solta) / SAI));
+            double t = a.agora(parcial), solta = a.soltaEm(), peso = (a.emenda ? 1 : suave(a.relogio(parcial) / ENTRA)) * (1 - suave((t - solta) / SAI));
             if (peso <= 0) continue;
             Jo st = (Jo) a.e.palco.g("st");
             st.p("yaw", Math.toRadians(-Mth.wrapDegrees(p.getViewYRot(parcial) - a.yaw)));
@@ -337,6 +356,13 @@ public final class Teatro {
         Mesa.antes();
         try {
             Peles.blocos();
+            // a parte clara da poeira é mais clara e um pouco mais cinza que o chão de onde ela saiu
+            double media = (a.piso[0] + a.piso[1] + a.piso[2]) / 3;
+            for (int i = 0; i < 3; i++) {
+                Pincel.PO[i] = (float) (a.piso[i] * .78);
+                Pincel.PO[3 + i] = (float) Math.min(.95, (a.piso[i] * .8 + media * .2) * 1.4);
+                Pincel.PO[6 + i] = (float) (a.piso[i] * .95);
+            }
             a.filme.desenha(tela.frameBufferId, FxPost.sceneColor(), FxPost.sceneDepth(), tela.width, tela.height, v, p, cam.position, lu);
         } finally {
             Mesa.depois();

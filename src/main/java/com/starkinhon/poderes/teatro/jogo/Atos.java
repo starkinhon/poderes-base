@@ -57,7 +57,12 @@ public final class Atos {
         private double corte = -1;
         private Runnable aoCortar;
         private int feito = -1;
+        private boolean trocado, livre;
+        private java.util.function.IntPredicate aperta;
+        private double soltaEm = -1;
         private Runnable solta;
+        private final List<Runnable> larguem = new ArrayList<>();
+        private final List<java.util.function.Consumer<Ato>> prontos = new ArrayList<>();
 
         private Ato(Cena cena, ServerLevel mundo, LivingEntity dono, LivingEntity alvo, double certo) {
             this.cena = cena;
@@ -71,20 +76,45 @@ public final class Atos {
 
         /** Faz uma coisa num instante do golpe. */
         public Ato em(double t, Runnable faz) { horas.add(new Hora(t, faz)); return this; }
+        /** Faz quando o golpe acaba de ser montado: daí em diante dá pra perguntar as marcas dele. */
+        public Ato pronto(java.util.function.Consumer<Ato> faz) { prontos.add(faz); return this; }
+        /** O instante da marca i da prévia; só depois de pronto. */
+        public double marca(int i) { return partitura.ensaio.marca(i); }
+        /** Faz na hora da marca i. */
+        public Ato naMarca(int i, double depois, Runnable faz) { return pronto(a -> a.em(a.marca(i) + depois, faz)); }
+        /** Uma conta que o golpe deixou guardada nele; só depois de pronto. */
+        public Object dado(String k) { return partitura.ensaio.golpe.g(k); }
+        /** O alvo escapou: o corpo dele fica com ele, e a cena segue sem ele. */
+        public void escapou() {
+            larguem.forEach(Runnable::run);
+            larguem.clear();
+            livre = true;
+            perto(mundo, cena.origem(), new ModPayloads.CenaCorta(cena.id(), -1));
+        }
+        /** O que fazer quando quem usou aperta de novo a tecla desse golpe (ou qualquer outra dele) enquanto ele acontece. */
+        public Ato aoApertar(java.util.function.IntPredicate faz) { aperta = faz; return this; }
+        /** Onde um ponto do golpe fica no mundo. */
+        public Vec3 ponto(double x, double y, double z) { return cena.praMundo(x, y, z); }
         /** Faz uma coisa em todo tick de um trecho; recebe o instante. */
         public Ato entre(double de, double ate, DoubleConsumer faz) { trechos.add(new Trecho(de, ate, faz)); return this; }
         /** O que fazer se o golpe for cortado. */
         public Ato seCortar(Runnable faz) { aoCortar = faz; return this; }
         /** O corpo do alvo vai por onde a cena leva, de t0 a t1. */
         public Ato prende(double t0, double t1) {
-            if (alvo != null) em(t0, () -> Freeze.holdLookFree(alvo, (int) Math.ceil((t1 - t0) * 20), age -> lugarAlvo()));
+            if (alvo != null) em(t0, () -> {
+                if (livre) return;
+                // a folga cobre as paradas de impacto; quem solta é a hora t1
+                Runnable larga = Freeze.holdLookFree(alvo, (int) Math.ceil((t1 - t0) * 20) + 60, age -> lugarAlvo());
+                larguem.add(larga);
+                em(t1, larga);
+            });
             return this;
         }
 
         public double agora() {
             double s = tick() / 20.;
             Partitura p = partitura;
-            return p == null ? s : p.ensaio.tempo(s);
+            return p == null ? s + cena.pares().getOrDefault("de", 0.) : p.ensaio.tempo(s);
         }
         public int tick() { return (int) (mundo.getGameTime() - inicio); }
         public boolean cortado() { return corte >= 0; }
@@ -100,19 +130,37 @@ public final class Atos {
 
         /** Corta o golpe agora: a cena some, e o que ainda não aconteceu não acontece. */
         public void corta() {
-            if (corte >= 0) return;
+            if (corte >= 0 || trocado) return;
             corte = agora();
-            horas.clear();
-            trechos.clear();
-            if (solta != null) solta.run();
+            larga();
             if (aoCortar != null) aoCortar.run();
             perto(mundo, cena.origem(), new ModPayloads.CenaCorta(cena.id(), (float) corte));
         }
 
+        private void larga() {
+            horas.clear();
+            trechos.clear();
+            prontos.clear();
+            soltar();
+            larguem.forEach(Runnable::run);
+            larguem.clear();
+        }
+        private void soltar() {
+            if (solta != null) solta.run();
+            solta = null;
+        }
+
         private boolean passa() {
+            if (trocado) return true;
             double t = agora();
+            if (soltaEm >= 0 && t >= soltaEm) soltar();
             if (corte < 0 && (!dono.isAlive() || dono.isRemoved() || t < certo && dono.getData(ModAttachments.POWER).interrupts != cortes)) corta();
             if (corte >= 0) return true;
+            if (partitura != null && !prontos.isEmpty()) {
+                List<java.util.function.Consumer<Ato>> l = List.copyOf(prontos);
+                prontos.clear();
+                for (var f : l) f.accept(this);
+            }
             // uma coisa marcada pode marcar outra, ou cortar o golpe
             for (Hora h : List.copyOf(horas)) if (t >= h.t && horas.remove(h)) h.faz.run();
             for (Trecho q : List.copyOf(trechos)) if (corte < 0 && t >= q.de && t < q.ate) q.faz.accept(t);
@@ -125,7 +173,7 @@ public final class Atos {
                 feito++;
                 quebra(mundo, q);
             }
-            return feito + 1 >= p.ticks && horas.isEmpty();
+            return feito + 1 >= p.ticks && horas.isEmpty() && prontos.isEmpty();
         }
     }
 
@@ -138,6 +186,8 @@ public final class Atos {
         private double certo, solta = -1;
         private Vec3 origem;
         private Float giro;
+        private Vec3 parte = Vec3.ZERO;
+        private Ato velho;
         private final Map<String, Double> pares = new HashMap<>();
 
         private Pedido(LivingEntity dono, String quem, String golpe) { this.dono = dono; this.quem = quem; this.golpe = golpe; }
@@ -147,6 +197,14 @@ public final class Atos {
         public Pedido origem(Vec3 o) { origem = o; return this; }
         public Pedido giro(float g) { giro = g; return this; }
         public Pedido par(String k, double v) { pares.put(k, v); return this; }
+        /** Este golpe continua o outro: na tela, um entra no lugar do outro sem corte. */
+        public Pedido troca(Ato a) { velho = a; return this; }
+        /** Só um pedaço do golpe, em segundos dele. */
+        public Pedido trecho(double de, double ate) { pares.put("de", de); pares.put("ate", ate); return this; }
+        /** Onde, no espaço do golpe, quem usa está quando ele começa (quase sempre o zero). */
+        public Pedido parte(double x, double y, double z) { parte = new Vec3(x, y, z); return this; }
+        /** Vira o golpe pra esse lugar. */
+        public Pedido pra(Vec3 p) { Vec3 d = p.subtract(dono.position()); giro = (float) Math.toDegrees(Math.atan2(-d.x, d.z)); return this; }
         /** Até esse instante, levar um golpe corta este; depois ele acontece de qualquer jeito. */
         public Pedido certo(double t) { certo = t; return this; }
         /** Quando quem usou volta a mandar no próprio corpo. */
@@ -157,7 +215,15 @@ public final class Atos {
         public Ato comeca() {
             ServerLevel mundo = (ServerLevel) dono.level();
             if (solta >= 0) pares.put("solta", solta);
-            Cena cena = new Cena(proximo++, quem, golpe, pot, modo, dono.getId(), alvo == null ? -1 : alvo.getId(), origem != null ? origem : pes(dono), giro != null ? giro : dono.getYRot(), Map.copyOf(pares));
+            if (velho != null) {
+                pares.put("troca", (double) velho.cena.id());
+                velho.trocado = true;
+                velho.larga();
+            }
+            float g = giro != null ? giro : dono.getYRot();
+            double co = Math.cos(Math.toRadians(g)), se = -Math.sin(Math.toRadians(g));
+            Vec3 o = (origem != null ? origem : pes(dono)).subtract(parte.x * co + parte.z * se, parte.y, -parte.x * se + parte.z * co);
+            Cena cena = new Cena(proximo++, quem, golpe, pot, modo, dono.getId(), alvo == null ? -1 : alvo.getId(), o, g, Map.copyOf(pares));
             Ato a = new Ato(cena, mundo, dono, alvo, certo);
             perto(mundo, cena.origem(), new ModPayloads.CenaComeca(cena, 0));
             Terreno terreno = new Terreno(mundo, cena);
@@ -170,12 +236,16 @@ public final class Atos {
                     PoderesMod.LOGGER.error("O golpe {} {} não montou no servidor", quem, golpe, e);
                 }
             });
-            if (solta > 0) a.solta = Freeze.holdLookFree(dono, (int) Math.ceil(solta * 20), age -> a.lugarDono());
+            if (solta > pares.getOrDefault("de", 0.)) a.solta = Freeze.holdLookFree(dono, (int) Math.ceil((solta - pares.getOrDefault("de", 0.)) * 20) + 60, age -> a.lugarDono());
+            a.soltaEm = solta;
             if (pares.containsKey("preso0")) a.prende(pares.get("preso0"), pares.get("preso1"));
             VIVOS.add(a);
             Tasks.addLasting(age -> {
                 boolean fim = a.passa();
-                if (fim) VIVOS.remove(a);
+                if (fim) {
+                    VIVOS.remove(a);
+                    a.larga();
+                }
                 return fim;
             }, () -> VIVOS.remove(a));
             return a;
@@ -184,6 +254,11 @@ public final class Atos {
 
     public static Pedido pede(LivingEntity dono, String quem, String golpe) { return new Pedido(dono, quem, golpe); }
 
+    /** Uma tecla de golpe chegou: true = algum golpe que já está acontecendo ficou com ela. */
+    public static boolean tecla(LivingEntity quem, int slot) {
+        for (Ato a : List.copyOf(VIVOS)) if (a.dono == quem && a.aperta != null && !a.trocado && a.corte < 0 && a.aperta.test(slot)) return true;
+        return false;
+    }
     public static List<Ato> vivos() { return VIVOS; }
     public static void limpa() { VIVOS.clear(); }
 
