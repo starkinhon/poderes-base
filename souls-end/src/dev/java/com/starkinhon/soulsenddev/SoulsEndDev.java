@@ -56,6 +56,7 @@ public final class SoulsEndDev {
                     case "tecla" -> tecla(mc, q[2], true);
                     case "solta" -> tecla(mc, q[2], false);
                     case "olha" -> { String[] a = q[2].split(" "); mc.player.setYRot(Float.parseFloat(a[0])); mc.player.setXRot(Float.parseFloat(a[1])); }
+                    case "aperta" -> mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 69, 0, 1, 0);
                     case "fim" -> mc.stop();
                     case "camera" -> mc.options.setCameraType(net.minecraft.client.CameraType.valueOf(q[2].toUpperCase(Locale.ROOT)));
                     default -> mc.player.connection.sendCommand(q.length > 2 ? q[1] + " " + q[2] : q[1]);
