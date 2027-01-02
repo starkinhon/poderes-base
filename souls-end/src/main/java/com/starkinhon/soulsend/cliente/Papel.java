@@ -129,6 +129,66 @@ final class Papel {
         BufferUploader.drawWithShader(b.buildOrThrow());
     }
 
+    /**
+     * Imagem redonda girada no próprio eixo. varre = quanto do círculo já foi traçado, a partir do alto; soma = luz, que só clareia. tam é o lado
+     * inteiro da imagem.
+     */
+    void gira(ResourceLocation q, double x, double y, double tam, double giro, double a, double varre, boolean soma) {
+        for (; a > .003 && varre > 0; a -= 1) {
+            g.flush();
+            RenderSystem.enableBlend();
+            if (soma) RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
+            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+            RenderSystem.setShaderTexture(0, q);
+            int k = argb(BRANCO, a), n = (int) Math.ceil(64 * lim(varre));
+            Matrix4f m = g.pose().last().pose();
+            BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX_COLOR);
+            for (int i = 0; i < n; i++) {
+                double c = -Math.PI / 2 + Math.PI * 2 * lim(varre) * i / n, d = -Math.PI / 2 + Math.PI * 2 * lim(varre) * (i + 1) / n;
+                b.addVertex(m, (float) x, (float) y, 0).setUv(.5f, .5f).setColor(k);
+                for (double v : new double[]{d, c}) b.addVertex(m, (float) (x + Math.cos(v) * tam / 2), (float) (y + Math.sin(v) * tam / 2), 0).setUv((float) (.5 + .5 * Math.cos(v - giro)), (float) (.5 + .5 * Math.sin(v - giro))).setColor(k);
+            }
+            BufferUploader.drawWithShader(b.buildOrThrow());
+            RenderSystem.defaultBlendFunc();
+        }
+    }
+    void disco(int[] c, double x, double y, double r, double a) { disco(c, x, y, r, a, a); }
+    /** a = no meio, fora = na beirada. */
+    void disco(int[] c, double x, double y, double r, double a, double fora) {
+        if (a <= .003 || r <= 0) return;
+        g.flush();
+        RenderSystem.enableBlend();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        Matrix4f m = g.pose().last().pose();
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
+        for (int i = 0; i < 48; i++) {
+            b.addVertex(m, (float) x, (float) y, 0).setColor(argb(c, a));
+            for (int j = 1; j >= 0; j--) b.addVertex(m, (float) (x + Math.cos((i + j) * Math.PI / 24) * r), (float) (y + Math.sin((i + j) * Math.PI / 24) * r), 0).setColor(argb(c, fora));
+        }
+        BufferUploader.drawWithShader(b.buildOrThrow());
+    }
+    /** Um fio de luz passando pelos pontos {x, y}; n = quantos pontos já apareceram. */
+    void fio(double[][] l, int n, double grossura, int[] c, double a) {
+        if (a <= .003 || n < 2) return;
+        g.flush();
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
+        RenderSystem.disableCull();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        Matrix4f m = g.pose().last().pose();
+        int k = argb(c, a);
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
+        for (int i = 0; i < n; i++) {
+            double[] p = l[Math.max(0, i - 1)], q = l[Math.min(n - 1, i + 1)];
+            double dx = q[0] - p[0], dy = q[1] - p[1], d = Math.max(1e-6, Math.hypot(dx, dy)), e = grossura / 2;
+            b.addVertex(m, (float) (l[i][0] - dy / d * e), (float) (l[i][1] + dx / d * e), 0).setColor(k);
+            b.addVertex(m, (float) (l[i][0] + dy / d * e), (float) (l[i][1] - dx / d * e), 0).setColor(k);
+        }
+        BufferUploader.drawWithShader(b.buildOrThrow());
+        RenderSystem.enableCull();
+        RenderSystem.defaultBlendFunc();
+    }
+
     // ---------- letra ----------
 
     double larg(String s) { return fonte.width(s) * (3 / 3.); }

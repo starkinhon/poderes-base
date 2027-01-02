@@ -75,7 +75,7 @@ public final class Corpo extends Entity {
     }
     /** Quem morre pelo Fim, por qualquer golpe dele, deixa o corpo. */
     static void morreu(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer v) || !(e.getSource().getEntity() instanceof LivingEntity c) || c == v || !"fim".equals(c.getData(ModAttachments.POWER).power)) return;
+        if (!(e.getEntity() instanceof ServerPlayer v) || !(e.getSource().getEntity() instanceof LivingEntity c) || c == v || !Estoque.ehFim(c)) return;
         // uma cena ainda está mostrando esse corpo
         Atos.Ato a = Atos.vivos().stream().filter(q -> q.alvo == v && q.cena.pares().getOrDefault("preso1", -1.) > q.agora()).findFirst().orElse(null);
         double ate = a == null ? 0 : a.cena.pares().get("preso1");

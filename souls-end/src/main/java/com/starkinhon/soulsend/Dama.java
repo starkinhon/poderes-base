@@ -204,7 +204,7 @@ final class Dama {
             for (LivingEntity v : dentro(a, d)) {
                 double longe = longe(c, v);
                 if (v == c || longe > r + .6 || !ja.add(v)) continue;
-                boolean inimigo = Combat.isTarget(v, c), fim = "fim".equals(v.getData(ModAttachments.POWER).power);
+                boolean inimigo = Combat.isTarget(v, c), fim = Estoque.ehFim(v);
                 // o Fim aguenta o empurrão e fica preso com ela; aliado sai sem se machucar
                 double forca = fim ? .5 : .55 + .13 * (13.5 - longe), sobe = fim ? .1 : .42;
                 Vec3 dir = new Vec3(v.getX() - c.getX(), 0, v.getZ() - c.getZ());
@@ -316,7 +316,7 @@ final class Dama {
             return false;
         }
         double longe = Math.max(3.2, longe(c, alvo));
-        boolean gente = alvo instanceof ServerPlayer, fim = "fim".equals(alvo.getData(ModAttachments.POWER).power);
+        boolean gente = alvo instanceof ServerPlayer, fim = Estoque.ehFim(alvo);
         Duelo d = new Duelo();
         d.dama = c;
         d.outro = alvo;

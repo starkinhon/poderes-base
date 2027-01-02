@@ -12,6 +12,8 @@ record Elencado(String id, int[][] cor, boolean fino, Pose pose, List<Golpe> gol
     /** slot = o da base (0-3 Z X C V, 7 B, 8-12 com Shift); segura = o jeito segurado da mesma tecla. */
     record Golpe(String arte, int slot, boolean segura, String texto) {
         ResourceLocation icone() { return tex("ic/" + arte); }
+        /** A hora em que essa técnica chega nas teclas do Fim durante o roubo, em segundos da cena. */
+        static double chega(int i) { return 2.75 + .95 * i + 1.35 + .55; }
         ResourceLocation cena() { return tex("ce/" + arte); }
         Component nome() { return Component.translatable(texto); }
         Component desc() { return Component.translatable(texto + ".desc"); }
@@ -36,14 +38,20 @@ record Elencado(String id, int[][] cor, boolean fino, Pose pose, List<Golpe> gol
         }).toList());
     }
     static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, "textures/telas/" + n + ".png"); }
+    /** Os kits roubados: o Fim, com os golpes do dono nas cores dele. */
+    private static final java.util.Map<String, Elencado> ROUBADOS = new java.util.HashMap<>();
     static Elencado de(String id) {
+        if (id.startsWith("fim_")) return ROUBADOS.computeIfAbsent(id, k -> {
+            Elencado dono = de(k.substring(4)), fim = TODOS.get(0);
+            return dono == null ? null : new Elencado(k, fim.cor, false, fim.pose, dono.golpes.stream().map(g -> new Golpe("r" + g.arte, g.slot, g.segura, g.texto)).toList());
+        });
         for (Elencado e : TODOS) if (e.id.equals(id)) return e;
         return null;
     }
     int lugar() { return TODOS.indexOf(this); }
     Component nome() { return Component.translatable("power.poderes." + id); }
     Component frase() { return Component.translatable("power.poderes." + id + ".desc"); }
-    ResourceLocation pele() { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, "textures/entity/" + id + ".png"); }
+    ResourceLocation pele() { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, "textures/entity/" + (id.startsWith("fim_") ? "fim" : id) + ".png"); }
     /** O golpe de uma tecla; null = ele não tem. */
     Golpe golpe(int slot) {
         for (Golpe g : golpes) if (g.slot == slot && !g.segura) return g;

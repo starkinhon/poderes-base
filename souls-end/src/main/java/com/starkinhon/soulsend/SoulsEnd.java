@@ -49,12 +49,21 @@ public final class SoulsEnd {
         Elenco.registra(ID, "tra", () -> { var t = new com.starkinhon.soulsend.gerado.tra.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "dama", () -> { var t = new com.starkinhon.soulsend.gerado.dama.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "fim", () -> { var t = new com.starkinhon.soulsend.gerado.fim.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
+        // as mesmas técnicas na mão do Fim, nas cores dele
+        Elenco.registra(ID, "rcla", "cla", () -> { var t = new com.starkinhon.soulsend.gerado.rcla.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
+        Elenco.registra(ID, "rvan", "van", () -> { var t = new com.starkinhon.soulsend.gerado.rvan.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
+        Elenco.registra(ID, "rmes", "mes", () -> { var t = new com.starkinhon.soulsend.gerado.rmes.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
+        Elenco.registra(ID, "rtra", "tra", () -> { var t = new com.starkinhon.soulsend.gerado.rtra.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
+        Elenco.registra(ID, "rdama", "dama", () -> { var t = new com.starkinhon.soulsend.gerado.rdama.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
+        com.starkinhon.poderes.teatro.jogo.Atos.cara = (c, q) -> !q.equals("fim") && Estoque.ehFim(c) ? "r" + q : q;
+        com.starkinhon.poderes.power.PowerLogic.before = Estoque::travado;
         Powers.register(Clarao.poder());
         Powers.register(Vanguarda.poder());
         Powers.register(Mestre.poder());
         Powers.register(Trapaceiro.poder());
         Powers.register(Dama.poder());
         Powers.register(Fim.poder());
+        Estoque.registra();
         Combat.mates = Grupo::juntos;
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
@@ -64,14 +73,16 @@ public final class SoulsEnd {
             Grupo.tick(e.getServer());
             Personagens.tick(e.getServer());
             Recusa.tick(e.getServer());
+            Estoque.tick(e.getServer());
         });
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();
             Personagens.limpa();
             Regras.limpa();
+            Estoque.limpa();
             Trapaceiro.esquece();
         });
-        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.conta(p); Fim.devolve(p); Personagens.entrou(p); } });
+        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.conta(p); Fim.devolve(p); Personagens.entrou(p); Estoque.entrou(p); } });
         jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.sai(p, false); Personagens.saiu(p); } });
         jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
         // quem está oculto não faz barulho nem é achado pelos bichos
@@ -79,7 +90,7 @@ public final class SoulsEnd {
         jogo.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() != null && Ocultos.esta(e.getNewAboutToBeSetTarget())) e.setCanceled(true); });
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Recusa::morre);
         jogo.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Corpo::morreu);
-        jogo.addListener((LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Regras.morreu(p); });
+        jogo.addListener((LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Regras.morreu(p); Estoque.morreu(p); } });
     }
 
     public static EntityType<Clone> tipoClone() { return CLONE.get(); }

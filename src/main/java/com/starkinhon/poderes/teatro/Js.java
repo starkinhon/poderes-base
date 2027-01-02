@@ -209,7 +209,9 @@ public final class Js {
             case "includes": return s.contains(s(a[0]));
             case "startsWith": return s.startsWith(s(a[0]));
             case "endsWith": return s.endsWith(s(a[0]));
-            case "indexOf": return (double) s.indexOf(s(a[0]));
+            case "indexOf": return (double) s.indexOf(s(a[0]), a.length > 1 ? (int) n(a[1]) : 0);
+            case "lastIndexOf": return (double) (a.length > 1 ? s.lastIndexOf(s(a[0]), (int) n(a[1])) : s.lastIndexOf(s(a[0])));
+            case "search": { Matcher m = ((Re) a[0]).p.matcher(s); return m.find() ? (double) m.start() : -1.; }
             case "charCodeAt": { int i = a.length > 0 ? (int) n(a[0]) : 0; return i < s.length() ? (double) s.charAt(i) : Double.NaN; }
             case "slice": { int n = s.length(), i = (int) n(a[0]), j = a.length > 1 && a[1] != null ? (int) n(a[1]) : n; if (i < 0) i = Math.max(0, n + i); if (j < 0) j = n + j; j = Math.min(j, n); return i >= j ? "" : s.substring(i, j); }
             case "split": { Arr r = new Arr(); if (s(a[0]).isEmpty()) return lista(s); int i = 0, j; String q = s(a[0]); while ((j = s.indexOf(q, i)) >= 0) { r.push((Object) s.substring(i, j)); i = j + q.length(); } r.push((Object) s.substring(i)); return r; }

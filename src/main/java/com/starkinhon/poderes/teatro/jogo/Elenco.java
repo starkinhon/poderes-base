@@ -22,6 +22,13 @@ public final class Elenco {
         MOD.put(quem, mod);
         QUEM.put(quem, nova);
     }
+    private static final Map<String, String> SONS = new ConcurrentHashMap<>();
+    /** quem usa os mesmos sons de outro. */
+    public static void registra(String mod, String quem, String sons, Supplier<Casa> nova) {
+        SONS.put(quem, sons);
+        registra(mod, quem, nova);
+    }
+    public static String sons(String quem) { return SONS.getOrDefault(quem, quem); }
     public static String mod(String quem) { return MOD.get(quem); }
     public static Casa nova(String quem) {
         Supplier<Casa> s = QUEM.get(quem);

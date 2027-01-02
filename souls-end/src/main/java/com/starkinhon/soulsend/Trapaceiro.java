@@ -80,6 +80,14 @@ final class Trapaceiro {
         // explodem um atrás do outro, com os intervalos da prévia
         int[] espera = {0, 3, 5, 7, 10};
         for (int i = 0; i < time.size(); i++) divide(c, time.get(i), 400 + espera[i % 5], true);
+        // o Fim não tem time: as cinco cópias são todas dele, abertas em volta
+        if (Estoque.ehFim(c)) for (int i = 1; i < 5; i++) {
+            double a = Math.toRadians(c.getYRot() + 72 * i), r = 2.2;
+            Vec3 onde = c.position().add(-Math.sin(a) * r, 0, Math.cos(a) * r);
+            onde = new Vec3(onde.x, Fim.chao(m, onde), onde.z);
+            Atos.pede(c, "tra", "z").origem(onde).parte(.3, 0, 4.1).par("palco", 0).par("alvo", NINGUEM).trecho(.84, 1.5).solta(.001).so(p -> p == c || p instanceof ServerPlayer q && Grupo.juntos(q, c)).comeca();
+            Clone.nasce(c, c, 400 + espera[i], true).moveTo(onde.x, onde.y, onde.z, c.getYRot(), 0);
+        }
         return true;
     }
 
@@ -127,7 +135,7 @@ final class Trapaceiro {
     private record Lugar(Vec3 onde, float vida, int tick) {}
     private static final Map<UUID, ArrayDeque<Lugar>> RASTRO = new HashMap<>();
     static void anota(ServerPlayer p) {
-        if (!"trapaceiro".equals(p.getData(ModAttachments.POWER).power) || !p.isAlive()) {
+        if (!p.getData(ModAttachments.POWER).power.endsWith("trapaceiro") || !p.isAlive()) {
             if (!RASTRO.isEmpty()) RASTRO.remove(p.getUUID());
             return;
         }
@@ -170,6 +178,8 @@ final class Trapaceiro {
         List<LivingEntity> ini = Combat.inRadius(m, c.position().add(0, 1, 0), 12, c).stream().filter(e -> !(e instanceof Clone)).sorted(Comparator.comparingDouble(e -> e.distanceToSqr(c))).limit(6).toList();
         List<LivingEntity> time = new ArrayList<>();
         if (c instanceof ServerPlayer p) for (ServerPlayer q : Grupo.outros(p)) if (q.level() == m && q.isAlive() && q.distanceToSqr(c) < 28 * 28 && time.size() < 4) time.add(q);
+        // quem o Decreto levantou também é time do Fim
+        if (Estoque.ehFim(c)) for (Clone q : m.getEntitiesOfClass(Clone.class, c.getBoundingBox().inflate(25), k -> k.morto() && k.isAlive() && k.mestre() == c)) if (time.size() < 4) time.add(q);
         if (ini.isEmpty() && time.isEmpty()) return false;
         UltPrep.begin(c);
         float giro = ini.isEmpty() ? c.getYRot() : giro(c.position(), ini.get(0).position());

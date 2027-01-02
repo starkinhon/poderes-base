@@ -207,7 +207,7 @@ public final class Teatro {
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        if (mc.player != null) aquece(mc.player.getData(com.starkinhon.poderes.ModAttachments.POWER).power);
+        if (mc.player != null) aquece(palco.apply(mc.player.getData(com.starkinhon.poderes.ModAttachments.POWER).power));
         aquecePlaca();
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
@@ -264,7 +264,7 @@ public final class Teatro {
                 a.sons.remove(i);
                 if (t > q + .6 || q < a.e.comeco - .05) continue;
                 String quem = a.cena.quem();
-                SomDoGolpe som = new SomDoGolpe(ResourceLocation.fromNamespaceAndPath(Elenco.mod(quem), quem + "." + s[0]), (float) Math.min(1, vol * .8), a.cena.dono() == eu() ? null : a.cena.praMundo(0, 1.5, 0));
+                SomDoGolpe som = new SomDoGolpe(ResourceLocation.fromNamespaceAndPath(Elenco.mod(quem), Elenco.sons(quem) + "." + s[0]), (float) Math.min(1, vol * .8), a.cena.dono() == eu() ? null : a.cena.praMundo(0, 1.5, 0));
                 Minecraft.getInstance().getSoundManager().play(som);
                 a.tocando.add(new Object[]{som, carga > 0 ? Double.NaN : ate});
             }
@@ -502,6 +502,8 @@ public final class Teatro {
     private static final java.util.Set<String> QUENTES = new java.util.HashSet<>();
     private static final java.util.concurrent.BlockingQueue<Ensaio> PRONTOS = new java.util.concurrent.ArrayBlockingQueue<>(1);
 
+    /** Poder -> nome dos golpes dele no {@link Elenco}, quando não é o mesmo. */
+    public static java.util.function.UnaryOperator<String> palco = p -> p;
     public static void aquece(String quem) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || !Elenco.nomes().contains(quem) || !QUENTES.add(quem)) return;

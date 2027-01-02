@@ -63,7 +63,9 @@ final class HudDuelo {
         }
         boolean acabou = u.venceu() > 0, escapou = u.venceu() == 2, souDama = u.dama() == mc.player.getId();
         Entity outro = mc.level.getEntity(u.outro());
-        Elencado dama = Elencado.de("dama"), dele = outro instanceof AbstractClientPlayer q ? Elencado.de(Personagens.de(q.getUUID())) : null;
+        boolean roubada = mc.level.getEntity(u.dama()) instanceof AbstractClientPlayer q0 && Personagens.de(q0.getUUID()).equals("fim");
+        int[] GELO = roubada ? VERDE : HudDuelo.GELO;
+        Elencado dama = Elencado.de(roubada ? "fim" : "dama"), dele = outro instanceof AbstractClientPlayer q ? Elencado.de(Personagens.de(q.getUUID())) : null;
         int[] cor = dele == null || dele.id().equals("fim") ? VERDE : dele.cor()[5], funda = mist(cor, TINTA, .68), media = mist(cor, TINTA, .42);
         String nome = dele != null ? dele.nome().getString() : outro == null ? "?" : outro.getName().getString();
         double w = p.w, h = p.h, k = p.t - comecou, some = acabou ? 1 - lim((p.t - fim - FICA + 350) / 350) : 1;

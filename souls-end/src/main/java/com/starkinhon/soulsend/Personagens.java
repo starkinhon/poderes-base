@@ -31,13 +31,14 @@ public final class Personagens {
     static void soube(Map<UUID, String> m) { SEI.putAll(m); }
     public static void esquece() { SEI.clear(); }
 
+    static String qual(ServerPlayer p) { return poder(p); }
     private static String poder(ServerPlayer p) {
         String s = p.getData(ModAttachments.POWER).power;
-        return SEIS.contains(s) ? s : "";
+        return Estoque.ehFim(s) ? "fim" : SEIS.contains(s) ? s : "";
     }
     static void escolhe(ServerPlayer p, String id) {
         PowerData d = p.getData(ModAttachments.POWER);
-        if (!SEIS.contains(id) || id.equals(d.power) || !p.isAlive()) return;
+        if (!SEIS.contains(id) || id.equals(poder(p)) || !p.isAlive()) return;
         // trocar no meio da luta zeraria as recargas
         if (CombatMode.fighting(p)) {
             p.displayClientMessage(Component.translatable("soulsend.tela.lutando"), true);
@@ -47,6 +48,7 @@ public final class Personagens {
         java.util.Arrays.fill(d.cooldowns, 0);
         PowerLogic.sync(p);
         conta(p);
+        Estoque.entrou(p);
     }
     private static void conta(ServerPlayer p) {
         String s = poder(p);

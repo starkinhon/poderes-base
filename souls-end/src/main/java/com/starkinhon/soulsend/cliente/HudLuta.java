@@ -5,6 +5,7 @@ import static com.starkinhon.soulsend.cliente.Papel.*;
 import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.client.Keybinds;
 import com.starkinhon.poderes.power.PowerData;
+import com.starkinhon.soulsend.Kit;
 import com.starkinhon.soulsend.cliente.Elencado.Golpe;
 
 import net.minecraft.client.DeltaTracker;
@@ -54,7 +55,7 @@ final class HudLuta {
             int q = dados.cooldowns[i];
             if (q > ANTES[i] + 1) {
                 TOTAL[i] = q;
-                if (q < PowerData.SPENT / 2 && c.golpe(i) != null) {
+                if (q < PowerData.SPENT / 2 && c.golpe(i) != null && Kit.falta(mc.player) <= 0) {
                     usou = p.t;
                     qual = i;
                 }
@@ -64,8 +65,14 @@ final class HudLuta {
         double vv = lim((p.t - virou) / 220), cs = Math.max(.06, Math.abs(Math.cos(vv * Math.PI))), ult = lim(dados.ult / PowerData.MAX_ULT), y = Math.max(22, p.h / 2 - 88), x1 = p.w - 9;
         boolean lado = vv < .5 ? !shift : shift;
         p.escreve(c.nome().getString(), x1, y - 19, BRANCO, 1, 1, TINTA);
+        // durante o roubo, cada tecla troca de dono na hora em que a técnica chega
+        Elencado deles = Kit.rouboDe.isEmpty() ? null : Elencado.de("fim_" + Kit.rouboDe);
+        double cena = (mc.level.getGameTime() - Kit.rouboEm + d.getGameTimeDeltaPartialTick(false)) / 20;
+        if (deles == c) deles = null;
         for (int i = 0; i < 5; i++) {
-            Golpe a = c.golpe(SLOTS[i]), b = c.golpe(VIRADO[i]), q = lado && b != null ? b : a;
+            double ha = deles == null ? -1 : chegou(deles, SLOTS[i], cena), hb = deles == null ? -1 : chegou(deles, VIRADO[i], cena);
+            Golpe a = (ha >= 0 ? deles : c).golpe(SLOTS[i]), b = (hb >= 0 ? deles : c).golpe(VIRADO[i]), q = lado && b != null ? b : a;
+            double brilho = ha >= 0 && hb >= 0 ? Math.min(ha, hb) : Math.max(ha, hb);
             if (q == null) continue;
             boolean ul = i == 4, daUlt = ul && q == a && !dados.noCooldown;
             double t = ul ? 36 : 27, x = x1 - t - (ul ? 0 : 4.5), w = t * (b != null ? cs : 1), x0 = x + (t - w) / 2;
@@ -75,6 +82,7 @@ final class HudLuta {
             p.cx(TINTA, x0 - 2.4, y - 2.4, w + 4.8, t + 4.8);
             p.cx(!ok ? APAGADA : ul ? mist(r[5], BRANCO, .5 + .5 * Math.sin(p.t / 160)) : r[5], x0 - 1.4, y - 1.4, w + 2.8, t + 2.8);
             p.img(q.icone(), x0, y, w, t, 1);
+            if (brilho >= 0 && brilho < .5) p.cx(mist(BRANCO, r[5], brilho * 2), x0 - 1.4, y - 1.4, w + 2.8, t + 2.8, 1 - brilho * 2);
             if (apaga > 0) {
                 p.cx(TINTA, x0, y, w, t * apaga, .8);
                 if (!gasta) p.cx(r[6], x0, y + t * apaga, w, .8);
@@ -96,13 +104,40 @@ final class HudLuta {
             }
             y += t + 8;
         }
+        // quem está sem as técnicas: eu, ou quem eu roubei
+        double eu = Kit.falta(mc.player);
+        String deQuem = eu > 0 ? null : Kit.espera(mc.level), s = eu > 0 ? Component.translatable("soulsend.fim.sem_voce", (int) Math.ceil(eu)).getString() : deQuem == null ? null : Component.translatable("soulsend.fim.sem", (Object[]) deQuem.split("\\|")).getString();
+        if (s != null) {
+            double lw = p.larg(s) + 12, x = x1 - p.larg(c.nome().getString()) - 10, yy = Math.max(22, p.h / 2 - 88) - 22;
+            p.cx(TINTA, x - lw, yy, lw, 14, .85);
+            p.cx(eu > 0 ? new int[]{255, 92, 84} : r[5], x - lw, yy, 2, 14);
+            p.escreve(s, x - 5, yy + 3.6, BRANCO, 1, 1);
+        }
         p.fim();
+    }
+
+    /** Há quantos segundos a técnica dessa tecla chegou; -1 = ainda não, ou ele não tem nada nessa tecla. */
+    private static double chegou(Elencado deles, int slot, double cena) {
+        int n = 0;
+        for (int i = 0; i < deles.golpes().size(); i++) {
+            Golpe g = deles.golpes().get(i);
+            // as lâminas do Trapaceiro são uma técnica só nas duas teclas
+            boolean mesma = i > 0 && deles.golpes().get(i - 1).arte().equals(g.arte());
+            if (!mesma && i > 0) n++;
+            if (g.slot() == slot && !g.segura()) return cena >= Golpe.chega(n) ? cena - Golpe.chega(n) : -1;
+        }
+        return -1;
     }
 
     /** A barra da ult fica no lugar da de experiência, com ou sem modo de combate. */
     static void camada(RenderGuiLayerEvent.Pre e) {
         // no duelo a tela é só dele
         if (HudDuelo.naTela() && NO_DUELO.contains(e.getName().getPath())) {
+            e.setCanceled(true);
+            return;
+        }
+        // o TAB do Fim é a roda das técnicas, não a lista de jogadores
+        if (e.getName().equals(VanillaGuiLayers.TAB_LIST) && Roda.minha()) {
             e.setCanceled(true);
             return;
         }

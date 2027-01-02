@@ -66,7 +66,7 @@ final class Recusa {
             e.setCanceled(true);
             return;
         }
-        if (!"fim".equals(c.getData(ModAttachments.POWER).power) || gasta(c)) {
+        if (!Estoque.ehFim(c) || gasta(c)) {
             USOU.remove(c.getUUID());
             return;
         }

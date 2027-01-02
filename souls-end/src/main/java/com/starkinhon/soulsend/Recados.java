@@ -67,6 +67,31 @@ final class Recados {
         @Override public Type<Escolhe> type() { return TYPE; }
     }
 
+    /** Servidor: os kits que o Fim tem guardados (o último é o que o toque no TAB traz). */
+    record Kits(List<String> donos) implements CustomPacketPayload {
+        static final Type<Kits> TYPE = tipo("kits");
+        static final StreamCodec<ByteBuf, Kits> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Kits::donos, Kits::new);
+        @Override public Type<Kits> type() { return TYPE; }
+    }
+    /** Servidor: esse jogador está sem as técnicas por esse tanto de ticks (0 = recuperou). */
+    record Selo(int quem, int ticks) implements CustomPacketPayload {
+        static final Type<Selo> TYPE = tipo("selo");
+        static final StreamCodec<ByteBuf, Selo> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Selo::quem, ByteBufCodecs.VAR_INT, Selo::ticks, Selo::new);
+        @Override public Type<Selo> type() { return TYPE; }
+    }
+    /** Servidor, pro Fim: o roubo que começou agora, de quem e de que personagem ("" = acabou ou foi cortado). */
+    record Roubo(String nome, String dono) implements CustomPacketPayload {
+        static final Type<Roubo> TYPE = tipo("roubo");
+        static final StreamCodec<ByteBuf, Roubo> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Roubo::nome, ByteBufCodecs.STRING_UTF8, Roubo::dono, Roubo::new);
+        @Override public Type<Roubo> type() { return TYPE; }
+    }
+    /** Cliente: o Fim troca de kit (joga = descarta esse). */
+    record TrocaKit(String kit, boolean joga) implements CustomPacketPayload {
+        static final Type<TrocaKit> TYPE = tipo("troca_kit");
+        static final StreamCodec<ByteBuf, TrocaKit> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, TrocaKit::kit, ByteBufCodecs.BOOL, TrocaKit::joga, TrocaKit::new);
+        @Override public Type<TrocaKit> type() { return TYPE; }
+    }
+
     static void registra(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
         r.playToClient(DoGrupo.TYPE, DoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> {
@@ -80,6 +105,13 @@ final class Recados {
         }));
         r.playToClient(Quem.TYPE, Quem.CODEC, (p, c) -> c.enqueueWork(() -> Personagens.soube(p.quem)));
         r.playToServer(Escolhe.TYPE, Escolhe.CODEC, (p, c) -> c.enqueueWork(() -> Personagens.escolhe((ServerPlayer) c.player(), p.id)));
+        r.playToClient(Kits.TYPE, Kits.CODEC, (p, c) -> c.enqueueWork(() -> Kit.meus = List.copyOf(p.donos)));
+        r.playToClient(Selo.TYPE, Selo.CODEC, (p, c) -> c.enqueueWork(() -> Kit.selo(c.player().level(), p.quem, p.ticks)));
+        r.playToClient(Roubo.TYPE, Roubo.CODEC, (p, c) -> c.enqueueWork(() -> Kit.roubo(c.player().level(), p.nome, p.dono)));
+        r.playToServer(TrocaKit.TYPE, TrocaKit.CODEC, (p, c) -> c.enqueueWork(() -> {
+            if (p.joga) Estoque.joga((ServerPlayer) c.player(), p.kit);
+            else Estoque.usa((ServerPlayer) c.player(), p.kit);
+        }));
         r.playToServer(Aperto.TYPE, Aperto.CODEC, (p, c) -> c.enqueueWork(() -> Dama.aperta((ServerPlayer) c.player())));
         r.playToServer(BotaoDoGrupo.TYPE, BotaoDoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> Grupo.botao((ServerPlayer) c.player(), p.o, p.nome)));
     }

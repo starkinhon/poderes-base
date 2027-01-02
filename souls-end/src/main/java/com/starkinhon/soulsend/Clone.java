@@ -87,6 +87,7 @@ public final class Clone extends PathfinderMob implements OwnableEntity {
         fim.level().addFreshEntity(c);
         return c;
     }
+    LivingEntity mestre() { return mestre; }
     public boolean morto() { return entityData.get(MORTO); }
     public String cara() { return entityData.get(CARA); }
     private static Vec3 andar(LivingEntity e) { return e instanceof ServerPlayer p ? p.getKnownMovement().multiply(1, 0, 1) : e.getDeltaMovement(); }

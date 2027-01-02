@@ -74,6 +74,7 @@ public final class SoulsEndDev {
                     case "fecha" -> mc.setScreen(null);
                     // clica x y: na tela aberta, contado em 640x360
                     case "clica" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseClicked(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360, 0); }
+                    case "mouse" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseMoved(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360); }
                     case "camera" -> mc.options.setCameraType(net.minecraft.client.CameraType.valueOf(q[2].toUpperCase(Locale.ROOT)));
                     default -> mc.player.connection.sendCommand(q.length > 2 ? q[1] + " " + q[2] : q[1]);
                 }
@@ -82,6 +83,8 @@ public final class SoulsEndDev {
         private static void tecla(Minecraft mc, String nome, boolean desce) {
             for (var k : mc.options.keyMappings) if (k.getName().equals(nome)) {
                 k.setDown(desce);
+                // com uma tela aberta, quem escuta a tecla é ela
+                if (!desce && mc.screen != null) mc.screen.keyReleased(k.getKey().getValue(), 0, 0);
                 if (desce) net.minecraft.client.KeyMapping.click(k.getKey());
             }
         }

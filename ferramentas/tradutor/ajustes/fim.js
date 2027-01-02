@@ -1,6 +1,6 @@
 // O que o jogo manda pros golpes do Fim. real 1 = no jogo (sem os figurantes da prévia).
 // Soltar a tecla troca a cena de quem segura por outra em que t0 é aquela hora.
-const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js', B = 'golpes/decreto.js', RG = 'golpes/ragdoll.js';
+const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js', B = 'golpes/decreto.js', RG = 'golpes/ragdoll.js', SF = 'golpes/sifao.js';
 const REAL = "REAL = THREE.par('real', 0)";
 module.exports = [
   // Z: a distância de quem ele mira
@@ -161,6 +161,25 @@ const noChao = (j, t) => { if (REAL) return v(BV[j].x, chao(BV[j].x, BV[j].z, t)
     if (REAL) { vo1.userData.L.forEach((b, i) => { const j = i % 7, tb = PO[j].tb + .08, t = tb + (TF - tb - .05) * r(), ang = r() * TAU, e = 5.4 * sqrt(r()); b.t0 = t - TB; b.leva = 1e9; NASCE.push({ t, j, f: () => { const x = BV[j].x + cos(ang) * e, z = BV[j].z + sin(ang) * e, q = v(x, H0[col(x, z)] - 1 - 2 * r(), z), ve = b.ve.clone(); b.p.copy(q); let tt = 0; while (tt < 7) { tt += .02; ve.y -= .42; q.addScaledVector(ve, .02); const h = chao(q.x, q.z, t) + b.s / 2; if (ve.y < 0 && q.y < h) { q.y = h - .02; break; } } b.q.copy(q); b.tl = tt; b.leva = TP - TB + hypot(q.x - CE.x, q.z - CE.z) / VO; } }); }); NASCE.sort((a, b) => a.t - b.t); }`],
   [V, 'p = alvo(9, t).p; return', 'p = REAL ? noChao(0, t) : alvo(9, t).p; return'],
   [V, 'T0 = t; corpo(t, P); t = tw(t);', 'T0 = t; if (REAL) { siga(t); if (t > TB - .5) { if (t < TF + .1) abre(t); nasce(t); } } corpo(t, P); t = tw(t);'],
+  // Shift+B: dele = de quem ele rouba (na ordem da lista VIT), ax/ay/az = onde está. volta 1 = só a hora em que o dono recupera, 2 = só a técnica que falha na mão dele
+  [SF, "let quem = 'clarao';", `const ${REAL}, VOLTA = THREE.par('volta', 0), SO = REAL && VOLTA < .5; let quem = Object.keys(VIT)[THREE.par('dele', 0)];`],
+  [SF, 'const ALVO = v(.4, 0, 9),', "const ALVO = v(THREE.par('ax', .4), THREE.par('ay', 0), THREE.par('az', 9)),"],
+  [SF, 'Object.assign(g1, { FIM: TB + 3.2,', 'Object.assign(g1, { FIM: SO || VOLTA > 1.5 ? TF + 2.7 : TB + 3.2,'],
+  [SF, 'poe(P.inim, PRESO, ALVO.x, .5, ALVO.z, PI);', 'poe(P.inim, PRESO, ALVO.x, .5 + ALVO.y, ALVO.z, PI);'],
+  [SF, '...F.coroa(r, { c: v(ALVO.x, .06, ALVO.z)', '...F.coroa(r, { c: v(ALVO.x, ALVO.y + .06, ALVO.z)'],
+  [SF, 'const sl = v(ALVO.x, .9, ALVO.z - .5);', 'const sl = v(ALVO.x, ALVO.y + .9, ALVO.z - .5);'],
+  [SF, 'const w = v(ALVO.x, 1.25, ALVO.z - .4);', 'const w = v(ALVO.x, ALVO.y + 1.25, ALVO.z - .4);'],
+  [SF, 'p: [ALVO.x + cos(a) * k, .2 + 1.5 * r(), ALVO.z + sin(a) * k]', 'p: [ALVO.x + cos(a) * k, ALVO.y + .2 + 1.5 * r(), ALVO.z + sin(a) * k]'],
+  [SF, 'p: [sl.x + .25 + rr(-.1, .1), 1.05 + rr(-.1, .1), sl.z - .2]', 'p: [sl.x + .25 + rr(-.1, .1), ALVO.y + 1.05 + rr(-.1, .1), sl.z - .2]'],
+  [SF, 'fer = Pretos.solta(P, S, [{ t: T1, c: v(ALVO.x, .6, ALVO.z)', 'const vale = t => VOLTA < .5 || (VOLTA > 1.5 ? t > TF - .1 && t < TB - .2 : t > TB - .2); fer = Pretos.solta(P, S.filter(q => vale(q.t)), [{ t: T1, c: v(ALVO.x, ALVO.y + .6, ALVO.z)'],
+  [SF, 'fum = Pretos.fumo(P, N); },', 'fum = Pretos.fumo(P, N.filter(q => vale(q[0][3]))); },'],
+  [SF, 'ALVO.x, sobe, ALVO.z, PI);', 'ALVO.x, sobe + ALVO.y, ALVO.z, PI);'],
+  [SF, 'pe = v(ALVO.x, sobe, ALVO.z), A =', 'pe = v(ALVO.x, sobe + ALVO.y, ALVO.z), A ='],
+  [SF, 'c: v(ALVO.x, .05, ALVO.z), d: v(0, 1, 0), r: 2.1', 'c: v(ALVO.x, ALVO.y + .05, ALVO.z), d: v(0, 1, 0), r: 2.1'],
+  [SF, 'const li = lento((t - TB - .1) / .8),', 'const li = SO ? lento((t - TF - 1.15) / .6) : VOLTA > 1.5 ? 1 : lento((t - TB - .1) / .8),'],
+  [SF, 'ace = lento((t - TB - .9) / .6),', 'ace = VOLTA > 1.5 ? 1 : lento((t - TB - .9) / .6),'],
+  [SF, 'sel.em(t < TL ? null', 'sel.em(t < TL || VOLTA > 1.5 ? null'],
+  [SF, '(1 - .8 * lento((t - TB) / 1.6)), ca =', '(VOLTA > .5 ? 0 : SO ? 1 - lento((t - TF - .9) / 1.6) : 1 - .8 * lento((t - TB) / 1.6)), ca ='],
   ['golpes/mistica.js', 'let le_ = r();', 'let le_ = r(), kN = -1; const dePo = [], deLe = [];'],
   ['golpes/mistica.js', 'of N) { const dentro = () =>', 'of N) { kN++; const dentro = () =>'],
   ['golpes/mistica.js', '(.75 + .5 * gr), r(), br ? 1 : 0, 0]]); }\n    le_ +=', '(.75 + .5 * gr), r(), br ? 1 : 0, 0]]); dePo.push(kN); }\n    le_ +='],

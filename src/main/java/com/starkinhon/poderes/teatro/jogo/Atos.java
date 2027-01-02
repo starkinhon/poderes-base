@@ -143,6 +143,8 @@ public final class Atos {
             return p == null ? s + cena.pares().getOrDefault("de", 0.) : p.ensaio.tempo(s);
         }
         public int tick() { return (int) (mundo.getGameTime() - inicio); }
+        /** Quem usou ainda está preso nos movimentos da cena. */
+        public boolean mandaNoCorpo() { return solta != null && corte < 0 && !trocado; }
         public boolean cortado() { return corte >= 0; }
         public Vec3 lugarAlvo() {
             Partitura.Passo p = passo();
@@ -299,7 +301,9 @@ public final class Atos {
         }
     }
 
-    public static Pedido pede(LivingEntity dono, String quem, String golpe) { return new Pedido(dono, quem, golpe); }
+    /** De quem é o golpe na tela: a mesma técnica pode ter outra cara na mão de outra pessoa (o Fim, com o que ele roubou). */
+    public static java.util.function.BiFunction<LivingEntity, String, String> cara = (dono, quem) -> quem;
+    public static Pedido pede(LivingEntity dono, String quem, String golpe) { return new Pedido(dono, cara.apply(dono, quem), golpe); }
 
     /** Uma tecla de golpe chegou: true = algum golpe que já está acontecendo ficou com ela. */
     public static boolean tecla(LivingEntity quem, int slot) {
