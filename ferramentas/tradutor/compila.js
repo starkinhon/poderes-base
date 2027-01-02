@@ -187,7 +187,7 @@ const argH = (e, t) => t === 'd' ? e.t === 'd' ? e.c : `Js.z(${e.c})` : t === 'i
 const MATF = { sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1, exp: 1, log: 1, sqrt: 1, abs: 1, floor: 1, ceil: 1, atan2: 2, pow: 2, cbrt: 1, tanh: 1, log2: 0, sinh: 1, cosh: 1 };
 function mat(k, args, n) { const d = () => args.map(a => par(a, 'd')); if (args.some(ts.isSpreadElement)) return J(`Js.${k}De(Js.junta(${argsO(args)}))`, 'd'); if (k === 'random') return J('Js.random()', 'd'); if (MATF[k]) return J(`Math.${k}(${d().join(', ')})`, 'd'); if (k === 'round' || k === 'sign' || k === 'imul') return J(`Js.${k}(${d().join(', ')})`, 'd'); if (k === 'trunc') return J(`(double) (long) (${d()[0]})`, 'd'); if (k === 'log2') return J(`(Math.log(${d()[0]}) / Math.log(2))`, 'd');
   if (k === 'hypot') return J(args.length < 4 ? `Js.hypot(${d().join(', ')})` : `Js.hypotDe(${argsO(args)})`, 'd'); if (k === 'max' || k === 'min') { const a = d(); return J(a.length === 1 ? a[0] : a.slice(1).reduce((x, y) => `Math.${k}(${x}, ${y})`, a[0]), 'd'); } throw erro(n, 'Math.' + k); }
-const TF = { ja: 1, pele: 1, arte: 1, alturas: 1 };
+const TF = { ja: 1, pele: 1, arte: 1, alturas: 1, par: 1, camada: 1 };
 function direta(fn, args) { const f = info(fn); f.metodo = true; const d = `${modDe(fn) === MOD ? 'this' : 'this.' + mod(modDe(fn))}.${f.nome}`; return J(`${d}(${argsP(fn, args)})`, f.ret); }
 function argsP(fn, args) { const o = []; fn.parameters.forEach((p, i) => { if (p.dotDotDotToken) { o.push(`new Arr(${argsO(args.slice(i))})`); return; } const t = tPar(p); if (i < args.length) { const e = ex(args[i], t); o.push(cv(e, t)); } else o.push(t === 'O' || !PRIM.has(t) ? `(${JT(t)}) null` : inicial(t)); }); return o.join(', '); }
 function chama(n) {

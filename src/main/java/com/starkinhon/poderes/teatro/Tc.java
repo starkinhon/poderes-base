@@ -16,6 +16,16 @@ public final class Tc {
     public static Object arte(Object nome, double n) {
         return ARTE.computeIfAbsent(Js.s(nome), k -> { byte[] b = leitor.apply(k); return new Num.U8(b != null ? b : new byte[n > 0 ? (int) (n * n * 4) : 256 * 160 * 4]); });
     }
+    /** Os números que o jogo manda pra um golpe antes de montar (a distância do alvo). Valem só na linha de execução que está montando. */
+    public static final ThreadLocal<Map<String, Double>> PARES = new ThreadLocal<>();
+    public static double par(Object nome, double daPrevia) {
+        Map<String, Double> m = PARES.get();
+        Double v = m == null ? null : m.get(Js.s(nome));
+        return v == null ? daPrevia : v;
+    }
+    /** No jogo cada bloco é a própria camada da textura de blocos; fora dele quem responde é a tabela da prévia. */
+    public static volatile boolean blocosDoJogo;
+    public static double camada(double b, double face) { return blocosDoJogo ? b : -1; }
     public static Object pele(Object nome) { return Tex.arquivo(nome); }
     public static Object ja(Object x, Object f) { return Js.ja(x, f); }
     public static Object alturas(Object v, double w, double d, double h, double oy) { return Vox.alturas(v, w, d, h, oy); }

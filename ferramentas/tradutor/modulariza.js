@@ -25,13 +25,16 @@ function palco(s, prontas) {
 // do mundo da prévia ficam as contas e os cortes do chão; quem diz quais blocos existem é o jogo (Mundo.usa)
 function mundo(s) {
   const linhas = s.split('\n'), pega = n => linhas.find(l => l.startsWith(n)) || (() => { throw new Error('mundo sem ' + n); })(), i = s.indexOf('const copia = '), j = s.indexOf('// Decadência: some tudo'), TEX = {}; [...s.matchAll(/^tile\('(\w+)'/gm)].forEach((m, k) => TEX[m[1]] = k);
-  return [pega('const T = '), pega('const B = '), ...['semente', 'hash', 'su', 'ruido', 'fbm'].map(n => pega(`const ${n} = `)), 'const TEX = ' + JSON.stringify(TEX) + ';', pega('const FACE = '), pega('const camada = '), 'let V = null, hT = null, hT0 = null;',
+  return [pega('const T = '), pega('const B = '), ...['semente', 'hash', 'su', 'ruido', 'fbm'].map(n => pega(`const ${n} = `)), 'const TEX = ' + JSON.stringify(TEX) + ';', pega('const FACE = '), pega('const camada = ').replace('const camada = ', 'const camadaP = '), 'const camada = (b, f) => { const q = THREE.camada(b, f); return q >= 0 ? q : camadaP(b, f); };', 'let V = null, hT = null, hT0 = null;',
     ...['idx', 'dentro', 'col', 'chao'].map(n => pega(`const ${n} = `)), 'const alturas = vox => THREE.alturas(vox, W, D, H, OY);', s.slice(i, j),
     'const usa = (v, t, w, d, ox, oy, oz) => { V = v; hT = t; W = w; D = d; OX = ox; OY = oy; OZ = oz; hT0 = new Float32Array(w * d); };',
     'export const Mundo = { usa, get W() { return W; }, get D() { return D; }, H, get OX() { return OX; }, get OY() { return OY; }, get OZ() { return OZ; }, B, get V() { return V; }, get hT() { return hT; }, get hT0() { return hT0; }, copia, semente, hash, su, fbm, chao, col, idx, dentro, alturas, cratera, talho, tunel, camada, TEX };'].join('\n'); }
 function modulos(site, extra = {}) {
+  // o que o jogo precisa mandar de fora (distância do alvo, por exemplo) vira THREE.par('nome', valor da prévia): ajustes/<personagem>.js
+  const aj = path.join(__dirname, 'ajustes', path.basename(path.dirname(path.resolve(site))) + '.js'), AJ = fs.existsSync(aj) ? require(aj) : [];
+  const ajusta = (f, s) => { for (const [q, a, b] of AJ) if (q === f) { const r = s.replace(a, b); if (r === s) throw new Error(`ajuste sem lugar em ${f}: ${a}`); s = r; } return s; };
   const html = le(path.join(site, 'index.html')), arqs = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => !/^http/.test(f) && !FORA.has(path.basename(f)));
-  const M = arqs.flatMap(f => { let s = (extra.antes || ((f, s) => s))(f, le(path.join(site, f))), [c, root, fechado] = casca(s); if (f === 'palco.js') c = palco(c);
+  const M = arqs.flatMap(f => { let s = (extra.antes || ((f, s) => s))(f, ajusta(f, le(path.join(site, f)))), [c, root, fechado] = casca(s); if (f === 'palco.js') c = palco(c);
     c = c.replace(/if \(typeof module !== 'undefined'\)[^;]*; else root\.(\w+) = (\w+);?/, 'root.$1 = $2;').replace(/ \|\| require\([^)]*\)/g, '').replace(/\basync /g, '').replace(/\bawait /g, '').replace(/^.*module\.exports.*$/gm, '');
     c = c.replaceAll("new Image()", "{}").replace(/const pele = nome => new Promise\([\s\S]*?\}\);\n/, 'const pele = nome => THREE.pele(nome);\n').replace(/function pele\(nome\) \{.*\n/, 'const pele = nome => THREE.pele(nome);\n');
     if (/desenho\.js$/.test(f)) c = "const RUNAS = { 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 3: 1 };\n" + root + ".Desenho = { RUNAS, NOMES: {}, pinta: (n, N, M) => THREE.arte('r' + n + '_' + N, N), pintaAnel: (n, N, M) => THREE.arte('a' + n + '_' + N, N), letras: M => ({ d: THREE.arte('l', 0), W: 256, H: 160 }) };\n";

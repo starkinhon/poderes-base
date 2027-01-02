@@ -82,9 +82,9 @@ public class Bancada {
             short[] t = new short[w * d];
             for (int i = 0; i < t.length; i++) t[i] = B.getShort(24 + w * d * h + i * 2);
             ch(M, "usa", v, new Num.I16(t), (double) w, (double) d, (double) B.getInt(12), (double) B.getInt(16), (double) B.getInt(20));
+            st.p("pele", Tex.arquivo(g.g("skin")));
+            st.p("peleR", Tex.arquivo(((Jo) g.g("rival")).g("skin")));
             ch(P, "monta", g, 1., true);
-            ((Mat) ((Jo) P.g("dono")).g("m")).uniforms.p("uMap", new Jo().com("value", Tex.arquivo(g.g("skin"))));
-            ((Mat) ((Jo) P.g("inim")).g("m")).uniforms.p("uMap", new Jo().com("value", Tex.arquivo(((Jo) g.g("rival")).g("skin"))));
             Filme f = new Filme(P);
             f.adianta();
             while (Pincel.confere() > 0) {}

@@ -42,23 +42,28 @@ const passes = n => ({ chao: mat({ vertexShader: Fx.TELA_V, fragmentShader: chao
 // até onde a frente do golpe já chegou (o resto de mostra() da prévia era trocar pedaços do cenário, que aqui é o jogo)
 const mostraJ = (i, frente) => { const meio = frente > 0 && frente < 900 && i + 1 < fases.length; if (frente >= 900) i = Math.min(i + 1, fases.length - 1); U.uFrente.value = meio ? frente : frente >= 900 ? 999 : -1;
   const h = alts[meio && frente > (G.sombraEm || 40) ? i + 1 : Math.min(i, alts.length - 1)]; if (tAlt.image.data !== h) { tAlt.image.data = h; tAlt.needsUpdate = true; } };
+const instante = (t, hit) => { const th = hit < 0 ? -1 : t - hit; return { t, hit: hit < 0 ? null : hit, th, tc: hit < 0 ? t : Math.min(t, hit), corta: th < 0 ? 1 : 1 - su(th / .45), cc: th < 0 ? 1 : 1 - su(th / 1.3) }; };
 export const Palco = {
   // o começo de um golpe: pot = força (2 na forma), sem malha nem textura de gente (o jogo desenha os jogadores dele)
   monta(n, pot, fundo) {
     cena = new T.Scene(); cam = cam || new T.PerspectiveCamera(70, 16 / 9, .08, 1200); U.uMapa.value.set(M.OX, M.OZ, M.H + M.OY, M.W); PADRAO.uMapa.copy(U.uMapa.value); tAlt = new T.DataTexture(M.hT0, M.W, M.D, T.RedFormat, T.FloatType); tAlt.magFilter = tAlt.minFilter = T.NearestFilter; U.uAlt.value = PADRAO.uAlt = tAlt; volta();
     if (n.modo) n.modo(st.modo || 0); if (n.pot) n.pot(pot); G = n; st.golpe = n.id; st.t = 0; cenaG = new T.Group(); cena.add(cenaG);
     fases = [{ v: M.V, t: M.hT }, ...(fundo ? n.depois(M) : [])]; alts = fases.map(w => M.alturas(w.v));
-    dono = gente(null, n.braco || 4, true); inim = gente(null, n.rival.braco || 4); vol = { u: { ...VU(), ...(n.volU || {}) }, liga: false };
+    dono = gente(st.pele || null, st.braco || n.braco || 4, true); inim = gente(st.peleR || null, st.bracoR || n.rival.braco || 4); vol = { u: { ...VU(), ...(n.volU || {}) }, liga: false };
     U.uFog.value.set(...(n.fog || [100, 158])); n.monta(P); if (Ganchos.monta) Ganchos.monta(n); return n.FIM; },
   // os desenhos de tela inteira deste golpe: o chão, o céu, o volume e a saída
   passes() { return passes(G); },
   // um instante: devolve o que o golpe disse dele (fase e frente do chão, altura, giro)
   quadro(t, hit, noite, dx, dy, dz) {
-    const th = hit < 0 ? -1 : t - hit, e = { t, hit: hit < 0 ? null : hit, th, tc: hit < 0 ? t : Math.min(t, hit), corta: th < 0 ? 1 : 1 - su(th / .45), cc: th < 0 ? 1 : 1 - su(th / 1.3) };
+    const e = instante(t, hit), th = e.th;
     st.t = t; st.hit = e.hit; vol.liga = false; limpaTela(); U.uNoite.value = PADRAO.uNoite = noite; U.uT.value = t; U.uCam.value.copy(cam.position); e.cp = cam.position; dono.g.visible = inim.g.visible = true;
     G.estado(t, e, P); mostraJ(e.fase || 0, e.frente || 0);
     dono.m.uniforms.uVida.value = dono.m.uniforms.uPedra.value = 0; if (th >= 0) { pose(dono, Boneco.solve(pDor, th * 20)); poe(dono, 0, e.gy || 0, 0, e.yaw || 0); }
     if (Ganchos.antes) Ganchos.antes(); G.quadro(t, e, P); if (Ganchos.depois) Ganchos.depois(t, e, G); return e; },
-  camera(t, e, k) { return G.camera(t, e, k, P); }, contra(t, e) { return G.contra(t, e, P); }, tremor(t, e) { return G.tremor(t, e, cam.position); },
+  camera(t, e, k) { return G.camera(t, e, k, P); },
+  // a câmera pronta: p de onde, q pra onde, fov, e o quanto treme (k = quanto o golpe manda nela; cena = a câmera de cinema, nos que têm)
+  lente(t, hit, k, cinema) { const e = instante(t, hit), th = e.th; st.t = t; st.hit = e.hit; G.estado(t, e, P); const filme = cinema && G.cine ? G.cine(t, e, P) : null, c = filme || ombro(G.camera(t, e, k * (th >= 0 ? 1 - lento(th / .6) : 1), P), st);
+    return { p: c.p, q: c.q, fov: c.fov, cinema: !!filme, a: Math.max(G.tremor(t, e, c.p), th >= 0 ? .16 * Math.exp(-th * 6) : 0) }; },
+  contra(t, e) { return G.contra(t, e, P); }, tremor(t, e) { return G.tremor(t, e, cam.position); },
   get golpe() { return G; }, get cena() { return cena; }, get vol() { return vol; }, get cam() { return cam; }, get fases() { return fases; }, get dono() { return dono; }, get inim() { return inim; }, U, PSA, golpes: Golpes, st
 };

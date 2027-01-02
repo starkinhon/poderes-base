@@ -118,7 +118,7 @@ Arr q = (Arr) ((Arr) Q.a[qi++]).a[1];
                             cam.position.set(1.2, 2.1, -4); cam.lookAt(new V3(0, 1.4, 12)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
                             long b = System.nanoTime();
                             Object e = ch(P, "quadro", s, -1., 0.);
-                            ch(P, "camera", s, e, 1.); ch(P, "contra", s, e); ch(P, "tremor", s, e);
+                            ch(P, "camera", s, e, 1.); ch(P, "lente", s, -1., 1., false); ch(P, "lente", s, -1., 1., true); ch(P, "contra", s, e); ch(P, "tremor", s, e);
                             if (dono) T.add(System.nanoTime() - b);
                             if (k++ % 10 == 0) confere(ver, s);
                         }
