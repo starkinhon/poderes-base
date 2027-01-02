@@ -51,7 +51,10 @@ final class Regras {
     static boolean fere(LivingEntity c, LivingEntity v, double dano, int atordoa, Vec3 dir, double forca, double sobe) {
         if (!Combat.isTarget(v, c)) return false;
         v.invulnerableTime = 0;
+        segurou = false;
         boolean pegou = Combat.hurt(c, v, (float) dano);
+        // a guarda de um dos seis segura o golpe inteiro: nem dano, nem tranco
+        if (segurou) return false;
         if (atordoa > 0) Stun.apply(v, atordoa);
         if (forca > 0 || sobe > 0) {
             if (dir == null) Combat.pushFrom(v, c.position(), forca, sobe);
@@ -59,6 +62,42 @@ final class Regras {
         }
         return pegou;
     }
+    /** O dano de dentro de uma cena dos dois, em que ninguém de fora encosta. */
+    static void golpeia(LivingEntity c, LivingEntity v, double dano) {
+        if (v == null || !v.isAlive()) return;
+        v.invulnerableTime = 0;
+        Combat.hurt(c, v, (float) dano);
+    }
+    /** Um lugar do mundo no espaço de um golpe que sai de o, virado pra giro. */
+    static Vec3 local(Vec3 o, double giro, Vec3 p) {
+        double co = Math.cos(Math.toRadians(giro)), se = -Math.sin(Math.toRadians(giro)), x = p.x - o.x, z = p.z - o.z;
+        return new Vec3(x * co - z * se, p.y - o.y, x * se + z * co);
+    }
+    static float giro(Vec3 de, Vec3 pra) { return (float) Math.toDegrees(Math.atan2(de.x - pra.x, pra.z - de.z)); }
+
+    // ---------- guardas ----------
+
+    /** Recebe quem bateu e quanto ia doer; true = segurou tudo. */
+    interface Guarda { boolean segura(LivingEntity quem, double dano, boolean tiro); }
+    private static final Map<UUID, Guarda> GUARDAS = new HashMap<>();
+    private static boolean segurou;
+    static Runnable guarda(LivingEntity e, Guarda g) {
+        GUARDAS.put(e.getUUID(), g);
+        return () -> GUARDAS.remove(e.getUUID(), g);
+    }
+    static void dano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        Guarda g = GUARDAS.get(e.getEntity().getUUID());
+        if (g == null || !(e.getSource().getEntity() instanceof LivingEntity q) || q == e.getEntity()) return;
+        if (g.segura(q, e.getAmount(), e.getSource().getDirectEntity() != q)) {
+            e.setCanceled(true);
+            segurou = true;
+        }
+    }
+    static boolean naFrente(LivingEntity e, Vec3 p, double minimo) {
+        Vec3 d = new Vec3(p.x - e.getX(), 0, p.z - e.getZ());
+        return d.lengthSqr() < .01 || d.normalize().dot(Combat.flatLook(e)) > minimo;
+    }
+
     static void lento(LivingEntity v, int ticks, int nivel) { v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, nivel, false, false)); }
 
     /** O alvo ainda está a essa distância do lugar onde o golpe o espera (no chão, sem contar a altura até 3). */
@@ -90,6 +129,6 @@ final class Regras {
         Long t = ATE.get(new Chave(e.getUUID(), qual));
         return t != null && t > e.level().getServer().overworld().getGameTime();
     }
-    static void limpa() { ATE.clear(); }
+    static void limpa() { ATE.clear(); GUARDAS.clear(); }
     static void morreu(LivingEntity e) { ATE.keySet().removeIf(k -> k.quem.equals(e.getUUID())); }
 }

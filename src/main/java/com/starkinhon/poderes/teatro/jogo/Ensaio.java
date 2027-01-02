@@ -32,7 +32,7 @@ public final class Ensaio {
         for (double[] x : paradas) if (x[0] < comeco) q += x[1];
         pulou = q;
     }
-    private static double num(Object x, int i) { return x instanceof com.starkinhon.poderes.teatro.Num n ? Js.n(n.get(i)) : Js.n(((Arr) x).a[i]); }
+    static double num(Object x, int i) { return x instanceof com.starkinhon.poderes.teatro.Num n ? Js.n(n.get(i)) : Js.n(((Arr) x).a[i]); }
 
     public static Object chama(Jo o, String k, Object... a) { return ((Fn) o.g(k)).c(o, a); }
 

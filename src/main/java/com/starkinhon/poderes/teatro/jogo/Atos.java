@@ -199,6 +199,18 @@ public final class Atos {
         public Pedido par(String k, double v) { pares.put(k, v); return this; }
         /** Este golpe continua o outro: na tela, um entra no lugar do outro sem corte. */
         public Pedido troca(Ato a) { velho = a; return this; }
+        /** Continua o outro no mesmo lugar e virado pro mesmo lado, com os mesmos números (o que for pedido depois muda). */
+        public Pedido segue(Ato a) {
+            velho = a;
+            origem = a.cena.origem();
+            giro = a.cena.giro();
+            parte = Vec3.ZERO;
+            pot = a.cena.pot();
+            modo = a.cena.modo();
+            alvo = a.alvo;
+            a.cena.pares().forEach(pares::putIfAbsent);
+            return this;
+        }
         /** Só um pedaço do golpe, em segundos dele. */
         public Pedido trecho(double de, double ate) { pares.put("de", de); pares.put("ate", ate); return this; }
         /** Onde, no espaço do golpe, quem usa está quando ele começa (quase sempre o zero). */

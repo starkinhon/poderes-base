@@ -32,10 +32,12 @@ public final class SoulsEnd {
         Elenco.registra(ID, "dama", () -> { var t = new com.starkinhon.soulsend.gerado.dama.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "fim", () -> { var t = new com.starkinhon.soulsend.gerado.fim.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Powers.register(Clarao.poder());
+        Powers.register(Vanguarda.poder());
         Combat.mates = Grupo::juntos;
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(Comandos::registra);
+        jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Regras::dano);
         jogo.addListener((ServerTickEvent.Post e) -> Grupo.tick(e.getServer()));
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();

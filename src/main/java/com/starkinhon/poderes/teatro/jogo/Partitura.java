@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
 import com.starkinhon.poderes.teatro.Arr;
+import com.starkinhon.poderes.teatro.Fn;
 import com.starkinhon.poderes.teatro.Jo;
 import com.starkinhon.poderes.teatro.Js;
 import com.starkinhon.poderes.teatro.Num;
@@ -68,7 +69,14 @@ public final class Partitura {
         }
         for (int n = 0; n < ticks + ANTES; n++) {
             Jo e = ensaio.quadro(Math.min(ensaio.fim, ensaio.tempo(n / 20.)), -1, 0);
-            if (n < ticks) corpo[n] = new Passo(null, null, dono.position.clone(), giro(dono), alvo.position.clone(), giro(alvo));
+            if (n < ticks) {
+                corpo[n] = new Passo(null, null, dono.position.clone(), giro(dono), alvo.position.clone(), giro(alvo));
+                // nos golpes em que o corpo anda dentro da pose, o golpe diz onde os dois estão
+                if (ensaio.golpe.g("lugares") instanceof Fn) {
+                    Object q = Ensaio.chama(ensaio.golpe, "lugares", Math.min(ensaio.fim, ensaio.tempo(n / 20.)));
+                    corpo[n] = new Passo(null, null, new V3(Ensaio.num(q, 0), Ensaio.num(q, 1), Ensaio.num(q, 2)), 0, new V3(Ensaio.num(q, 3), Ensaio.num(q, 4), Ensaio.num(q, 5)), Math.PI);
+                }
+            }
             List<Bloco> agora = new ArrayList<>();
             int fase = (int) num(e.g("fase"));
             double frente = num(e.g("frente"));

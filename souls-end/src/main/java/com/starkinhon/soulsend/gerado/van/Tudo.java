@@ -82,6 +82,7 @@ public final class Tudo {
     interface Ld_d_d_d { double c(double a, double b, double c); }
     interface LV3_d_d_d { V3 c(double a, double b, double c); }
     interface LArr_Arr { Arr c(Arr a); }
+    interface Ld_O { double c(Object a); }
     interface LJo_d { Jo c(double a); }
     interface LV3_d { V3 c(double a); }
     interface Ld_Arr { double c(Arr a); }
