@@ -4,7 +4,7 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-version = '0.5.0'
+version = '0.6.0'
 group = 'com.starkinhon.soulsend'
 
 base {
@@ -59,6 +59,10 @@ neoForge {
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
             // -Pmede=<pasta> anota os tempos; -Plan abre o mundo na LAN (src/dev/Medida)
+            // -Pfrio: como na primeira vez que o jogo abre naquele PC
+            if (project.hasProperty('frio')) {
+                systemProperty 'poderes.frio', 'true'
+            }
             if (project.hasProperty('mede')) {
                 systemProperty 'soulsend.mede', project.property('mede').toString()
             }

@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 final class Ringue {
     private Ringue() {}
     private static final org.slf4j.Logger LOG = LogUtils.getLogger();
-    private static final int LIMITE = 20 * 360, LADO = 9;
+    private static final int LIMITE = 20 * 360, LADO = 14;
 
     private static final class Conta {
         final Map<String, Integer> golpes = new TreeMap<>(), causas = new TreeMap<>(), dano = new TreeMap<>(), tempo = new TreeMap<>();

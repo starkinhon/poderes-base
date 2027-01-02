@@ -118,7 +118,7 @@ final class Vanguarda {
         Vec3 eu = c.position(), d = Combat.flatLook(c);
         float giro = giro(eu, eu.add(d));
         List<LivingEntity> quem = Combat.alongLine(m, eu.add(0, 1, 0), eu.add(d.scale(10.5)).add(0, 1, 0), 1.5, c).stream().filter(e -> longe(c, e) > 1.6).sorted(Comparator.comparingDouble(e -> e.distanceToSqr(c))).limit(3).toList();
-        Atos.Pedido q = Atos.pede(c, "van", "c").giro(giro).certo(.5).solta(1.5);
+        Atos.Pedido q = Atos.pede(c, "van", "c").giro(giro).certo(.5).solta(1.5).par("sem", Arma.longe(c) ? 1 : 0);
         // o último do caminho é o que vai pro alto
         for (int i = 0; i < 3; i++) {
             int j = i - (3 - quem.size());

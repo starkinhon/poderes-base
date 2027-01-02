@@ -175,5 +175,14 @@
   "soulsend.luta.caotico": "All six, every fighter for themselves. Three seconds!",
   "soulsend.luta.time": "The team beat End!",
   "soulsend.luta.ganhou": "%s won!",
-  "soulsend.luta.ninguem": "Nobody is left standing."
+  "soulsend.luta.ninguem": "Nobody is left standing.",
+  "item.soulsend.escudo": "Vanguarda's Shield",
+  "item.soulsend.machado": "Clarão's Axe",
+  "soulsend.arma.de": "Belongs to %s",
+  "soulsend.arma.dica": "Sneak + right click an ally to lend it",
+  "soulsend.arma.com": "%s is with %s. Sneak + a skill calls it back",
+  "soulsend.arma.chao": "%s is on the ground. Sneak + a skill calls it back",
+  "soulsend.arma.emprestou": "%s lent to %s",
+  "soulsend.arma.recebeu": "%s: lent to you by %s. Hold right click to guard",
+  "soulsend.arma.so_grupo": "You can only lend it to someone in your group"
 }

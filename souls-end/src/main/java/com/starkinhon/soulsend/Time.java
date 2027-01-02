@@ -140,13 +140,14 @@ final class Time {
 
     private static final class Luta {
         ServerLevel m;
+        Vec3 centro;
         boolean equipe;
         final List<Lutador> quem = new ArrayList<>();
     }
     private static Luta luta;
     private static final List<String> CINCO = List.of("vanguarda", "mestre", "clarao", "dama", "trapaceiro");
     /** Contra cinco o Fim entra esse tanto de tiers acima deles: com a mesma força, ele não derruba ninguém. */
-    private static final int CONTAGEM = 60, RODA = 13, ACIMA = 2;
+    private static final int CONTAGEM = 60, RODA = 13, ACIMA = 2, VIDAS = 2;
 
     /** Os seis em volta de onde a pessoa está: em roda no caótico; no normal, o Fim de um lado e os cinco do outro. */
     private static int comeca(CommandSourceStack p, boolean equipe, int tier, int vidas) {
@@ -158,6 +159,7 @@ final class Time {
         luta.m = m;
         luta.equipe = equipe;
         Vec3 o = p.getPosition().add(frente.scale(RODA + 5));
+        luta.centro = o;
         for (int i = 0; i < 6; i++) {
             String id = i == 5 ? "fim" : CINCO.get(i);
             double a = equipe ? i == 5 ? 0 : Math.toRadians(180 + (i - 2) * 24) : Math.toRadians(i * 60);
@@ -170,6 +172,8 @@ final class Time {
         p.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("soulsend.luta." + (equipe ? "normal" : "caotico")).withStyle(ChatFormatting.GREEN), false);
         return 1;
     }
+    /** O meio da luta pronta: eles não deixam ela andar pra longe de quem está assistindo. null = luta solta. */
+    static Vec3 centro(Lutador l) { return luta != null && luta.m == l.level() && luta.quem.contains(l) ? luta.centro : null; }
     static Lutador nasce(ServerLevel m, String id, Vec3 q, int tier, Vec3 olha) {
         Lutador l = SoulsEnd.LUTADORES.get(id).get().create(m);
         // o chão mais perto da altura de quem chamou
@@ -213,7 +217,7 @@ final class Time {
         var normal = Commands.argument("tier", IntegerArgumentType.integer(0, 10));
         return Commands.literal("luta")
                 .then(Commands.literal("caotico").executes(c -> comeca(c.getSource(), false, 3, 0)).then(tier.executes(c -> comeca(c.getSource(), false, IntegerArgumentType.getInteger(c, "tier"), 0))))
-                .then(Commands.literal("normal").executes(c -> comeca(c.getSource(), true, 3, Chefe.VIDAS)).then(normal.executes(c -> comeca(c.getSource(), true, IntegerArgumentType.getInteger(c, "tier"), Chefe.VIDAS))
+                .then(Commands.literal("normal").executes(c -> comeca(c.getSource(), true, 3, VIDAS)).then(normal.executes(c -> comeca(c.getSource(), true, IntegerArgumentType.getInteger(c, "tier"), VIDAS))
                         .then(Commands.argument("vidas", IntegerArgumentType.integer(1, 10)).executes(c -> comeca(c.getSource(), true, IntegerArgumentType.getInteger(c, "tier"), IntegerArgumentType.getInteger(c, "vidas"))))))
                 .then(Commands.literal("para").executes(c -> para(c.getSource().getLevel())));
     }

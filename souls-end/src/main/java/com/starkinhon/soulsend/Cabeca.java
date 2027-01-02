@@ -42,6 +42,8 @@ import net.minecraft.world.phys.Vec3;
 final class Cabeca {
     /** As horas dos reflexos, em ticks: o mais rápido e o quanto varia. */
     private static final int REFLEXO = 4, VARIA = 5;
+    /** O raio da luta pronta: passou disso, ele vai voltando. */
+    private static final double CAMPO = 32;
 
     final Lutador eu;
     final RandomSource sorte;
@@ -397,6 +399,12 @@ final class Cabeca {
         for (LivingEntity a : aliados) {
             double d = a.distanceTo(eu);
             if (d < 3.5 && d > .01) anda = anda.add(eu.position().subtract(a.position()).multiply(1, 0, 1).scale((3.5 - d) / d * .35));
+        }
+        Vec3 c = Time.centro(eu);
+        if (c != null) {
+            Vec3 d = c.subtract(eu.position()).multiply(1, 0, 1);
+            double n = d.length();
+            if (n > CAMPO) anda = anda.add(d.scale(Math.min(1.6, (n - CAMPO) / 10) / n));
         }
         vai(anda, 1);
         aproxima();

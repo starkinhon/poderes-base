@@ -3,63 +3,91 @@
 6 gamerule doDaylightCycle false
 7 gamerule doMobSpawning false
 8 gamerule sendCommandFeedback false
-9 tp @s 310000 -60 0 0 0
+9 tp @s 310000 1 0 0 0
 12 poderes escolher fim
 15 camera THIRD_PERSON_BACK
-200 soulsend cena rcla z
+170 tp @s 310300 1 0 0 0
+200 soulsend cena cla z
 245 foto rcla_z
-329 soulsend cena rcla x
+299 tp @s 310600 1 0 0 0
+329 soulsend cena cla x
 374 foto rcla_x
-466 soulsend cena rcla c
+436 tp @s 310900 1 0 0 0
+466 soulsend cena cla c
 511 foto rcla_c
-670 soulsend cena rcla v
+640 tp @s 311200 1 0 0 0
+670 soulsend cena cla v
 715 foto rcla_v
-1006 soulsend cena rcla b
+976 tp @s 311500 1 0 0 0
+1006 soulsend cena cla b
 1051 foto rcla_b
-1223 soulsend cena rvan z
+1193 tp @s 311800 1 0 0 0
+1223 soulsend cena van z
 1268 foto rvan_z
-1332 soulsend cena rvan x
+1302 tp @s 312100 1 0 0 0
+1332 soulsend cena van x
 1377 foto rvan_x
-1457 soulsend cena rvan c
+1427 tp @s 312400 1 0 0 0
+1457 soulsend cena van c
 1502 foto rvan_c
-1562 soulsend cena rvan v
+1532 tp @s 312700 1 0 0 0
+1562 soulsend cena van v
 1607 foto rvan_v
-1767 soulsend cena rvan b
+1737 tp @s 313000 1 0 0 0
+1767 soulsend cena van b
 1812 foto rvan_b
-1878 soulsend cena rmes z
+1848 tp @s 313300 1 0 0 0
+1878 soulsend cena mes z
 1923 foto rmes_z
-1987 soulsend cena rmes zg
+1957 tp @s 313600 1 0 0 0
+1987 soulsend cena mes zg
 2032 foto rmes_zg
-2096 soulsend cena rmes x
+2066 tp @s 313900 1 0 0 0
+2096 soulsend cena mes x
 2141 foto rmes_x
-2229 soulsend cena rmes c
+2199 tp @s 314200 1 0 0 0
+2229 soulsend cena mes c
 2274 foto rmes_c
-2350 soulsend cena rmes v
+2320 tp @s 314500 1 0 0 0
+2350 soulsend cena mes v
 2395 foto rmes_v
-2608 soulsend cena rmes b
+2578 tp @s 314800 1 0 0 0
+2608 soulsend cena mes b
 2653 foto rmes_b
-2757 soulsend cena rtra z
+2727 tp @s 315100 1 0 0 0
+2757 soulsend cena tra z
 2802 foto rtra_z
-2906 soulsend cena rtra x
+2876 tp @s 315400 1 0 0 0
+2906 soulsend cena tra x
 2951 foto rtra_x
-3063 soulsend cena rtra c
+3033 tp @s 315700 1 0 0 0
+3063 soulsend cena tra c
 3108 foto rtra_c
-3232 soulsend cena rtra v
+3202 tp @s 316000 1 0 0 0
+3232 soulsend cena tra v
 3277 foto rtra_v
-3445 soulsend cena rtra b
+3415 tp @s 316300 1 0 0 0
+3445 soulsend cena tra b
 3490 foto rtra_b
-3986 soulsend cena rdama z
+3956 tp @s 316600 1 0 0 0
+3986 soulsend cena dama z
 4031 foto rdama_z
-4163 soulsend cena rdama x
+4133 tp @s 316900 1 0 0 0
+4163 soulsend cena dama x
 4208 foto rdama_x
-4280 soulsend cena rdama x2
+4250 tp @s 317200 1 0 0 0
+4280 soulsend cena dama x2
 4325 foto rdama_x2
-4590 soulsend cena rdama c
+4560 tp @s 317500 1 0 0 0
+4590 soulsend cena dama c
 4635 foto rdama_c
-4796 soulsend cena rdama c2
+4766 tp @s 317800 1 0 0 0
+4796 soulsend cena dama c2
 4841 foto rdama_c2
-5001 soulsend cena rdama c3
+4971 tp @s 318100 1 0 0 0
+5001 soulsend cena dama c3
 5046 foto rdama_c3
-5288 soulsend cena rdama v
+5258 tp @s 318400 1 0 0 0
+5288 soulsend cena dama v
 5333 foto rdama_v
 5477 fim

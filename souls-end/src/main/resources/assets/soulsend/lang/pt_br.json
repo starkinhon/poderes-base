@@ -175,5 +175,14 @@
   "soulsend.luta.caotico": "Os seis, cada um por si. Três segundos!",
   "soulsend.luta.time": "O time venceu o Fim!",
   "soulsend.luta.ganhou": "%s venceu!",
-  "soulsend.luta.ninguem": "Ninguém ficou de pé."
+  "soulsend.luta.ninguem": "Ninguém ficou de pé.",
+  "item.soulsend.escudo": "Escudo do Vanguarda",
+  "item.soulsend.machado": "Machado do Clarão",
+  "soulsend.arma.de": "De %s",
+  "soulsend.arma.dica": "Agachado + botão direito num aliado empresta",
+  "soulsend.arma.com": "%s está com %s. Agachado + golpe chama de volta",
+  "soulsend.arma.chao": "%s está no chão. Agachado + golpe chama de volta",
+  "soulsend.arma.emprestou": "%s emprestado pra %s",
+  "soulsend.arma.recebeu": "%s: %s te emprestou. Segura o botão direito pra defender",
+  "soulsend.arma.so_grupo": "Só dá pra emprestar pra quem é do seu grupo"
 }

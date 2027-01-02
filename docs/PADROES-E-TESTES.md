@@ -44,13 +44,34 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 
 `runServer -Pbots=<arquivo>` põe jogadores de mentira no servidor (`/bot entra`, `luta`, `usa`, `junto`, `conta`; src/dev/Bots): dá pra testar 5v1, grupo e golpe de equipe sozinho. `ferramentas/lan/alvos.py` usa cada golpe em cinco alvos e diz quantos levaram dano. `runServer -Poficina=varia` monta todo golpe com de nenhum a oito envolvidos, e só fala dos que não montaram.
 
+### As armas como item
+
+`Arma.java`. O Vanguarda ganha o escudo e o Clarão o machado, no primeiro lugar da barra; o que estava lá vai pra um lugar vazio.
+
+- Golpe que usa a arma: se ela não está na mão, a barra pula pra ela sozinha.
+- Escudo emprestado: agachado + botão direito em alguém do grupo, ou jogar no chão (só o grupo pega; em 12 s volta). Agachado + qualquer golpe chama de volta. Quem pegou morreu, saiu do jogo ou do grupo: volta sozinho.
+- Sem o escudo, o Vanguarda só usa o C, que vira corrida de ombro. Os outros quatro dependem dele do começo ao fim.
+- Defender com o escudo na mão (tecla de defender ou botão direito): a barra gasta 35% e passa 40% do dano que passaria. Vale pra quem estiver com ele.
+- O machado grande nunca é emprestado. Pra uma segunda arma que troca de mão, é mais um item em `Arma` com `presta`.
+- Cada arma tem um número; só vale o último entregue. Cópia ou arma velha some quando alguém pega nela, então não tem como ficar com duas nem perder de vez.
+- Os modelos saem de `node souls-end/ferramentas/armas.js`, do mesmo desenho das prévias.
+- Teste com bots: `/bot empresta`, `joga`, `dobra`, `bau`, `guarda`, `armas`.
+
 ### Modo chefe
 
-`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 4 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 6 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+
+### Os seis lutando sozinhos
+
+`/soulsend luta caotico [tier]` põe os seis brigando cada um por si. `/soulsend luta normal [tier] [vidas]` põe os cinco em equipe contra o Fim, que entra dois tiers acima e com a vida em dobro. `/soulsend luta para` tira todos. Um por vez: o ovo de cada um (aba de ovos) ou `/summon soulsend:<fim, clarao, vanguarda, mestre, trapaceiro, dama>`; `/soulsend modo caotico|normal` diz como eles se tratam. Um jogador com um dos seis fica do lado do personagem dele; no criativo ninguém bate nele.
+
+- `Lutador` é o corpo, com as regras de um jogador (vida por tier, recarga, carga da ult). `Cabeca` é o laço: ver, fugir, escolher o golpe, andar. `Jogadas` é o jeito de cada um: a nota de cada golpe, de onde ele luta e como se defende. `Perigo` é a tabela dos golpes que dá pra ver chegando. `Time` é o modo, a luta pronta e o que o time combina.
+- Golpe novo ou com outra hora: acertar a nota em `Jogadas` e a linha em `Perigo`.
+- `runServer "-Pringue=normal,normal,caotico"` faz lutas inteiras sem ninguém, umas 20 vezes mais rápido, e diz no log quem ganhou e o que cada um fez. Mexeu num número, rodar umas cinco de cada.
 
 ### Contador de efeito
 
-Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe deviam estar na tela e quantas foram pra placa de vídeo (`efeitos.csv`), e fecha com um `resumo.csv`: montagem, FPS, pior quadro e atraso dos sons de cada golpe. `node ferramentas/tradutor/contagem.js compara` põe isso ao lado da contagem da prévia. Roteiros prontos pro PC em `ferramentas/lan/pc`.
+Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe deviam estar na tela e quantas foram pra placa de vídeo (`efeitos.csv`), e fecha com um `resumo.csv`: montagem, FPS, pior quadro e atraso dos sons de cada golpe. `node ferramentas/tradutor/contagem.js compara` põe isso ao lado da contagem da prévia. Roteiros prontos pro PC em `ferramentas/lan/pc`. `-Pfrio` mede como na primeira vez que o jogo abre naquele PC: a placa não acha nada pronto.
 
 ### Lista
 

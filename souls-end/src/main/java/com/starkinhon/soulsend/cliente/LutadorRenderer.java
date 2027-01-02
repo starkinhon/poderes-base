@@ -71,6 +71,7 @@ public final class LutadorRenderer extends EntityRenderer<Lutador> {
         s.hurtTime = c.hurtTime;
         s.hurtDuration = c.hurtDuration;
         s.deathTime = c.deathTime;
+        s.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, c.getMainHandItem());
         s.setOnGround(c.onGround());
         s.setDeltaMovement(c.getDeltaMovement());
         s.getAttribute(Attributes.MAX_HEALTH).setBaseValue(c.getMaxHealth());

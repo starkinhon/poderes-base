@@ -18,12 +18,14 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
@@ -91,6 +93,12 @@ public final class Lutador extends PathfinderMob implements Enemy, FightsLikePla
 
     private void veste() {
         vestido = true;
+        // a arma dele é só um item na mão: não cai, e ninguém cobra de volta
+        if (getMainHandItem().isEmpty()) {
+            if (personagem.equals("vanguarda")) setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Arma.ESCUDO.get()));
+            if (personagem.equals("clarao")) setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Arma.MACHADO.get()));
+            setDropChance(EquipmentSlot.MAINHAND, 0);
+        }
         Tiers.apply(this);
         if (vidas > 1) Chefe.liga(this, vidas);
         setHealth(Math.max(1, getMaxHealth() * parte));

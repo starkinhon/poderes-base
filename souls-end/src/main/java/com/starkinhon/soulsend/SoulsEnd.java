@@ -86,7 +86,7 @@ public final class SoulsEnd {
         Elenco.registra(ID, "rtra", "tra", () -> { var t = new com.starkinhon.soulsend.gerado.rtra.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "rdama", "dama", () -> { var t = new com.starkinhon.soulsend.gerado.rdama.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         com.starkinhon.poderes.teatro.jogo.Atos.cara = (c, q) -> !q.equals("fim") && Estoque.ehFim(c) ? "r" + q : q;
-        com.starkinhon.poderes.power.PowerLogic.before = Estoque::travado;
+        com.starkinhon.poderes.power.PowerLogic.before = (p, tecla) -> Estoque.travado(p, tecla) || Arma.falta(p, tecla);
         Powers.register(Clarao.poder());
         Powers.register(Vanguarda.poder());
         Powers.register(Mestre.poder());
@@ -99,6 +99,7 @@ public final class SoulsEnd {
         Dupla.junto();
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
+        Arma.registra(bus, jogo);
         jogo.addListener(Comandos::registra);
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Regras::dano);
         jogo.addListener((ServerTickEvent.Post e) -> {
@@ -108,6 +109,7 @@ public final class SoulsEnd {
             Recusa.tick(e.getServer());
             Estoque.tick(e.getServer());
             Time.tick(e.getServer());
+            Arma.tick(e.getServer());
         });
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();
@@ -116,10 +118,11 @@ public final class SoulsEnd {
             Personagens.limpa();
             Regras.limpa();
             Estoque.limpa();
+            Arma.limpa();
             Trapaceiro.esquece();
         });
         jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.voltou(p); Fim.devolve(p); Personagens.entrou(p); Estoque.entrou(p); } });
-        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.caiu(p); Personagens.saiu(p); } });
+        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.caiu(p); Personagens.saiu(p); Arma.saiu(p); } });
         jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
         // quem está oculto não faz barulho nem é achado pelos bichos
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
@@ -127,7 +130,9 @@ public final class SoulsEnd {
         jogo.addListener(Lutador::bateu);
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Recusa::morre);
         jogo.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Corpo::morreu);
-        jogo.addListener((LivingDeathEvent e) -> { if (Personagens.gente(e.getEntity())) { Regras.morreu(e.getEntity()); Estoque.morreu(e.getEntity()); } });
+        jogo.addListener((LivingDeathEvent e) -> { if (Personagens.gente(e.getEntity())) { Regras.morreu(e.getEntity()); Estoque.morreu(e.getEntity()); }
+            if (e.getEntity() instanceof ServerPlayer p) Arma.morreu(p);
+        });
     }
 
     public static Collection<Supplier<EntityType<Lutador>>> tiposLutador() { return LUTADORES.values(); }
