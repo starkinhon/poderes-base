@@ -36,7 +36,8 @@ final class Ringue {
     private static final int LIMITE = 20 * 360, LADO = 14;
 
     private static final class Conta {
-        final Map<String, Integer> golpes = new TreeMap<>(), causas = new TreeMap<>(), dano = new TreeMap<>(), tempo = new TreeMap<>();
+        final Map<String, Integer> golpes = new TreeMap<>(), causas = new TreeMap<>(), dano = new TreeMap<>(), tempo = new TreeMap<>(), humor = new TreeMap<>();
+        String voz = "";
         double deu, levou, longe;
         int vivo, tonto, preso, guarda, parado, socos, soco;
         Vec3 antes = Vec3.ZERO;
@@ -113,7 +114,7 @@ final class Ringue {
         boolean time = luta.startsWith("normal"), acabou = time ? l.stream().map(e -> e.personagem().equals("fim")).distinct().count() < 2 : l.size() < 2;
         if (!acabou && t < LIMITE) return;
         StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "[RINGUE] %d %s: %s em %.0f s, sobrou %s, %.2f ms por tick, pior %.0f%n", n, luta, l.isEmpty() ? "ninguém" : t >= LIMITE ? "EMPATE" : l.size() > 1 || !l.get(0).personagem().equals("fim") ? time ? "TIME" : l.get(0).personagem() : "fim", t / 20., l.stream().map(e -> e.personagem() + String.format(Locale.ROOT, " %.0f%%", e.getHealth() / e.getMaxHealth() * 100)).toList(), ns / 1e6 / t, pior / 1e6));
-        C.forEach((k, c) -> b.append(String.format(Locale.ROOT, "   %-10s vivo %3.0f s  deu %4.0f levou %4.0f  tonto %2d%% preso %2d%% guarda %2d%% parado %2d%% longe %2.0f  socos %d %s%n              dano %s  levou de %s  tempo %s%n", k, c.vivo / 20., c.deu, c.levou, c.tonto * 100 / Math.max(1, c.vivo), c.preso * 100 / Math.max(1, c.vivo), c.guarda * 100 / Math.max(1, c.vivo), c.parado * 100 / Math.max(1, c.vivo), c.longe, c.socos, c.golpes, c.dano, c.causas, c.tempo)));
+        C.forEach((k, c) -> b.append(String.format(Locale.ROOT, "   %-10s vivo %3.0f s  deu %4.0f levou %4.0f  tonto %2d%% preso %2d%% guarda %2d%% parado %2d%% longe %2.0f  socos %d %s%n              dano %s  levou de %s  tempo %s  humor %s  %s%n", k, c.vivo / 20., c.deu, c.levou, c.tonto * 100 / Math.max(1, c.vivo), c.preso * 100 / Math.max(1, c.vivo), c.guarda * 100 / Math.max(1, c.vivo), c.parado * 100 / Math.max(1, c.vivo), c.longe, c.socos, c.golpes, c.dano, c.causas, c.tempo, c.humor, c.voz)));
         if (t >= LIMITE) for (Lutador e : l) b.append(String.format(Locale.ROOT, "   parado %s em %s, livre %s, %s%n", e.personagem(), e.position(), Stun.canAttack(e), e.cabecaDiz()));
         LOG.info(b.toString());
         s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "soulsend luta para");
@@ -139,6 +140,8 @@ final class Ringue {
         else if (e.position().distanceToSqr(c.antes) < .0009) c.parado++;
         String faz = Freeze.isFrozen(e) ? "preso?" : Stun.real(e) ? "tonto" : Stun.is(e) ? "apanha" : "livre";
         if (Freeze.isFrozen(e)) for (var a : Atos.vivos()) if (a.dono == e && a.mandaNoCorpo()) faz = nome(a); else if (a.alvo == e && !a.cortado() && faz.equals("preso?")) faz = "!" + a.cena.quem() + "." + a.cena.golpe();
+        c.humor.merge(e.humor(), 1, Integer::sum);
+        c.voz = e.voz();
         c.tempo.merge(faz, 1, Integer::sum);
         if (Defense.isGuarding(e)) c.guarda++;
         if (e.getData(com.starkinhon.poderes.ModAttachments.POWER).punchDelay > c.soco) c.socos++;

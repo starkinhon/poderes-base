@@ -128,6 +128,7 @@ public final class SoulsEnd {
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
         jogo.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() != null && Ocultos.esta(e.getNewAboutToBeSetTarget())) e.setCanceled(true); });
         jogo.addListener(Lutador::bateu);
+        jogo.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Lutador::caiu);
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Recusa::morre);
         jogo.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Corpo::morreu);
         jogo.addListener((LivingDeathEvent e) -> { if (Personagens.gente(e.getEntity())) { Regras.morreu(e.getEntity()); Estoque.morreu(e.getEntity()); }

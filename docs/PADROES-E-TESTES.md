@@ -76,6 +76,8 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 
 - `Lutador` é o corpo, com as regras de um jogador (vida por tier, recarga, carga da ult). `Cabeca` é o laço: ver, fugir, escolher o golpe, andar. `Jogadas` é o jeito de cada um: a nota de cada golpe, de onde ele luta e como se defende. `Perigo` é a tabela dos golpes que dá pra ver chegando. `Time` é o modo, a luta pronta e o que o time combina.
 - Golpe novo ou com outra hora: acertar a nota em `Jogadas` e a linha em `Perigo`.
+- Personalidade: `Humor` muda o jeito de lutar (o Vanguarda se enfurece quando um aliado cai, o Fim brinca quando está ganhando), `Voz` cuida dos gestos e das falas, e `cliente/Balao` desenha a frase. `/soulsend personalidade liga|desliga` vale pros três e fica salvo no mundo; desligada, eles só lutam.
+- Frase nova: o texto em `soulsend.fala.<quem>.<momento>.<número>` no lang e a quantidade em `Voz.FRASES`. Se alguém responde, a linha em `Voz.RESPONDE` e o texto com `.resposta`. Gesto: mudar em `ferramentas/folha-de-poses/gestos.js` e rodar `gestos_json.js`; a duração fica em `Voz.DURA`. Pra conferir em foto, `/gesto <gesto> <frase>` no jogo de desenvolvimento.
 - `runServer "-Pringue=normal,normal,caotico"` faz lutas inteiras sem ninguém, umas 20 vezes mais rápido, e diz no log quem ganhou e o que cada um fez. Mexeu num número, rodar umas cinco de cada.
 
 ### Contador de efeito

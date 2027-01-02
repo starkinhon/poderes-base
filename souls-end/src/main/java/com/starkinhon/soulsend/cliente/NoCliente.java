@@ -66,6 +66,7 @@ public final class NoCliente {
                 (s, m, q, n) -> q != null && com.starkinhon.poderes.client.GuardAnim.active(q, q.tickCount) ? 1 : 0)));
         bus.addListener((RegisterGuiLayersEvent e) -> {
             e.registerAboveAll(id("fala"), Fala::desenha);
+            e.registerAboveAll(id("balao"), Balao::desenha);
             e.registerAboveAll(id("luta"), HudLuta::desenha);
             e.registerAboveAll(id("duelo"), HudDuelo::desenha);
             e.registerAboveAll(id("roda"), Roda::desenha);
@@ -119,6 +120,7 @@ public final class NoCliente {
         jogo.addListener((ScreenEvent.Opening e) -> { if (e.getNewScreen() instanceof EffectRenderingInventoryScreen<?> && (Apertos.noDuelo() || HudDuelo.naTela())) e.setCanceled(true); });
         jogo.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             Ocultos.esquece();
+            com.starkinhon.soulsend.Recados.DITAS.clear();
             Personagens.esquece();
             Apertos.esqueceDuelo();
             HudDuelo.esquece();

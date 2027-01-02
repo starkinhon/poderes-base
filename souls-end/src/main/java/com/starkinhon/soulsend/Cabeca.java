@@ -47,6 +47,8 @@ final class Cabeca {
 
     final Lutador eu;
     final RandomSource sorte;
+    final Humor humor;
+    final Voz voz;
     LivingEntity alvo;
     List<LivingEntity> inimigos = List.of(), aliados = List.of();
     double longe;
@@ -67,6 +69,8 @@ final class Cabeca {
     Cabeca(Lutador eu) {
         this.eu = eu;
         sorte = eu.getRandom();
+        humor = new Humor(this);
+        voz = new Voz(this);
         lado = sorte.nextBoolean() ? 1 : -1;
     }
 
@@ -77,6 +81,7 @@ final class Cabeca {
         bateu = quem;
         bateuEm = agora();
         levou += quanto;
+        voz.corta();
         Time.provocou(quem);
     }
     /** Quanto da vida ele perdeu nos últimos segundos. */
@@ -93,9 +98,10 @@ final class Cabeca {
         if (agora() - escolheu >= (alvo == null ? 5 : 15)) olhaEmVolta();
         if (alvo == null) {
             solta(d);
-            if (!Freeze.isFrozen(eu)) descansa();
+            if (!Freeze.isFrozen(eu) && !voz.tick(false)) descansa();
             return;
         }
+        humor.tick();
         longe = Regras.longe(eu, alvo);
         vejo = eu.hasLineOfSight(alvo);
         semVer = vejo ? 0 : semVer + 1;
@@ -104,19 +110,23 @@ final class Cabeca {
         if (Jogadas.escapa(this)) {
             larga();
             durante = null;
+            voz.saiuDoCerco();
             return;
         }
         if (Freeze.isFrozen(eu)) {
+            voz.corta();
             // a cena manda no corpo; o olhar continua nele
             if (durante == null) encara(Combat.center(alvo), 14);
             return;
         }
         if (!Stun.canAttack(eu)) {
+            voz.corta();
             Defense.setGuard(eu, false);
             Jogadas.apanhando(this);
             return;
         }
         Perigo p = perigo();
+        if (voz.tick(p != null)) return;
         boolean ocupado = p != null && reage(p);
         if (nasGuarda > 0 && --nasGuarda == 0) Defense.setGuard(eu, false);
         if (!ocupado && !Defense.isGuarding(eu) && d.busyTicks <= 0) ataca(d);
@@ -166,6 +176,7 @@ final class Cabeca {
     private double valor(LivingEntity e) {
         double n = Math.min(70, e.distanceTo(eu)) * .9 + Time.vida(e) * 16;
         if (e == alvo) n -= 9;
+        if (humor.e(Humor.Qual.FURIA) && e == humor.culpado) n -= 60;
         if (e == quemBateu(60)) n -= 9;
         if (Stun.real(e)) n -= 6;
         if (!eu.hasLineOfSight(e)) n += 8;
@@ -287,10 +298,12 @@ final class Cabeca {
             else if (preparando(alvo)) nota += 22;
         }
         if (PowerData.isUlt(slot) && Time.ultDoTime(eu) && !presoPorAliado()) nota -= 45;
+        nota += humor.nota(slot);
         opcoes.add(new Jogada(slot, nota + sorte.nextInt(14), mira, segura, durante, controla));
     }
 
     private void ataca(PowerData d) {
+        if (humor.poupa()) return;
         if (--pausa > 0 && !Stun.real(alvo) || agora() % 2 != eu.getId() % 2) {
             soca(d);
             return;
@@ -304,8 +317,9 @@ final class Cabeca {
             return;
         }
         if (j.controla > 0) Time.prende(eu, alvo, j.controla);
+        humor.golpeou(j.slot);
         // um golpe atrás do outro só quando é pra emendar; fora disso ele respira e luta com o corpo
-        pausa = Chefe.vidas(eu) > 1 ? 2 + sorte.nextInt(5) : 7 + sorte.nextInt(13);
+        pausa = humor.pausa(Chefe.vidas(eu) > 1 ? 2 + sorte.nextInt(5) : 7 + sorte.nextInt(13));
         entra = Math.max(entra, 24 + sorte.nextInt(20));
     }
     /** Aperta a tecla mirando no alvo (ou num ponto). */
@@ -391,7 +405,8 @@ final class Cabeca {
         if (entra <= 0 && sorte.nextInt(55) == 0) entra = 26 + sorte.nextInt(30);
         Vec3 ate = alvo.position().subtract(eu.position()).multiply(1, 0, 1), f = longe < .01 ? Combat.flatLook(eu) : ate.scale(1 / longe), l = new Vec3(-f.z, 0, f.x);
         boolean aberto = Stun.real(alvo) && !presoPorAliado() && !intocavel(alvo);
-        double quer = entra > 0 || aberto || semTecnica() ? 2.2 : Jogadas.distancia(this);
+        boolean medo = humor.e(Humor.Qual.ASSUSTADO);
+        double quer = !medo && !humor.e(Humor.Qual.BRINCA) && (entra > 0 || aberto || semTecnica()) ? 2.2 : humor.distancia(Jogadas.distancia(this));
         if (intocavel(alvo)) quer = Math.max(quer, 7);
         Vec3 posto = quer > 2.5 || Time.equipe() ? Jogadas.posto(this, quer) : null, anda;
         if (posto != null) {
@@ -411,7 +426,12 @@ final class Cabeca {
             double n = d.length();
             if (n > CAMPO) anda = anda.add(d.scale(Math.min(1.6, (n - CAMPO) / 10) / n));
         }
-        vai(anda, 1);
+        if (humor.e(Humor.Qual.AFLITA)) {
+            anda = humor.caindo.position().subtract(eu.position()).multiply(1, 0, 1);
+            if (anda.length() > 9 && sorte.nextInt(12) == 0) corre(anda);
+            anda = anda.length() < 3 ? Vec3.ZERO : anda.normalize();
+        }
+        vai(anda, humor.passo());
         aproxima();
     }
     /** As técnicas que dão pra usar de longe acabaram. */

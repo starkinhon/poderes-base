@@ -77,6 +77,7 @@ final class Jogadas {
         return switch (b.eu.personagem()) {
             // a parede: entre o Fim e quem está pior
             case "vanguarda" -> {
+                if (b.humor.e(Humor.Qual.FURIA)) yield null;
                 LivingEntity fraco = fraco(b, 30, .6);
                 Vec3 d = fraco == null ? pra : fraco.position().subtract(o).multiply(1, 0, 1).normalize();
                 yield o.add(d.scale(Math.min(quer, 3.5)));

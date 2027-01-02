@@ -29,6 +29,15 @@ public final class SoulsEndDev {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) p.server.getPlayerList().op(p.getGameProfile());
         });
+        // /gesto <gesto> <frase>: todos que lutam sozinhos fazem esse gesto e falam essa frase, pra conferir em foto
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> e.getDispatcher().register(net.minecraft.commands.Commands.literal("gesto").then(net.minecraft.commands.Commands.argument("gesto", com.mojang.brigadier.arguments.StringArgumentType.word())
+                .then(net.minecraft.commands.Commands.argument("frase", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    for (var q : c.getSource().getLevel().getAllEntities()) if (q instanceof com.starkinhon.soulsend.Lutador l) {
+                        com.starkinhon.poderes.combat.Fx.animation(l, "gesto." + com.mojang.brigadier.arguments.StringArgumentType.getString(c, "gesto"));
+                        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(l, new com.starkinhon.soulsend.Recados.Frase(l.getId(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "frase")));
+                    }
+                    return 1;
+                })))));
         if (System.getProperty("soulsend.ringue") == null) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) ->
                 LOG.info("[DANO] {} levou {} de {}", e.getEntity().getName().getString(), e.getNewDamage(), e.getSource().getMsgId()));
         if (FMLEnvironment.dist.isClient() && System.getProperty("soulsend.teste") != null) Cliente.liga();

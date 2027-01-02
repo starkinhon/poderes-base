@@ -31,6 +31,15 @@ final class Fala {
         LENTE.set(e.getProjectionMatrix());
         onde = e.getCamera().getPosition();
     }
+    /** Onde esse ponto cai na tela: x e y de -1 a 1, z = a distância, w = a lente. null = atrás de quem olha. */
+    static Vector4f naTela(Vec3 ponto) {
+        Vec3 p = ponto.subtract(onde);
+        Vector4f v = OLHO.transform(new Vector4f((float) p.x, (float) p.y, (float) p.z, 1));
+        float longe = -v.z;
+        if (longe < .1) return null;
+        LENTE.transform(v);
+        return new Vector4f(v.x / v.w, v.y / v.w, longe, LENTE.m11());
+    }
     static void desenha(GuiGraphics g, DeltaTracker d) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;

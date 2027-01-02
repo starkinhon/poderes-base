@@ -7,8 +7,8 @@ const fs = require('fs'), path = require('path'), T = require('three'), B = requ
 const OSSO = { head: 'Head', body: 'Body', armR: 'Right Arm', armL: 'Left Arm', legR: 'Right Leg', legL: 'Left Leg' };
 const PIVO = { head: [0, 0, 0], body: [0, 0, 0], armR: [-5, 2, 0], armL: [5, 2, 0], legR: [-1.9, 12, 0], legL: [1.9, 12, 0] };
 const D = Math.PI / 180;
-function converte(keys, fim, parado, passo = .5) {
-  const ks = B.fill(keys), canais = {}, ant = {};
+function converte(keys, fim, parado, passo = .5, junto) {
+  const ks = Object.assign(B.fill(keys), { junto }), canais = {}, ant = {};
   for (let t = 0; t <= fim + 1e-6; t += passo) {
     const s = B.solve(ks, t), tempo = +(t / 20).toFixed(4);
     for (const n in OSSO) {
@@ -23,6 +23,7 @@ function converte(keys, fim, parado, passo = .5) {
       }
       ant[n] = r;
       const m = [p.x, 24 - p.y, -p.z], d = PIVO[n], pos = [-(m[0] - d[0]), -(m[1] - d[1]), m[2] - d[2]];
+      if (s[n].est !== undefined && keys.some(k => (k.sr || 1) !== 1)) (canais[n + ':scale'] ||= []).push({ timestamp: tempo, target: [1, +s[n].est.toFixed(3), 1], interpolation: 'linear' });
       for (const [alvo, v, casas] of [['rotation', r, 2], ['position', pos, 3]]) (canais[n + ':' + alvo] ||= []).push({ timestamp: tempo, target: v.map(x => +x.toFixed(casas)), interpolation: 'linear' });
     }
   }

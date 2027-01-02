@@ -37,11 +37,16 @@ final class Time {
     // ---------- o modo ----------
 
     private static final class Modo extends SavedData {
-        boolean equipe;
-        @Override public CompoundTag save(CompoundTag t, HolderLookup.Provider p) { t.putBoolean("equipe", equipe); return t; }
+        boolean equipe, frios;
+        @Override public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
+            t.putBoolean("equipe", equipe);
+            t.putBoolean("frios", frios);
+            return t;
+        }
         static Modo le(CompoundTag t, HolderLookup.Provider p) {
             Modo m = new Modo();
             m.equipe = t.getBoolean("equipe");
+            m.frios = t.getBoolean("frios");
             return m;
         }
     }
@@ -58,9 +63,24 @@ final class Time {
         ULTS.clear();
         s.getPlayerList().broadcastSystemMessage(Component.translatable("soulsend.modo." + (equipe ? "normal" : "caotico")).withStyle(ChatFormatting.GOLD), false);
     }
+    /** Se nesse mundo eles têm personalidade: humor, gestos e falas. Desligado, só lutam. */
+    static boolean personalidade() {
+        MinecraftServer s = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        return s == null || !modo(s).frios;
+    }
+    private static int personalidade(MinecraftServer s, boolean tem) {
+        modo(s).frios = !tem;
+        modo(s).setDirty();
+        s.getPlayerList().broadcastSystemMessage(Component.translatable("soulsend.personalidade." + (tem ? "ligou" : "desligou")).withStyle(ChatFormatting.GOLD), false);
+        return 1;
+    }
+    static LiteralArgumentBuilder<CommandSourceStack> personalidades() {
+        return Commands.literal("personalidade").then(Commands.literal("liga").executes(c -> personalidade(c.getSource().getServer(), true))).then(Commands.literal("desliga").executes(c -> personalidade(c.getSource().getServer(), false)));
+    }
     static void limpa() {
         modo = null;
         luta = null;
+        Voz.limpa();
         CC.clear();
         ULTS.clear();
         RANCOR.clear();
@@ -207,6 +227,7 @@ final class Time {
         Component c = v.isEmpty() ? Component.translatable("soulsend.luta.ninguem") : luta.equipe && lado(v.get(0)) == 0 ? Component.translatable("soulsend.luta.time") : Component.translatable("soulsend.luta.ganhou", v.get(0).getDisplayName());
         s.getPlayerList().broadcastSystemMessage(c.copy().withStyle(ChatFormatting.GREEN), false);
         luta = null;
+        v.forEach(l -> l.cabeca().voz.venceu());
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> modos() {

@@ -62,6 +62,9 @@ public final class Lutador extends PathfinderMob implements Enemy, FightsLikePla
     public String personagem() { return personagem; }
     public boolean equipe() { return entityData.get(EQUIPE); }
     Cabeca cabeca() { return cabeca; }
+    public String humor() { return cabeca.humor.qual.name().toLowerCase(java.util.Locale.ROOT); }
+    /** Quantos gestos e falas ele já fez, pros testes. */
+    public String voz() { return cabeca.voz.gestos + " gestos, " + cabeca.voz.falas + " falas"; }
     /** O que ele está pensando agora, pros testes. */
     public String cabecaDiz() { return cabeca.diz(); }
     PowerData dados() { return getData(ModAttachments.POWER); }
@@ -117,6 +120,7 @@ public final class Lutador extends PathfinderMob implements Enemy, FightsLikePla
         });
         if (tickCount % 20 == 0) Tiers.apply(this);
         Trapaceiro.anota(this);
+        if (isAlive() && espera > 0 && tickCount <= espera) cabeca.voz.contagem(tickCount);
         if (isAlive() && tickCount > espera) Tasks.as(this, cabeca::pensa);
     }
     @Override public void remove(RemovalReason r) {
@@ -133,11 +137,24 @@ public final class Lutador extends PathfinderMob implements Enemy, FightsLikePla
         if (q instanceof Lutador l) {
             PowerData d = l.dados();
             d.ult = Math.min(PowerData.MAX_ULT, d.ult + Math.min(ULT_POR_GOLPE, e.getNewDamage() / Tiers.damageMultiplier(l) * DANO_DA_ULT));
+            l.cabeca.humor.acertou(e.getEntity());
         }
         if (e.getEntity() instanceof Lutador v) {
             v.cabeca.apanhou(q, e.getNewDamage());
             // um chefe apanha de cinco e quase não consegue juntar a ult batendo: a dele enche com a vida que ele perde
             if (Chefe.vidas(v) > 1) v.dados().ult = Math.min(PowerData.MAX_ULT, v.dados().ult + e.getNewDamage() / v.getMaxHealth() * ULT_DE_CHEFE);
+        }
+    }
+
+    /** Alguém morreu: quem jogava com ele sente. */
+    static void caiu(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getEntity().level() instanceof net.minecraft.server.level.ServerLevel m) || !Personagens.gente(e.getEntity())) return;
+        LivingEntity por = e.getSource().getEntity() instanceof LivingEntity q ? q : null;
+        if (por instanceof Lutador l && l != e.getEntity()) l.cabeca.voz.derrubou();
+        if (!Time.equipe()) return;
+        for (Lutador l : Time.lutadores(m)) if (l != e.getEntity() && Time.juntos(l, e.getEntity())) {
+            l.cabeca.humor.aliadoCaiu(por);
+            l.cabeca.voz.aliadoCaiu();
         }
     }
 
