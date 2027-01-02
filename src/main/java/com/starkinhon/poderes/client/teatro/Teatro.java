@@ -72,6 +72,8 @@ public final class Teatro {
         Tex pele, peleAlvo;
         double corte = -1, solta, preso0, preso1, anterior;
         boolean alvoGente, emenda;
+        /** Quem mais a cena desenha no lugar do jogo ("figura") e, com "veem", quem olha por ela enquanto está parado. */
+        int[] figura = {};
         float yaw, pit;
         double[] piso;
         final List<Object[]> sons = new ArrayList<>();
@@ -104,6 +106,7 @@ public final class Teatro {
         // gente0, gente1... = quem empresta a pele pros figurantes
         List<Tex> figurantes = new ArrayList<>();
         for (int i = 0; cena.pares().get("gente" + i) instanceof Double g; i++) figurantes.add(pele(mundo.getEntity(g.intValue())));
+        if (cena.pares().containsKey("figura")) a.figura = java.util.stream.IntStream.range(0, figurantes.size()).map(i -> cena.pares().get("gente" + i).intValue()).toArray();
         double braco = braco(dono), bracoAlvo = braco(alvo);
         a.preso0 = cena.pares().getOrDefault("preso0", 1e9);
         a.preso1 = cena.pares().getOrDefault("preso1", -1.);
@@ -152,7 +155,7 @@ public final class Teatro {
     }
     private static final java.util.Map<Integer, double[]> POSES = new java.util.HashMap<>();
     /** "copia": o corpo do alvo na cena começa na pose em que o jogador estava, parte por parte (c0x.. = lugar, c0a.. = giro, no jeito da cena). */
-    private static void copia(Ato a, AbstractClientPlayer q) {
+    private static void copia(Ato a, AbstractClientPlayer q, String nome) {
         double[] v = POSES.get(q.getId());
         if (v == null || v[0] < q.level().getGameTime() - 3) {
             v = new double[38];
@@ -173,10 +176,10 @@ public final class Teatro {
         }
         v[0] = q.level().getGameTime();
         POSES.put(q.getId(), v);
-        if (a.e.vivos.containsKey("c_ok")) return;
-        for (int i = 0; i < 6; i++) for (int j = 0; j < 6; j++) a.e.vivos.put("c" + i + "xyzabc".charAt(j), v[2 + i * 6 + j]);
-        a.e.vivos.put("c_giro", Math.toRadians(a.cena.giro() - v[1]));
-        a.e.vivos.put("c_ok", 1.);
+        if (a.e.vivos.containsKey(nome + "_ok")) return;
+        for (int i = 0; i < 6; i++) for (int j = 0; j < 6; j++) a.e.vivos.put(nome + i + "xyzabc".charAt(j), v[2 + i * 6 + j]);
+        a.e.vivos.put(nome + "_giro", Math.toRadians(a.cena.giro() - v[1]));
+        a.e.vivos.put(nome + "_ok", 1.);
     }
     public static void limpa() {
         POSES.clear();
@@ -214,7 +217,8 @@ public final class Teatro {
                 }
             }
             double t = a.agora(0);
-            if (a.cena.pares().containsKey("copia") && preso(a, t + .05) && mc.level.getEntity(a.cena.alvo()) instanceof AbstractClientPlayer q) copia(a, q);
+            if (a.cena.pares().containsKey("copia") && preso(a, t + .05) && mc.level.getEntity(a.cena.alvo()) instanceof AbstractClientPlayer q) copia(a, q, "c");
+            if (preso(a, t + .05)) for (int k = 0; k < a.figura.length; k++) if (mc.level.getEntity(a.figura[k]) instanceof AbstractClientPlayer q) copia(a, q, "f" + k + "_");
             if (a.acabou(t)) {
                 desfaz(a);
                 ATOS.remove(i);
@@ -230,6 +234,7 @@ public final class Teatro {
             PoderesMod.LOGGER.error("O golpe {} {} não montou", a.cena.quem(), a.cena.golpe(), erro);
             return false;
         }
+        if (a.relogio(0) > .35) PoderesMod.LOGGER.info("O golpe {} {} apareceu {} s depois", a.cena.quem(), a.cena.golpe(), a.relogio(0));
         a.solta = a.cena.pares().getOrDefault("solta", a.e.fim);
         aplica(a);
         a.filme = new Filme(a.e.palco);
@@ -275,9 +280,16 @@ public final class Teatro {
             double t = a.agora(parcial);
             if (e.getId() == a.cena.dono() && t < a.soltaEm()) return true;
             if (e.getId() == a.cena.alvo() && a.alvoGente && preso(a, t)) return true;
+            if (figura(a, e.getId()) && preso(a, t)) return true;
         }
         return false;
     }
+    private static boolean figura(Ato a, int id) {
+        for (int i : a.figura) if (i == id) return true;
+        return false;
+    }
+    /** Essa pessoa não usou o golpe, mas vê pela câmera dele. */
+    private static boolean assiste(Ato a, int id) { return a.cena.pares().containsKey("veem") && a.corte < 0 && figura(a, id); }
     private static boolean preso(Ato a, double t) { return t >= a.preso0 && t < a.preso1 && a.corte < 0; }
 
     // ---------- câmera ----------
@@ -292,12 +304,13 @@ public final class Teatro {
         if (p == null || mc.level == null) return null;
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
-            if (a.e == null || a.cena.dono() != p.getId()) continue;
-            double t = a.agora(parcial), solta = a.soltaEm(), peso = (a.emenda ? 1 : suave(a.relogio(parcial) / ENTRA)) * (1 - suave((t - solta) / SAI));
+            boolean so = a.cena.dono() != p.getId();
+            if (a.e == null || so && !assiste(a, p.getId())) continue;
+            double t = a.agora(parcial), solta = so ? a.preso1 : a.soltaEm(), peso = (a.emenda ? 1 : suave(a.relogio(parcial) / ENTRA)) * (1 - suave((t - solta) / SAI));
             if (peso <= 0) continue;
             Jo st = (Jo) a.e.palco.g("st");
-            st.p("yaw", Math.toRadians(-Mth.wrapDegrees(p.getViewYRot(parcial) - a.yaw)));
-            st.p("pit", Math.toRadians(a.pit - p.getViewXRot(parcial)));
+            st.p("yaw", so ? 0. : Math.toRadians(-Mth.wrapDegrees(p.getViewYRot(parcial) - a.yaw)));
+            st.p("pit", so ? 0. : Math.toRadians(a.pit - p.getViewXRot(parcial)));
             Jo c = a.e.lente(t, a.corte);
             V3 de = (V3) c.g("p"), pra = (V3) c.g("q");
             double treme = Js.n(c.g("a"));
@@ -322,7 +335,7 @@ public final class Teatro {
 
     /** A cena mostra o corpo de quem usa: em primeira pessoa a câmera sai da cabeça enquanto ela dura. */
     public static boolean deFora() {
-        for (Ato a : ATOS) if (a.e != null && a.cena.dono() == eu() && a.agora(1) < a.soltaEm() + SAI) return true;
+        for (Ato a : ATOS) if (a.e != null && (a.cena.dono() == eu() && a.agora(1) < a.soltaEm() + SAI || assiste(a, eu()) && a.agora(1) < a.preso1 + SAI)) return true;
         return false;
     }
 

@@ -1,6 +1,6 @@
 // O que o jogo manda pros golpes do Fim. real 1 = no jogo (sem os figurantes da prévia).
 // Soltar a tecla troca a cena de quem segura por outra em que t0 é aquela hora.
-const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js';
+const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js';
 const REAL = "REAL = THREE.par('real', 0)";
 module.exports = [
   // Z: a distância de quem ele mira
@@ -43,8 +43,8 @@ const bate = (i, j) => v(THREE.par('hx' + i + '_' + j, GE[i].c.x), THREE.par('hy
   [X, 'const lug = q => {', "const PARADO = v(THREE.par('ax', 0), THREE.par('ay', 0), THREE.par('az', 220)), lug = q => { if (REAL) return PARADO.clone();"],
   [X, 'const alvo = (b, q) => { const p = lug(q),', `// no jogo o corpo é o do jogador, na pose em que ele estava
 const PARTES = ['head', 'body', 'armR', 'armL', 'legR', 'legL'], eu = new T.Euler();
-const copia = b => { if (THREE.par('c_ok', 0) < .5) return false; b.corpo = null; PARTES.forEach((k, i) => { const o = b.P[k], n = c => THREE.par('c' + i + c, 0); o.scale.set(1, 1, 1); o.position.set(n('x'), n('y'), n('z')); o.quaternion.setFromEuler(eu.set(n('a'), n('b'), n('c'), 'ZYX')); }); P.poe(b, PARADO.x, PARADO.y, PARADO.z, THREE.par('c_giro', 0)); return true; };
-const alvo = (b, q) => { if (REAL) { if (!copia(b)) { P.pose(b, P.um(Comum.PARADO)); P.poe(b, PARADO.x, PARADO.y, PARADO.z, PI); } return PARADO.clone(); } const p = lug(q),`],
+const copia = (b, de, onde) => { if (THREE.par(de + '_ok', 0) < .5) return false; b.corpo = null; PARTES.forEach((k, i) => { const o = b.P[k], n = c => THREE.par(de + i + c, 0); o.scale.set(1, 1, 1); o.position.set(n('x'), n('y'), n('z')); o.quaternion.setFromEuler(eu.set(n('a'), n('b'), n('c'), 'ZYX')); }); P.poe(b, onde.x, onde.y, onde.z, THREE.par(de + '_giro', 0)); return true; };
+const alvo = (b, q) => { if (REAL) { if (!copia(b, 'c', PARADO)) { P.pose(b, P.um(Comum.PARADO)); P.poe(b, PARADO.x, PARADO.y, PARADO.z, PI); } return PARADO.clone(); } const p = lug(q),`],
   [X, 'F.Gelo = { holo,', 'F.Gelo = { copia, holo,'],
   [X, "['x_segura', INI, 1, T0, 1.3]", "REAL ? ['x_segura', INI, 1, T0] : ['x_segura', INI, 1, T0, 1.3]"],
   [X, 'alvo: v(.35, 1.3 + .8 * p.y * .8, max(6.5, p.z))', 'alvo: v(REAL ? p.x : .35, 1.3 + .8 * p.y * .8, max(6.5, p.z))'],
@@ -151,4 +151,10 @@ const noChao = (j, t) => { if (REAL) return v(BV[j].x, chao(BV[j].x, BV[j].z, t)
   ['golpes/pretos.js', 'const k = Mistica.camadas(P, N, pe); return { em(t) { f.em(t, true); k.em(t); } }; };', 'const k = Mistica.camadas(P, N, pe); return { f, k, em(t) { f.em(t, true); k.em(t); } }; };'],
   ['golpes/pretos.js', 'l.q.uPe.value = pe; return { em(t) { l.em(t, true); } }; }', 'l.q.uPe.value = pe; return { l, em(t) { l.em(t, true); } }; }'],
   ['golpes/pretos.js', 'vec3 P=mix(A.xyz,B.xyz,m); float gs', 'vec3 P=mix(A.xyz,B.xyz,m)+iA.xyz; float gs'],
+
+  // Shift+V: n jogadores parados junto com o tick; gx/gy/gz i = onde cada um estava. Os corpos de verdade voltam na onda
+  [VS, 'const TF = 1.72,', `const ${REAL}; const TF = 1.72,`],
+  [VS, '].map((g, i) => ({ ...g, i })), rel', "].map((g, i) => ({ ...g, i })).slice(0, REAL ? 0 : 5), GR = [0, 1, 2, 3, 4, 5, 6, 7].slice(0, THREE.par('n', 0)).map(i => v(THREE.par('gx' + i, 0), THREE.par('gy' + i, 0), THREE.par('gz' + i, 0))), rel"],
+  [VS, 'hol = gs.map(F.Gelo.holo);', 'if (REAL) gs = GR.map(() => P.gente(P.inim.m.uniforms.uMap.value, 4)); hol = gs.map(F.Gelo.holo);'],
+  [VS, 'GE.forEach((g, i) => { const b = gs[i]', "if (REAL) GR.forEach((p, i) => { const b = gs[i], d = v(-p.x, 0, -p.z).normalize(); hol[i].uHolo.value = .9 * pa; hol[i].uHc.value.copy(p).add(v(0, 1, 0)); hol[i].uHd.value.copy(d); const on = t < TO + .02 && F.Gelo.copia(b, 'f' + i + '_', p); pel[i].em(on ? pa * (.9 + .08 * sin(t * 9 + i)) : 0); b.g.visible = on; });\n    GE.forEach((g, i) => { const b = gs[i]"],
 ];

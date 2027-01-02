@@ -70,6 +70,7 @@ public final class SoulsEnd {
         // quem está oculto não faz barulho nem é achado pelos bichos
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
         jogo.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() != null && Ocultos.esta(e.getNewAboutToBeSetTarget())) e.setCanceled(true); });
+        jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Recusa::morre);
         jogo.addListener((LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Regras.morreu(p); });
     }
 

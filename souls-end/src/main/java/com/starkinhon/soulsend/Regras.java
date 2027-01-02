@@ -94,6 +94,8 @@ final class Regras {
     }
     static void dano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
         if (e.getSource().getEntity() instanceof LivingEntity q && q != e.getEntity()) {
+            Recusa.briga(q);
+            Recusa.briga(e.getEntity());
             if (Barreira.barra(q, e.getEntity(), e.getAmount(), e.getSource().getDirectEntity() == q ? null : e.getSource().getDirectEntity())) {
                 e.setCanceled(true);
                 segurou = true;
@@ -151,6 +153,6 @@ final class Regras {
         Long antes = ULTIMO.put(new Chave(e.getUUID(), qual), agora);
         if (antes == null || antes != agora) faz.run();
     }
-    static void limpa() { ATE.clear(); GUARDAS.clear(); Barreira.VIVAS.clear(); Dama.limpa(); Fim.limpa(); }
+    static void limpa() { ATE.clear(); GUARDAS.clear(); Barreira.VIVAS.clear(); Dama.limpa(); Fim.limpa(); Recusa.limpa(); }
     static void morreu(LivingEntity e) { ATE.keySet().removeIf(k -> k.quem.equals(e.getUUID())); }
 }
