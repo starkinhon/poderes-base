@@ -39,12 +39,12 @@ final class Fim {
 
     static Power poder() {
         return new Power("fim", 0x5CFF60, 1, List.of(
-                new Ability(90, 0, Fim::z), new Ability(280, 0, Fim::x), new Ability(300, 0, Fim::c), new Ability(900, 0, (c, m) -> false)),
+                new Ability(90, 0, Fim::z), new Ability(280, 0, Fim::x), new Ability(300, 0, Fim::c), new Ability(900, 0, Portais::abre)),
                 java.util.Arrays.asList(new Ability(300, 0, Fim::devora), new Ability(3000, 0, Fim::apaga), new Ability(120, 0, Fim::passo), null));
     }
     static boolean segura(LivingEntity c) { return c.getData(ModAttachments.POWER).abilityHeld; }
     static void limpa() { GELO.clear(); }
-    private static Atos.Pedido pede(LivingEntity c, String golpe) { return Atos.pede(c, "fim", golpe).par("real", 1); }
+    static Atos.Pedido pede(LivingEntity c, String golpe) { return Atos.pede(c, "fim", golpe).par("real", 1); }
 
     // ---------- Z: o canhão, e segurando, a chuva ----------
 
@@ -190,7 +190,7 @@ final class Fim {
         a.muda(b.pares);
         som(a, "sz_engole_" + (i + 1), a.ponto(0, 1.7, 1.7), .95);
     }
-    private static void som(Ato a, String n, Vec3 p, double vol) {
+    static void som(Ato a, String n, Vec3 p, double vol) {
         a.mundo.playSound(null, p.x, p.y, p.z, net.minecraft.core.Holder.direct(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, "fim." + n))), net.minecraft.sounds.SoundSource.PLAYERS, (float) vol, 1);
     }
     /** O que foi engolido volta de baixo pra cima, embaixo do grupo que couber na runa; o mais próximo nunca fica de fora. */

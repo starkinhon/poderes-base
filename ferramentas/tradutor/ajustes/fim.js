@@ -1,6 +1,6 @@
 // O que o jogo manda pros golpes do Fim. real 1 = no jogo (sem os figurantes da prévia).
 // Soltar a tecla troca a cena de quem segura por outra em que t0 é aquela hora.
-const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js';
+const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js';
 const REAL = "REAL = THREE.par('real', 0)";
 module.exports = [
   // Z: a distância de quem ele mira
@@ -111,4 +111,44 @@ const alvo = (b, q) => { if (REAL) { if (!copia(b)) { P.pose(b, P.um(Comum.PARAD
   [ZD, 'add(v(0, q > 0 ? 7 : .6 + 2.4 * cre,', 'add(v(0, (t < TR ? 0 : CY) + (q > 0 ? 7 : .6 + 2.4 * cre),'],
   [ZD, 'P.dobra(v(CE.x, 3, CE.z)', 'P.dobra(v(CE.x, CY + 3, CE.z)'],
   ['poses.js', 'poseD = t => { const s = fD(t); let w = 0; HD.forEach((h, i) => {', 'poseD = (t, reais) => { const s = fD(t); let w = 0; (reais || HD).forEach((h, i) => {'],
+  // V: px/pz i = onde abre o portal i (em cima de quem estava na área); bx/bz i = onde o feixe i está agora. Os feixes perseguem gente de
+  // verdade, então tudo o que sai do chão por onde eles passam é contado de um lugar qualquer e muda pra debaixo do feixe na hora de nascer
+  [V, '.map(([x, z, y, r, n], i) => ({ i, c: v(x, y, z),', `.map(([x, z, y, r, n], i) => ({ i, c: v(THREE.par('px' + i, x), y, THREE.par('pz' + i, z)),`],
+  [V, 'const SOBE = .5,', `const ${REAL}; const SOBE = .5,`],
+  [V, 'const PERS = (() => { const g', 'const PERS = REAL ? { g: [], b: PO.map(p => ({ tr: [[p.c.x, p.c.z]] })) } : (() => { const g'],
+  [V, 'const noChao = (j, t) => { const', `const BV = PO.map(p => ({ x: p.c.x, z: p.c.z })); let ub = -1, NASCE = [], iN = 0, FU = null, mexeu = false;
+const siga = t => { const k = ub < 0 ? 1 : 1 - exp(-max(0, t - ub) * 16); ub = t; BV.forEach((b, j) => { b.x += (THREE.par('bx' + j, b.x) - b.x) * k; b.z += (THREE.par('bz' + j, b.z) - b.z) * k; }); };
+// o chão que o feixe acabou de abrir
+const abre = t => { PO.forEach((p, j) => { if (t < p.tb + .03 || t > TF) return; const { x, z } = BV[j], R = 6.6; for (let Z = floor(z - R - 1); Z <= z + R + 1; Z++) for (let X = floor(x - R - 1); X <= x + R + 1; X++) { const d = hypot(X + .5 - x, Z + .5 - z) / (R * (.86 + .3 * Mundo.hash(X, Z, 5))); if (d > 1) continue; const c = col(X, Z), f = 8.5 * sqrt(1 - d * d) + 1.3 * Mundo.hash(X, Z, 8); if (t - TB + .09 * d < Q[c]) { Q[c] = t - TB + .09 * d; mexeu = true; } if (f > FU[c]) { FU[c] = f; if (f >= .75) H1[c] = H0[c] - Math.round(f); } } }); if (mexeu) { mexeu = false; W0.tx.needsUpdate = true; } };
+// uma peça (at = os lugares dela, i = qual) que nasce em t no chão do feixe j
+const muda = (at, i, j, t) => { NASCE.push({ t, j, f: d => { at.array[i * 4] += d.x; at.array[i * 4 + 1] += d.y; at.array[i * 4 + 2] += d.z; at.needsUpdate = true; } }); };
+const mudaTudo = (ms, L) => { for (const m of ms) for (const q of L) muda(m.geometry.attributes.iA, q.i, q.j, q.t); };
+const nasce = t => { while (iN < NASCE.length && NASCE[iN].t <= t) { const n = NASCE[iN++], c = noChao(n.j, t); n.f(c.sub(v(PO[n.j].c.x, H0[col(PO[n.j].c.x, PO[n.j].c.z)] + 1, PO[n.j].c.z))); } };
+const noChao = (j, t) => { if (REAL) return v(BV[j].x, chao(BV[j].x, BV[j].z, t), BV[j].z); const`],
+  [V, 'PERS.b.forEach((b, j) => b.tr.forEach(([x, z], n) => {', 'if (!REAL) PERS.b.forEach((b, j) => b.tr.forEach(([x, z], n) => {'],
+  [V, 'H1 = a.t; H2 = b.t;', 'H1 = REAL ? a.t.slice() : a.t; H2 = b.t; FU = fu;'],
+  [V, 'gs = GE.map((p, i) => {', 'gs = REAL ? [] : GE.map((p, i) => {'],
+  [V, 'const A = [], L = [], X = [];', 'const A = [], L = [], X = [], KT = [], CT = [], NT = [], ST = []; NASCE = []; iN = 0;'],
+  [V, 'arco: rr(.6, 3.6), min: -14 }); } }); raL = new F.Raios(P, L);', 'arco: rr(.6, 3.6), min: -14 }); if (REAL) { const l = L[L.length - 1]; NASCE.push({ t, j, f: d => { l.a.add(d); l.b.x += d.x; l.b.z += d.z; l.b.y = chao(l.b.x, l.b.z, l.t) + .04; } }); } } }); raL = new F.Raios(P, L);'],
+  [V, 'const c = noChao(j, t); sol(c, CIMA, 1.5, 6, 11, 42, t, .24, { es: .045, cai: 24, vida: 1.3 }); }', 'const c = noChao(j, t), i0 = K.length; sol(c, CIMA, 1.5, 6, 11, 42, t, .24, { es: .045, cai: 24, vida: 1.3 }); if (REAL) for (let i = i0; i < K.length; i++) KT.push({ i, j, t }); }'],
+  [V, 't += .16) C.push({ p: noChao(j, t).add(v(0, 1, 0)), r: rr(6, 8.4), t, dura: .24, f: .6 }); });', 't += .16) { C.push({ p: noChao(j, t).add(v(0, 1, 0)), r: rr(6, 8.4), t, dura: .24, f: .6 }); if (REAL) CT.push({ i: C.length - 1, j, t }); } });'],
+  [V, 'cla = new F.Claroes(P, C);', 'cla = new F.Claroes(P, C); if (REAL) { mudaTudo(cen.m, KT); mudaTudo(cla.m.slice(0, 1), CT); }'],
+  [V, '[rr(2.4, 4.2), r(), r() < .4 ? .8 : .1, rr(.55, .8)]]);', '[rr(2.4, 4.2), r(), r() < .4 ? .8 : .1, rr(.55, .8)]]); if (REAL) NT.push({ i: N.length - 1, j, t });'],
+  [V, 'g: ty > 1 ? .035 : tam() * 3.6, ty }); } } });', 'g: ty > 1 ? .035 : tam() * 3.6, ty }); if (REAL) ST.push({ i: S.length - 1, j, t }); } } });'],
+  [V, '{ t: TX + .03, c: v(CE.x, 0, CE.z), f: 46, R: 90 }], FIM);', `{ t: TX + .03, c: v(CE.x, 0, CE.z), f: 46, R: 90 }], FIM);
+    if (REAL) { const de = []; NT.forEach(q => { de[q.i] = q; }); const seg = ids => ids.map((n, i) => ({ n, i })).filter(q => de[q.n]).map(q => ({ i: q.i, j: de[q.n].j, t: de[q.n].t })); mudaTudo(fum.f.m, NT); const ca = fum.k; if (ca.m) mudaTudo([ca.m], seg(ca.dePo)); if (ca.l) mudaTudo(ca.l.m, seg(ca.deLe)); mudaTudo(fer.l.m, ST); }`],
+  [V, 'vo1 = P.voam(P.fases[1].tirados, 620,', `const solto = () => { const l = [], w = P.fases[0].v; for (let i = 0; i < 2600; i++) { const a = r() * TAU, e = 50 * sqrt(r()), x = floor(CE.x + cos(a) * e), z = floor(CE.z + sin(a) * e), y = H0[col(x, z)], b = w[Mundo.idx(x, y, z)]; if (b) l.push([x, y, z, b]); } return l; };
+    vo1 = P.voam(REAL ? solto() : P.fases[1].tirados, 620,`],
+  [V, 'return d < 84 ? TP - TB + d / VO : 1e9; } });', `return d < 84 ? TP - TB + d / VO : 1e9; } });
+    if (REAL) { vo1.userData.L.forEach((b, i) => { const j = i % 7, tb = PO[j].tb + .08, t = tb + (TF - tb - .05) * r(), ang = r() * TAU, e = 5.4 * sqrt(r()); b.t0 = t - TB; b.leva = 1e9; NASCE.push({ t, j, f: () => { const x = BV[j].x + cos(ang) * e, z = BV[j].z + sin(ang) * e, q = v(x, H0[col(x, z)] - 1 - 2 * r(), z), ve = b.ve.clone(); b.p.copy(q); let tt = 0; while (tt < 7) { tt += .02; ve.y -= .42; q.addScaledVector(ve, .02); const h = chao(q.x, q.z, t) + b.s / 2; if (ve.y < 0 && q.y < h) { q.y = h - .02; break; } } b.q.copy(q); b.tl = tt; b.leva = TP - TB + hypot(q.x - CE.x, q.z - CE.z) / VO; } }); }); NASCE.sort((a, b) => a.t - b.t); }`],
+  [V, 'p = alvo(9, t).p; return', 'p = REAL ? noChao(0, t) : alvo(9, t).p; return'],
+  [V, 'T0 = t; corpo(t, P); t = tw(t);', 'T0 = t; if (REAL) { siga(t); if (t > TB - .5) { if (t < TF + .1) abre(t); nasce(t); } } corpo(t, P); t = tw(t);'],
+  ['golpes/mistica.js', 'let le_ = r();', 'let le_ = r(), kN = -1; const dePo = [], deLe = [];'],
+  ['golpes/mistica.js', 'of N) { const dentro = () =>', 'of N) { kN++; const dentro = () =>'],
+  ['golpes/mistica.js', '(.75 + .5 * gr), r(), br ? 1 : 0, 0]]); }\n    le_ +=', '(.75 + .5 * gr), r(), br ? 1 : 0, 0]]); dePo.push(kN); }\n    le_ +='],
+  ['golpes/mistica.js', 'gi: LE.length % 2 ? .6 : -.6 }); } }\n  const q = grupo();', 'gi: LE.length % 2 ? .6 : -.6 }); deLe.push(kN); } }\n  const q = grupo();'],
+  ['golpes/mistica.js', 'return { q, em(t, letra = true) {', 'return { q, m, l, dePo, deLe, em(t, letra = true) {'],
+  ['golpes/pretos.js', 'const k = Mistica.camadas(P, N, pe); return { em(t) { f.em(t, true); k.em(t); } }; };', 'const k = Mistica.camadas(P, N, pe); return { f, k, em(t) { f.em(t, true); k.em(t); } }; };'],
+  ['golpes/pretos.js', 'l.q.uPe.value = pe; return { em(t) { l.em(t, true); } }; }', 'l.q.uPe.value = pe; return { l, em(t) { l.em(t, true); } }; }'],
+  ['golpes/pretos.js', 'vec3 P=mix(A.xyz,B.xyz,m); float gs', 'vec3 P=mix(A.xyz,B.xyz,m)+iA.xyz; float gs'],
 ];
