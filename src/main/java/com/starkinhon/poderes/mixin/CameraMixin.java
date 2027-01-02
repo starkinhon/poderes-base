@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.starkinhon.poderes.client.ScreenShake;
 import com.starkinhon.poderes.client.ShoulderCam;
+import com.starkinhon.poderes.client.teatro.Teatro;
 
 import net.minecraft.client.Camera;
 import net.minecraft.util.Mth;
@@ -31,6 +32,9 @@ public abstract class CameraMixin {
     @Shadow
     private float eyeHeightOld;
 
+    @Shadow
+    private boolean detached;
+
     @Inject(method = "setup", at = @At("TAIL"))
     private void poderes$combatCamera(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse,
             float partialTick, CallbackInfo ci) {
@@ -43,6 +47,13 @@ public abstract class CameraMixin {
                 setRotation(pose.yaw(), pose.pitch());
                 setPosition(pose.position());
             }
+        }
+        // a move's own scene asks for its camera; blended in and out of the one above
+        Teatro.Lente lente = entity == net.minecraft.client.Minecraft.getInstance().player ? Teatro.lente(camera, partialTick) : null;
+        if (lente != null) {
+            setRotation(lente.yaw(), lente.pit());
+            setPosition(lente.onde());
+            this.detached = true;
         }
         float[] shake = ScreenShake.offsets();
         if (shake != null) {

@@ -41,6 +41,7 @@ public class PoderesMod {
         BlocosVoando.init();
         PowerEvents.register();
         raiseHealthCap();
+        com.starkinhon.poderes.teatro.Tc.blocosDoJogo = true;
     }
 
     // Vanilla stops max health at 1024 and the strongest tier has 1800.

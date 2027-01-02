@@ -160,7 +160,7 @@ public final class Teatro {
         a.solta = a.cena.pares().getOrDefault("solta", a.e.fim);
         a.filme = new Filme(a.e.palco);
         Object s = a.e.golpe.g("sons");
-        if (s instanceof Arr l) for (Object x : l.lista()) a.sons.add(((Arr) x).lista().toArray());
+        if (s instanceof Arr l) for (Object x : l.lista()) a.sons.add(((Arr) x).lista());
         return true;
     }
 
@@ -201,12 +201,13 @@ public final class Teatro {
 
     // ---------- câmera ----------
 
-    public record Lente(Vec3 onde, float yaw, float pit, float giro, double fov, double peso) {}
+    public record Lente(Vec3 onde, float yaw, float pit, double peso) {}
 
     /** A câmera que a cena pede pra quem está usando o golpe, já misturada com a de sempre (onde, yaw, pit); null = ninguém pede. */
     public static Lente lente(Camera camera, float parcial) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
+        pesoFov = 0;
         if (p == null || mc.level == null) return null;
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
@@ -226,10 +227,15 @@ public final class Teatro {
             }
             float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z)), pit = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));
             Vec3 antes = camera.getPosition();
-            return new Lente(antes.lerp(o, peso), Mth.rotLerp((float) peso, camera.getYRot(), yaw), Mth.lerp((float) peso, camera.getXRot(), pit), 0, Js.n(c.g("fov")), peso);
+            fov = Js.n(c.g("fov"));
+            pesoFov = peso;
+            return new Lente(antes.lerp(o, peso), Mth.rotLerp((float) peso, camera.getYRot(), yaw), Mth.lerp((float) peso, camera.getXRot(), pit), peso);
         }
         return null;
     }
+    private static double fov = 70, pesoFov;
+    public static double fov(double doJogo) { return pesoFov <= 0 ? doJogo : Mth.lerp(pesoFov, doJogo, fov); }
+
     private static double n(double t, double k, double f) { return Math.sin(t * f + k) * .6 + Math.sin(t * f * 1.73 + k * 2.1) * .4; }
     private static double suave(double x) { x = Mth.clamp(x, 0, 1); return x * x * (3 - 2 * x); }
 

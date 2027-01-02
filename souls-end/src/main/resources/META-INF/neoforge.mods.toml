@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="soulsend"
+version="${version}"
+displayName="Souls: End"
+authors="Stark e Claude"
+description='''
+O Fim chegou, e cinco se levantaram contra ele. Seis personagens originais pra jogar: Fim, Clarão, Vanguarda, Mestre Estirado, Trapaceiro e Dama Astral.
+'''
+
+[[dependencies.soulsend]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.soulsend]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.soulsend]]
+    modId="poderes"
+    type="required"
+    versionRange="[0.1.2,)"
+    ordering="AFTER"
+    side="BOTH"

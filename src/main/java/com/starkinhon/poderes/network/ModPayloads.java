@@ -54,6 +54,34 @@ public final class ModPayloads {
         }
     }
 
+    // Server -> client: a scene (teatro) starts, age ticks ago.
+    public record CenaComeca(com.starkinhon.poderes.teatro.jogo.Cena cena, int idade) implements CustomPacketPayload {
+        public static final Type<CenaComeca> TYPE = payloadType("cena_comeca");
+        public static final StreamCodec<net.minecraft.network.FriendlyByteBuf, CenaComeca> STREAM_CODEC = StreamCodec.of(
+                (b, p) -> {
+                    p.cena.escreve(b);
+                    b.writeVarInt(p.idade);
+                },
+                b -> new CenaComeca(com.starkinhon.poderes.teatro.jogo.Cena.le(b), b.readVarInt()));
+
+        @Override
+        public Type<CenaComeca> type() {
+            return TYPE;
+        }
+    }
+
+    // Server -> client: a scene was cut short at second t of it.
+    public record CenaCorta(int id, float t) implements CustomPacketPayload {
+        public static final Type<CenaCorta> TYPE = payloadType("cena_corta");
+        public static final StreamCodec<ByteBuf, CenaCorta> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, CenaCorta::id, ByteBufCodecs.FLOAT, CenaCorta::t, CenaCorta::new);
+
+        @Override
+        public Type<CenaCorta> type() {
+            return TYPE;
+        }
+    }
+
     // Client -> server: the player started a standard move (Movement.Kind index) with this move input.
     public record UseMovement(int kind, float forward, float strafe) implements CustomPacketPayload {
         public static final Type<UseMovement> TYPE = payloadType("use_movement");
@@ -494,6 +522,10 @@ public final class ModPayloads {
                 Tasks.as(player, () -> Movement.teleport(player));
             }
         }));
+        registrar.playToClient(CenaComeca.TYPE, CenaComeca.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> ClientHooks.cenaComeca(payload.cena(), payload.idade())));
+        registrar.playToClient(CenaCorta.TYPE, CenaCorta.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> ClientHooks.cenaCorta(payload.id(), payload.t())));
         registrar.playToClient(SyncPower.TYPE, SyncPower.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));
         registrar.playToClient(SyncStamina.TYPE, SyncStamina.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));
         registrar.playToClient(SyncCharge.TYPE, SyncCharge.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));

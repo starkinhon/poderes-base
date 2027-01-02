@@ -1,0 +1,219 @@
+package com.starkinhon.poderes.teatro.jogo;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.DoubleConsumer;
+
+import com.starkinhon.poderes.ModAttachments;
+import com.starkinhon.poderes.PoderesMod;
+import com.starkinhon.poderes.combat.BlockRules;
+import com.starkinhon.poderes.combat.Freeze;
+import com.starkinhon.poderes.combat.Tasks;
+import com.starkinhon.poderes.network.ModPayloads;
+import com.starkinhon.poderes.teatro.Tex;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** Os golpes acontecendo no servidor: começa, conta pra quem está perto, quebra o chão na hora certa e leva os corpos. */
+public final class Atos {
+    private static final ExecutorService OFICINA = Executors.newFixedThreadPool(2, r -> {
+        Thread t = new Thread(r, "Golpes do servidor");
+        t.setDaemon(true);
+        t.setPriority(Thread.NORM_PRIORITY - 1);
+        return t;
+    });
+    private static final double LONGE = 256;
+    private static final List<Ato> VIVOS = new ArrayList<>();
+    private static int proximo = 1;
+
+    private Atos() {}
+
+    /** Um golpe no ar. As horas são sempre em segundos do golpe, as mesmas da prévia. */
+    public static final class Ato {
+        public final Cena cena;
+        public final ServerLevel mundo;
+        public final LivingEntity dono, alvo;
+        private final long inicio;
+        private final int cortes;
+        private final double certo;
+        private volatile Partitura partitura;
+        private record Hora(double t, Runnable faz) {}
+        private record Trecho(double de, double ate, DoubleConsumer faz) {}
+        private final List<Hora> horas = new ArrayList<>();
+        private final List<Trecho> trechos = new ArrayList<>();
+        private double corte = -1;
+        private Runnable aoCortar;
+        private int feito = -1;
+        private Runnable solta;
+
+        private Ato(Cena cena, ServerLevel mundo, LivingEntity dono, LivingEntity alvo, double certo) {
+            this.cena = cena;
+            this.mundo = mundo;
+            this.dono = dono;
+            this.alvo = alvo;
+            this.certo = certo;
+            inicio = mundo.getGameTime();
+            cortes = dono.getData(ModAttachments.POWER).interrupts;
+        }
+
+        /** Faz uma coisa num instante do golpe. */
+        public Ato em(double t, Runnable faz) { horas.add(new Hora(t, faz)); return this; }
+        /** Faz uma coisa em todo tick de um trecho; recebe o instante. */
+        public Ato entre(double de, double ate, DoubleConsumer faz) { trechos.add(new Trecho(de, ate, faz)); return this; }
+        /** O que fazer se o golpe for cortado. */
+        public Ato seCortar(Runnable faz) { aoCortar = faz; return this; }
+        /** O corpo do alvo vai por onde a cena leva, de t0 a t1. */
+        public Ato prende(double t0, double t1) {
+            if (alvo != null) em(t0, () -> Freeze.holdLookFree(alvo, (int) Math.ceil((t1 - t0) * 20), age -> lugarAlvo()));
+            return this;
+        }
+
+        public double agora() {
+            double s = tick() / 20.;
+            Partitura p = partitura;
+            return p == null ? s : p.ensaio.tempo(s);
+        }
+        public int tick() { return (int) (mundo.getGameTime() - inicio); }
+        public boolean cortado() { return corte >= 0; }
+        public Vec3 lugarAlvo() {
+            Partitura.Passo p = passo();
+            return p == null ? alvo.position() : cena.praMundo(p.alvo().x, p.alvo().y, p.alvo().z);
+        }
+        public Vec3 lugarDono() {
+            Partitura.Passo p = passo();
+            return p == null ? cena.origem() : cena.praMundo(p.dono().x, p.dono().y, p.dono().z);
+        }
+        private Partitura.Passo passo() { Partitura p = partitura; return p == null ? null : p.passo(tick()); }
+
+        /** Corta o golpe agora: a cena some, e o que ainda não aconteceu não acontece. */
+        public void corta() {
+            if (corte >= 0) return;
+            corte = agora();
+            horas.clear();
+            trechos.clear();
+            if (solta != null) solta.run();
+            if (aoCortar != null) aoCortar.run();
+            perto(mundo, cena.origem(), new ModPayloads.CenaCorta(cena.id(), (float) corte));
+        }
+
+        private boolean passa() {
+            double t = agora();
+            if (corte < 0 && (!dono.isAlive() || dono.isRemoved() || t < certo && dono.getData(ModAttachments.POWER).interrupts != cortes)) corta();
+            if (corte >= 0) return true;
+            // uma coisa marcada pode marcar outra, ou cortar o golpe
+            for (Hora h : List.copyOf(horas)) if (t >= h.t && horas.remove(h)) h.faz.run();
+            for (Trecho q : List.copyOf(trechos)) if (corte < 0 && t >= q.de && t < q.ate) q.faz.accept(t);
+            Partitura p = partitura;
+            if (p == null) return t > 120;
+            int n = tick();
+            while (feito < n && feito + 1 < p.ticks) {
+                Partitura.Passo q = p.passo(feito + 1);
+                if (q == null) break;
+                feito++;
+                quebra(mundo, q);
+            }
+            return feito + 1 >= p.ticks && horas.isEmpty();
+        }
+    }
+
+    /** O que um golpe precisa saber antes de começar. */
+    public static final class Pedido {
+        private final LivingEntity dono;
+        private final String quem, golpe;
+        private int pot = 1, modo;
+        private LivingEntity alvo;
+        private double certo, solta = -1;
+        private Vec3 origem;
+        private Float giro;
+        private final Map<String, Double> pares = new HashMap<>();
+
+        private Pedido(LivingEntity dono, String quem, String golpe) { this.dono = dono; this.quem = quem; this.golpe = golpe; }
+        public Pedido pot(int p) { pot = p; return this; }
+        public Pedido modo(int m) { modo = m; return this; }
+        public Pedido alvo(LivingEntity a) { alvo = a; return this; }
+        public Pedido origem(Vec3 o) { origem = o; return this; }
+        public Pedido giro(float g) { giro = g; return this; }
+        public Pedido par(String k, double v) { pares.put(k, v); return this; }
+        /** Até esse instante, levar um golpe corta este; depois ele acontece de qualquer jeito. */
+        public Pedido certo(double t) { certo = t; return this; }
+        /** Quando quem usou volta a mandar no próprio corpo. */
+        public Pedido solta(double t) { solta = t; return this; }
+        /** De quando a quando o corpo do alvo é o da cena. */
+        public Pedido preso(double t0, double t1) { pares.put("preso0", t0); pares.put("preso1", t1); return this; }
+
+        public Ato comeca() {
+            ServerLevel mundo = (ServerLevel) dono.level();
+            if (solta >= 0) pares.put("solta", solta);
+            Cena cena = new Cena(proximo++, quem, golpe, pot, modo, dono.getId(), alvo == null ? -1 : alvo.getId(), origem != null ? origem : pes(dono), giro != null ? giro : dono.getYRot(), Map.copyOf(pares));
+            Ato a = new Ato(cena, mundo, dono, alvo, certo);
+            perto(mundo, cena.origem(), new ModPayloads.CenaComeca(cena, 0));
+            Terreno terreno = new Terreno(mundo, cena);
+            OFICINA.execute(() -> {
+                try {
+                    Partitura p = new Partitura(Ensaio.monta(cena, terreno, new Tex(), 4, new Tex(), 4));
+                    a.partitura = p;
+                    p.escreve(terreno);
+                } catch (RuntimeException | Error e) {
+                    PoderesMod.LOGGER.error("O golpe {} {} não montou no servidor", quem, golpe, e);
+                }
+            });
+            if (solta > 0) a.solta = Freeze.holdLookFree(dono, (int) Math.ceil(solta * 20), age -> a.lugarDono());
+            if (pares.containsKey("preso0")) a.prende(pares.get("preso0"), pares.get("preso1"));
+            VIVOS.add(a);
+            Tasks.addLasting(age -> {
+                boolean fim = a.passa();
+                if (fim) VIVOS.remove(a);
+                return fim;
+            }, () -> VIVOS.remove(a));
+            return a;
+        }
+    }
+
+    public static Pedido pede(LivingEntity dono, String quem, String golpe) { return new Pedido(dono, quem, golpe); }
+
+    public static List<Ato> vivos() { return VIVOS; }
+    public static void limpa() { VIVOS.clear(); }
+
+    /** O chão debaixo de quem usa, com a altura no bloco inteiro: o golpe todo é contado a partir daí. */
+    public static Vec3 pes(LivingEntity e) {
+        int y = Mth.floor(e.getY() + .5);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 6; i++) if (!e.level().getBlockState(p.set(e.getBlockX(), y - 1 - i, e.getBlockZ())).getCollisionShape(e.level(), p).isEmpty()) return new Vec3(e.getX(), y - i, e.getZ());
+        return new Vec3(e.getX(), y, e.getZ());
+    }
+
+    private static void perto(ServerLevel mundo, Vec3 o, net.minecraft.network.protocol.common.custom.CustomPacketPayload p) {
+        for (ServerPlayer q : mundo.players()) if (q.position().distanceToSqr(o) < LONGE * LONGE) PacketDistributor.sendToPlayer(q, p);
+    }
+
+    private static void quebra(ServerLevel mundo, Partitura.Passo q) {
+        if (q.onde().length == 0 || !BlockRules.canBreak(mundo)) return;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < q.onde().length; i++) {
+            p.set(q.onde()[i]);
+            if (!mundo.hasChunk(p.getX() >> 4, p.getZ() >> 4)) continue;
+            BlockState s = mundo.getBlockState(p);
+            if (q.novo()[i] == 0) {
+                if (s.isAir() || BlockRules.dissolve(mundo, p, s) || BlockRules.tough(mundo, p, s)) continue;
+                BlockRules.air(mundo, p);
+            } else if (!s.isAir() && !BlockRules.tough(mundo, p, s)) {
+                // o que o golpe pinta é o chão do buraco: só troca bloco cheio por bloco cheio
+                if (Paleta.firme(Paleta.numero(s))) mundo.setBlock(p, Paleta.bloco(q.novo()[i]), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
+    }
+    public static boolean noChao(LivingEntity e) { Level l = e.level(); return e.onGround() || !l.getBlockState(e.blockPosition().below()).isAir() || !l.getBlockState(e.blockPosition().below(2)).isAir(); }
+}

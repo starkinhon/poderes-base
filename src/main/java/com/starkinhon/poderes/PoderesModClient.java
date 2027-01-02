@@ -25,6 +25,7 @@ import com.starkinhon.poderes.client.fx.ScreenFx;
 import com.starkinhon.poderes.client.fx.SkillAudio;
 import com.starkinhon.poderes.client.fx.SkillEffects;
 import com.starkinhon.poderes.client.fx.palco.Palco;
+import com.starkinhon.poderes.client.teatro.Teatro;
 import com.starkinhon.poderes.client.fx.SmokeParticle;
 import com.starkinhon.poderes.client.fx.SoulParticle;
 import com.starkinhon.poderes.fx.ModParticles;
@@ -90,6 +91,21 @@ public class PoderesModClient {
         bus.addListener(ScreenFx::onComputeFov);
         bus.addListener(EventPriority.LOWEST, ViewportEvent.ComputeFov.class, ShoulderCam::onFov);
         bus.addListener(RenderLivingEvent.Pre.class, ShoulderCam::onRenderLiving);
+        bus.addListener(RenderLivingEvent.Pre.class, event -> {
+            if (Teatro.emCena(event.getEntity(), event.getPartialTick())) {
+                event.setCanceled(true);
+            }
+        });
+        bus.addListener(net.neoforged.neoforge.client.event.RenderHandEvent.class, event -> {
+            if (Teatro.deFora()) {
+                event.setCanceled(true);
+            }
+        });
+        bus.addListener(ViewportEvent.ComputeFov.class, event -> {
+            if (event.usedConfiguredFov()) {
+                event.setFOV(Teatro.fov(event.getFOV()));
+            }
+        });
         bus.addListener(RenderGuiLayerEvent.Pre.class, StatusBars::onRenderLayer);
         bus.addListener(RenderGuiLayerEvent.Post.class, StatusBars::onRenderLayerPost);
 
@@ -100,6 +116,7 @@ public class PoderesModClient {
 
     private static void reload(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) Palco::carrega);
+        event.registerReloadListener((ResourceManagerReloadListener) m -> Teatro.recarrega());
     }
 
     private static void keys(RegisterKeyMappingsEvent event) {
@@ -142,6 +159,7 @@ public class PoderesModClient {
         ScreenShake.tick();
         ScreenFx.tick();
         Palco.tick();
+        Teatro.tick();
         SkillEffects.tick();
         SkillAudio.tick();
     }
@@ -154,6 +172,7 @@ public class PoderesModClient {
 
     private static void leftWorld(ClientPlayerNetworkEvent.LoggingOut event) {
         SkillAnimations.clear();
+        Teatro.limpa();
         SkillEffects.clear();
         PunchFxRenderer.clear();
         ScreenFx.clear();

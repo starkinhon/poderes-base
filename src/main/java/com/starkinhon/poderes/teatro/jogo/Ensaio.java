@@ -25,9 +25,9 @@ public final class Ensaio {
         this.oy = oy;
         this.fim = fim;
         Object p = golpe.g("paradas");
-        paradas = p instanceof Arr a ? java.util.Arrays.stream(a.lista().toArray()).map(x -> new double[]{num(x, 0), num(x, 1)}).toArray(double[][]::new) : new double[0][];
+        paradas = p instanceof Arr a ? java.util.Arrays.stream(a.lista()).map(x -> new double[]{num(x, 0), num(x, 1)}).toArray(double[][]::new) : new double[0][];
     }
-    private static double num(Object x, int i) { return x instanceof com.starkinhon.poderes.teatro.Num n ? Js.n(n.lista().get(i)) : Js.n(((Arr) x).a[i]); }
+    private static double num(Object x, int i) { return x instanceof com.starkinhon.poderes.teatro.Num n ? Js.n(n.get(i)) : Js.n(((Arr) x).a[i]); }
 
     public static Object chama(Jo o, String k, Object... a) { return ((Fn) o.g(k)).c(o, a); }
 

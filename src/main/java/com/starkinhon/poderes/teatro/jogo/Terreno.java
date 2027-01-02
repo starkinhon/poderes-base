@@ -73,6 +73,20 @@ public final class Terreno {
     public int mundoX(int i, int j) { double lx = i + .5, lz = j + .5; return Mth.floor(x0 + lx * c + lz * s); }
     public int mundoZ(int i, int j) { double lx = i + .5, lz = j + .5; return Mth.floor(z0 - lx * s + lz * c); }
 
+    /** As colunas do jogo que têm o centro dentro da coluna (i, j) do golpe: nenhuma, uma ou duas, em pares x, z. */
+    public int[] colunas(int i, int j) {
+        int bx = mundoX(i, j), bz = mundoZ(i, j), n = 0;
+        int[] r = new int[18];
+        for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) {
+            double x = bx + a + .5 - x0, z = bz + b + .5 - z0;
+            if (Mth.floor(x * c - z * s) == i && Mth.floor(x * s + z * c) == j) {
+                r[n++] = bx + a;
+                r[n++] = bz + b;
+            }
+        }
+        return Arrays.copyOf(r, n);
+    }
+
     /** Os blocos, lidos do mundo só onde o golpe olhar. oy = altura do primeiro bloco da conta. */
     public Vox blocos(int h, int oy) {
         return new Vox(W, D, h, (x, y, z) -> {

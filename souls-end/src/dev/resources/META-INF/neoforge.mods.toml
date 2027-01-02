@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="soulsenddev"
+version="1"
+displayName="Poderes Dev (só teste)"

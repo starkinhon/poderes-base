@@ -71,6 +71,20 @@ public final class Vox {
         }
         return r;
     }
+    public interface Mudou { void bloco(int x, int y, int z, int antes, int agora); }
+    /** Chama f pra cada bloco diferente entre duas fases do mesmo golpe. */
+    public static void mudou(Vox a, Vox b, Mudou f) {
+        for (int k = 0; k < a.p.length; k++) {
+            if (b.p[k] == a.p[k]) continue;
+            byte[] x = a.pedaco(k), y = b.pedaco(k);
+            if (x == y) continue;
+            int x0 = k % a.pw << 4, z0 = k / a.pw % a.pd << 4, y0 = k / (a.pw * a.pd) << 4;
+            for (int i = 0; i < 4096; i++) if (x[i] != y[i]) {
+                int px = x0 + (i & 15), pz = z0 + (i >> 4 & 15), py = y0 + (i >> 8);
+                if (px < a.w && pz < a.d && py < a.h) f.bloco(px, py, pz, x[i] & 255, y[i] & 255);
+            }
+        }
+    }
     /** Altura do bloco mais alto de cada coluna (o pé de quem pisa nela). */
     public static Num.F32 alturas(Object o, double w, double d, double h, double oy) {
         Vox v = (Vox) o;
