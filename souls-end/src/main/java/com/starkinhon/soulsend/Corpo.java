@@ -68,6 +68,11 @@ public final class Corpo extends Entity {
         if (l.size() > CABEM) l.stream().min(Comparator.comparingLong(Corpo::caiu)).ifPresent(Entity::discard);
         return c;
     }
+    /** Cai de novo, em outro lugar. */
+    void outroLugar(Vec3 onde, float yRot, Vec3 empurrao) {
+        cai((ServerLevel) level(), quem(), nome(), cara(), onde, yRot, empurrao, 0, -1);
+        discard();
+    }
     /** Quem morre pelo Fim, por qualquer golpe dele, deixa o corpo. */
     static void morreu(LivingDeathEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer v) || !(e.getSource().getEntity() instanceof LivingEntity c) || c == v || !"fim".equals(c.getData(ModAttachments.POWER).power)) return;

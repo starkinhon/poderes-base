@@ -287,6 +287,16 @@ public final class Teatro {
         }
         return false;
     }
+    /** Onde pisa, no mundo, quem está usando esse golpe agora, e em que instante dele está. */
+    public record EmCena(Vec3 pes, double t) {}
+    public static List<EmCena> quemFaz(String quem, String golpe, float parcial) {
+        List<EmCena> r = new ArrayList<>();
+        for (Ato a : ATOS) if (a.e != null && a.corte < 0 && a.cena.quem().equals(quem) && a.cena.golpe().equals(golpe)) {
+            com.starkinhon.poderes.teatro.V3 p = ((O3) ((Jo) a.e.palco.g("dono")).g("g")).position;
+            r.add(new EmCena(a.cena.praMundo(p.x, p.y, p.z), a.agora(parcial)));
+        }
+        return r;
+    }
     private static final String[] CORPO = {"head", "body", "armR", "armL", "legR", "legL"};
     /** Como a cena está desenhando o corpo do alvo agora: cabeça, tronco, braços e pernas, cada um com lugar no mundo e giro (x, y, z, w); null = não está. */
     public static double[] corpoDoAlvo(int cena, float parcial) {

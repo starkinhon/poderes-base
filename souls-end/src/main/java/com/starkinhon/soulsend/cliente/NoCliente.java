@@ -49,6 +49,7 @@ public final class NoCliente {
     public NoCliente(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> e.register(TELA));
         bus.addListener((RegisterGuiLayersEvent e) -> {
+            e.registerAboveAll(id("fala"), Fala::desenha);
             e.registerAboveAll(id("luta"), HudLuta::desenha);
             e.registerAboveAll(id("duelo"), HudDuelo::desenha);
         });
@@ -67,6 +68,7 @@ public final class NoCliente {
         Teatro.molde = e -> e instanceof Corpo c ? CorpoRenderer.pele(c) : null;
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(EventPriority.HIGHEST, HudLuta::camada);
+        jogo.addListener(Fala::camera);
         jogo.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
             while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());

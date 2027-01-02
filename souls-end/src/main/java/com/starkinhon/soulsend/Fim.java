@@ -444,6 +444,8 @@ final class Fim {
     // ---------- Shift+C: o passo da ferrugem ----------
 
     private static boolean passo(LivingEntity c, ServerLevel m) {
+        Corpo morto = corpoNaMira(c, m);
+        if (morto != null) return troca(c, morto);
         Vec3 d = c.getLookAngle(), dir = new Vec3(d.x, 0, d.z).normalize(), o = c.position();
         // até onde dá pra chegar com chão embaixo e espaço pro corpo
         Vec3 fim = null;
@@ -468,6 +470,34 @@ final class Fim {
         // quem estiver no caminho respira ferrugem
         Set<LivingEntity> ja = new HashSet<>();
         a.entre(1.18, 1.75, t -> { for (LivingEntity v : roda(a, a.lugarDono().add(0, .6, 0), 1.7)) if (ja.add(v)) fere(c, v, 22, 8, null, .3, .08); });
+        return true;
+    }
+    /** O corpo caído que está na mira, com uma folga de um bloco e meio. */
+    private static Corpo corpoNaMira(LivingEntity c, ServerLevel m) {
+        Vec3 olho = c.getEyePosition(), d = c.getLookAngle();
+        return Corpo.perto(m, c.position(), 40).stream().filter(q -> {
+            Vec3 v = q.position().add(0, .25, 0).subtract(olho);
+            return v.dot(d) > 1.5 && v.cross(d).length() < 1.5 && m.clip(new ClipContext(olho, q.position().add(0, .4, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, c)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+        }).min(Comparator.comparingDouble(q -> q.position().subtract(olho).cross(d).lengthSqr())).orElse(null);
+    }
+    /** Mirando num corpo que é dele, os dois trocam de lugar na hora. */
+    private static boolean troca(LivingEntity c, Corpo morto) {
+        double tx = 4.05;
+        Vec3 o = Atos.pes(c), pra = morto.position(), l = local(o, c.getYRot(), pra);
+        float vira = giro(pra, o);
+        morto.chamado = true;
+        Runnable[] ileso = {null};
+        Ato a = pede(c, "passo").parte(0, 0, 4.9).par("corpo", 1).par("cox", l.x).par("coy", l.y).par("coz", l.z + 4.9).trecho(2.8, 7.2).certo(tx - .1).solta(tx + .7).comeca();
+        a.seCortar(() -> morto.chamado = false);
+        a.em(tx - .1, () -> ileso[0] = Intangible.shield(c, 12));
+        a.em(tx, () -> {
+            // o corpo aparece em pé onde ele estava, e cai
+            morto.outroLugar(o, c.getYRot(), new Vec3(0, .8, 0).add(Combat.flatLook(c).scale(-.8)));
+            c.setYRot(vira);
+            c.setYHeadRot(vira);
+            if (c instanceof ServerPlayer p) p.connection.teleport(pra.x, pra.y, pra.z, vira, 6);
+        });
+        a.em(tx + .5, () -> { if (ileso[0] != null) ileso[0].run(); });
         return true;
     }
 }
