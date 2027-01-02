@@ -237,6 +237,39 @@ final class Bots {
                 })))
                 .then(Commands.literal("vida").then(Commands.argument("nome", nome).then(Commands.argument("por", IntegerArgumentType.integer(0, 100)).executes(c -> { ServerPlayer p = BOTS.get(StringArgumentType.getString(c, "nome")).p; int v = IntegerArgumentType.getInteger(c, "por"); if (v == 0) p.kill(); else p.setHealth(p.getMaxHealth() * v / 100); return 1; }))))
                 .then(Commands.literal("trava").then(Commands.argument("nome", nome).then(Commands.argument("ticks", IntegerArgumentType.integer(1)).executes(c -> { Stun.apply(BOTS.get(StringArgumentType.getString(c, "nome")).p, IntegerArgumentType.getInteger(c, "ticks")); return 1; }))))
+                // as armas: agachado + botão direito em outro; joga no chão o que está na mão; põe a arma da mão num baú; quem está com o quê
+                .then(Commands.literal("empresta").then(Commands.argument("nome", nome).then(Commands.argument("quem", nome).executes(c -> {
+                    ServerPlayer p = BOTS.get(StringArgumentType.getString(c, "nome")).p, q = BOTS.get(StringArgumentType.getString(c, "quem")).p;
+                    p.setShiftKeyDown(true);
+                    LOG.info("[ARMA] empresta: {}", p.getMainHandItem().interactLivingEntity(p, q, net.minecraft.world.InteractionHand.MAIN_HAND));
+                    p.setShiftKeyDown(false);
+                    return 1;
+                }))))
+                .then(Commands.literal("guarda").then(Commands.argument("nome", nome).then(Commands.argument("sim", IntegerArgumentType.integer(0, 1)).executes(c -> { com.starkinhon.poderes.combat.CombatMode.enter(BOTS.get(StringArgumentType.getString(c, "nome")).p); Defense.setGuard(BOTS.get(StringArgumentType.getString(c, "nome")).p, IntegerArgumentType.getInteger(c, "sim") == 1); return 1; }))))
+                .then(Commands.literal("joga").then(Commands.argument("nome", nome).executes(c -> { BOTS.get(StringArgumentType.getString(c, "nome")).p.drop(true); return 1; })))
+                .then(Commands.literal("mao").then(Commands.argument("nome", nome).then(Commands.argument("lugar", IntegerArgumentType.integer(0, 8)).executes(c -> { BOTS.get(StringArgumentType.getString(c, "nome")).p.getInventory().selected = IntegerArgumentType.getInteger(c, "lugar"); return 1; }))))
+                .then(Commands.literal("agacha").then(Commands.argument("nome", nome).then(Commands.argument("sim", IntegerArgumentType.integer(0, 1)).executes(c -> { BOTS.get(StringArgumentType.getString(c, "nome")).p.setShiftKeyDown(IntegerArgumentType.getInteger(c, "sim") == 1); return 1; }))))
+                .then(Commands.literal("dobra").then(Commands.argument("nome", nome).executes(c -> { ServerPlayer p = BOTS.get(StringArgumentType.getString(c, "nome")).p; p.getInventory().setItem(20, p.getMainHandItem().copy()); return 1; })))
+                .then(Commands.literal("bau").then(Commands.argument("nome", nome).executes(c -> {
+                    ServerPlayer p = BOTS.get(StringArgumentType.getString(c, "nome")).p;
+                    var onde = p.blockPosition().above(3);
+                    if (p.level().getBlockEntity(onde) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity b) p.getInventory().setItem(p.getInventory().selected, b.removeItemNoUpdate(0));
+                    else {
+                        p.level().setBlockAndUpdate(onde, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+                        ((net.minecraft.world.level.block.entity.ChestBlockEntity) p.level().getBlockEntity(onde)).setItem(0, p.getInventory().removeItemNoUpdate(p.getInventory().selected));
+                    }
+                    return 1;
+                })))
+                .then(Commands.literal("armas").then(Commands.argument("nota", StringArgumentType.greedyString()).executes(c -> {
+                    StringBuilder t = new StringBuilder();
+                    for (Bot b : BOTS.values()) {
+                        t.append(" | ").append(b.nome).append(' ').append(Math.round(b.p.getHealth())).append(b.p.isAlive() ? "" : " morto").append(" mao=").append(b.p.getInventory().selected).append(':');
+                        for (int i = 0; i < b.p.getInventory().getContainerSize(); i++) if (!b.p.getInventory().getItem(i).isEmpty()) t.append(' ').append(i).append('=').append(b.p.getInventory().getItem(i).getItem());
+                    }
+                    for (var i : c.getSource().getServer().overworld().getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.item.ItemEntity.class), q -> true)) t.append(" | chão ").append(i.getItem().getItem());
+                    LOG.info("[ARMA] {}{}", StringArgumentType.getString(c, "nota"), t.toString().replace("soulsend:", "").replace("minecraft:", ""));
+                    return 1;
+                })))
                 .then(Commands.literal("conta").executes(c -> {
                     CONTA.forEach((k, v) -> LOG.info("[CONTA] {} x{} = {}", k, (int) v[0], Math.round(v[1])));
                     CONTA.clear();

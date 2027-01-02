@@ -35,6 +35,9 @@ module.exports = [
   [C, 'AL = [v(.45, 0, 4), v(-.5, 0, 6.6), v(.1, 0, 9.2)]', "AL = [v(.45, 0, 4), v(-.5, 0, 6.6), v(.1, 0, 9.2)].map((a, i) => v(THREE.par('x' + i, a.x), 0, THREE.par('z' + i, a.z))), TEM = AL.map(a => a.z < 100 ? 1 : 0)"],
   [C, 'BT[i] - .005, [.66, .7, .88][i]]', 'BT[i] - .005, [.66, .7, .88][i] * TEM[i]]'],
   [C, 'C.baque(t, BT[0], .08, 9) + C.baque(t, BT[1], .08, 9) + C.baque(t, BT[2], .15, 7)', 'C.baque(t, BT[0], .08 * TEM[0], 9) + C.baque(t, BT[1], .08 * TEM[1], 9) + C.baque(t, BT[2], .15 * TEM[2], 7)'],
+  // C sem o escudo (emprestado): a mesma corrida de ombro, sem ele no braço e sem o som do aço
+  [C, 'livre: .85 - .85 * er });', "livre: .85 - .85 * er }); es.g.visible = THREE.par('sem', 0) < .5;"],
+  [C, "['c_ergue', INI, 1, T0, .3]", "['c_ergue', INI, 1 - THREE.par('sem', 0), T0, .3]"],
   // V: de onde ele começa a correr (corre = 1 é a corrida inteira) e o muro e a torre, que só existem na prévia
   ['luta_corre.js', 'VEL = .6 * BL', "VEL = .6 * BL * THREE.par('corre', 1)"],
   [V, "['v_muro', (FI + 9.7) * k, .7]", "['v_muro', (FI + 9.7) * k, .7 * THREE.par('muro', 1)]"],

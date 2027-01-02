@@ -156,5 +156,14 @@
   "power.poderes.fim_mestre": "End: Stretch Master",
   "power.poderes.fim_vanguarda": "End: Vanguard",
   "power.poderes.fim_dama": "End: Astral Lady",
-  "power.poderes.fim_trapaceiro": "End: Trickster"
+  "power.poderes.fim_trapaceiro": "End: Trickster",
+  "item.soulsend.escudo": "Vanguarda's Shield",
+  "item.soulsend.machado": "Clarão's Axe",
+  "soulsend.arma.de": "Belongs to %s",
+  "soulsend.arma.dica": "Sneak + right click an ally to lend it",
+  "soulsend.arma.com": "%s is with %s. Sneak + a skill calls it back",
+  "soulsend.arma.chao": "%s is on the ground. Sneak + a skill calls it back",
+  "soulsend.arma.emprestou": "%s lent to %s",
+  "soulsend.arma.recebeu": "%s: lent to you by %s. Hold right click to guard",
+  "soulsend.arma.so_grupo": "You can only lend it to someone in your group"
 }

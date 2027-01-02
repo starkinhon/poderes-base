@@ -60,6 +60,9 @@ public final class NoCliente {
 
     public NoCliente(IEventBus bus) {
         bus.addListener((RegisterKeyMappingsEvent e) -> { if (!Dupla.junto()) e.register(TELA); e.register(Roda.TAB); });
+        // quem está defendendo segura o escudo de outro jeito (models/item/escudo.json)
+        bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.starkinhon.soulsend.Arma.ESCUDO.get(), id("defendendo"),
+                (s, m, q, n) -> q != null && com.starkinhon.poderes.client.GuardAnim.active(q, q.tickCount) ? 1 : 0)));
         bus.addListener((RegisterGuiLayersEvent e) -> {
             e.registerAboveAll(id("fala"), Fala::desenha);
             e.registerAboveAll(id("luta"), HudLuta::desenha);
