@@ -4,7 +4,7 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-version = '0.4.0'
+version = '0.4.1'
 group = 'com.starkinhon.soulsend'
 
 base {
@@ -39,7 +39,10 @@ neoForge {
             }
             // -Pteste=<roteiro>: entra no servidor local e joga sozinho (src/dev da base). -Pnome=<jogador> pra abrir um segundo
             if (project.hasProperty('teste')) {
-                programArguments.addAll '--quickPlayMultiplayer', 'localhost:25565', '--username', project.findProperty('nome') ?: 'Dev'
+                if (!project.hasProperty('mundo')) {
+                    programArguments.addAll '--quickPlayMultiplayer', 'localhost:' + (project.findProperty('porta') ?: '25565')
+                }
+                programArguments.addAll '--username', project.findProperty('nome') ?: 'Dev'
                 systemProperty 'soulsend.teste', project.property('teste').toString()
                 systemProperty 'soulsend.gente', (project.findProperty('gente') ?: '1').toString()
             }
@@ -51,6 +54,19 @@ neoForge {
         }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
+            // -Pmede=<pasta> anota os tempos; -Plan abre o mundo na LAN (src/dev/Medida)
+            if (project.hasProperty('mede')) {
+                systemProperty 'soulsend.mede', project.property('mede').toString()
+            }
+            if (project.hasProperty('oficina')) {
+                systemProperty 'soulsend.oficina', project.property('oficina').toString()
+            }
+            if (project.hasProperty('lan')) {
+                systemProperty 'soulsend.lan', 'true'
+            }
+            if (project.hasProperty('jfr')) {
+                jvmArguments.add '-XX:StartFlightRecording=settings=profile,dumponexit=true,filename=' + project.property('jfr')
+            }
         }
     }
 

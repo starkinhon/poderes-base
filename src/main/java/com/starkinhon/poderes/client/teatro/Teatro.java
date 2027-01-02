@@ -66,6 +66,7 @@ public final class Teatro {
     private static final class Ato {
         Cena cena;
         long inicio;
+        double relogio, ritmo = 1, media;
         CompletableFuture<Ensaio> espera;
         Ensaio e;
         Filme filme;
@@ -82,7 +83,21 @@ public final class Teatro {
         final java.util.Map<String, Double> mudou = new java.util.HashMap<>();
 
         /** Segundos desde o começo, no relógio do jogo. */
-        double relogio(float parcial) { return Math.max(0, (Minecraft.getInstance().level.getGameTime() - inicio + parcial) / 20.); }
+        double relogio(float parcial) { return Math.max(0, (relogio + parcial * ritmo) / 20); }
+        /**
+         * O relógio do golpe anda sozinho, um tick por tick. O do mundo é acertado pelo servidor uma vez por segundo e, com a ligação ruim,
+         * pula pra frente e pra trás: aqui a diferença vira só um ritmo um pouco maior ou menor, que não se vê.
+         */
+        void anda(long mundo) {
+            relogio += ritmo;
+            double erro = mundo - inicio - relogio;
+            if (Math.abs(erro) > 40) {
+                relogio += erro;
+                erro = media = 0;
+            }
+            media += (erro - media) * .08;
+            ritmo = 1 + Mth.clamp(media * .04, -.12, .12);
+        }
         double agora(float parcial) { return e.tempo(relogio(parcial)); }
         boolean acabou(double t) { return corte >= 0 ? t > corte + 1.6 : t > e.fim; }
         double soltaEm() { return corte >= 0 ? Math.min(solta, corte + .05) : solta; }
@@ -99,6 +114,7 @@ public final class Teatro {
         Ato a = new Ato();
         a.cena = cena;
         a.inicio = mundo.getGameTime() - idade;
+        a.relogio = idade;
         Entity dono = mundo.getEntity(cena.dono()), alvo = mundo.getEntity(cena.alvo());
         a.alvoGente = alvo instanceof AbstractClientPlayer;
         a.pele = pele(dono);
@@ -209,6 +225,7 @@ public final class Teatro {
         if (mc.level == null) return;
         if (mc.player != null) aquece(palco.apply(mc.player.getData(com.starkinhon.poderes.ModAttachments.POWER).power));
         aquecePlaca();
+        if (!mc.isPaused() && mc.level.tickRateManager().runsNormally()) for (Ato a : ATOS) a.anda(mc.level.getGameTime());
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
             if (TROCADOS.contains(a)) continue;

@@ -14,18 +14,25 @@ public final class Vox {
     private final byte[][] p;
     private final boolean[] meu;
     private final Fonte fonte;
+    /** De quem esta é cópia, e os pedaços em que alguém já escreveu (aqui ou antes da cópia): os outros são o mundo como ele é. */
+    private Vox mae;
+    private final boolean[] mudado;
+    /** As alturas já contadas; some quando um bloco muda. */
+    private float[] altura;
 
-    public Vox(int w, int d, int h, Fonte fonte) { this(w, d, h, fonte, null); }
-    private Vox(int w, int d, int h, Fonte fonte, byte[][] p) {
+    public Vox(int w, int d, int h, Fonte fonte) { this(w, d, h, fonte, null, null); }
+    private Vox(int w, int d, int h, Fonte fonte, byte[][] p, boolean[] mudado) {
         this.w = w; this.d = d; this.h = h; this.fonte = fonte;
         pw = w + 15 >> 4; pd = d + 15 >> 4; ph = h + 15 >> 4;
         this.p = p == null ? new byte[pw * pd * ph][] : p;
         meu = new boolean[this.p.length];
+        this.mudado = mudado == null ? new boolean[this.p.length] : mudado;
     }
 
     private byte[] pedaco(int k) {
         byte[] b = p[k];
         if (b != null) return b;
+        if (mae != null && !mae.mudado[k]) return p[k] = mae.pedaco(k);
         b = fonte.pedaco((k % pw) << 4, (k / (pw * pd)) << 4, (k / pw % pd) << 4);
         return p[k] = b == null ? AR : b;
     }
@@ -44,14 +51,17 @@ public final class Vox {
         if (y >= h) return v;
         int q = (x >> 4) + pw * ((z >> 4) + pd * (y >> 4));
         byte[] b = pedaco(q);
-        if (!meu[q]) { b = p[q] = b.clone(); meu[q] = true; }
+        if (!meu[q]) { b = p[q] = b.clone(); meu[q] = mudado[q] = true; }
+        altura = null;
         b[(y & 15) << 8 | (z & 15) << 4 | x & 15] = (byte) Js.i32(v);
         return v;
     }
     /** A cópia: daqui pra frente nenhuma das duas mexe nos pedaços da outra. */
     public Vox slice() {
         for (int i = 0; i < p.length; i++) meu[i] = false;
-        return new Vox(w, d, h, fonte, p.clone());
+        Vox v = new Vox(w, d, h, fonte, p.clone(), mudado.clone());
+        v.mae = this;
+        return v;
     }
     /** Os blocos que o golpe tira em alguma das fases: um bit por bloco, 128 por coluna. Só olha os pedaços que mudaram. */
     public static Num.U32 tirados(Arr fases) {
@@ -90,7 +100,14 @@ public final class Vox {
         Vox v = (Vox) o;
         float[] r = new float[v.w * v.d];
         java.util.Arrays.fill(r, (float) (oy + 1));
+        // onde nada mudou desde a original, a altura é a mesma dela
+        Vox m = v.mae;
+        while (m != null && m.altura == null) m = m.mae;
         for (int pz = 0; pz < v.pd; pz++) for (int px = 0; px < v.pw; px++) {
+            if (m != null && v.igual(m, px + v.pw * pz)) {
+                for (int z = pz * 16; z < Math.min(pz * 16 + 16, v.d); z++) System.arraycopy(m.altura, px * 16 + v.w * z, r, px * 16 + v.w * z, Math.min(16, v.w - px * 16));
+                continue;
+            }
             int falta = 256;
             boolean[] ok = new boolean[256];
             for (int py = v.ph - 1; py >= 0 && falta > 0; py--) {
@@ -103,6 +120,11 @@ public final class Vox {
                 }
             }
         }
+        v.altura = r.clone();
         return new Num.F32(r);
+    }
+    private boolean igual(Vox m, int coluna) {
+        for (int k = coluna; k < p.length; k += pw * pd) if (p[k] != m.p[k] && (mudado[k] || m.mudado[k])) return false;
+        return true;
     }
 }
