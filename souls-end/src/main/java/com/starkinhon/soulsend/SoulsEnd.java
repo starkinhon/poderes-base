@@ -10,7 +10,18 @@ import com.starkinhon.poderes.combat.Combat;
 import com.starkinhon.poderes.power.Powers;
 
 import net.minecraft.server.level.ServerPlayer;
+import java.util.function.Supplier;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.PlayLevelSoundEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -23,7 +34,12 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class SoulsEnd {
     public static final String ID = "soulsend";
 
+    private static final DeferredRegister<EntityType<?>> BICHOS = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
+    static final Supplier<EntityType<Clone>> CLONE = BICHOS.register("clone", () -> EntityType.Builder.<Clone>of(Clone::new, MobCategory.MISC).sized(.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).updateInterval(1).noSave().noSummon().build("clone"));
+
     public SoulsEnd(IEventBus bus) {
+        BICHOS.register(bus);
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(CLONE.get(), Clone.atributos().build()));
         Tc.leitor = SoulsEnd::runa;
         Elenco.registra(ID, "cla", () -> { var t = new com.starkinhon.soulsend.gerado.cla.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "van", () -> { var t = new com.starkinhon.soulsend.gerado.van.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
@@ -34,6 +50,7 @@ public final class SoulsEnd {
         Powers.register(Clarao.poder());
         Powers.register(Vanguarda.poder());
         Powers.register(Mestre.poder());
+        Powers.register(Trapaceiro.poder());
         Combat.mates = Grupo::juntos;
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
@@ -43,11 +60,18 @@ public final class SoulsEnd {
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();
             Regras.limpa();
+            Trapaceiro.esquece();
         });
         jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Grupo.conta(p); });
         jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Grupo.sai(p, false); });
+        jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
+        // quem está oculto não faz barulho nem é achado pelos bichos
+        jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
+        jogo.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() != null && Ocultos.esta(e.getNewAboutToBeSetTarget())) e.setCanceled(true); });
         jogo.addListener((LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Regras.morreu(p); });
     }
+
+    public static EntityType<Clone> tipoClone() { return CLONE.get(); }
 
     /** As runas do Fim já pintadas (assets/soulsend/arte). */
     private static byte[] runa(String nome) {

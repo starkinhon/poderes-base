@@ -29,12 +29,20 @@ final class Recados {
         @Override public Type<BotaoDoGrupo> type() { return TYPE; }
     }
 
+    /** Servidor: alguém sumiu por esse tanto de ticks (0 = voltou). */
+    record Oculto(int quem, int ticks) implements CustomPacketPayload {
+        static final Type<Oculto> TYPE = tipo("oculto");
+        static final StreamCodec<ByteBuf, Oculto> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Oculto::quem, ByteBufCodecs.VAR_INT, Oculto::ticks, Oculto::new);
+        @Override public Type<Oculto> type() { return TYPE; }
+    }
+
     static void registra(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
         r.playToClient(DoGrupo.TYPE, DoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> {
             Grupo.meus = p.nomes;
             Grupo.convite = p.convite;
         }));
+        r.playToClient(Oculto.TYPE, Oculto.CODEC, (p, c) -> c.enqueueWork(() -> Ocultos.noCliente(c.player().level(), p.quem, p.ticks)));
         r.playToServer(BotaoDoGrupo.TYPE, BotaoDoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> Grupo.botao((ServerPlayer) c.player(), p.o, p.nome)));
     }
 }

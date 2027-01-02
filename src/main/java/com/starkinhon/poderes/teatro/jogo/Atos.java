@@ -200,6 +200,7 @@ public final class Atos {
         private Float giro;
         private Vec3 parte = Vec3.ZERO;
         private Ato velho;
+        private java.util.function.Predicate<ServerPlayer> publico = q -> true;
         private final Map<String, Double> pares = new HashMap<>();
 
         private Pedido(LivingEntity dono, String quem, String golpe) { this.dono = dono; this.quem = quem; this.golpe = golpe; }
@@ -223,6 +224,8 @@ public final class Atos {
             a.cena.pares().forEach(pares::putIfAbsent);
             return this;
         }
+        /** Só esses veem e ouvem. */
+        public Pedido so(java.util.function.Predicate<ServerPlayer> quem) { publico = quem; return this; }
         /** Só um pedaço do golpe, em segundos dele. */
         public Pedido trecho(double de, double ate) { pares.put("de", de); pares.put("ate", ate); return this; }
         /** Onde, no espaço do golpe, quem usa está quando ele começa (quase sempre o zero). */
@@ -249,7 +252,7 @@ public final class Atos {
             Vec3 o = (origem != null ? origem : pes(dono)).subtract(parte.x * co + parte.z * se, parte.y, -parte.x * se + parte.z * co);
             Cena cena = new Cena(proximo++, quem, golpe, pot, modo, dono.getId(), alvo == null ? -1 : alvo.getId(), o, g, Map.copyOf(pares));
             Ato a = new Ato(cena, mundo, dono, alvo, certo);
-            perto(mundo, cena.origem(), new ModPayloads.CenaComeca(cena, 0));
+            for (ServerPlayer q : mundo.players()) if (publico.test(q) && q.position().distanceToSqr(cena.origem()) < LONGE * LONGE) PacketDistributor.sendToPlayer(q, new ModPayloads.CenaComeca(cena, 0));
             Terreno terreno = new Terreno(mundo, cena);
             OFICINA.execute(() -> {
                 try {

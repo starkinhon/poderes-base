@@ -11,6 +11,9 @@ description='''
 O Fim chegou, e cinco se levantaram contra ele. Seis personagens originais pra jogar: Fim, Clarão, Vanguarda, Mestre Estirado, Trapaceiro e Dama Astral.
 '''
 
+[[mixins]]
+config="soulsend.mixins.json"
+
 [[dependencies.soulsend]]
     modId="neoforge"
     type="required"
