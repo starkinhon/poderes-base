@@ -2,6 +2,7 @@ package com.starkinhon.soulsend.cliente;
 
 import com.starkinhon.soulsend.Corpo;
 import com.starkinhon.soulsend.Kit;
+import com.starkinhon.soulsend.Lutador;
 import com.starkinhon.soulsend.Ocultos;
 import com.starkinhon.soulsend.SoulsEnd;
 
@@ -18,6 +19,7 @@ import com.starkinhon.poderes.power.Anfitriao;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -76,10 +78,12 @@ public final class NoCliente {
         bus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) m -> Titulo.esquece()));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(SoulsEnd.tipoClone(), CloneRenderer::new));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(SoulsEnd.tipoCorpo(), CorpoRenderer::new));
+        bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> { for (var t : SoulsEnd.tiposLutador()) e.registerEntityRenderer(t.get(), LutadorRenderer::new); });
         bus.addListener((EntityRenderersEvent.AddLayers e) -> { for (var s : e.getSkins()) if (e.getSkin(s) instanceof PlayerRenderer r) { r.addLayer(new CloneRenderer.Racha(r)); r.addLayer(new Selo(r)); } });
         Teatro.palco = NoCliente::palco;
         // um corpo no chão também empresta a pele pras cenas
-        Teatro.molde = e -> e instanceof Corpo c ? CorpoRenderer.pele(c) : null;
+        Teatro.molde = e -> e instanceof Corpo c ? CorpoRenderer.pele(c) : e instanceof Lutador l ? Vestidos.pele(l.personagem()) : null;
+        Teatro.gente = e -> e instanceof AbstractClientPlayer p ? p : e instanceof Lutador l ? LutadorRenderer.corpo(l) : null;
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(EventPriority.HIGHEST, HudLuta::camada);
         jogo.addListener(Fala::camera);
@@ -88,6 +92,7 @@ public final class NoCliente {
             if (mc.player == null || Anfitriao.atual.nosso(mc.player)) while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
             // os golpes de quem está no mesmo mundo também ficam ensaiados, pra não aparecerem atrasados
             if (mc.level != null && mc.level.getGameTime() % 20 == 0) for (var q : mc.level.players()) if (!Personagens.de(q.getUUID()).isEmpty()) Teatro.aquece(palco(Personagens.de(q.getUUID())));
+            if (mc.level != null && mc.level.getGameTime() % 20 == 15) for (var q : mc.level.entitiesForRendering()) if (q instanceof Lutador l) Teatro.aquece(palco(l.personagem()));
             // os outros dos seis vêm depois, sem pressa: numa luta com amigos alguém troca de personagem ou chega já lutando
             if (mc.level != null && mc.level.getGameTime() % 20 == 5 && (!Dupla.junto() || mc.level.players().stream().anyMatch(q -> !Personagens.de(q.getUUID()).isEmpty())))
                 for (String k : Personagens.SEIS) Teatro.aquece(palco(k), false);

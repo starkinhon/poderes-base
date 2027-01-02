@@ -118,7 +118,7 @@ public final class Teatro {
         a.inicio = mundo.getGameTime() - idade;
         a.relogio = idade;
         Entity dono = mundo.getEntity(cena.dono()), alvo = mundo.getEntity(cena.alvo());
-        a.alvoGente = alvo instanceof AbstractClientPlayer;
+        a.alvoGente = gente.apply(alvo) != null;
         a.pele = pele(dono);
         a.peleAlvo = pele(alvo);
         // gente0, gente1... = quem empresta a pele pros figurantes
@@ -207,6 +207,8 @@ public final class Teatro {
 
     /** A pele de um bicho que não é jogador mas tem corpo de um; null = não tem. */
     public static java.util.function.Function<Entity, PlayerSkin> molde = e -> null;
+    /** O corpo de jogador com que esse alguém é desenhado: ele mesmo, ou o de um bicho que luta feito gente; null = não tem. */
+    public static java.util.function.Function<Entity, AbstractClientPlayer> gente = e -> e instanceof AbstractClientPlayer p ? p : null;
     private static PlayerSkin veste(Entity e) { return e instanceof AbstractClientPlayer p ? p.getSkin() : e == null ? null : molde.apply(e); }
     private static Tex pele(Entity e) { return veste(e) instanceof PlayerSkin p ? Peles.pele(p.texture()) : new Tex(); }
     private static double braco(Entity e) { return veste(e) instanceof PlayerSkin p && p.model() == PlayerSkin.Model.SLIM ? 3 : 4; }
@@ -239,8 +241,8 @@ public final class Teatro {
                 }
             }
             double t = a.agora(0);
-            if (a.cena.pares().containsKey("copia") && preso(a, t + .05) && mc.level.getEntity(a.cena.alvo()) instanceof AbstractClientPlayer q) copia(a, q, "c");
-            if (preso(a, t + .05)) for (int k = 0; k < a.figura.length; k++) if (mc.level.getEntity(a.figura[k]) instanceof AbstractClientPlayer q) copia(a, q, "f" + k + "_");
+            if (a.cena.pares().containsKey("copia") && preso(a, t + .05) && gente.apply(mc.level.getEntity(a.cena.alvo())) instanceof AbstractClientPlayer q) copia(a, q, "c");
+            if (preso(a, t + .05)) for (int k = 0; k < a.figura.length; k++) if (gente.apply(mc.level.getEntity(a.figura[k])) instanceof AbstractClientPlayer q) copia(a, q, "f" + k + "_");
             if (a.acabou(t)) {
                 desfaz(a);
                 ATOS.remove(i);

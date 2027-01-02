@@ -28,22 +28,21 @@ final class Sifao {
     private static double tb(int d) { return tf(d) + 1.5 + 2.6; }
 
     static boolean rouba(LivingEntity c, ServerLevel m) {
-        if (!(c instanceof ServerPlayer p)) return false;
         LivingEntity alvo = mira(c, 18);
-        int d = alvo instanceof ServerPlayer q ? Estoque.DONOS.indexOf(Personagens.qual(q)) : -1;
+        int d = Personagens.gente(alvo) ? Estoque.DONOS.indexOf(Personagens.qual(alvo)) : -1;
         if (d < 0 || Estoque.selado(alvo)) {
-            p.displayClientMessage(Component.translatable(d < 0 ? "soulsend.fim.sifao" : "soulsend.fim.vazio"), true);
+            if (c instanceof ServerPlayer p) p.displayClientMessage(Component.translatable(d < 0 ? "soulsend.fim.sifao" : "soulsend.fim.vazio"), true);
             return false;
         }
-        ServerPlayer v = (ServerPlayer) alvo;
+        LivingEntity v = alvo;
         String dono = Estoque.DONOS.get(d);
         double longe = Math.max(4.5, longe(c, v)), alto = v.getY() - Atos.pes(c).y, t1 = t1(d), tf = tf(d);
         Ato a = Fim.pede(c, "sifao").alvo(v).pra(v.position()).par("dele", d).par("ax", 0).par("ay", Math.abs(alto) < .05 ? 0 : alto).par("az", longe)
                 .trecho(0, tf + 2.65).preso(TL, tf + 1.8).certo(t1).solta(t2(d) + 1.25).comeca();
-        PacketDistributor.sendToPlayer(p, new Recados.Roubo(v.getName().getString(), dono));
+        roubo(c, v.getName().getString(), dono);
         boolean[] pegou = {false};
         a.seCortar(() -> {
-            PacketDistributor.sendToPlayer(p, new Recados.Roubo("", ""));
+            roubo(c, "", "");
             // o feixe arrebentou: o alvo volta a se mexer na hora, com todas as técnicas
             if (!pegou[0]) return;
             v.removeEffect(ModEffects.ATORDOADO);
@@ -58,20 +57,22 @@ final class Sifao {
             Stun.apply(v, (int) ((tf + 1.8 - TL) * 20), true);
         });
         // saiu do mundo ou morreu no meio: o feixe não tem mais de quem puxar
-        a.entre(TL, t1 - .05, t -> { if (!v.isAlive() || v.hasDisconnected() || v.level() != m) a.corta(); });
+        a.entre(TL, t1 - .05, t -> { if (!v.isAlive() || v instanceof ServerPlayer q && q.hasDisconnected() || v.level() != m) a.corta(); });
         a.em(t1, () -> {
-            Estoque.ganha(p, dono);
+            Estoque.ganha(c, dono);
             Estoque.sela(v, Estoque.PRAZO);
         });
         a.em(t2(d) + 1.3, () -> {
-            PacketDistributor.sendToPlayer(p, new Recados.Roubo("", ""));
-            if (p.isAlive() && Estoque.ehFim(p)) Estoque.poe(p, dono);
+            roubo(c, "", "");
+            if (c.isAlive() && Estoque.ehFim(c)) Estoque.poe(c, dono);
         });
         return true;
     }
 
+    private static void roubo(LivingEntity c, String de, String dono) { if (c instanceof ServerPlayer p) PacketDistributor.sendToPlayer(p, new Recados.Roubo(de, dono)); }
+
     /** A cena desse pedaço em volta de onde a pessoa está: na prévia o alvo fica a 9 blocos, virado pro Fim. */
-    private static Atos.Pedido nele(ServerPlayer v, int d, int volta) {
+    private static Atos.Pedido nele(LivingEntity v, int d, int volta) {
         return Fim.pede(v, "sifao").par("dele", d).par("volta", volta).par("ax", 0).par("az", 9).giro(v.getYRot() + 180).parte(0, 0, 9).solta(.001);
     }
     static void falha(ServerPlayer v) {
@@ -83,9 +84,9 @@ final class Sifao {
         }
         v.displayClientMessage(Component.translatable("soulsend.fim.roubado"), true);
     }
-    static void recupera(ServerPlayer v) {
+    static void recupera(LivingEntity v) {
         int d = Estoque.DONOS.indexOf(Personagens.qual(v));
-        for (ServerPlayer q : v.server.getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(q, new Recados.Selo(v.getId(), 0));
+        for (ServerPlayer q : v.getServer().getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(q, new Recados.Selo(v.getId(), 0));
         if (d >= 0) nele(v, d, 1).trecho(tb(d) - .1, tb(d) + 3.1).comeca();
     }
     static void descarta(ServerPlayer p, String dono) {
