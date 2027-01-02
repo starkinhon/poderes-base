@@ -114,14 +114,25 @@ final class Bots {
         Bot b = new Bot(nome, cara);
         b.p = p;
         BOTS.put(nome, b);
-        manda(b, "poderes escolher " + cara);
+        manda(b, (alma(b) ? "soul escolher " + cara.substring(5) : "poderes escolher " + cara));
     }
     private static void manda(Bot b, String q) { b.p.server.getCommands().performPrefixedCommand(b.p.createCommandSourceStack().withPermission(4), q); }
 
+    /** "alma_goku" = um jogador com uma alma do Souls. */
+    private static boolean alma(Bot b) { return b.cara.startsWith("alma_"); }
     /** A tecla, pelo mesmo caminho do pacote que o cliente manda. */
     private static void usa(Bot b, int slot, int ticks) {
         b.p.getData(ModAttachments.POWER).abilityHeld = true;
         b.segura = ticks;
+        if (alma(b)) {
+            // o Souls instalado junto: a tecla dele, sem este projeto precisar dele pra compilar
+            try {
+                Class.forName("com.starkinhon.battlegroundsmod.power.PowerLogic").getMethod("tryUse", ServerPlayer.class, int.class).invoke(null, b.p, slot);
+            } catch (ReflectiveOperationException e) {
+                LOG.error("[BOT] a alma não usou", e);
+            }
+            return;
+        }
         Tasks.as(b.p, () -> { if (!Atos.tecla(b.p, slot)) PowerLogic.tryUse(b.p, slot); });
     }
     private static void olha(ServerPlayer p, Vec3 d, float erro) {
@@ -188,7 +199,7 @@ final class Bots {
         b.espera = 8 + R.nextInt(26);
         int q = R.nextInt(100);
         if (q < 50) {
-            int[] l = TECLAS.get(b.cara);
+            int[] l = TECLAS.getOrDefault(b.cara, new int[]{0, 1, 2, 3});
             usa(b, l[R.nextInt(l.length)], R.nextInt(3) == 0 ? 20 + R.nextInt(50) : 3);
         } else if (q < 90 && d < 5) {
             b.espera = 7;
