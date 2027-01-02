@@ -133,7 +133,9 @@ final class Bots {
             }
             return;
         }
+        boolean preso = Stun.is(b.p);
         Tasks.as(b.p, () -> { if (!Atos.tecla(b.p, slot)) PowerLogic.tryUse(b.p, slot); });
+        if (!b.luta) LOG.info("[USA] {} tecla {}: {}, {}", b.nome, slot, preso ? "atordoado" : "solto", b.p.getData(ModAttachments.POWER).lastCastTime == b.p.level().getGameTime() ? "saiu" : "não saiu");
     }
     private static void olha(ServerPlayer p, Vec3 d, float erro) {
         Vec3 v = d.subtract(p.getEyePosition());
@@ -234,6 +236,7 @@ final class Bots {
                     return 1;
                 })))
                 .then(Commands.literal("vida").then(Commands.argument("nome", nome).then(Commands.argument("por", IntegerArgumentType.integer(0, 100)).executes(c -> { ServerPlayer p = BOTS.get(StringArgumentType.getString(c, "nome")).p; int v = IntegerArgumentType.getInteger(c, "por"); if (v == 0) p.kill(); else p.setHealth(p.getMaxHealth() * v / 100); return 1; }))))
+                .then(Commands.literal("trava").then(Commands.argument("nome", nome).then(Commands.argument("ticks", IntegerArgumentType.integer(1)).executes(c -> { Stun.apply(BOTS.get(StringArgumentType.getString(c, "nome")).p, IntegerArgumentType.getInteger(c, "ticks")); return 1; }))))
                 .then(Commands.literal("conta").executes(c -> {
                     CONTA.forEach((k, v) -> LOG.info("[CONTA] {} x{} = {}", k, (int) v[0], Math.round(v[1])));
                     CONTA.clear();

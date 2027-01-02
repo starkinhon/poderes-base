@@ -118,6 +118,8 @@
   "soulsend.duelo.segurou": "Held!",
   "soulsend.duelo.escapou": "%s escaped!",
   "soulsend.duelo.dama": "The Lady held!",
+  "soulsend.chefe.ligou": "%s is now a boss: %s times the health",
+  "soulsend.chefe.desligou": "%s is no longer a boss",
   "soulsend.grupo.aceitar": "[Accept]",
   "soulsend.grupo.aceitar.dica": "Join the group",
   "soulsend.grupo.recusar": "[Decline]",

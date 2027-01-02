@@ -44,6 +44,10 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 
 `runServer -Pbots=<arquivo>` põe jogadores de mentira no servidor (`/bot entra`, `luta`, `usa`, `junto`, `conta`; src/dev/Bots): dá pra testar 5v1, grupo e golpe de equipe sozinho. `ferramentas/lan/alvos.py` usa cada golpe em cinco alvos e diz quantos levaram dano. `runServer -Poficina=varia` monta todo golpe com de nenhum a oito envolvidos, e só fala dos que não montaram.
 
+### Modo chefe
+
+`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 4 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+
 ### Contador de efeito
 
 Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe deviam estar na tela e quantas foram pra placa de vídeo (`efeitos.csv`), e fecha com um `resumo.csv`: montagem, FPS, pior quadro e atraso dos sons de cada golpe. `node ferramentas/tradutor/contagem.js compara` põe isso ao lado da contagem da prévia. Roteiros prontos pro PC em `ferramentas/lan/pc`.

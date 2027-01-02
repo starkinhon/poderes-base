@@ -367,7 +367,7 @@ final class Dama {
     }
     /** Uma parte da vida toda dele, sem conta de força. */
     private static void sofre(LivingEntity c, LivingEntity v, double porcento) {
-        float q = (float) (v.getMaxHealth() * porcento / 100);
+        float q = (float) (v.getMaxHealth() * porcento / 100 / Chefe.vidas(v));
         if (!v.isAlive()) return;
         if (v.getHealth() > q) {
             v.setHealth(v.getHealth() - q);

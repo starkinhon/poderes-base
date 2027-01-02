@@ -232,7 +232,13 @@ public final class Combat {
         }
     }
 
+    /** How much of a push this body takes: 1 = all of it. */
+    public static java.util.function.ToDoubleFunction<Entity> weight = e -> 1;
+
     public static void push(Entity target, Vec3 direction, double strength, double up) {
+        double w = weight.applyAsDouble(target);
+        strength *= w;
+        up *= w;
         Vec3 flat = new Vec3(direction.x, 0, direction.z);
         flat = flat.lengthSqr() < 1.0E-4 ? Vec3.ZERO : flat.normalize().scale(strength);
         target.setDeltaMovement(flat.x, up, flat.z);

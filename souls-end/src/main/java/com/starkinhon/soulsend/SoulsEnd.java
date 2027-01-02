@@ -65,6 +65,7 @@ public final class SoulsEnd {
         Powers.register(Fim.poder());
         Estoque.registra();
         Combat.mates = Grupo::juntos;
+        Chefe.registra();
         Dupla.junto();
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
@@ -72,12 +73,14 @@ public final class SoulsEnd {
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Regras::dano);
         jogo.addListener((ServerTickEvent.Post e) -> {
             Grupo.tick(e.getServer());
+            Chefe.tick(e.getServer());
             Personagens.tick(e.getServer());
             Recusa.tick(e.getServer());
             Estoque.tick(e.getServer());
         });
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();
+            Chefe.limpa();
             Personagens.limpa();
             Regras.limpa();
             Estoque.limpa();

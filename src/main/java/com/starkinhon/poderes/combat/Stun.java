@@ -21,7 +21,22 @@ public final class Stun {
     // combo's punches stun for less (10 to 20), like the threshold Bills' moves already used (cancelarStunTicks 25).
     public static final int INTERRUPT_TICKS = 25;
 
+    // Asked before every stun on a fighter of this mod: true = they stand through it. full as in apply; 0 ticks = the short
+    // wait every blow leaves (cooldown).
+    public interface Firm {
+        boolean stands(LivingEntity target, int ticks, boolean full);
+    }
+
+    public static Firm firm = (target, ticks, full) -> false;
+
     private Stun() {
+    }
+
+    // Ends the stun right away: they fought their way out of it.
+    public static void end(LivingEntity target) {
+        target.removeEffect(ModEffects.ATORDOADO);
+        target.removeEffect(ModEffects.COOLDOWN);
+        target.getData(ModAttachments.POWER).realStunUntil = 0;
     }
 
     public static void apply(LivingEntity target, int ticks) {
@@ -33,6 +48,9 @@ public final class Stun {
     public static void apply(LivingEntity target, int ticks, boolean full) {
         if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
             com.starkinhon.poderes.power.Anfitriao.atual.atordoa(target, ticks, full);
+            return;
+        }
+        if (ticks > 0 && firm.stands(target, ticks, full)) {
             return;
         }
         // a guard that just blocked the hit this stun comes with keeps standing (Defense.absorbsStun)
@@ -79,7 +97,7 @@ public final class Stun {
             com.starkinhon.poderes.power.Anfitriao.atual.esfria(target, ticks);
             return;
         }
-        if (ticks > 0) {
+        if (ticks > 0 && !firm.stands(target, 0, false)) {
             target.addEffect(new MobEffectInstance(ModEffects.COOLDOWN, ticks, 0, false, false, true));
         }
     }

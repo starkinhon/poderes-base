@@ -118,6 +118,8 @@
   "soulsend.duelo.segurou": "Segurou!",
   "soulsend.duelo.escapou": "%s escapou!",
   "soulsend.duelo.dama": "A Dama segurou!",
+  "soulsend.chefe.ligou": "%s virou chefe: %s vezes a vida",
+  "soulsend.chefe.desligou": "%s deixou de ser chefe",
   "soulsend.grupo.aceitar": "[Aceitar]",
   "soulsend.grupo.aceitar.dica": "Entrar no grupo",
   "soulsend.grupo.recusar": "[Recusar]",
