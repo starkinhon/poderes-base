@@ -63,12 +63,20 @@ function item(nome, grupos, centro, esc, display, mais) {
   fs.writeFileSync(R + `/models/item/${nome}.json`, JSON.stringify({ credit: 'Stark e Claude', textures: { t: 'soulsend:item/' + nome, particle: 'soulsend:item/' + nome }, gui_light: 'front', elements: el, display, ...mais }));
   fs.writeFileSync(R + `/textures/item/${nome}.png`, png(T, T, d)); console.log(nome, el.length, 'caixas');
 }
-// a mão esquerda é o espelho da direita, o Minecraft faz sozinho
+// a mão esquerda é o espelho da direita, e no escudo o Minecraft faz sozinho. Num machado esse espelho põe o cabo no lugar da lâmina:
+// aqui a conta espelha o desenho também no lado fino dele (z), e a lâmina continua pra cima. Já sai com y e z trocados de sinal,
+// porque o jogo troca os dois de novo na mão esquerda
+const esquerda = ({ rotation: [a, b, c], ...o }) => { const [x, y, z] = [a, b, c].map(q => q * Math.PI / 180), s = Math.sin, k = Math.cos;
+  const R = [[k(y) * k(z), -k(y) * s(z), s(y)], [k(x) * s(z) + s(x) * s(y) * k(z), k(x) * k(z) - s(x) * s(y) * s(z), -s(x) * k(y)], [s(x) * s(z) - k(x) * s(y) * k(z), s(x) * k(z) + k(x) * s(y) * s(z), k(x) * k(y)]].map((l, i) => l.map((q, j) => q * (i === 0 ? -1 : 1) * (j === 2 ? -1 : 1)));
+  const reto = Math.abs(R[0][2]) > .99999, Y = Math.asin(max(-1, Math.min(1, R[0][2]))), X = reto ? 0 : Math.atan2(-R[1][2], R[2][2]), Z = reto ? Math.atan2(R[1][0], R[1][1]) : Math.atan2(-R[0][1], R[0][0]);
+  return { rotation: [X, -Y, -Z].map(q => Math.round(q * 18000 / Math.PI) / 100 + 0), ...o }; };
+const maos = (terceira, primeira) => ({ thirdperson_righthand: terceira, thirdperson_lefthand: esquerda(terceira), firstperson_righthand: primeira, firstperson_lefthand: esquerda(primeira) });
 const D = (r, t, s) => ({ rotation: r, translation: t, scale: [s, s, s] });
-item('escudo', [voxEscudo()], [0, 0, 0], .9, { thirdperson_righthand: D([0, 90, 0], [-1.5, 1.5, 1], 1.11), firstperson_righthand: D([0, -22, 4], [3.5, -1, 0], .42), gui: D([12, -24, 0], [0, 0, 0], .72), ground: D([90, 0, 0], [0, 2, 0], .8), fixed: D([0, 180, 0], [0, 0, 0], .8), head: D([0, 180, 0], [0, 8, 0], 1) }, { overrides: [{ predicate: { 'soulsend:defendendo': 1 }, model: 'soulsend:item/escudo_defesa' }] });
+item('escudo', [voxEscudo()], [0, 0, 0], .9, { thirdperson_righthand: D([0, 90, 0], [-1.5, 1.5, 1], 1.11), firstperson_righthand: D([0, -22, 4], [3.5, -1, 0], .42), gui: D([12, -24, 0], [0, 0, 0], .72), ground: D([90, 0, 0], [0, 2, 0], .8), fixed: D([0, 180, 0], [0, 0, 0], .8), head: D([0, 180, 0], [0, 8, 0], 1) }, { overrides: [{ predicate: { 'soulsend:defendendo': 1 }, model: 'soulsend:item/escudo_defesa' }, { predicate: { 'soulsend:voando': 1 }, model: 'soulsend:item/escudo_voando' }] });
+fs.writeFileSync(R + '/models/item/escudo_voando.json', JSON.stringify({ textures: { particle: 'soulsend:item/escudo' }, elements: [] }));
 // defendendo, o braço vai pra frente: os punhos sobem na guarda (GuardAnim): a face do escudo continua virada pra frente
 fs.writeFileSync(R + '/models/item/escudo_defesa.json', JSON.stringify({ parent: 'soulsend:item/escudo', overrides: [], display: { thirdperson_righthand: D([102, 0, 0], [-2, -5.5, 3], 1.11), firstperson_righthand: D([0, -8, 2], [-3, -.5, 0], .5) } }));
-item('machado', [voxArma(), miolo], [CX / 2 - 1, 0, 0], .95, { thirdperson_righthand: D([0, 90, 90], [0, 8, 1], 1.05), firstperson_righthand: D([0, 80, 74], [1, 3.5, -1], .46), gui: D([0, 0, 45], [0, 0, 0], .46), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .55), head: D([0, 180, 90], [0, 10, 0], .8) });
+item('machado', [voxArma(), miolo], [CX / 2 - 1, 0, 0], .95, { ...maos(D([0, 90, 90], [0, 8, 1], 1.05), D([0, 80, 74], [1, 3.5, -1], .46)), gui: D([0, 0, 45], [0, 0, 0], .46), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .55), head: D([0, 180, 90], [0, 10, 0], .8) });
 
 // um palmo menor que o machado: a mesma pegada nas duas mãos
-item('mini_machado', [voxMini(), mioloMini], [CM / 2, 0, 0], .95, { thirdperson_righthand: D([0, 90, 90], [0, 6, 1], 1.05), firstperson_righthand: D([0, 80, 74], [1, 2.5, -1], .46), gui: D([0, 0, 45], [0, 0, 0], .62), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .7), head: D([0, 180, 90], [0, 10, 0], .8) });
+item('mini_machado', [voxMini(), mioloMini], [CM / 2, 0, 0], .95, { ...maos(D([0, 90, 90], [0, 6, 1], 1.05), D([0, 80, 74], [1, 2.5, -1], .46)), gui: D([0, 0, 45], [0, 0, 0], .62), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .7), head: D([0, 180, 90], [0, 10, 0], .8) });

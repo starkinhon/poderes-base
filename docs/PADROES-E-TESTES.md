@@ -55,6 +55,7 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 - Defender com o escudo na mão (tecla de defender ou botão direito): a barra gasta 35% e passa 40% do dano que passaria. Vale pra quem estiver com ele.
 - O machado grande nunca é emprestado; quem troca de mão é o mini machado.
 - Cada arma tem um número; só vale o último entregue. Cópia ou arma velha some quando alguém pega nela, então não tem como ficar com duas nem perder de vez.
+- Nunca duas ao mesmo tempo: a arma da cena some da mão quando o corpo volta pra pessoa (par `solta`), e o item some enquanto a da cena ainda voa (`estado.armaFora`, `Teatro.armaFora`, modelo `escudo_voando`).
 - Os modelos saem de `node souls-end/ferramentas/armas.js`, do mesmo desenho das prévias.
 - Teste com bots: `/bot empresta`, `joga`, `dobra`, `bau`, `guarda`, `armas`.
 
@@ -107,3 +108,7 @@ Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe d
 - [ ] Quebra de blocos desligada.
 - [ ] Servidor dedicado.
 - [ ] Dois jogadores: o outro vê o efeito e a animação?
+
+Com o mini na mão, os golpes do próprio Clarão mostram os dois machados: `Clarao.doMini` manda `mini = 1` e a cena põe o mini na mão esquerda. Número que o jogo manda (`THREE.par`) e que a montagem usa tem que ser lido no topo do arquivo, numa constante: dentro da montagem ele já não vale.
+
+Vários golpes ao mesmo tempo dividem o escuro do lugar (`Teatro.divideEscuro`): o mais escuro fica com quase tudo, e a tela não vai a preto. Golpe novo não precisa fazer nada.

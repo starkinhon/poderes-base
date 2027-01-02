@@ -70,7 +70,7 @@ public final class Tudo {
         golpes_g.inicia();
         golpes_d.inicia();
     }
-    public Jo palco() { return palco.Palco_912; }
+    public Jo palco() { return palco.Palco_917; }
     public Jo mundo() { return mundo.Mundo_166; }
     interface LN_d_d_d_d { Object c(double a, double b, double c, double d); }
     interface LO_S_Arr_Arr_d { Object c(String a, Arr b, Arr c, double d); }

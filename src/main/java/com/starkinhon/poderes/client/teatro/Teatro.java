@@ -73,7 +73,7 @@ public final class Teatro {
         /** Até quando vale esperar a placa compilar os desenhos deste golpe; 0 = ainda não pediu. */
         long prazo;
         Tex pele, peleAlvo;
-        double corte = -1, solta, preso0, preso1;
+        double corte = -1, solta, preso0, preso1, escuro;
         boolean alvoGente, emenda;
         /** Quem mais a cena desenha no lugar do jogo ("figura") e, com "veem", quem olha por ela enquanto está parado. */
         int[] figura = {};
@@ -324,6 +324,11 @@ public final class Teatro {
         }
         return false;
     }
+    /** A arma dele está voando pela cena e o corpo já é dele de novo: a da mão não pode aparecer, senão são duas. Quem diz é a cena (estado.armaFora). */
+    public static boolean armaFora(Entity e) {
+        for (Ato a : ATOS) if (a.e != null && a.cena.dono() == e.getId() && a.agora(1) >= a.soltaEm() && !a.acabou(a.agora(1)) && Js.b(((Jo) a.e.palco.g("st")).g("armaFora"))) return true;
+        return false;
+    }
     /** Onde pisa, no mundo, quem está usando esse golpe agora, e em que instante dele está. */
     public record EmCena(Vec3 pes, double t) {}
     public static List<EmCena> quemFaz(String quem, String golpe, float parcial) {
@@ -462,6 +467,7 @@ public final class Teatro {
 
         double luz = dia(mc.level, parcial);
         a.e.quadro(t, a.corte, 1 - luz);
+        divideEscuro(a);
         ((O3) ((Jo) a.e.palco.g("dono")).g("g")).visible &= t < a.soltaEm();
         ((O3) ((Jo) a.e.palco.g("inim")).g("g")).visible &= a.alvoGente && preso(a, t);
 
@@ -512,6 +518,18 @@ public final class Teatro {
         } finally {
             Mesa.depois();
         }
+    }
+    /**
+     * Cada golpe escurece o lugar como se fosse o único. Com vários ao mesmo tempo isso se multiplicaria até ficar tudo preto: aqui eles
+     * dividem, e quem escurece mais fica com quase tudo. Sozinho, o golpe fica igual ao da prévia.
+     */
+    private static void divideEscuro(Ato a) {
+        Jo u = (Jo) ((Jo) a.e.palco.g("U")).g("uDark");
+        double d = Mth.clamp(Js.z(u.g("value")), 0, 1), soma = 0;
+        a.escuro = d;
+        if (d < .001) return;
+        for (Ato b : ATOS) if (b.e != null) soma += Math.pow(b.escuro, 4);
+        u.p("value", d * Math.pow(d, 4) / soma);
     }
     private static void poe(M4 m, Matrix4f de) {
         float[] f = de.get(new float[16]);

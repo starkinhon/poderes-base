@@ -34,11 +34,16 @@ final class Clarao {
     }
     private static int pot(LivingEntity c) { return tem(c, FORMA) ? 2 : 1; }
 
+    /** Com o mini na mão, a cena dele mostra os dois machados. */
+    private static Atos.Pedido doMini(LivingEntity c, Atos.Pedido p) {
+        return c instanceof net.minecraft.world.entity.player.Player j && Mini.comigo(j) ? p.par("mini", 1) : p;
+    }
+
     private static boolean z(LivingEntity c, ServerLevel m) {
         int k = pot(c);
         LivingEntity alvo = mira(c, k > 1 ? 40 : 24);
         double vel = k > 1 ? 54 : 34, lar = k > 1 ? 60 : 30, t0 = .95 + .09;
-        Atos.Pedido p = contra(c, "cla", "z", alvo, 4);
+        Atos.Pedido p = doMini(c, contra(c, "cla", "z", alvo, 4));
         double za = alvo == null ? NINGUEM : Math.max(4, longe(c, alvo)), bate = t0 + (za - 2) / vel;
         if (alvo != null) p.preso(bate, bate + 1.5);
         Ato a = p.pot(k).certo(.95).solta(1.6).comeca();
@@ -54,7 +59,7 @@ final class Clarao {
         int k = pot(c);
         LivingEntity alvo = mira(c, k > 1 ? 38 : 20);
         double t0 = 1.5, ida = k > 1 ? 40 : 21.5, vel = ida / (21.5 / 44), volta = t0 + 21.5 / 44 + 12 / 27.;
-        Ato a = contra(c, "cla", "x", alvo, 4).pot(k).certo(t0).solta(3.4).comeca();
+        Ato a = doMini(c, contra(c, "cla", "x", alvo, 4)).pot(k).certo(t0).solta(3.4).comeca();
         // a ida é reta: pega quem está na linha; a volta puxa os mesmos
         Set<LivingEntity> pegos = new HashSet<>();
         a.entre(t0, t0 + ida / vel + .05, t -> {
@@ -74,7 +79,7 @@ final class Clarao {
     /** O pulo é pra onde ele olha; apertando C de novo no alto, mergulha no ponto que está mirando. */
     private static boolean c(LivingEntity c, ServerLevel m) {
         int k = pot(c);
-        Ato sobe = Atos.pede(c, "cla", "c").pot(k).parte(0, 0, -43).trecho(0, 3.3).certo(.8).solta(3.3).comeca();
+        Ato sobe = doMini(c, Atos.pede(c, "cla", "c")).pot(k).parte(0, 0, -43).trecho(0, 3.3).certo(.8).solta(3.3).comeca();
         boolean[] foi = {false};
         Runnable mergulha = () -> {
             if (foi[0]) return;
@@ -98,7 +103,7 @@ final class Clarao {
         d = longe < .5 ? Combat.flatLook(c) : d.normalize();
         onde = chao(m, eu.add(d.scale(Math.max(2, longe))), eu.y);
         double alto = eu.y - onde.y, dist = Math.max(2, longe);
-        Ato a = Atos.pede(c, "cla", "c").pot(k).troca(sobe).origem(eu).parte(-4.2, alto, 17 - dist).par("px", -4.2).par("py", Math.max(1, alto)).par("pz", 17 - dist)
+        Ato a = doMini(c, Atos.pede(c, "cla", "c")).pot(k).troca(sobe).origem(eu).parte(-4.2, alto, 17 - dist).par("px", -4.2).par("py", Math.max(1, alto)).par("pz", 17 - dist)
                 .pra(onde).trecho(3.3, 8.94).solta(4.6).comeca();
         double raio = k > 1 ? 22 : 12.5;
         Vec3 centro = onde;
@@ -120,7 +125,7 @@ final class Clarao {
         if (alvo == null) return false;
         double t0 = 2.65, tf = t0 + 1.7;
         UltPrep.begin(c);
-        Ato a = contra(c, "cla", "v", alvo, 7).pot(k).certo(t0).solta(5.2).comeca();
+        Ato a = doMini(c, contra(c, "cla", "v", alvo, 7)).pot(k).certo(t0).solta(5.2).comeca();
         a.em(t0, () -> UltPrep.done(c)).seCortar(() -> UltPrep.done(c));
         Vec3 imp = a.ponto(.3, 0, Math.max(7, longe(c, alvo)));
         double raio = k > 1 ? 10 : 6;
@@ -148,7 +153,7 @@ final class Clarao {
 
     private static boolean b(LivingEntity c, ServerLevel m) {
         if (tem(c, FORMA)) return false;
-        Ato a = Atos.pede(c, "cla", "b").trecho(0, 3.35).par("alvo", NINGUEM).certo(1.15).solta(2.9).comeca();
+        Ato a = doMini(c, Atos.pede(c, "cla", "b")).trecho(0, 3.35).par("alvo", NINGUEM).certo(1.15).solta(2.9).comeca();
         a.em(1.15, () -> {
             liga(c, FORMA, 20 * 62);
             c.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 62, 1, false, false));

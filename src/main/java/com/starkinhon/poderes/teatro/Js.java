@@ -24,7 +24,7 @@ public final class Js {
     public static double n(boolean x) { return x ? 1 : 0; }
     /** null aqui vale zero: é o que acontece com null (não undefined) numa conta. */
     public static double z(Object x) { return x == null ? 0 : n(x); }
-    public static boolean b(Object x) { return x != null && (x instanceof Boolean b ? b : x instanceof Double d ? d != 0 && d == d : !(x instanceof String s) || !s.isEmpty()); }
+    public static boolean b(Object x) { return x != null && (x instanceof Boolean b ? b : x instanceof Double d ? d != 0 && !d.isNaN() : !(x instanceof String s) || !s.isEmpty()); }
     public static boolean b(double x) { return x != 0 && x == x; }
     public static boolean b(boolean x) { return x; }
     public static String s(double d) {
@@ -45,7 +45,7 @@ public final class Js {
     public static double u32(double x) { return i32(x) & 0xffffffffL; }
 
     public static boolean eq(Object a, Object b) {
-        if (a == b) return !(a instanceof Double d) || d == d;
+        if (a == b) return !(a instanceof Double d) || !d.isNaN();
         if (a == null || b == null) return false;
         if (a instanceof Double x) return b instanceof Double y && (double) x == (double) y;
         return (a instanceof String || a instanceof Boolean) && a.equals(b);

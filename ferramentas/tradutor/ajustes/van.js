@@ -36,7 +36,7 @@ module.exports = [
   [C, 'BT[i] - .005, [.66, .7, .88][i]]', 'BT[i] - .005, [.66, .7, .88][i] * TEM[i]]'],
   [C, 'C.baque(t, BT[0], .08, 9) + C.baque(t, BT[1], .08, 9) + C.baque(t, BT[2], .15, 7)', 'C.baque(t, BT[0], .08 * TEM[0], 9) + C.baque(t, BT[1], .08 * TEM[1], 9) + C.baque(t, BT[2], .15 * TEM[2], 7)'],
   // C sem o escudo (emprestado): a mesma corrida de ombro, sem ele no braço e sem o som do aço
-  [C, 'livre: .85 - .85 * er });', "livre: .85 - .85 * er }); es.g.visible = THREE.par('sem', 0) < .5;"],
+  [C, 'livre: .85 - .85 * er });', "livre: .85 - .85 * er }); if (THREE.par('sem', 0) > .5) es.g.visible = false;"],
   [C, "['c_ergue', INI, 1, T0, .3]", "['c_ergue', INI, 1 - THREE.par('sem', 0), T0, .3]"],
   // V: de onde ele começa a correr (corre = 1 é a corrida inteira) e o muro e a torre, que só existem na prévia
   ['luta_corre.js', 'VEL = .6 * BL', "VEL = .6 * BL * THREE.par('corre', 1)"],
@@ -46,6 +46,9 @@ module.exports = [
   [V, 'C.baque(t, tMuro, .12, 6)', "C.baque(t, tMuro, .12 * THREE.par('muro', 1), 6)"],
   [V, '  estado(t, e) { const T = t / k;', '  lugares(t) { const s = cenaDe().em(t / k), y = b => max(0, b.H.y - 12.5) * S; return [s.A.H.x * S, y(s.A), s.A.H.z * S, s.B.H.x * S, y(s.B), s.B.H.z * S]; },\n  estado(t, e) { const T = t / k;'],
   [B, '  estado(t, e) { const q = t / k - SO;', '  lugares(t) { const s = L.em(t / k), y = b => max(0, b.H.y - 12.5) * S; return [s.A.H.x * S, y(s.A), s.A.H.z * S, s.B.H.x * S, y(s.B), s.B.H.z * S]; },\n  estado(t, e) { const q = t / k - SO;'],
+  // o escudo na mão da cena só aparece enquanto o corpo é dela; depois quem aparece é o item. armaFora: voando, e aí o item é que some (Teatro.armaFora)
+  ['golpes/pecas.js', 'this.g.visible = true; this.g.quaternion', 'this.P.st.armaFora = 1; this.g.visible = true; this.g.quaternion'],
+  ['golpes/pecas.js', 'br.applyQuaternion(Q), { corpo: b, ...o }); }', "br.applyQuaternion(Q), { corpo: b, ...o }); this.P.st.armaFora = 0; const so = THREE.par('solta', 1e9), t = this.P.st.t, hit = this.P.st.hit; if (so < 1e8 && (t >= so || hit != null && t >= hit + .05)) this.g.visible = false; }"],
   // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
   ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

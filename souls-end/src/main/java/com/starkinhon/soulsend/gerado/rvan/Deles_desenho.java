@@ -21,15 +21,15 @@ public final class Deles_desenho {
     }
 
 
-    Num.U8 pinta_4480(double n_977, double N_978, Jo M_979) {
+    Num.U8 pinta_4483(double n_977, double N_978, Jo M_979) {
 return (Num.U8) (Tc.arte(((("r") + Js.s(n_977)) + ("_")) + Js.s(N_978), N_978));
     }
 
-    Object pintaAnel_4481(Object n_980, Object N_981, Object M_982) {
+    Object pintaAnel_4484(Object n_980, Object N_981, Object M_982) {
 return Tc.arte(((("a") + Js.s(n_980)) + ("_")) + Js.s(N_981), Js.z(N_981));
     }
 
-    Jo letras_4482(Jo M_983) {
+    Jo letras_4485(Jo M_983) {
 return (new Jo(F2, (Num.U8) (Tc.arte("l", 0.)), (Object) (256.), (Object) (160.)));
     }
 
@@ -38,7 +38,7 @@ return (new Jo(F2, (Num.U8) (Tc.arte("l", 0.)), (Object) (256.), (Object) (160.)
 this.RUNAS_975 = new Jo(F0, (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.), (Object) (1.));
 }
 {
-this.Desenho_976 = new Jo(F1, this.RUNAS_975, new Jo(), ((Fn) (e_, a_) -> this.pinta_4480(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.pintaAnel_4481(Js.arg(a_, 0),Js.arg(a_, 1),Js.arg(a_, 2))), ((Fn) (e_, a_) -> this.letras_4482((Jo) (Js.arg(a_, 0)))));
+this.Desenho_976 = new Jo(F1, this.RUNAS_975, new Jo(), ((Fn) (e_, a_) -> this.pinta_4483(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)),(Jo) (Js.arg(a_, 2)))), ((Fn) (e_, a_) -> this.pintaAnel_4484(Js.arg(a_, 0),Js.arg(a_, 1),Js.arg(a_, 2))), ((Fn) (e_, a_) -> this.letras_4485((Jo) (Js.arg(a_, 0)))));
 }
     }
 }
