@@ -66,7 +66,7 @@ final class Chefe {
     }
     private static boolean reage(LivingEntity e, int tecla) {
         Dados d = de(e);
-        return d != null && MESMO_PRESO.getOrDefault(e.getData(ModAttachments.POWER).power, Set.of(0)).contains(tecla) && e.level().getGameTime() >= d.cena;
+        return d != null && MESMO_PRESO.getOrDefault(Mini.sem(e.getData(ModAttachments.POWER).power), Set.of(0)).contains(tecla) && e.level().getGameTime() >= d.cena;
     }
 
     /** vidas 0 = desliga. */

@@ -7,6 +7,7 @@ import com.starkinhon.poderes.client.Keybinds;
 import com.starkinhon.poderes.power.PowerData;
 import com.starkinhon.soulsend.Dupla;
 import com.starkinhon.soulsend.Kit;
+import com.starkinhon.soulsend.Mini;
 import com.starkinhon.soulsend.cliente.Elencado.Golpe;
 
 import net.minecraft.client.DeltaTracker;
@@ -72,7 +73,7 @@ final class HudLuta {
         if (deles == c) deles = null;
         for (int i = 0; i < 5; i++) {
             double ha = deles == null ? -1 : chegou(deles, SLOTS[i], cena), hb = deles == null ? -1 : chegou(deles, VIRADO[i], cena);
-            Golpe a = (ha >= 0 ? deles : c).golpe(SLOTS[i]), b = (hb >= 0 ? deles : c).golpe(VIRADO[i]), q = lado && b != null ? b : a;
+            Golpe a = (ha >= 0 ? deles : c).golpe(SLOTS[i]), b = soComMini(c, VIRADO[i]) && !Mini.comigo(mc.player) ? null : (hb >= 0 ? deles : c).golpe(VIRADO[i]), q = lado && b != null ? b : a;
             // com a vida no fim, a tecla da ult do Fim vira a Recusa, com ou sem Shift apertado, e o nome fica escrito
             boolean recusa = i == 4 && Kit.naRecusa(mc.player);
             if (recusa) q = b = c.golpes().get(c.golpes().size() - 1);
@@ -108,6 +109,25 @@ final class HudLuta {
             }
             y += t + 8;
         }
+        // o mini machado: o H do Clarão, ou o TAB de quem recebeu
+        boolean dele = TeclaMini.clarao(mc.player);
+        if (dele || Roda.comMini(mc)) {
+            Golpe q = dele ? c.golpe(Golpe.MINI) : Elencado.de(Mini.noKit(c.id()) ? Mini.sem(c.id()) : "mini_" + (c.id().startsWith("fim") ? "fim" : c.id())).golpe(0);
+            String tecla = (dele ? TeclaMini.H : Roda.TAB).getTranslatedKeyMessage().getString().toUpperCase(java.util.Locale.ROOT);
+            double t = 21, x = x1 - t - 7.5, lt = Math.max(13, p.larg(tecla) + 7);
+            boolean tem = Mini.comigo(mc.player);
+            p.cx(TINTA, x - 2.4, y - 2.4, t + 4.8, t + 4.8);
+            p.cx(dele && tem ? mist(r[5], BRANCO, .5 + .5 * Math.sin(p.t / 400)) : r[5], x - 1.4, y - 1.4, t + 2.8, t + 2.8);
+            p.img(q.icone(), x, y, t, t, 1);
+            p.tecla(tecla, x - 2 - lt, y + t / 2 - 7, PAPEL);
+        }
+        if (TeclaMini.alvo(mc) instanceof net.minecraft.world.entity.player.Player q && mc.screen == null) {
+            String n = Component.translatable("soulsend.mini.da", mc.options.keyAttack.getTranslatedKeyMessage(), q.getGameProfile().getName()).getString();
+            double lw = p.larg(n) + 12, x = p.w / 2 - lw / 2, yy = p.h / 2 + 22;
+            p.cx(TINTA, x, yy, lw, 14, .8);
+            p.cx(r[4], x, yy + 12, lw * TeclaMini.enche(), 2);
+            p.escreve(n, p.w / 2, yy + 3, BRANCO, 0, 1);
+        }
         // quem está sem as técnicas: eu, ou quem eu roubei
         double eu = Kit.falta(mc.player);
         String deQuem = eu > 0 ? null : Kit.espera(mc.level), s = eu > 0 ? Component.translatable("soulsend.fim.sem_voce", (int) Math.ceil(eu)).getString() : deQuem == null ? null : Component.translatable("soulsend.fim.sem", (Object[]) deQuem.split("\\|")).getString();
@@ -119,6 +139,9 @@ final class HudLuta {
         }
         p.fim();
     }
+
+    /** Os Shifts do Vanguarda só existem com o mini machado junto do escudo. */
+    private static boolean soComMini(Elencado c, int slot) { return Mini.sem(c.id()).equals("vanguarda") && slot >= PowerData.SLOT_SHIFT; }
 
     /** Há quantos segundos a técnica dessa tecla chegou; -1 = ainda não, ou ele não tem nada nessa tecla. */
     private static double chegou(Elencado deles, int slot, double cena) {
@@ -141,7 +164,7 @@ final class HudLuta {
             return;
         }
         // o TAB do Fim é a roda das técnicas, não a lista de jogadores
-        if (e.getName().equals(VanillaGuiLayers.TAB_LIST) && Roda.minha()) {
+        if (e.getName().equals(VanillaGuiLayers.TAB_LIST) && (Roda.minha() || Roda.comMini(Minecraft.getInstance()))) {
             e.setCanceled(true);
             return;
         }

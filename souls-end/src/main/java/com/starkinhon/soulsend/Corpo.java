@@ -85,7 +85,7 @@ public final class Corpo extends Entity {
         Vec3 d = v.position().subtract(c.position()).multiply(1, 0, 1).normalize();
         // o que ele estava voando, mais um tranco pra longe do Fim; se foi solto por uma cena, só despenca
         Vec3 anda = v.getDeltaMovement().scale(10), empurra = espera > 0 ? d.scale(.6).add(0, .6, 0) : d.scale(3.4).add(limita(anda.x), 3.2, limita(anda.z));
-        cai((ServerLevel) v.level(), v.getUUID(), v.getName().getString(), v.getData(ModAttachments.POWER).power, onde == null ? v.position() : onde, v.yBodyRot, empurra, espera, a == null ? -1 : a.cena.id());
+        cai((ServerLevel) v.level(), v.getUUID(), v.getName().getString(), Mini.sem(v.getData(ModAttachments.POWER).power), onde == null ? v.position() : onde, v.yBodyRot, empurra, espera, a == null ? -1 : a.cena.id());
     }
     private static double limita(double x) { return Math.max(-5, Math.min(5, x)); }
     static List<Corpo> perto(ServerLevel m, Vec3 o, double r) {

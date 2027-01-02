@@ -138,6 +138,7 @@ final class TelaPersonagens extends Screen {
         toca("forca", -7);
     }
     private static String teclas(Golpe q) {
+        if (q.slot() == Golpe.MINI) return TeclaMini.H.getTranslatedKeyMessage().getString().toUpperCase(java.util.Locale.ROOT);
         String s = Keybinds.nome(q.slot());
         return q.slot() >= 8 ? "Shift+" + s : q.segura() ? txt("segurar", s) : s;
     }

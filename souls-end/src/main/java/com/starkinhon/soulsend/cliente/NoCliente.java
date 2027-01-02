@@ -3,6 +3,7 @@ package com.starkinhon.soulsend.cliente;
 import com.starkinhon.soulsend.Corpo;
 import com.starkinhon.soulsend.Kit;
 import com.starkinhon.soulsend.Lutador;
+import com.starkinhon.soulsend.Mini;
 import com.starkinhon.soulsend.Ocultos;
 import com.starkinhon.soulsend.SoulsEnd;
 
@@ -54,13 +55,15 @@ public final class NoCliente {
 
     /** O nome que os golpes de cada poder têm no Elenco; os roubados são os mesmos, com um r na frente. */
     private static String palco(String poder) {
+        if (Mini.noKit(poder)) return "cla";
         if (poder.startsWith("fim_")) return "r" + palco(poder.substring(4));
         return switch (poder) { case "clarao" -> "cla"; case "vanguarda" -> "van"; case "mestre" -> "mes"; case "trapaceiro" -> "tra"; default -> poder; };
     }
     private static ResourceLocation id(String n) { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, n); }
 
     public NoCliente(IEventBus bus) {
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TELA); e.register(Roda.TAB); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TELA); e.register(Roda.TAB); e.register(TeclaMini.H); });
+        TeclaMini.registra();
         // quem está defendendo segura o escudo de outro jeito (models/item/escudo.json)
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.starkinhon.soulsend.Arma.ESCUDO.get(), id("defendendo"),
                 (s, m, q, n) -> q != null && com.starkinhon.poderes.client.GuardAnim.active(q, q.tickCount) ? 1 : 0)));
@@ -89,6 +92,7 @@ public final class NoCliente {
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(EventPriority.HIGHEST, HudLuta::camada);
         jogo.addListener(Fala::camera);
+        jogo.addListener(EventPriority.HIGHEST, TeclaMini::clique);
         // antes de o jogo olhar as teclas dele
         jogo.addListener((ClientTickEvent.Pre e) -> {
             Minecraft mc = Minecraft.getInstance();
@@ -108,7 +112,10 @@ public final class NoCliente {
                 for (String k : Personagens.SEIS) Teatro.aquece(palco(k), false);
             // e os kits que o Fim já tem, pra trocar no TAB sem esperar
             if (mc.level != null && mc.level.getGameTime() % 20 == 10 && Roda.minha()) for (String k : Kit.meus) Teatro.aquece(palco("fim_" + k));
+            // quem está com o mini usa as cenas do Clarão, e as do Vanguarda com ele também são de lá
+            if (mc.level != null && mc.level.getGameTime() % 20 == 10 && Mini.comigo(mc.player)) Teatro.aquece("cla");
             Roda.tick(mc);
+            TeclaMini.tick(mc);
         });
         // quem o Fim matou já está no chão: o boneco que o jogo deita não aparece
         jogo.addListener((RenderPlayerEvent.Pre e) -> { if (e.getEntity().isDeadOrDying() && CorpoRenderer.caido(e.getEntity())) e.setCanceled(true); });
