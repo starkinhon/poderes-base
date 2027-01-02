@@ -16,8 +16,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.Vec3;
 
+// (2100: after the same camera of a host mod, power/Anfitriao, so a move's own scene has the last word.)
 // The combat camera over the shoulder, placed after vanilla and other camera mods are done, and the screen shake on top.
-@Mixin(value = Camera.class, priority = 2000)
+@Mixin(value = Camera.class, priority = 2100)
 public abstract class CameraMixin {
     @Shadow
     protected abstract void setPosition(Vec3 pos);

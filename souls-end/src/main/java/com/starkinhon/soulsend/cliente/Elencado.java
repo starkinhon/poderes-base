@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /** O que as telas sabem de cada um dos seis: cor, pele, pose e golpes (na ordem da lista). */
-record Elencado(String id, int[][] cor, boolean fino, Pose pose, List<Golpe> golpes) {
+record Elencado(String id, double matiz, double tom, int[][] cor, boolean fino, Pose pose, List<Golpe> golpes) {
     /** slot = o da base (0-3 Z X C V, 7 B, 8-12 com Shift); segura = o jeito segurado da mesma tecla. */
     record Golpe(String arte, int slot, boolean segura, String texto) {
         ResourceLocation icone() { return tex("ic/" + arte); }
@@ -31,7 +31,7 @@ record Elencado(String id, int[][] cor, boolean fino, Pose pose, List<Golpe> gol
             um("dama", 204, .5, true, new Pose(new double[]{64, 12, 0}, new double[]{58, -10, 0}, new double[]{-3, 3}, new double[]{3, 3}, 0), "dama_z 0", "dama_x 1", "dama_x2 9", "dama_c 2", "dama_c2 2 s", "dama_c3 10", "dama_v 3"));
 
     private static Elencado um(String id, double h, double s, boolean fino, Pose pose, String... golpes) {
-        return new Elencado(id, Papel.rampa(h, s), fino, pose, java.util.Arrays.stream(golpes).map(g -> {
+        return new Elencado(id, h, s, Papel.rampa(h, s), fino, pose, java.util.Arrays.stream(golpes).map(g -> {
             String[] q = g.split(" ");
             boolean segura = q.length > 2;
             return new Golpe(q[0], Integer.parseInt(q[1]), segura, "soulsend.golpe." + id + "." + (segura ? "segura_" : "") + q[1]);
@@ -43,7 +43,7 @@ record Elencado(String id, int[][] cor, boolean fino, Pose pose, List<Golpe> gol
     static Elencado de(String id) {
         if (id.startsWith("fim_")) return ROUBADOS.computeIfAbsent(id, k -> {
             Elencado dono = de(k.substring(4)), fim = TODOS.get(0);
-            return dono == null ? null : new Elencado(k, fim.cor, false, fim.pose, dono.golpes.stream().map(g -> new Golpe("r" + g.arte, g.slot, g.segura, g.texto)).toList());
+            return dono == null ? null : new Elencado(k, fim.matiz, fim.tom, fim.cor, false, fim.pose, dono.golpes.stream().map(g -> new Golpe("r" + g.arte, g.slot, g.segura, g.texto)).toList());
         });
         for (Elencado e : TODOS) if (e.id.equals(id)) return e;
         return null;

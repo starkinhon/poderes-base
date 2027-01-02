@@ -62,12 +62,20 @@ public final class PoderesCommand {
         data.power = power == null ? "" : id;
         java.util.Arrays.fill(data.cooldowns, 0);
         PowerLogic.sync(player);
+        if (power != null) {
+            com.starkinhon.poderes.power.Anfitriao.atual.entrou(player);
+        }
         player.displayClientMessage(power == null ? Component.translatable("message.poderes.power_none")
                 : Component.translatable("message.poderes.power", power.name()), false);
         return 1;
     }
 
     private static int tier(ServerPlayer player, int tier) {
+        if (com.starkinhon.poderes.power.Anfitriao.atual.poeTier(player, tier)) {
+            player.setHealth(player.getMaxHealth());
+            player.displayClientMessage(Component.translatable("message.poderes.tier", tier, Component.translatable("tier.poderes." + tier)), false);
+            return 1;
+        }
         player.getData(ModAttachments.POWER).tier = tier;
         com.starkinhon.poderes.power.Tiers.apply(player);
         player.setHealth(player.getMaxHealth());

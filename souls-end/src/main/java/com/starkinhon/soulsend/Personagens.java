@@ -7,12 +7,15 @@ import java.util.UUID;
 
 import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.combat.CombatMode;
+import com.starkinhon.poderes.combat.Defense;
+import com.starkinhon.poderes.power.Anfitriao;
 import com.starkinhon.poderes.power.PowerData;
 import com.starkinhon.poderes.power.PowerLogic;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Quem é quem: cada jogador é um dos seis (ou nenhum), e todo mundo precisa saber, pela pele e pelos nomes nas telas. */
@@ -36,19 +39,44 @@ public final class Personagens {
         String s = p.getData(ModAttachments.POWER).power;
         return Estoque.ehFim(s) ? "fim" : SEIS.contains(s) ? s : "";
     }
-    static void escolhe(ServerPlayer p, String id) {
+    /** No cliente, na hora: do próprio jogador vale o que ele veste agora, dos outros o que o servidor contou. */
+    static String noCliente(Player p) {
+        String s = p.getData(ModAttachments.POWER).power;
+        return Estoque.ehFim(s) ? "fim" : SEIS.contains(s) ? s : p.isLocalPlayer() ? "" : de(p.getUUID());
+    }
+    /** "" = volta a não ser nenhum dos seis. false = agora não dá. */
+    static boolean escolhe(ServerPlayer p, String id) {
         PowerData d = p.getData(ModAttachments.POWER);
-        if (!SEIS.contains(id) || id.equals(poder(p)) || !p.isAlive()) return;
+        if (!id.isEmpty() && !SEIS.contains(id) || !p.isAlive()) return false;
+        if (id.equals(poder(p))) return true;
         // trocar no meio da luta zeraria as recargas
         if (CombatMode.fighting(p)) {
             p.displayClientMessage(Component.translatable("soulsend.tela.lutando"), true);
-            return;
+            return false;
+        }
+        if (id.isEmpty()) {
+            larga(p);
+            return true;
         }
         d.power = id;
         java.util.Arrays.fill(d.cooldowns, 0);
         PowerLogic.sync(p);
         conta(p);
         Estoque.entrou(p);
+        Anfitriao.atual.entrou(p);
+        return true;
+    }
+    /** Deixa de ser um dos seis na hora, até no meio da luta: o que ele estava fazendo para. */
+    static void larga(ServerPlayer p) {
+        PowerData d = p.getData(ModAttachments.POWER);
+        PowerLogic.interrupt(p);
+        Defense.forget(p);
+        CombatMode.leave(p);
+        d.power = "";
+        d.ult = 0;
+        d.resetCombat();
+        PowerLogic.sync(p);
+        conta(p);
     }
     private static void conta(ServerPlayer p) {
         String s = poder(p);

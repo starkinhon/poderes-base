@@ -189,6 +189,15 @@ public final class Defense {
     // Whether this hit is an ult's technique: the attacker's last cast was the ult, recent enough, and the damage comes
     // from a technique (not the punches thrown meanwhile).
     private static boolean ultHit(LivingEntity attacker, DefesaSpec spec) {
+        return spec.ult() != null && com.starkinhon.poderes.power.Anfitriao.atual.ult(attacker) || ultHere(attacker, spec);
+    }
+
+    // For the host's guards: the blow being dealt is an ult of this mod.
+    public static boolean ultNow(LivingEntity attacker) {
+        return ultHere(attacker, DefesaSpec.get());
+    }
+
+    private static boolean ultHere(LivingEntity attacker, DefesaSpec spec) {
         if (spec.ult() == null || !Combat.technique()) {
             return false;
         }
@@ -206,6 +215,9 @@ public final class Defense {
 
     // What the guard does against a hit from attacker, without doing it.
     public static Result check(LivingEntity target, Entity attacker) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
+            return Result.values()[com.starkinhon.poderes.power.Anfitriao.atual.guarda(target, attacker)];
+        }
         Long since = GUARDING.get(target);
         if (since == null || attacker == null || attacker == target) {
             return Result.NONE;
@@ -238,6 +250,10 @@ public final class Defense {
     // LivingIncomingDamageEvent: blocked hits lose most of their damage (the rest is chip damage) and wear the guard
     // meter, parried ones lose all of it. An ult gets more through and can't be parried away.
     public static void onIncomingDamage(LivingEntity target, LivingIncomingDamageEvent event) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
+            // the host does its own fighters' guard
+            return;
+        }
         if (!(event.getSource().getEntity() instanceof LivingEntity attacker)) {
             return;
         }
@@ -300,6 +316,9 @@ public final class Defense {
     public static final int GRAB_PARRY_STUN = 40;
 
     public static boolean blockGrab(LivingEntity target, LivingEntity attacker) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
+            return com.starkinhon.poderes.power.Anfitriao.atual.bloqueiaAgarrao(target, attacker);
+        }
         Result result = check(target, attacker);
         if (result == Result.NONE) {
             return false;
@@ -314,6 +333,9 @@ public final class Defense {
 
     // The strong attack: the guard breaks and the defender is left open.
     public static boolean breakGuard(LivingEntity target, LivingEntity attacker) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(target)) {
+            return com.starkinhon.poderes.power.Anfitriao.atual.quebraGuarda(target, attacker);
+        }
         if (check(target, attacker) == Result.NONE) {
             return false;
         }

@@ -48,7 +48,20 @@ public final class Tiers {
     }
 
     public static int of(LivingEntity entity) {
-        return clamp(entity.getData(ModAttachments.POWER).tier);
+        return clamp(host(entity) ? Anfitriao.atual.tier(entity) : entity.getData(ModAttachments.POWER).tier);
+    }
+
+    // With a host mod (Anfitriao) the tier, the health and the defenses of everyone are its own, except for the bodies this
+    // mod makes (clones, dummies).
+    static boolean host(LivingEntity entity) {
+        return Anfitriao.atual.tem() && (entity instanceof Player || !Anfitriao.atual.nosso(entity));
+    }
+
+    private static void clear(LivingEntity entity) {
+        set(entity, Attributes.MAX_HEALTH, HEALTH, 0, AttributeModifier.Operation.ADD_VALUE);
+        set(entity, Attributes.ARMOR, DEFENSE_ARMOR, 0, AttributeModifier.Operation.ADD_VALUE);
+        set(entity, Attributes.MOVEMENT_SPEED, WALK, 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        set(entity, Attributes.MOVEMENT_SPEED, SPRINT, 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
 
     // Tiers above human.
@@ -136,6 +149,11 @@ public final class Tiers {
     // Puts this fighter's tier bonuses on its attributes. Cheap when nothing changed. Health keeps its fraction when
     // the max changes, so a new tier doesn't leave the player at 20 of 400.
     public static void apply(LivingEntity entity) {
+        if (host(entity)) {
+            // a world played before with this mod alone had its bonuses saved on the body
+            clear(entity);
+            return;
+        }
         TierSpec spec = TierSpec.get();
         int steps = steps(of(entity));
         float healthFraction = entity.getHealth() / Math.max(1, entity.getMaxHealth());

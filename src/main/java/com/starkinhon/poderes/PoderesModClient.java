@@ -120,8 +120,11 @@ public class PoderesModClient {
     }
 
     private static void keys(RegisterKeyMappingsEvent event) {
-        Keybinds.ALL.forEach(event::register);
-        event.register(ShoulderCam.SWAP_SHOULDER);
+        // the host's keys are already registered by it, and the camera over the shoulder is its own
+        Keybinds.ALL.stream().filter(k -> k.getName().startsWith("key.poderes.")).forEach(event::register);
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.tem()) {
+            event.register(ShoulderCam.SWAP_SHOULDER);
+        }
     }
 
     private static void layers(RegisterGuiLayersEvent event) {

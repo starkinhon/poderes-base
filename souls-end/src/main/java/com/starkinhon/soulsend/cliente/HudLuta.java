@@ -5,6 +5,7 @@ import static com.starkinhon.soulsend.cliente.Papel.*;
 import com.starkinhon.poderes.ModAttachments;
 import com.starkinhon.poderes.client.Keybinds;
 import com.starkinhon.poderes.power.PowerData;
+import com.starkinhon.soulsend.Dupla;
 import com.starkinhon.soulsend.Kit;
 import com.starkinhon.soulsend.cliente.Elencado.Golpe;
 
@@ -35,7 +36,7 @@ final class HudLuta {
         if (mc.player == null || mc.options.hideGui) return;
         Elencado c = meu(mc);
         if (c == null) {
-            if (mc.screen == null && !mc.player.isSpectator() && mc.player.getData(ModAttachments.POWER).power.isEmpty()) {
+            if (!Dupla.junto() && mc.screen == null && !mc.player.isSpectator() && mc.player.getData(ModAttachments.POWER).power.isEmpty()) {
                 Papel p = new Papel(g, false);
                 p.escreve(Component.translatable("soulsend.tela.dica", NoCliente.TELA.getTranslatedKeyMessage()).getString(), p.w / 2, p.h / 2 + 24, BRANCO, 0, .9, TINTA);
                 p.fim();

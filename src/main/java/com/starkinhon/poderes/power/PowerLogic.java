@@ -204,7 +204,7 @@ public final class PowerLogic {
 
     // Hitting a cow is not a fight.
     static boolean chargesUlt(LivingEntity target) {
-        return target instanceof Player || target instanceof Enemy || target instanceof TrainingDummy;
+        return target instanceof Player || target instanceof Enemy || target instanceof TrainingDummy || Anfitriao.atual.carregaUlt(target);
     }
 
     public static void tick(LivingEntity fighter) {

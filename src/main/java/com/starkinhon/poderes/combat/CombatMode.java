@@ -28,6 +28,9 @@ public final class CombatMode {
 
     public static boolean in(LivingEntity entity) {
         PowerData data = entity.getData(ModAttachments.POWER);
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(entity)) {
+            return false;
+        }
         if (entity.level().isClientSide()) {
             return data.combat;
         }
@@ -36,6 +39,9 @@ public final class CombatMode {
 
     // Who fights with the base moves (combat mode, punches, Forte, Barragem, Dash Attack, guard, stamina): every player.
     public static boolean fighter(LivingEntity entity) {
+        if (!com.starkinhon.poderes.power.Anfitriao.atual.nosso(entity)) {
+            return false;
+        }
         return entity instanceof net.minecraft.world.entity.player.Player || entity.getData(ModAttachments.POWER).hasPower();
     }
 
