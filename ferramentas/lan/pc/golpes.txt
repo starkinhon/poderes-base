@@ -1,0 +1,516 @@
+1 solto
+5 time set 3000
+6 gamerule doDaylightCycle false
+7 gamerule doMobSpawning false
+8 gamerule sendCommandFeedback false
+9 difficulty easy
+10 poderes semrecarga true
+11 gamemode survival
+12 camera THIRD_PERSON_BACK
+40 poderes escolher fim
+45 kill @e[type=husk]
+45 effect give @s instant_health 1 9
+45 spreadplayers 300160 0 0 1 false @s
+75 execute as @s at @s run tp @s ~ ~ ~ 0 0
+77 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+77 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+77 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+77 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+77 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+85 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+85 say GOLPE fim 0
+88 tecla key.poderes.ability_1
+91 solta key.poderes.ability_1
+114 foto fim_0
+198 kill @e[type=husk]
+198 effect give @s instant_health 1 9
+198 spreadplayers 300320 0 0 1 false @s
+228 execute as @s at @s run tp @s ~ ~ ~ 0 0
+230 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+230 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+230 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+230 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+230 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+238 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+238 say GOLPE fim h0
+241 tecla key.poderes.ability_1
+286 solta key.poderes.ability_1
+267 foto fim_h0
+351 kill @e[type=husk]
+351 effect give @s instant_health 1 9
+351 spreadplayers 300480 0 0 1 false @s
+381 execute as @s at @s run tp @s ~ ~ ~ 0 0
+383 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+383 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+383 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+383 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+383 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+391 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+391 say GOLPE fim 8
+393 tecla key.sneak
+394 tecla key.poderes.ability_1
+397 solta key.poderes.ability_1
+398 solta key.sneak
+420 foto fim_8
+504 kill @e[type=husk]
+504 effect give @s instant_health 1 9
+504 spreadplayers 300640 0 0 1 false @s
+534 execute as @s at @s run tp @s ~ ~ ~ 0 0
+536 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+536 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+536 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+536 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+536 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+544 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+544 say GOLPE fim 1
+547 tecla key.poderes.ability_2
+550 solta key.poderes.ability_2
+573 foto fim_1
+657 kill @e[type=husk]
+657 effect give @s instant_health 1 9
+657 spreadplayers 300800 0 0 1 false @s
+687 execute as @s at @s run tp @s ~ ~ ~ 0 0
+689 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+689 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+689 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+689 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+689 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+697 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+697 say GOLPE fim 2
+700 tecla key.poderes.ability_3
+703 solta key.poderes.ability_3
+726 foto fim_2
+810 kill @e[type=husk]
+810 effect give @s instant_health 1 9
+810 spreadplayers 300960 0 0 1 false @s
+840 execute as @s at @s run tp @s ~ ~ ~ 0 0
+842 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+842 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+842 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+842 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+842 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+850 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+850 say GOLPE fim 10
+852 tecla key.sneak
+853 tecla key.poderes.ability_3
+856 solta key.poderes.ability_3
+857 solta key.sneak
+879 foto fim_10
+963 kill @e[type=husk]
+963 effect give @s instant_health 1 9
+963 spreadplayers 301120 0 0 1 false @s
+993 execute as @s at @s run tp @s ~ ~ ~ 0 0
+995 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+995 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+995 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+995 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+995 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1003 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+1003 say GOLPE fim 3
+1006 tecla key.poderes.ultimate
+1009 solta key.poderes.ultimate
+1032 foto fim_3
+1196 poderes escolher clarao
+1201 kill @e[type=husk]
+1201 effect give @s instant_health 1 9
+1201 spreadplayers 301280 0 0 1 false @s
+1231 execute as @s at @s run tp @s ~ ~ ~ 0 0
+1233 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1233 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1233 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1233 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1233 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1241 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+1241 say GOLPE clarao 0
+1244 tecla key.poderes.ability_1
+1247 solta key.poderes.ability_1
+1270 foto clarao_0
+1354 kill @e[type=husk]
+1354 effect give @s instant_health 1 9
+1354 spreadplayers 301440 0 0 1 false @s
+1384 execute as @s at @s run tp @s ~ ~ ~ 0 0
+1386 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1386 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1386 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1386 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1386 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1394 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+1394 say GOLPE clarao 1
+1397 tecla key.poderes.ability_2
+1400 solta key.poderes.ability_2
+1423 foto clarao_1
+1507 kill @e[type=husk]
+1507 effect give @s instant_health 1 9
+1507 spreadplayers 301600 0 0 1 false @s
+1537 execute as @s at @s run tp @s ~ ~ ~ 0 0
+1539 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1539 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1539 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1539 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1539 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1547 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+1547 say GOLPE clarao 2
+1550 tecla key.poderes.ability_3
+1553 solta key.poderes.ability_3
+1576 foto clarao_2
+1660 kill @e[type=husk]
+1660 effect give @s instant_health 1 9
+1660 spreadplayers 301760 0 0 1 false @s
+1690 execute as @s at @s run tp @s ~ ~ ~ 0 0
+1692 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1692 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1692 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1692 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1692 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1700 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+1700 say GOLPE clarao 7
+1703 tecla key.poderes.ability_4
+1706 solta key.poderes.ability_4
+1729 foto clarao_7
+1813 kill @e[type=husk]
+1813 effect give @s instant_health 1 9
+1813 spreadplayers 301920 0 0 1 false @s
+1843 execute as @s at @s run tp @s ~ ~ ~ 0 0
+1845 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1845 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1845 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1845 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1845 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+1853 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+1853 say GOLPE clarao 3
+1856 tecla key.poderes.ultimate
+1859 solta key.poderes.ultimate
+1882 foto clarao_3
+2046 poderes escolher vanguarda
+2051 kill @e[type=husk]
+2051 effect give @s instant_health 1 9
+2051 spreadplayers 302080 0 0 1 false @s
+2081 execute as @s at @s run tp @s ~ ~ ~ 0 0
+2083 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2083 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2083 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2083 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2083 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2091 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+2091 say GOLPE vanguarda 0
+2094 tecla key.poderes.ability_1
+2097 solta key.poderes.ability_1
+2120 foto vanguarda_0
+2204 kill @e[type=husk]
+2204 effect give @s instant_health 1 9
+2204 spreadplayers 302240 0 0 1 false @s
+2234 execute as @s at @s run tp @s ~ ~ ~ 0 0
+2236 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2236 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2236 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2236 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2236 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2244 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+2244 say GOLPE vanguarda 1
+2247 tecla key.poderes.ability_2
+2250 solta key.poderes.ability_2
+2273 foto vanguarda_1
+2357 kill @e[type=husk]
+2357 effect give @s instant_health 1 9
+2357 spreadplayers 302400 0 0 1 false @s
+2387 execute as @s at @s run tp @s ~ ~ ~ 0 0
+2389 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2389 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2389 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2389 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2389 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2397 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+2397 say GOLPE vanguarda 2
+2400 tecla key.poderes.ability_3
+2403 solta key.poderes.ability_3
+2426 foto vanguarda_2
+2510 kill @e[type=husk]
+2510 effect give @s instant_health 1 9
+2510 spreadplayers 302560 0 0 1 false @s
+2540 execute as @s at @s run tp @s ~ ~ ~ 0 0
+2542 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2542 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2542 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2542 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2542 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2550 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+2550 say GOLPE vanguarda 7
+2553 tecla key.poderes.ability_4
+2556 solta key.poderes.ability_4
+2579 foto vanguarda_7
+2663 kill @e[type=husk]
+2663 effect give @s instant_health 1 9
+2663 spreadplayers 302720 0 0 1 false @s
+2693 execute as @s at @s run tp @s ~ ~ ~ 0 0
+2695 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2695 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2695 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2695 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2695 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2703 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+2703 say GOLPE vanguarda 3
+2706 tecla key.poderes.ultimate
+2709 solta key.poderes.ultimate
+2732 foto vanguarda_3
+2896 poderes escolher mestre
+2901 kill @e[type=husk]
+2901 effect give @s instant_health 1 9
+2901 spreadplayers 302880 0 0 1 false @s
+2931 execute as @s at @s run tp @s ~ ~ ~ 0 0
+2933 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2933 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2933 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2933 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2933 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+2941 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+2941 say GOLPE mestre 0
+2944 tecla key.poderes.ability_1
+2947 solta key.poderes.ability_1
+2970 foto mestre_0
+3054 kill @e[type=husk]
+3054 effect give @s instant_health 1 9
+3054 spreadplayers 303040 0 0 1 false @s
+3084 execute as @s at @s run tp @s ~ ~ ~ 0 0
+3086 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3086 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3086 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3086 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3086 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3094 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+3094 say GOLPE mestre 8
+3096 tecla key.sneak
+3097 tecla key.poderes.ability_1
+3100 solta key.poderes.ability_1
+3101 solta key.sneak
+3123 foto mestre_8
+3207 kill @e[type=husk]
+3207 effect give @s instant_health 1 9
+3207 spreadplayers 303200 0 0 1 false @s
+3237 execute as @s at @s run tp @s ~ ~ ~ 0 0
+3239 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3239 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3239 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3239 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3239 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3247 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+3247 say GOLPE mestre 1
+3250 tecla key.poderes.ability_2
+3253 solta key.poderes.ability_2
+3276 foto mestre_1
+3360 kill @e[type=husk]
+3360 effect give @s instant_health 1 9
+3360 spreadplayers 303360 0 0 1 false @s
+3390 execute as @s at @s run tp @s ~ ~ ~ 0 0
+3392 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3392 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3392 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3392 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3392 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3400 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+3400 say GOLPE mestre 2
+3403 tecla key.poderes.ability_3
+3406 solta key.poderes.ability_3
+3429 foto mestre_2
+3513 kill @e[type=husk]
+3513 effect give @s instant_health 1 9
+3513 spreadplayers 303520 0 0 1 false @s
+3543 execute as @s at @s run tp @s ~ ~ ~ 0 0
+3545 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3545 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3545 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3545 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3545 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3553 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+3553 say GOLPE mestre 7
+3556 tecla key.poderes.ability_4
+3559 solta key.poderes.ability_4
+3582 foto mestre_7
+3666 kill @e[type=husk]
+3666 effect give @s instant_health 1 9
+3666 spreadplayers 303680 0 0 1 false @s
+3696 execute as @s at @s run tp @s ~ ~ ~ 0 0
+3698 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3698 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3698 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3698 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3698 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3706 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+3706 say GOLPE mestre 3
+3709 tecla key.poderes.ultimate
+3712 solta key.poderes.ultimate
+3735 foto mestre_3
+3899 poderes escolher dama
+3904 kill @e[type=husk]
+3904 effect give @s instant_health 1 9
+3904 spreadplayers 303840 0 0 1 false @s
+3934 execute as @s at @s run tp @s ~ ~ ~ 0 0
+3936 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3936 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3936 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3936 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3936 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+3944 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+3944 say GOLPE dama 0
+3947 tecla key.poderes.ability_1
+3950 solta key.poderes.ability_1
+3973 foto dama_0
+4057 kill @e[type=husk]
+4057 effect give @s instant_health 1 9
+4057 spreadplayers 304000 0 0 1 false @s
+4087 execute as @s at @s run tp @s ~ ~ ~ 0 0
+4089 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4089 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4089 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4089 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4089 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4097 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+4097 say GOLPE dama 1
+4100 tecla key.poderes.ability_2
+4103 solta key.poderes.ability_2
+4126 foto dama_1
+4210 kill @e[type=husk]
+4210 effect give @s instant_health 1 9
+4210 spreadplayers 304160 0 0 1 false @s
+4240 execute as @s at @s run tp @s ~ ~ ~ 0 0
+4242 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4242 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4242 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4242 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4242 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4250 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+4250 say GOLPE dama 2
+4253 tecla key.poderes.ability_3
+4256 solta key.poderes.ability_3
+4279 foto dama_2
+4363 kill @e[type=husk]
+4363 effect give @s instant_health 1 9
+4363 spreadplayers 304320 0 0 1 false @s
+4393 execute as @s at @s run tp @s ~ ~ ~ 0 0
+4395 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4395 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4395 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4395 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4395 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4403 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+4403 say GOLPE dama h2
+4406 tecla key.poderes.ability_3
+4451 solta key.poderes.ability_3
+4432 foto dama_h2
+4516 kill @e[type=husk]
+4516 effect give @s instant_health 1 9
+4516 spreadplayers 304480 0 0 1 false @s
+4546 execute as @s at @s run tp @s ~ ~ ~ 0 0
+4548 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4548 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4548 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4548 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4548 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4556 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+4556 say GOLPE dama 10
+4558 tecla key.sneak
+4559 tecla key.poderes.ability_3
+4562 solta key.poderes.ability_3
+4563 solta key.sneak
+4585 foto dama_10
+4669 kill @e[type=husk]
+4669 effect give @s instant_health 1 9
+4669 spreadplayers 304640 0 0 1 false @s
+4699 execute as @s at @s run tp @s ~ ~ ~ 0 0
+4701 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4701 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4701 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4701 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4701 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4709 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+4709 say GOLPE dama 3
+4712 tecla key.poderes.ultimate
+4715 solta key.poderes.ultimate
+4738 foto dama_3
+4902 poderes escolher trapaceiro
+4907 kill @e[type=husk]
+4907 effect give @s instant_health 1 9
+4907 spreadplayers 304800 0 0 1 false @s
+4937 execute as @s at @s run tp @s ~ ~ ~ 0 0
+4939 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4939 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4939 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4939 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4939 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+4947 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+4947 say GOLPE trapaceiro 0
+4950 tecla key.poderes.ability_1
+4953 solta key.poderes.ability_1
+4976 foto trapaceiro_0
+5060 kill @e[type=husk]
+5060 effect give @s instant_health 1 9
+5060 spreadplayers 304960 0 0 1 false @s
+5090 execute as @s at @s run tp @s ~ ~ ~ 0 0
+5092 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5092 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5092 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5092 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5092 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5100 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+5100 say GOLPE trapaceiro 1
+5103 tecla key.poderes.ability_2
+5106 solta key.poderes.ability_2
+5129 foto trapaceiro_1
+5213 kill @e[type=husk]
+5213 effect give @s instant_health 1 9
+5213 spreadplayers 305120 0 0 1 false @s
+5243 execute as @s at @s run tp @s ~ ~ ~ 0 0
+5245 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5245 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5245 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5245 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5245 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5253 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+5253 say GOLPE trapaceiro 2
+5256 tecla key.poderes.ability_3
+5259 solta key.poderes.ability_3
+5282 foto trapaceiro_2
+5366 kill @e[type=husk]
+5366 effect give @s instant_health 1 9
+5366 spreadplayers 305280 0 0 1 false @s
+5396 execute as @s at @s run tp @s ~ ~ ~ 0 0
+5398 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5398 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5398 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5398 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5398 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5406 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+5406 say GOLPE trapaceiro 7
+5409 tecla key.poderes.ability_4
+5412 solta key.poderes.ability_4
+5435 foto trapaceiro_7
+5519 kill @e[type=husk]
+5519 effect give @s instant_health 1 9
+5519 spreadplayers 305440 0 0 1 false @s
+5549 execute as @s at @s run tp @s ~ ~ ~ 0 0
+5551 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5551 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5551 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5551 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5551 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5559 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+5559 say GOLPE trapaceiro 9
+5561 tecla key.sneak
+5562 tecla key.poderes.ability_2
+5565 solta key.poderes.ability_2
+5566 solta key.sneak
+5588 foto trapaceiro_9
+5672 kill @e[type=husk]
+5672 effect give @s instant_health 1 9
+5672 spreadplayers 305600 0 0 1 false @s
+5702 execute as @s at @s run tp @s ~ ~ ~ 0 0
+5704 execute at @s rotated 0 0 positioned ^0 ^ ^4 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a0"],CustomName:'"alvo0"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5704 execute at @s rotated 0 0 positioned ^2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a1"],CustomName:'"alvo1"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5704 execute at @s rotated 0 0 positioned ^-2 ^ ^6 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a2"],CustomName:'"alvo2"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5704 execute at @s rotated 0 0 positioned ^0 ^ ^8 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a3"],CustomName:'"alvo3"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5704 execute at @s rotated 0 0 positioned ^0 ^ ^11 positioned over motion_blocking_no_leaves run summon husk ~ ~ ~ {Tags:["a4"],CustomName:'"alvo4"',PersistenceRequired:1b,Health:1000f,attributes:[{id:"generic.max_health",base:1000},{id:"generic.movement_speed",base:0},{id:"generic.attack_damage",base:0},{id:"generic.follow_range",base:0}]}
+5712 execute at @s run tp @s ~ ~ ~ facing entity @e[tag=a0,limit=1,sort=nearest] eyes
+5712 say GOLPE trapaceiro 3
+5715 tecla key.poderes.ultimate
+5718 solta key.poderes.ultimate
+5741 foto trapaceiro_3
+5905 fim

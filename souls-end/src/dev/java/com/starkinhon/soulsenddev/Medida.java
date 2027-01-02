@@ -55,7 +55,7 @@ final class Medida {
     private static final class Tela {
         static void liga() {
             boolean mede = System.getProperty("soulsend.mede") != null, lan = Boolean.getBoolean("soulsend.lan");
-            if (mede) cliente = abre("tela");
+            if (mede) { cliente = abre("tela"); Contador.liga(abre("quadros"), abre("efeitos"), abre("sons"), abre("resumo")); }
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (ClientTickEvent.Post e) -> {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.level == null || mc.player == null) return;

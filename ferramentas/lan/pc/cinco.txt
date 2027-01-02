@@ -1,0 +1,70 @@
+1 solto
+5 time set 3000
+6 gamerule doDaylightCycle false
+8 gamerule doMobSpawning false
+9 gamerule sendCommandFeedback false
+10 gamerule keepInventory true
+14 gamemode survival
+15 camera THIRD_PERSON_BACK
+30 poderes escolher vanguarda
+32 poderes semrecarga true
+35 tp @s 190000 1 0.5 0 5
+60 bot entra Fim fim
+66 bot entra Mestre mestre
+72 bot entra Dama dama
+78 bot entra Trapa trapaceiro
+90 bot manda Fim poderes semrecarga true
+91 bot manda Mestre poderes semrecarga true
+92 bot manda Dama poderes semrecarga true
+93 bot manda Trapa poderes semrecarga true
+100 grupo convidar Mestre
+102 bot manda Mestre grupo aceitar Dev
+104 grupo convidar Dama
+106 bot manda Dama grupo aceitar Dev
+108 grupo convidar Trapa
+110 bot manda Trapa grupo aceitar Dev
+190 bot luta Fim 1
+190 bot luta Mestre 1
+190 bot luta Dama 1
+190 bot luta Trapa 1
+220 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+226 tecla key.poderes.ability_1
+229 solta key.poderes.ability_1
+252 foto cinco0
+330 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+336 tecla key.poderes.ability_2
+339 solta key.poderes.ability_2
+440 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+446 tecla key.poderes.ability_3
+449 solta key.poderes.ability_3
+472 foto cinco2
+550 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+556 tecla key.poderes.ultimate
+559 solta key.poderes.ultimate
+660 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+666 tecla key.poderes.ability_4
+669 solta key.poderes.ability_4
+692 foto cinco4
+770 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+776 tecla key.poderes.ability_1
+779 solta key.poderes.ability_1
+880 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+886 tecla key.poderes.ability_2
+889 solta key.poderes.ability_2
+912 foto cinco6
+990 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+996 tecla key.poderes.ability_3
+999 solta key.poderes.ability_3
+1100 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+1106 tecla key.poderes.ultimate
+1109 solta key.poderes.ultimate
+1132 foto cinco8
+1210 execute at Fim run tp @s ~-5 ~ ~-4 facing entity Fim eyes
+1216 tecla key.poderes.ability_4
+1219 solta key.poderes.ability_4
+1290 bot luta Fim 0
+1290 bot luta Mestre 0
+1290 bot luta Dama 0
+1290 bot luta Trapa 0
+1330 bot conta
+1400 fim

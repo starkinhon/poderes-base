@@ -40,6 +40,14 @@ Testar contra um servidor separado acha erro que o mundo de um jogador esconde.
 
 Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a cada segundo e, com a ligação ruim, ela pula. Cada golpe tem o relógio dele (`Teatro.Ato.anda`).
 
+### Muitos jogadores, sem amigo nenhum
+
+`runServer -Pbots=<arquivo>` põe jogadores de mentira no servidor (`/bot entra`, `luta`, `usa`, `junto`, `conta`; src/dev/Bots): dá pra testar 5v1, grupo e golpe de equipe sozinho. `ferramentas/lan/alvos.py` usa cada golpe em cinco alvos e diz quantos levaram dano. `runServer -Poficina=varia` monta todo golpe com de nenhum a oito envolvidos, e só fala dos que não montaram.
+
+### Contador de efeito
+
+Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe deviam estar na tela e quantas foram pra placa de vídeo (`efeitos.csv`), e fecha com um `resumo.csv`: montagem, FPS, pior quadro e atraso dos sons de cada golpe. `node ferramentas/tradutor/contagem.js compara` põe isso ao lado da contagem da prévia. Roteiros prontos pro PC em `ferramentas/lan/pc`.
+
 ### Lista
 
 - [ ] Acertou, errou, acertou dois alvos.

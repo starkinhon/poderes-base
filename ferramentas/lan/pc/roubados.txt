@@ -1,0 +1,65 @@
+1 solto
+5 time set 3000
+6 gamerule doDaylightCycle false
+7 gamerule doMobSpawning false
+8 gamerule sendCommandFeedback false
+9 tp @s 310000 -60 0 0 0
+12 poderes escolher fim
+15 camera THIRD_PERSON_BACK
+200 soulsend cena rcla z
+245 foto rcla_z
+329 soulsend cena rcla x
+374 foto rcla_x
+466 soulsend cena rcla c
+511 foto rcla_c
+670 soulsend cena rcla v
+715 foto rcla_v
+1006 soulsend cena rcla b
+1051 foto rcla_b
+1223 soulsend cena rvan z
+1268 foto rvan_z
+1332 soulsend cena rvan x
+1377 foto rvan_x
+1457 soulsend cena rvan c
+1502 foto rvan_c
+1562 soulsend cena rvan v
+1607 foto rvan_v
+1767 soulsend cena rvan b
+1812 foto rvan_b
+1878 soulsend cena rmes z
+1923 foto rmes_z
+1987 soulsend cena rmes zg
+2032 foto rmes_zg
+2096 soulsend cena rmes x
+2141 foto rmes_x
+2229 soulsend cena rmes c
+2274 foto rmes_c
+2350 soulsend cena rmes v
+2395 foto rmes_v
+2608 soulsend cena rmes b
+2653 foto rmes_b
+2757 soulsend cena rtra z
+2802 foto rtra_z
+2906 soulsend cena rtra x
+2951 foto rtra_x
+3063 soulsend cena rtra c
+3108 foto rtra_c
+3232 soulsend cena rtra v
+3277 foto rtra_v
+3445 soulsend cena rtra b
+3490 foto rtra_b
+3986 soulsend cena rdama z
+4031 foto rdama_z
+4163 soulsend cena rdama x
+4208 foto rdama_x
+4280 soulsend cena rdama x2
+4325 foto rdama_x2
+4590 soulsend cena rdama c
+4635 foto rdama_c
+4796 soulsend cena rdama c2
+4841 foto rdama_c2
+5001 soulsend cena rdama c3
+5046 foto rdama_c3
+5288 soulsend cena rdama v
+5333 foto rdama_v
+5477 fim

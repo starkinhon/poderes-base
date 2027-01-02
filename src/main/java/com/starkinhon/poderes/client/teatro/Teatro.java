@@ -71,7 +71,7 @@ public final class Teatro {
         Ensaio e;
         Filme filme;
         Tex pele, peleAlvo;
-        double corte = -1, solta, preso0, preso1, anterior;
+        double corte = -1, solta, preso0, preso1;
         boolean alvoGente, emenda;
         /** Quem mais a cena desenha no lugar do jogo ("figura") e, com "veem", quem olha por ela enquanto está parado. */
         int[] figura = {};

@@ -441,7 +441,8 @@ public final class Pincel {
         String[] nomes;
     }
 
-    private static void desenha(Mesh m, Programa p) {
+    /** Quantas cópias foram desenhadas. */
+    private static int desenha(Mesh m, Programa p) {
         Geo g = m.geometry;
         Mesh.Varias v = m instanceof Mesh.Varias x ? x : null;
         Forma f = g.placa instanceof Forma q ? q : null;
@@ -481,13 +482,14 @@ public final class Pincel {
         if (g.index != null && (novo || g.index.needsUpdate)) dado(g.index, GL15.GL_ELEMENT_ARRAY_BUFFER);
         int total = g.index != null ? g.index.array.length : f.tem.length == 0 ? 0 : (int) ((At) g.attributes.g("position")).count;
         int de = (int) Js.n(g.drawRange.g("start")), n = (int) Math.min(Js.n(g.drawRange.g("count")), total - de), c = (int) Math.min(copias, 1 << 20);
-        if (n <= 0 || c <= 0) return;
+        if (n <= 0 || c <= 0) return 0;
         boolean muitas = v != null || g.varias;
         if (g.index != null) {
             int t = tipo(g.index.array);
             long o = (long) de * tam(g.index.array);
             if (muitas) GL31.glDrawElementsInstanced(GL11.GL_TRIANGLES, n, t, o, c); else GL11.glDrawElements(GL11.GL_TRIANGLES, n, t, o);
         } else if (muitas) GL31.glDrawArraysInstanced(GL11.GL_TRIANGLES, de, n, c); else GL11.glDrawArrays(GL11.GL_TRIANGLES, de, n);
+        return c;
     }
 
     // ---------- desenhar ----------
@@ -567,9 +569,15 @@ public final class Pincel {
         VIDROS.clear();
     }
 
+    /** Só pra conferir: recebe cada peça e quantas cópias dela foram mesmo pra placa (0 = não desenhou). */
+    public static java.util.function.ObjIntConsumer<Mesh> contador;
+
     private static void peca(Mesh m) {
         Mat t = m.material;
-        if (!usa(t, m instanceof Mesh.Varias, m.matrixWorld)) return;
+        if (!usa(t, m instanceof Mesh.Varias, m.matrixWorld)) {
+            if (contador != null) contador.accept(m, 0);
+            return;
+        }
         if (t.depthTest) { GL11.glEnable(GL11.GL_DEPTH_TEST); GL11.glDepthFunc(GL11.GL_LEQUAL); } else GL11.glDisable(GL11.GL_DEPTH_TEST);
         GL11.glDepthMask(t.depthWrite);
         if (t.side == Tc.DoubleSide) GL11.glDisable(GL11.GL_CULL_FACE);
@@ -578,7 +586,8 @@ public final class Pincel {
             GL11.glCullFace(t.side == Tc.BackSide != m.matrixWorld.determinant() < 0 ? GL11.GL_FRONT : GL11.GL_BACK);
         }
         mistura(t);
-        desenha(m, ((Casado) t.placa).p);
+        int n = desenha(m, ((Casado) t.placa).p);
+        if (contador != null) contador.accept(m, n);
     }
 
     /** Antes do primeiro desenho do quadro: outro programa pode ter entrado no meio. */

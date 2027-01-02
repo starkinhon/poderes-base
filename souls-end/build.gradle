@@ -37,6 +37,10 @@ neoForge {
             if (project.hasProperty('mundo')) {
                 programArguments.addAll '--quickPlaySingleplayer', project.property('mundo').toString()
             }
+            // -Ptela=1920x1080: o tamanho da janela
+            if (project.hasProperty('tela')) {
+                programArguments.addAll '--width', project.property('tela').toString().split('x')[0], '--height', project.property('tela').toString().split('x')[1]
+            }
             // -Pteste=<roteiro>: entra no servidor local e joga sozinho (src/dev da base). -Pnome=<jogador> pra abrir um segundo
             if (project.hasProperty('teste')) {
                 if (!project.hasProperty('mundo')) {
