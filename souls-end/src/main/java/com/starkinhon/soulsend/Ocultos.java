@@ -45,6 +45,6 @@ public final class Ocultos {
         return false;
     }
     /** Se este é eu ou alguém do meu grupo. */
-    public static boolean amigo(Entity e, Player eu) { return e == eu || e instanceof Player p && Grupo.meus.contains(p.getGameProfile().getName()); }
+    public static boolean amigo(Entity e, Player eu) { return e == eu || e instanceof Lutador l && Time.amigoNoCliente(l, eu) || e instanceof Player p && Grupo.meus.contains(p.getGameProfile().getName()); }
     public static void esquece() { VISTO.clear(); }
 }

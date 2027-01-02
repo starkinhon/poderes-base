@@ -59,10 +59,11 @@ final class Recusa {
     }
 
     static void morre(LivingDeathEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer c) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            if (e.getEntity() instanceof ServerPlayer c) USOU.remove(c.getUUID());
+        if (!Personagens.gente(e.getEntity()) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            USOU.remove(e.getEntity().getUUID());
             return;
         }
+        LivingEntity c = e.getEntity();
         if (AGORA.contains(c.getUUID())) {
             c.setHealth(Math.max(1, c.getHealth()));
             e.setCanceled(true);
@@ -77,11 +78,11 @@ final class Recusa {
         comeca(c);
     }
     static boolean acontece(LivingEntity e) { return AGORA.contains(e.getUUID()); }
-    static void comeca(ServerPlayer c) {
+    static void comeca(LivingEntity c) {
         c.clearFire();
         USOU.put(c.getUUID(), c.level().getGameTime());
-        conta(c);
-        recusa(c, c.serverLevel());
+        if (c instanceof ServerPlayer p) conta(p);
+        recusa(c, (ServerLevel) c.level());
     }
     /** O cliente precisa saber se ela ainda está guardada, pra trocar o ícone da tecla quando a vida chega no fim. */
     private static void conta(ServerPlayer p) {
@@ -92,7 +93,7 @@ final class Recusa {
     static void tick(MinecraftServer s) {
         if (s.getTickCount() % 20 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             conta(p);
-            // antes da 0.7.0 a tecla ficava gasta; agora ela é da Casca Partida
+            // antes da 0.8.0 a tecla ficava gasta; agora ela é da Casca Partida
             int[] r = p.getData(ModAttachments.POWER).cooldowns;
             if (r[PowerData.SLOT_SHIFT_ULT] > PAZ) {
                 r[PowerData.SLOT_SHIFT_ULT] = 0;
@@ -101,7 +102,7 @@ final class Recusa {
         }
     }
 
-    private static void recusa(ServerPlayer c, ServerLevel m) {
+    private static void recusa(LivingEntity c, ServerLevel m) {
         AGORA.add(c.getUUID());
         Vec3 o = Atos.pes(c);
         float giro = c.getYRot();
@@ -114,7 +115,7 @@ final class Recusa {
         Freeze.freeAll(c);
         Atos.Pedido p = Fim.pede(c, "recusa").origem(o).giro(giro).trecho(TF, FIM).certo(TF).solta(TO + 1.1).preso(0, TO + .02).par("figura", 1).par("veem", 1);
         int n = 0;
-        for (LivingEntity v : l) if (v instanceof ServerPlayer && n < 8) {
+        for (LivingEntity v : l) if (Personagens.gente(v) && n < 8) {
             Vec3 q = local(o, giro, v.position());
             p.par("gente" + n, v.getId()).par("gx" + n, q.x).par("gy" + n, q.y).par("gz" + n, q.z);
             n++;

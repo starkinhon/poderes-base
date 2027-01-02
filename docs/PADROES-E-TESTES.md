@@ -68,7 +68,15 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 
 ### Modo chefe
 
-`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 4 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+`/soulsend chefe <jogador> [vidas]` (operador) liga o modo chefe em quem vai lutar sozinho: a vida é multiplicada (3 vezes se não disser quantas), golpe fraco não trava, depois de um atordoamento forte vêm 6 segundos sem outro, o empurrão é pela metade e alguns golpes saem mesmo atordoado (no Fim, Shift+Z e Shift+C). `/soulsend chefe <jogador> desliga` volta ao normal. O dano e o tier não mudam. Pelo código é `Chefe.liga(jogador, vidas)`. Pra testar: `/bot trava <nome> <ticks>` e depois `/bot usa`, que diz se o golpe saiu.
+
+### Os seis lutando sozinhos
+
+`/soulsend luta caotico [tier]` põe os seis brigando cada um por si. `/soulsend luta normal [tier] [vidas]` põe os cinco em equipe contra o Fim, que entra dois tiers acima e com a vida em dobro. `/soulsend luta para` tira todos. Um por vez: o ovo de cada um (aba de ovos) ou `/summon soulsend:<fim, clarao, vanguarda, mestre, trapaceiro, dama>`; `/soulsend modo caotico|normal` diz como eles se tratam. Um jogador com um dos seis fica do lado do personagem dele; no criativo ninguém bate nele.
+
+- `Lutador` é o corpo, com as regras de um jogador (vida por tier, recarga, carga da ult). `Cabeca` é o laço: ver, fugir, escolher o golpe, andar. `Jogadas` é o jeito de cada um: a nota de cada golpe, de onde ele luta e como se defende. `Perigo` é a tabela dos golpes que dá pra ver chegando. `Time` é o modo, a luta pronta e o que o time combina.
+- Golpe novo ou com outra hora: acertar a nota em `Jogadas` e a linha em `Perigo`.
+- `runServer "-Pringue=normal,normal,caotico"` faz lutas inteiras sem ninguém, umas 20 vezes mais rápido, e diz no log quem ganhou e o que cada um fez. Mexeu num número, rodar umas cinco de cada.
 
 ### Contador de efeito
 

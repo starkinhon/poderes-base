@@ -64,7 +64,7 @@ public final class Grupo {
     }
 
     /** Quem está por trás: o dono do tiro, do clone, do bicho. */
-    private static Entity manda(Entity e) {
+    static Entity manda(Entity e) {
         for (int i = 0; i < 4 && e != null && !(e instanceof ServerPlayer); i++) {
             Entity n = e instanceof Projectile t ? t.getOwner() : e instanceof OwnableEntity b ? b.getOwner() : e instanceof TraceableEntity t ? t.getOwner() : null;
             if (n == null || n == e) break;

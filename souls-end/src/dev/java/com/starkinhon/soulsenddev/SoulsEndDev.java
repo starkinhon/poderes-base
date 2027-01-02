@@ -25,10 +25,11 @@ public final class SoulsEndDev {
         Medida.liga();
         Oficina.liga();
         Bots.liga();
+        Ringue.liga();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) p.server.getPlayerList().op(p.getGameProfile());
         });
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) ->
+        if (System.getProperty("soulsend.ringue") == null) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) ->
                 LOG.info("[DANO] {} levou {} de {}", e.getEntity().getName().getString(), e.getNewDamage(), e.getSource().getMsgId()));
         if (FMLEnvironment.dist.isClient() && System.getProperty("soulsend.teste") != null) Cliente.liga();
     }

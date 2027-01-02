@@ -4,7 +4,7 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-version = '0.7.0'
+version = '0.8.0'
 group = 'com.starkinhon.soulsend'
 
 base {
@@ -71,6 +71,9 @@ neoForge {
             }
             if (project.hasProperty('bots')) {
                 systemProperty 'soulsend.bots', project.property('bots').toString()
+            }
+            if (project.hasProperty('ringue')) {
+                systemProperty 'soulsend.ringue', project.property('ringue').toString()
             }
             if (project.hasProperty('lan')) {
                 systemProperty 'soulsend.lan', 'true'
