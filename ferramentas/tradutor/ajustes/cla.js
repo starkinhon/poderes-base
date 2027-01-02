@@ -17,9 +17,16 @@ module.exports = [
   // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
   ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
   // depois que o corpo volta pra pessoa (ou pro aliado), a arma na mão é a do jogo: a da cena some junto com o corpo
-  [PE, 'class Arma { constructor', "const naMao = (P, b) => { const so = THREE.par('solta', 1e9), t = P.st.t, hit = P.st.hit; if (so > 1e8) return true; if (b === P.dono) return t < so && (hit == null || t < hit + .05); return b !== P.inim || THREE.par('real', 0) < .5 || t >= THREE.par('preso0', 1e9) && t < THREE.par('preso1', -1); };\nclass Arma { constructor"],
+  [PE, 'class Arma { constructor', "const COM_MINI = THREE.par('mini', 0) > .5;\nconst naMao = (P, b) => { const so = THREE.par('solta', 1e9), t = P.st.t, hit = P.st.hit; if (so > 1e8) return true; if (b === P.dono) return t < so && (hit == null || t < hit + .05); return b !== P.inim || THREE.par('real', 0) < .5 || t >= THREE.par('preso0', 1e9) && t < THREE.par('preso1', -1); };\nclass Arma { constructor"],
   [PE, 'mao(b, s, carga = .2, L = s.blade) { this.g.visible = true;', 'mao(b, s, carga = .2, L = s.blade) { this.g.visible = naMao(this.P, b);'],
   [PE, 'br.applyQuaternion(Q), { corpo: b, ...o }); }', "br.applyQuaternion(Q), { corpo: b, ...o }); this.g.visible = naMao(this.P, b) && THREE.par('sem', 0) < .5; }"],
+
+  // com os dois machados (mini = 1), a esquerda não segura mais o cabo do grande: ela leva o mini em todos os golpes dele. A lâmina fica
+  // de pé na mão livre e acompanha o braço nas pancadas de duas mãos. Sem o mini, tudo igual à prévia
+  ['rig.js', 'function solve(ks, t) {', "const COM_MINI = THREE.par('mini', 0) > .5;\nfunction solve(ks, t) {"],
+  ['rig.js', 'if (s > 0 && p.g2 > 0) {', "if (s > 0 && p.g2 > 0 && !COM_MINI) {"],
+  ['rig.js', '  // escudo no braço esquerdo: pra onde', "  if (!ks[0].b2 && COM_MINI) { const m = 78 - 88 * p.g2, x2 = dir(p.la[0], p.la[1] + m).applyQuaternion(Y), y2 = dir(p.la[0], p.la[1] + m + 90).applyQuaternion(Y), dE = out.armL.hand.clone().sub(out.armL.pos).normalize(); out.blade2 = M(out.armL.pos.clone().addScaledVector(dE, 10 * out.armL.x - .6), new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x2, y2, V().crossVectors(x2, y2)))); }\n  // escudo no braço esquerdo: pra onde"],
+  [PE, 'this.pt = v(cx, 0, 0); }', "this.pt = v(cx, 0, 0); if (!mini && COM_MINI) { const par = new Arma(P, 1), poe = P.pose; P.dono.g.add(par.g); par.g.scale.setScalar(1); P.pose = (b, s) => { poe(b, s); if (b !== P.dono) return; par.g.visible = naMao(P, b); par.q.uCarga.value = .4; par.g.position.copy(s.blade2.pos); par.g.quaternion.copy(s.blade2.q); }; } }"],
 
   // H: parte 1 = chama do céu até ficar com os dois; parte 2 = larga pro aliado, que está em ax ay az (o giro já deixa ele do lado em que fica na prévia)
   ...de(M, [

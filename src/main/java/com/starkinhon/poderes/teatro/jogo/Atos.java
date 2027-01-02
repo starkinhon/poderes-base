@@ -57,6 +57,8 @@ public final class Atos {
         private final List<Hora> horas = new ArrayList<>();
         private final List<Trecho> trechos = new ArrayList<>();
         private double corte = -1;
+        /** Onde ele estava ao apertar: vale até o golpe ficar montado, porque a cena pode começar longe do zero dela (o C do Clarão). */
+        private final Vec3 deOnde;
         private Runnable aoCortar;
         private int feito = -1;
         private boolean trocado, livre;
@@ -76,6 +78,7 @@ public final class Atos {
             this.certo = certo;
             vivos = new HashMap<>(cena.pares());
             inicio = mundo.getGameTime();
+            deOnde = dono.position();
             cortes = dono.getData(ModAttachments.POWER).interrupts;
         }
 
@@ -167,7 +170,7 @@ public final class Atos {
         }
         public Vec3 lugarDono() {
             Partitura.Passo p = passo();
-            return p == null ? cena.origem() : cena.praMundo(p.dono().x, p.dono().y, p.dono().z);
+            return p == null ? deOnde : cena.praMundo(p.dono().x, p.dono().y, p.dono().z);
         }
         private Partitura.Passo passo() { Partitura p = partitura; return p == null ? null : p.passo(tick()); }
 

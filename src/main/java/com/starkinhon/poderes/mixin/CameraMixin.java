@@ -54,7 +54,8 @@ public abstract class CameraMixin {
         if (lente != null) {
             setRotation(lente.yaw(), lente.pit());
             setPosition(lente.onde());
-            this.detached = true;
+            // em primeira pessoa, perto demais dos olhos o corpo taparia a tela por dentro: só aparece quando a câmera já saiu da cabeça
+            this.detached = detached || lente.onde().distanceToSqr(entity.getEyePosition(partialTick)) > .7 * .7;
         }
         float[] shake = ScreenShake.offsets();
         if (shake != null) {

@@ -108,3 +108,7 @@ Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe d
 - [ ] Quebra de blocos desligada.
 - [ ] Servidor dedicado.
 - [ ] Dois jogadores: o outro vê o efeito e a animação?
+
+Com o mini na mão, os golpes do próprio Clarão mostram os dois machados: `Clarao.doMini` manda `mini = 1` e a cena põe o mini na mão esquerda. Número que o jogo manda (`THREE.par`) e que a montagem usa tem que ser lido no topo do arquivo, numa constante: dentro da montagem ele já não vale.
+
+Vários golpes ao mesmo tempo dividem o escuro do lugar (`Teatro.divideEscuro`): o mais escuro fica com quase tudo, e a tela não vai a preto. Golpe novo não precisa fazer nada.
