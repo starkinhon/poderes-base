@@ -38,6 +38,8 @@ final class Contador {
     private static final Map<Integer, Conta> CONTAS = new java.util.LinkedHashMap<>();
     private static final java.util.List<Double> PARADO = new java.util.ArrayList<>(), BRIGA = new java.util.ArrayList<>();
     private static int errosDaPlaca;
+    private static long paradoAntes;
+    private static double piorParado;
     private static int visiveis, desenhadas, copias;
 
     static void liga(PrintWriter quadros, PrintWriter efeitos, PrintWriter sons, PrintWriter resumo) {
@@ -49,6 +51,8 @@ final class Contador {
             antes = agora;
             Minecraft mc = Minecraft.getInstance();
             if (mc.level == null || mc.player == null) return;
+            if (!atos().isEmpty()) piorParado = Math.max(piorParado, (Pincel.parado - paradoAntes) / 1e6);
+            paradoAntes = Pincel.parado;
             StringBuilder s = new StringBuilder();
             (atos().isEmpty() ? PARADO : BRIGA).add(ms);
             int erro = 0;
@@ -96,7 +100,7 @@ final class Contador {
     }
     /** O resumo, escrito quando o jogo fecha: cada golpe na ordem, a primeira vez marcada com 1. */
     private static void resumo(PrintWriter w) {
-        w.printf(Locale.ROOT, "sem golpe: %s%ncom golpe: %s%nquadros com erro da placa: %d%n", tempos(PARADO), tempos(BRIGA), errosDaPlaca);
+        w.printf(Locale.ROOT, "sem golpe: %s%ncom golpe: %s%nquadros com erro da placa: %d%ndesenhos pedidos: %d, jogo parado por eles: %.0f ms, no pior quadro: %.0f ms%n", tempos(PARADO), tempos(BRIGA), errosDaPlaca, Pincel.pedidos, Pincel.parado / 1e6, piorParado);
         Map<String, Integer> vez = new java.util.HashMap<>();
         for (Conta k : CONTAS.values()) w.printf(Locale.ROOT, "%-14s vez %d montou em %s ms, fps medio %.0f, pior quadro %.0f ms aos %.1f s, sem desenhar %d %s sons %d (pior atraso %.0f ms)%n", k.nome, vez.merge(k.nome, 1, Integer::sum),
                 k.montou == 0 ? "NUNCA" : String.valueOf((k.montou - k.nasceu) / 1000000), 1000 * k.quadros / Math.max(1, k.soma), k.pior, k.piorT, k.faltou, k.falta, k.sons.size(), 1000 * k.sons.stream().mapToDouble(x -> x).reduce(0, (a, b) -> Math.abs(b) > Math.abs(a) ? b : a));

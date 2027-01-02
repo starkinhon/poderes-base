@@ -61,6 +61,7 @@ public final class Pincel {
         final String nome;
         int id, v, f;
         boolean pronto, quebrado;
+        final long pedido = System.nanoTime();
         Uniform[] uniforms = {};
         final Map<String, Integer> lugar = new HashMap<>();
         Programa(String nome) { this.nome = nome; }
@@ -114,9 +115,32 @@ public final class Pincel {
         return id;
     }
 
+    /** A placa compila em fios dela e diz quando acabou, sem parar o jogo? null = ainda não perguntei. */
+    private static Boolean aoLado;
+    static boolean aoLado() {
+        if (aoLado == null) {
+            var c = org.lwjgl.opengl.GL.getCapabilities();
+            aoLado = c.GL_KHR_parallel_shader_compile || c.GL_ARB_parallel_shader_compile;
+            if (c.GL_KHR_parallel_shader_compile) org.lwjgl.opengl.KHRParallelShaderCompile.glMaxShaderCompilerThreadsKHR(-1);
+            else if (c.GL_ARB_parallel_shader_compile) org.lwjgl.opengl.ARBParallelShaderCompile.glMaxShaderCompilerThreadsARB(-1);
+        }
+        return aoLado;
+    }
+    private static final int ACABOU = 0x91B1;
+    private static final long PACIENCIA = 3_000_000_000L;
+    /** Ainda compilando: pedir o resultado agora pararia o jogo até acabar. */
+    private static boolean compilando(Programa p) {
+        return !p.pronto && aoLado() && GL20.glGetProgrami(p.id, ACABOU) == 0 && System.nanoTime() - p.pedido < PACIENCIA;
+    }
+    /** Quanto o jogo já ficou parado por causa de desenhos novos (nanossegundos), e quantos foram pedidos. Pro contador de efeito. */
+    public static long parado;
+    public static int pedidos;
+
     private static Programa pede(Mat m, boolean copias) {
         String k = (copias ? "I" : "") + m.vertexShader + "\n//@@\n" + m.fragmentShader;
         return PROGRAMAS.computeIfAbsent(k, x -> {
+            long q = System.nanoTime();
+            aoLado();
             Programa p = new Programa(m.fragmentShader.substring(Math.max(0, m.fragmentShader.length() - 90)).replace('\n', ' '));
             p.v = parte(GL20.GL_VERTEX_SHADER, VERTICE + (copias ? COPIA : "") + m.vertexShader);
             p.f = parte(GL20.GL_FRAGMENT_SHADER, PONTO + po(m.fragmentShader));
@@ -125,25 +149,34 @@ public final class Pincel {
             GL20.glAttachShader(p.id, p.f);
             GL20.glBindAttribLocation(p.id, 0, "position");
             GL20.glLinkProgram(p.id);
+            pedidos++;
+            parado += System.nanoTime() - q;
             return p;
         });
     }
 
-    /** Manda um material pra compilar sem esperar por ele; o driver adianta nos fios dele. */
-    public static void adianta(Mat m, boolean copias) { if (m != null && m.fragmentShader != null) pede(m, copias); }
+    /** Manda um material pra compilar sem esperar por ele. Diz se ele já pode ser usado. */
+    public static boolean adianta(Mat m, boolean copias) { return m == null || m.fragmentShader == null || !compilando(pede(m, copias)); }
 
-    /** Quantos ainda não foram conferidos; confere um por chamada, pra nunca travar um quadro. */
+    /** Quantos ainda não foram conferidos. Confere os que a placa já acabou; se ela não sabe dizer, um por chamada, pra não travar um quadro. */
     public static int confere() {
         int falta = 0;
-        Programa um = null;
-        for (Programa p : PROGRAMAS.values()) if (!p.pronto) { falta++; um = p; }
-        if (um != null) termina(um);
+        long q = System.nanoTime();
+        boolean um = false;
+        for (Programa p : PROGRAMAS.values()) if (!p.pronto) {
+            if (um && (!aoLado() || System.nanoTime() - q > 2_000_000) || compilando(p)) falta++;
+            else {
+                termina(p);
+                um = true;
+            }
+        }
         return falta;
     }
 
     public static int quebrados() { return (int) PROGRAMAS.values().stream().filter(p -> p.quebrado).count(); }
 
     private static void termina(Programa p) {
+        long desde = System.nanoTime();
         p.pronto = true;
         if (GL20.glGetProgrami(p.id, GL20.GL_LINK_STATUS) == 0) {
             p.quebrado = true;
@@ -169,6 +202,7 @@ public final class Pincel {
         }
         GL20.glDeleteShader(p.v);
         GL20.glDeleteShader(p.f);
+        parado += System.nanoTime() - desde;
     }
 
     private static int cada(int tipo) {
@@ -192,6 +226,7 @@ public final class Pincel {
             m.placa = c;
         }
         Programa p = c.p;
+        if (compilando(p)) return false;
         if (!p.pronto) termina(p);
         if (p.quebrado) return false;
         if (c.caixa == null) {

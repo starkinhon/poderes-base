@@ -88,6 +88,9 @@ public final class NoCliente {
             if (mc.player == null || Anfitriao.atual.nosso(mc.player)) while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
             // os golpes de quem está no mesmo mundo também ficam ensaiados, pra não aparecerem atrasados
             if (mc.level != null && mc.level.getGameTime() % 20 == 0) for (var q : mc.level.players()) if (!Personagens.de(q.getUUID()).isEmpty()) Teatro.aquece(palco(Personagens.de(q.getUUID())));
+            // os outros dos seis vêm depois, sem pressa: numa luta com amigos alguém troca de personagem ou chega já lutando
+            if (mc.level != null && mc.level.getGameTime() % 20 == 5 && (!Dupla.junto() || mc.level.players().stream().anyMatch(q -> !Personagens.de(q.getUUID()).isEmpty())))
+                for (String k : Personagens.SEIS) Teatro.aquece(palco(k), false);
             // e os kits que o Fim já tem, pra trocar no TAB sem esperar
             if (mc.level != null && mc.level.getGameTime() % 20 == 10 && Roda.minha()) for (String k : Kit.meus) Teatro.aquece(palco("fim_" + k));
             Roda.tick(mc);

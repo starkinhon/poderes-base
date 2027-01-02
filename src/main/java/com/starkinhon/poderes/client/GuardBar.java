@@ -96,6 +96,9 @@ public final class GuardBar {
         double radius = stamina.distancia() * scale;
         double half = stamina.espessura() * 0.85 * scale / 2;
         double span = Math.toRadians(stamina.arcoGraus());
+        if (!StaminaBar.beside(graphics, player, center, radius, span)) {
+            return;
+        }
         double outline = Math.max(half * 0.4, 0.01 * scale);
         float[][] inner = new float[segments + 1][];
         float[][] outer = new float[segments + 1][];

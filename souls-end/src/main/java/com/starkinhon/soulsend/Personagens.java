@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class Personagens {
     private Personagens() {}
 
-    private static final Set<String> SEIS = Set.of("fim", "clarao", "vanguarda", "mestre", "trapaceiro", "dama");
+    public static final Set<String> SEIS = Set.of("fim", "clarao", "vanguarda", "mestre", "trapaceiro", "dama");
 
     /** No servidor, o que já foi contado pra todos. */
     private static final Map<UUID, String> CONTADO = new HashMap<>();
