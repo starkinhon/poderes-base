@@ -331,6 +331,7 @@ function comando(s) {
     case SK.VariableStatement: return declaracao(s.declarationList); case SK.ExpressionStatement: return comandoE(s.expression); case SK.EmptyStatement: return [];
     case SK.FunctionDeclaration: { const v = s.name.v, e = entV(v); if (e && e.k === 'fn') return []; return [declara(v, fecho(s))]; }
     case SK.ClassDeclaration: return [declara(s.name.v, classe(s))];
+    case SK.ThrowStatement: return [`throw new IllegalStateException(Js.s(${cv(ex(sem(s.expression).arguments[0]), 'O')}));`];
     case SK.ReturnStatement: { const f = FX.f; if (!s.expression) { retorna(f, 'N'); return [`/*R${FX.f.id}*/return ${inicialR(f.ret)};`]; } const e = ex(s.expression, f.ret); retorna(f, e.t); return [`/*R${FX.f.id}*/return ${f.ret === '0' ? 'null' : cv(e, FX.f.ret)};`]; }
     case SK.Block: return ['{', ...bloco(s.statements, s), '}'];
     case SK.IfStatement: return [`if (${cond(s.expression)}) {`, ...corpo(s.thenStatement), ...(s.elseStatement ? ['} else {', ...corpo(s.elseStatement)] : []), '}'];

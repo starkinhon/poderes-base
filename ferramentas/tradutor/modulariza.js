@@ -39,7 +39,8 @@ function modulos(site, extra = {}) {
     // um arquivo que se repete pra cada valor (for (const GAN of [false, true]) { ... }) vira um módulo por valor
     const nome = f.replace(/\.js$/, '').replace(/\W/g, '_'), rep = c.match(/^((?:\s*\/\/[^\n]*\n|\s+)*)for \(const (\w+) of \[([^\]]*)\]\) \{/), faz = (c, n) => ({ f, nome: n, c, root, fechado, dá: new Set() });
     if (!rep) return [faz(c, nome)]; const miolo = c.slice(rep[0].length, c.lastIndexOf('}')); return rep[3].split(',').map((v, i) => faz(`const ${rep[2]} = ${v.trim()};\n${miolo}`, nome + (i ? '_' + (i + 1) : ''))); });
-  const dono = {}; M.unshift({ f: 'mundo.js', nome: 'mundo', c: mundo(le(path.join(site, 'mundo.js'))), root: 'window', fechado: true, dá: new Set(['Mundo']) }); dono.Mundo = M[0];
+  const g = path.join(__dirname, 'ganchos', path.basename(path.dirname(path.resolve(site))) + '.js'); if (fs.existsSync(g)) M.push({ f: 'gancho.js', nome: 'gancho', c: le(g), root: 'window', fechado: true, dá: new Set() });
+  const dono = {}; M.unshift({ f: 'mundo.js', nome: 'mundo', c: mundo(le(path.join(site, 'mundo.js'))), root: 'window', fechado: true, dá: new Set(['Mundo']) }); dono.Mundo = M[0]; { const p = M.find(m => m.f === 'palco.js'); dono.Ganchos = p; p.dá.add('Ganchos'); }
   for (const m of M) { if (m.f === 'mundo.js') continue;
     const cria = new RegExp(`(^|[;\\n{}]\\s*)(?:${m.root}|window)\\.([A-Za-z_]\\w*) = `, 'g');
     m.c = m.c.replace(cria, (x, a, n, i, t) => { if (dono[n]) return x; dono[n] = m; m.dá.add(n); const d = t.slice(i + x.length).match(/^(\w+);/); if (d) return `${a}export { ${d[1]} as ${n} }; /*fim*/`; if (new RegExp(`^(const|let|class|function) ${n}\\b`, 'm').test(t)) { m.fim = (m.fim || '') + `\nexport { ${n}__ as ${n} };`; return `${a}const ${n}__ = `; } return `${a}export const ${n} = `; }); m.c += m.fim || '';

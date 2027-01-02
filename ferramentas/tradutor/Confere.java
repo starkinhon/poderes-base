@@ -109,6 +109,7 @@ Arr q = (Arr) ((Arr) Q.a[qi++]).a[1];
                     int k = 0; qi = 0; mal = 0;
                     dif = null;
                     Cam cam = (Cam) P.g("cam");
+                    { Jo ps = (Jo) ch(P, "passes"), rp = (Jo) r.g("ps"); for (String q : rp.nomes()) { Mat m = (Mat) ps.g(q); int hh = 7; for (char z : (m.vertexShader + "\n//@@\n" + m.fragmentShader).toCharArray()) hh = hh * 31 + z; if (hh != (int) Js.n(rp.g(q))) System.out.println("SHADER " + id + " " + q); } }
                     List<Long> T = new ArrayList<>();
                     for (String ver : new String[]{"dono", "olhos"}) {
                         st.p("ver", ver);
