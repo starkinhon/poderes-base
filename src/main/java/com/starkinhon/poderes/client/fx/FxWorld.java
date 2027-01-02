@@ -9,6 +9,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.starkinhon.poderes.client.fx.palco.Palco;
+import com.starkinhon.poderes.client.teatro.Teatro;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -73,7 +74,8 @@ public final class FxWorld {
         ScreenFx.capture(event);
         boolean world = active();
         boolean palco = Palco.ativo();
-        if (!world && !palco && !ScreenFx.needsScene()) {
+        boolean teatro = Teatro.ativo();
+        if (!world && !palco && !teatro && !ScreenFx.needsScene()) {
             return;
         }
         boolean flat = FxShaders.flat();
@@ -82,6 +84,9 @@ public final class FxWorld {
         }
         if (palco) {
             Palco.quadro(event);
+        }
+        if (teatro) {
+            Teatro.desenha(event);
         }
         if (world) {
             draw(event, flat);

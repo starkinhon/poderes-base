@@ -54,6 +54,12 @@ public final class Keybinds {
         return new KeyMapping("key.poderes." + name, InputConstants.Type.KEYSYM, defaultKey, CATEGORY);
     }
 
+    /** The key of a skill slot (PowerData), as the player has it set; Shift variants answer with the key alone. */
+    public static String nome(int slot) {
+        boolean extra = slot == PowerData.SLOT_EXTRA || slot == PowerData.SLOT_SHIFT_EXTRA;
+        return (extra ? EXTRA_ABILITY : ABILITIES.get(slot % PowerData.SLOT_SHIFT)).getTranslatedKeyMessage().getString().toUpperCase(java.util.Locale.ROOT);
+    }
+
     // A real press of the key this tick (not the system repeating it while held). The clicks are always drained.
     private static boolean pressed(KeyMapping key, int index) {
         boolean wasDown = WAS_DOWN[index];

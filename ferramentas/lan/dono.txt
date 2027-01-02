@@ -1,0 +1,89 @@
+5 time set 3000
+6 gamerule doDaylightCycle false
+7 gamerule sendCommandFeedback false
+8 gamerule doMobSpawning false
+10 poderes semrecarga true
+14 gamemode survival
+15 camera THIRD_PERSON_BACK
+20 tp @s 120000.5 1 0.5 0 5
+100 poderes escolher fim
+130 tp @s 120070.5 1 0.5 0 5
+170 tecla key.poderes.ability_1
+173 solta key.poderes.ability_1
+250 tp @s 120140.5 1 0.5 0 5
+290 tecla key.poderes.ability_2
+293 solta key.poderes.ability_2
+370 tp @s 120210.5 1 0.5 0 5
+410 tecla key.poderes.ability_3
+413 solta key.poderes.ability_3
+540 tp @s 120280.5 1 0.5 0 5
+580 tecla key.poderes.ability_4
+583 solta key.poderes.ability_4
+700 tp @s 120350.5 1 0.5 0 5
+739 tecla key.sneak
+740 tecla key.poderes.ability_1
+743 solta key.poderes.ability_1
+744 solta key.sneak
+820 tp @s 120420.5 1 0.5 0 5
+860 tecla key.poderes.ultimate
+863 solta key.poderes.ultimate
+1050 poderes escolher clarao
+1080 tp @s 120490.5 1 0.5 0 5
+1120 tecla key.poderes.ability_1
+1123 solta key.poderes.ability_1
+1200 tp @s 120560.5 1 0.5 0 5
+1240 tecla key.poderes.ability_2
+1243 solta key.poderes.ability_2
+1320 tp @s 120630.5 1 0.5 0 5
+1360 tecla key.poderes.ability_3
+1363 solta key.poderes.ability_3
+1490 tp @s 120700.5 1 0.5 0 5
+1530 tecla key.poderes.ultimate
+1533 solta key.poderes.ultimate
+1720 poderes escolher vanguarda
+1750 tp @s 120770.5 1 0.5 0 5
+1790 tecla key.poderes.ability_1
+1793 solta key.poderes.ability_1
+1870 tp @s 120840.5 1 0.5 0 5
+1910 tecla key.poderes.ability_3
+1913 solta key.poderes.ability_3
+2040 tp @s 120910.5 1 0.5 0 5
+2080 tecla key.poderes.ultimate
+2083 solta key.poderes.ultimate
+2270 poderes escolher mestre
+2300 tp @s 120980.5 1 0.5 0 5
+2340 tecla key.poderes.ability_1
+2343 solta key.poderes.ability_1
+2420 tp @s 121050.5 1 0.5 0 5
+2460 tecla key.poderes.ability_2
+2463 solta key.poderes.ability_2
+2540 tp @s 121120.5 1 0.5 0 5
+2580 tecla key.poderes.ability_4
+2583 solta key.poderes.ability_4
+2700 tp @s 121190.5 1 0.5 0 5
+2740 tecla key.poderes.ultimate
+2743 solta key.poderes.ultimate
+2930 poderes escolher dama
+2960 tp @s 121260.5 1 0.5 0 5
+3000 tecla key.poderes.ability_2
+3003 solta key.poderes.ability_2
+3080 tp @s 121330.5 1 0.5 0 5
+3120 tecla key.poderes.ability_3
+3123 solta key.poderes.ability_3
+3250 tp @s 121400.5 1 0.5 0 5
+3290 tecla key.poderes.ultimate
+3293 solta key.poderes.ultimate
+3480 poderes escolher trapaceiro
+3510 tp @s 121470.5 1 0.5 0 5
+3550 tecla key.poderes.ability_1
+3553 solta key.poderes.ability_1
+3630 tp @s 121540.5 1 0.5 0 5
+3670 tecla key.poderes.ability_2
+3673 solta key.poderes.ability_2
+3750 tp @s 121610.5 1 0.5 0 5
+3790 tecla key.poderes.ability_4
+3793 solta key.poderes.ability_4
+3910 tp @s 121680.5 1 0.5 0 5
+3950 tecla key.poderes.ultimate
+3953 solta key.poderes.ultimate
+4140 fim

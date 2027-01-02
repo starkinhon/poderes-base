@@ -1,0 +1,9 @@
+// Gerado por roubo.py: o que a página do roubo faz em volta de cada golpe de Mestre Estirado na mão do Fim.
+const { su } = P, FLA = 1, DELE = {"z": {"efeitos": [["runa", "mR", 0.1, 0.75, 0.8], ["fer", "alvo", 0.83, 1.5]]}, "zg": {"efeitos": [["runa", "mR", 0.1, 0.75, 0.8], ["fer", "alvo", 0.83, 1.5]]}, "c": {"efeitos": [["runa", "peito", 0.15, 2.5, 1.5, {"n": 8}], ["fer", "peito", 1.17, 0.9], ["fer", "peito", 2.61, 1.8]]}, "v": {"efeitos": [["runa", "mR", 0.45, 0.9, 0.55], ["runa", "imp", 2.1, 5.2, 7, {"n": 9}], ["fer", "imp", 7.74, 6]]}, "b": {"efeitos": [["runa", "pe", 0.1, 0.85, 2.0], ["fer", "pe", 0.66, 1.8], ["fer", "pe", 3.32, 2.6]]}, "x": {"efeitos": [["runa", "mR", 0.1, 0.6, 0.8], ["fer", "alvo", 1.31, 1.1], ["runa", "peito", 1.5, 0.95, 1.1, {"n": 8}], ["fer", "alvo", 2.48, 2.4]]}};
+Ganchos.monta = g => { const t = DELE[g.id] || {}; g.skin = 'fim'; if (t.junta) g.junta = t.junta; if (t.larga != null) g.larga = t.larga; if (t.semCorpo) g.semCorpo = x => x >= t.semCorpo[0] && x < t.semCorpo[1]; if (t.acende) g.acende = t.acende;
+  const q0 = g._q || g.quadro; g._q = q0; g.quadro = q0; const Te = t.efeitos ? new Tempero(P, g, t.efeitos) : null, no = t.ceu ?? .78;
+  g.quadro = (tt, e, P_) => { const r = q0.call(g, tt, e, P_), U = P_.U, d = U.uDes.value; Fim.lugar(U); U.uDes.value = d; const am = su(tt / .7) * (1 - su((tt - g.FIM + .9) / .9)) * (e.corta ?? 1); U.uDark.value = Math.max(U.uDark.value, no * am); if (FLA && g.ceuU && g.ceuU.uFla) { const x = g.ceuU.uFla.value; x.x = Math.max(x.x, no * 1.15 * am); } if (Te) Te.em(tt, e, P_); return r; };
+  Mistica.monta(P, g); };
+Ganchos.antes = () => { Fim.todas.length = 0; };
+const larga = (t, n) => { const s = THREE.par('solta', 1e9); if (s > 1e8) return; if (!n._corpo) n._corpo = n.semCorpo || (() => false); n.semCorpo = x => x >= s + .1 || n._corpo(x); };
+Ganchos.depois = (t, e, n) => { larga(t, n); Mistica.quadro(t, e, P, n); Fim.luz(P.U); };

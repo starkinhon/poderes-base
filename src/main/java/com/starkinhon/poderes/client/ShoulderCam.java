@@ -152,7 +152,7 @@ public final class ShoulderCam {
     }
 
     // How much of offset (0 to 1) is clear of blocks, tested from 8 corners round origin like vanilla's third person.
-    static double freeFraction(Minecraft mc, Entity player, Vec3 origin, Vec3 offset) {
+    public static double freeFraction(Minecraft mc, Entity player, Vec3 origin, Vec3 offset) {
         double length = offset.length();
         if (length < 1.0E-4) {
             return 1;

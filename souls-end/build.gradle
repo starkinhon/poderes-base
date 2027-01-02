@@ -1,0 +1,105 @@
+// Souls: End: os seis personagens originais, num mod só (a base vai dentro do jar).
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+version = '0.3.1'
+group = 'com.starkinhon.soulsend'
+
+base {
+    archivesName = 'souls-end'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    // Só teste; nunca entra no jar
+    dev
+}
+
+def baseDoMod = project(':')
+
+neoForge {
+    version = rootProject.neo_version
+
+    parchment {
+        mappingsVersion = rootProject.parchment_mappings_version
+        minecraftVersion = rootProject.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client' + (project.findProperty('nome') in [null, 'Dev'] ? '' : '-' + project.findProperty('nome')))
+            if (project.hasProperty('mundo')) {
+                programArguments.addAll '--quickPlaySingleplayer', project.property('mundo').toString()
+            }
+            // -Pteste=<roteiro>: entra no servidor local e joga sozinho (src/dev da base). -Pnome=<jogador> pra abrir um segundo
+            if (project.hasProperty('teste')) {
+                if (!project.hasProperty('mundo')) {
+                    programArguments.addAll '--quickPlayMultiplayer', 'localhost:' + (project.findProperty('porta') ?: '25565')
+                }
+                programArguments.addAll '--username', project.findProperty('nome') ?: 'Dev'
+                systemProperty 'soulsend.teste', project.property('teste').toString()
+                systemProperty 'soulsend.gente', (project.findProperty('gente') ?: '1').toString()
+            }
+        }
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+            programArgument '--nogui'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+            // -Pmede=<pasta> anota os tempos; -Plan abre o mundo na LAN (src/dev/Medida)
+            if (project.hasProperty('mede')) {
+                systemProperty 'soulsend.mede', project.property('mede').toString()
+            }
+            if (project.hasProperty('oficina')) {
+                systemProperty 'soulsend.oficina', project.property('oficina').toString()
+            }
+            if (project.hasProperty('lan')) {
+                systemProperty 'soulsend.lan', 'true'
+            }
+            if (project.hasProperty('jfr')) {
+                jvmArguments.add '-XX:StartFlightRecording=settings=profile,dumponexit=true,filename=' + project.property('jfr')
+            }
+        }
+    }
+
+    mods {
+        poderes {
+            sourceSet(baseDoMod.sourceSets.main)
+        }
+        soulsend {
+            sourceSet(sourceSets.main)
+        }
+        soulsenddev {
+            sourceSet(sourceSets.dev)
+        }
+    }
+}
+
+neoForge.addModdingDependenciesTo(sourceSets.dev)
+
+dependencies {
+    devImplementation sourceSets.main.output
+    devImplementation baseDoMod
+    implementation baseDoMod
+    jarJar baseDoMod
+}
+
+var versoes = [version: version.toString(), minecraft: rootProject.minecraft_version_range, neo: rootProject.neo_version]
+tasks.named('processResources', ProcessResources) {
+    inputs.properties versoes
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand versoes
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.fork = true
+    options.forkOptions.memoryMaximumSize = '2g'
+}

@@ -54,6 +54,47 @@ public final class ModPayloads {
         }
     }
 
+    // Server -> client: a scene (teatro) starts, age ticks ago.
+    public record CenaComeca(com.starkinhon.poderes.teatro.jogo.Cena cena, int idade) implements CustomPacketPayload {
+        public static final Type<CenaComeca> TYPE = payloadType("cena_comeca");
+        public static final StreamCodec<net.minecraft.network.FriendlyByteBuf, CenaComeca> STREAM_CODEC = StreamCodec.of(
+                (b, p) -> {
+                    p.cena.escreve(b);
+                    b.writeVarInt(p.idade);
+                },
+                b -> new CenaComeca(com.starkinhon.poderes.teatro.jogo.Cena.le(b), b.readVarInt()));
+
+        @Override
+        public Type<CenaComeca> type() {
+            return TYPE;
+        }
+    }
+
+    // Server -> client: a scene was cut short at second t of it.
+    public record CenaCorta(int id, float t) implements CustomPacketPayload {
+        public static final Type<CenaCorta> TYPE = payloadType("cena_corta");
+        public static final StreamCodec<ByteBuf, CenaCorta> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, CenaCorta::id, ByteBufCodecs.FLOAT, CenaCorta::t, CenaCorta::new);
+
+        @Override
+        public Type<CenaCorta> type() {
+            return TYPE;
+        }
+    }
+
+    // Server -> client: numbers of a running scene changed (a hit on a barrier, a press in a duel).
+    public record CenaMuda(int id, java.util.Map<String, Double> pares) implements CustomPacketPayload {
+        public static final Type<CenaMuda> TYPE = payloadType("cena_muda");
+        public static final StreamCodec<ByteBuf, CenaMuda> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, CenaMuda::id,
+                ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.DOUBLE), CenaMuda::pares, CenaMuda::new);
+
+        @Override
+        public Type<CenaMuda> type() {
+            return TYPE;
+        }
+    }
+
     // Client -> server: the player started a standard move (Movement.Kind index) with this move input.
     public record UseMovement(int kind, float forward, float strafe) implements CustomPacketPayload {
         public static final Type<UseMovement> TYPE = payloadType("use_movement");
@@ -445,7 +486,11 @@ public final class ModPayloads {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(UseAbility.TYPE, UseAbility.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                Tasks.as(player, () -> PowerLogic.tryUse(player, payload.slot()));
+                Tasks.as(player, () -> {
+                    if (!com.starkinhon.poderes.teatro.jogo.Atos.tecla(player, payload.slot())) {
+                        PowerLogic.tryUse(player, payload.slot());
+                    }
+                });
             }
         }));
         registrar.playToServer(UseMovement.TYPE, UseMovement.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
@@ -494,6 +539,12 @@ public final class ModPayloads {
                 Tasks.as(player, () -> Movement.teleport(player));
             }
         }));
+        registrar.playToClient(CenaComeca.TYPE, CenaComeca.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> ClientHooks.cenaComeca(payload.cena(), payload.idade())));
+        registrar.playToClient(CenaCorta.TYPE, CenaCorta.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> ClientHooks.cenaCorta(payload.id(), payload.t())));
+        registrar.playToClient(CenaMuda.TYPE, CenaMuda.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> ClientHooks.cenaMuda(payload.id(), payload.pares())));
         registrar.playToClient(SyncPower.TYPE, SyncPower.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));
         registrar.playToClient(SyncStamina.TYPE, SyncStamina.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));
         registrar.playToClient(SyncCharge.TYPE, SyncCharge.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> payload.applyTo(context.player())));

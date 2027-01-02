@@ -58,6 +58,9 @@ public final class PowerLogic {
         return index < power.abilities().size() ? power.abilities().get(index) : null;
     }
 
+    /** Asked before a skill key does anything: true = this press was taken care of somewhere else (sealed techniques). */
+    public static java.util.function.BiPredicate<ServerPlayer, Integer> before = (player, slot) -> false;
+
     public static void tryUse(ServerPlayer player, int slot) {
         PowerData data = player.getData(ModAttachments.POWER);
         Power power = Powers.get(data.power);
@@ -65,6 +68,9 @@ public final class PowerLogic {
             return;
         }
         boolean skill = !isBaseAttack(slot);
+        if (skill && before.test(player, slot)) {
+            return;
+        }
         if (power == null && skill) {
             player.displayClientMessage(Component.translatable("message.poderes.no_power"), true);
             return;

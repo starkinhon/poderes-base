@@ -21,6 +21,18 @@ public final class ClientHooks {
     }
 
     // The local player also swings the hand seen in first person (the body pose only shows from outside).
+    public static void cenaComeca(com.starkinhon.poderes.teatro.jogo.Cena cena, int idade) {
+        com.starkinhon.poderes.client.teatro.Teatro.comeca(cena, idade);
+    }
+
+    public static void cenaMuda(int id, java.util.Map<String, Double> pares) {
+        com.starkinhon.poderes.client.teatro.Teatro.muda(id, pares);
+    }
+
+    public static void cenaCorta(int id, float t) {
+        com.starkinhon.poderes.client.teatro.Teatro.corta(id, t);
+    }
+
     public static void comboAnimation(int entityId, int step) {
         // The punches have their own keyframe animations (soco.combo1..5); the pose in the combo's file is the fallback.
         String keyframes = SkillAnimations.FIST_PREFIX + "combo" + (Math.floorMod(step, ComboSpec.get().golpes().size()) + 1);

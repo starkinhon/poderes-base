@@ -1,0 +1,4504 @@
+{
+ "cla.b_acaba": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_acaba"
+   }
+  ]
+ },
+ "cla.b_arranca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_arranca"
+   }
+  ]
+ },
+ "cla.b_capa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_capa"
+   }
+  ]
+ },
+ "cla.b_chama": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_chama"
+   }
+  ]
+ },
+ "cla.b_corrente_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_corrente_1"
+   }
+  ]
+ },
+ "cla.b_corrente_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_corrente_2"
+   }
+  ]
+ },
+ "cla.b_final": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_final"
+   }
+  ]
+ },
+ "cla.b_forma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_forma"
+   }
+  ]
+ },
+ "cla.b_raio": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/b_raio"
+   }
+  ]
+ },
+ "cla.c_agacha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_agacha"
+   }
+  ]
+ },
+ "cla.c_agacha_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_agacha_s"
+   }
+  ]
+ },
+ "cla.c_impacto": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_impacto"
+   }
+  ]
+ },
+ "cla.c_impacto_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_impacto_s"
+   }
+  ]
+ },
+ "cla.c_mergulha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_mergulha"
+   }
+  ]
+ },
+ "cla.c_mergulha_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_mergulha_s"
+   }
+  ]
+ },
+ "cla.c_queda": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_queda"
+   }
+  ]
+ },
+ "cla.c_queda_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_queda_s"
+   }
+  ]
+ },
+ "cla.c_salto": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_salto"
+   }
+  ]
+ },
+ "cla.c_salto_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/c_salto_s"
+   }
+  ]
+ },
+ "cla.v_arrebenta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_arrebenta"
+   }
+  ]
+ },
+ "cla.v_arrebenta_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_arrebenta_s"
+   }
+  ]
+ },
+ "cla.v_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_cai"
+   }
+  ]
+ },
+ "cla.v_cai_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_cai_s"
+   }
+  ]
+ },
+ "cla.v_chama": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_chama"
+   }
+  ]
+ },
+ "cla.v_chama_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_chama_s"
+   }
+  ]
+ },
+ "cla.v_chao": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_chao"
+   }
+  ]
+ },
+ "cla.v_chao_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_chao_s"
+   }
+  ]
+ },
+ "cla.v_feixe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_feixe"
+   }
+  ]
+ },
+ "cla.v_feixe_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/v_feixe_s"
+   }
+  ]
+ },
+ "cla.x_corta_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_corta_1"
+   }
+  ]
+ },
+ "cla.x_corta_1_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_corta_1_s"
+   }
+  ]
+ },
+ "cla.x_corta_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_corta_2"
+   }
+  ]
+ },
+ "cla.x_corta_2_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_corta_2_s"
+   }
+  ]
+ },
+ "cla.x_gira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_gira"
+   }
+  ]
+ },
+ "cla.x_gira_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_gira_s"
+   }
+  ]
+ },
+ "cla.x_lanca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_lanca"
+   }
+  ]
+ },
+ "cla.x_lanca_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_lanca_s"
+   }
+  ]
+ },
+ "cla.x_leve": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_leve"
+   }
+  ]
+ },
+ "cla.x_pega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_pega"
+   }
+  ]
+ },
+ "cla.x_pega_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_pega_s"
+   }
+  ]
+ },
+ "cla.x_voo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_voo"
+   }
+  ]
+ },
+ "cla.x_voo_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/x_voo_s"
+   }
+  ]
+ },
+ "cla.z_crava": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_crava"
+   }
+  ]
+ },
+ "cla.z_crava_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_crava_s"
+   }
+  ]
+ },
+ "cla.z_ergue": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_ergue"
+   }
+  ]
+ },
+ "cla.z_ergue_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_ergue_s"
+   }
+  ]
+ },
+ "cla.z_onda": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_onda"
+   }
+  ]
+ },
+ "cla.z_onda_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_onda_s"
+   }
+  ]
+ },
+ "cla.z_pega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_pega"
+   }
+  ]
+ },
+ "cla.z_pega_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_pega_s"
+   }
+  ]
+ },
+ "cla.z_preso": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_preso"
+   }
+  ]
+ },
+ "cla.z_preso_s": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:cla/z_preso_s"
+   }
+  ]
+ },
+ "dama.c2_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_bate_1"
+   }
+  ]
+ },
+ "dama.c2_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_bate_2"
+   }
+  ]
+ },
+ "dama.c2_cai_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_cai_1"
+   }
+  ]
+ },
+ "dama.c2_cai_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_cai_2"
+   }
+  ]
+ },
+ "dama.c2_carga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_carga"
+   }
+  ]
+ },
+ "dama.c2_explode": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_explode"
+   }
+  ]
+ },
+ "dama.c2_fecha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_fecha"
+   }
+  ]
+ },
+ "dama.c2_fim": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_fim"
+   }
+  ]
+ },
+ "dama.c2_fogo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_fogo"
+   }
+  ]
+ },
+ "dama.c2_junta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_junta"
+   }
+  ]
+ },
+ "dama.c2_varre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c2_varre"
+   }
+  ]
+ },
+ "dama.c3_arrasta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_arrasta"
+   }
+  ]
+ },
+ "dama.c3_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_bate_1"
+   }
+  ]
+ },
+ "dama.c3_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_bate_2"
+   }
+  ]
+ },
+ "dama.c3_bate_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_bate_3"
+   }
+  ]
+ },
+ "dama.c3_bate_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_bate_4"
+   }
+  ]
+ },
+ "dama.c3_bate_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_bate_5"
+   }
+  ]
+ },
+ "dama.c3_bate_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_bate_6"
+   }
+  ]
+ },
+ "dama.c3_carga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_carga"
+   }
+  ]
+ },
+ "dama.c3_estoura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_estoura"
+   }
+  ]
+ },
+ "dama.c3_firma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_firma"
+   }
+  ]
+ },
+ "dama.c3_folego": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_folego"
+   }
+  ]
+ },
+ "dama.c3_geme": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_geme"
+   }
+  ]
+ },
+ "dama.c3_grande": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_grande"
+   }
+  ]
+ },
+ "dama.c3_joelho": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_joelho"
+   }
+  ]
+ },
+ "dama.c3_lanca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_lanca"
+   }
+  ]
+ },
+ "dama.c3_puxa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_puxa"
+   }
+  ]
+ },
+ "dama.c3_sobe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_sobe"
+   }
+  ]
+ },
+ "dama.c3_tiro_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_tiro_1"
+   }
+  ]
+ },
+ "dama.c3_tiro_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_tiro_2"
+   }
+  ]
+ },
+ "dama.c3_tiro_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_tiro_3"
+   }
+  ]
+ },
+ "dama.c3_tiro_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c3_tiro_4"
+   }
+  ]
+ },
+ "dama.c_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_bate_1"
+   }
+  ]
+ },
+ "dama.c_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_bate_2"
+   }
+  ]
+ },
+ "dama.c_bate_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_bate_3"
+   }
+  ]
+ },
+ "dama.c_bate_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_bate_4"
+   }
+  ]
+ },
+ "dama.c_bate_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_bate_5"
+   }
+  ]
+ },
+ "dama.c_bate_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_bate_6"
+   }
+  ]
+ },
+ "dama.c_dentro": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_dentro"
+   }
+  ]
+ },
+ "dama.c_ergue": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_ergue"
+   }
+  ]
+ },
+ "dama.c_fecha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_fecha"
+   }
+  ]
+ },
+ "dama.c_fim": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_fim"
+   }
+  ]
+ },
+ "dama.c_nasce": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_nasce"
+   }
+  ]
+ },
+ "dama.c_pedra": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_pedra"
+   }
+  ]
+ },
+ "dama.c_pedra_vem": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_pedra_vem"
+   }
+  ]
+ },
+ "dama.c_tiro_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_tiro_1"
+   }
+  ]
+ },
+ "dama.c_tiro_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_tiro_2"
+   }
+  ]
+ },
+ "dama.c_tiro_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_tiro_3"
+   }
+  ]
+ },
+ "dama.c_tiro_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/c_tiro_4"
+   }
+  ]
+ },
+ "dama.coracao": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/coracao"
+   }
+  ]
+ },
+ "dama.tecla": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/tecla"
+   }
+  ]
+ },
+ "dama.v_cacos": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_cacos"
+   }
+  ]
+ },
+ "dama.v_cai_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_cai_1"
+   }
+  ]
+ },
+ "dama.v_cai_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_cai_2"
+   }
+  ]
+ },
+ "dama.v_cai_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_cai_3"
+   }
+  ]
+ },
+ "dama.v_esmaga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_esmaga"
+   }
+  ]
+ },
+ "dama.v_junta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_junta"
+   }
+  ]
+ },
+ "dama.v_mudo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_mudo"
+   }
+  ]
+ },
+ "dama.v_nasce": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_nasce"
+   }
+  ]
+ },
+ "dama.v_pisa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_pisa"
+   }
+  ]
+ },
+ "dama.v_suga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_suga"
+   }
+  ]
+ },
+ "dama.v_volta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/v_volta"
+   }
+  ]
+ },
+ "dama.x2_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_cai"
+   }
+  ]
+ },
+ "dama.x2_dano_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_dano_1"
+   }
+  ]
+ },
+ "dama.x2_dano_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_dano_2"
+   }
+  ]
+ },
+ "dama.x2_dano_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_dano_3"
+   }
+  ]
+ },
+ "dama.x2_dano_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_dano_4"
+   }
+  ]
+ },
+ "dama.x2_dano_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_dano_5"
+   }
+  ]
+ },
+ "dama.x2_engasga_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_engasga_1"
+   }
+  ]
+ },
+ "dama.x2_engasga_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_engasga_2"
+   }
+  ]
+ },
+ "dama.x2_engasga_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_engasga_3"
+   }
+  ]
+ },
+ "dama.x2_engasga_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_engasga_4"
+   }
+  ]
+ },
+ "dama.x2_fecha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_fecha"
+   }
+  ]
+ },
+ "dama.x2_golpe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_golpe"
+   }
+  ]
+ },
+ "dama.x2_joelho": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_joelho"
+   }
+  ]
+ },
+ "dama.x2_luta_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_luta_1"
+   }
+  ]
+ },
+ "dama.x2_luta_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_luta_2"
+   }
+  ]
+ },
+ "dama.x2_luta_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_luta_3"
+   }
+  ]
+ },
+ "dama.x2_luta_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_luta_4"
+   }
+  ]
+ },
+ "dama.x2_luta_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_luta_5"
+   }
+  ]
+ },
+ "dama.x2_luta_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_luta_6"
+   }
+  ]
+ },
+ "dama.x2_magia": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_magia"
+   }
+  ]
+ },
+ "dama.x2_mira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_mira"
+   }
+  ]
+ },
+ "dama.x2_respira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_respira"
+   }
+  ]
+ },
+ "dama.x2_segura_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_segura_1"
+   }
+  ]
+ },
+ "dama.x2_segura_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_segura_2"
+   }
+  ]
+ },
+ "dama.x2_segura_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_segura_3"
+   }
+  ]
+ },
+ "dama.x2_segura_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_segura_4"
+   }
+  ]
+ },
+ "dama.x2_semar": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_semar"
+   }
+  ]
+ },
+ "dama.x2_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_solta"
+   }
+  ]
+ },
+ "dama.x2_voa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x2_voa"
+   }
+  ]
+ },
+ "dama.x_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_bate_1"
+   }
+  ]
+ },
+ "dama.x_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_bate_2"
+   }
+  ]
+ },
+ "dama.x_bate_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_bate_3"
+   }
+  ]
+ },
+ "dama.x_cai_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_cai_1"
+   }
+  ]
+ },
+ "dama.x_cai_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_cai_2"
+   }
+  ]
+ },
+ "dama.x_cai_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_cai_3"
+   }
+  ]
+ },
+ "dama.x_carga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_carga"
+   }
+  ]
+ },
+ "dama.x_pulso": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_pulso"
+   }
+  ]
+ },
+ "dama.x_puxa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_puxa"
+   }
+  ]
+ },
+ "dama.x_quebra": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/x_quebra"
+   }
+  ]
+ },
+ "dama.z_arma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_arma"
+   }
+  ]
+ },
+ "dama.z_arrasta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_arrasta"
+   }
+  ]
+ },
+ "dama.z_bate": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_bate"
+   }
+  ]
+ },
+ "dama.z_passo_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_passo_1"
+   }
+  ]
+ },
+ "dama.z_passo_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_passo_2"
+   }
+  ]
+ },
+ "dama.z_passo_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_passo_3"
+   }
+  ]
+ },
+ "dama.z_passo_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_passo_4"
+   }
+  ]
+ },
+ "dama.z_passo_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_passo_5"
+   }
+  ]
+ },
+ "dama.z_passo_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_passo_6"
+   }
+  ]
+ },
+ "dama.z_some": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_some"
+   }
+  ]
+ },
+ "dama.z_veu": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_veu"
+   }
+  ]
+ },
+ "dama.z_vulto": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:dama/z_vulto"
+   }
+  ]
+ },
+ "fim.b_agacha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_agacha"
+   }
+  ]
+ },
+ "fim.b_arrasta_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_1"
+   }
+  ]
+ },
+ "fim.b_arrasta_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_2"
+   }
+  ]
+ },
+ "fim.b_arrasta_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_3"
+   }
+  ]
+ },
+ "fim.b_arrasta_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_4"
+   }
+  ]
+ },
+ "fim.b_arrasta_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_5"
+   }
+  ]
+ },
+ "fim.b_arrasta_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_6"
+   }
+  ]
+ },
+ "fim.b_arrasta_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_arrasta_7"
+   }
+  ]
+ },
+ "fim.b_consome": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_consome"
+   }
+  ]
+ },
+ "fim.b_ergue": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_ergue"
+   }
+  ]
+ },
+ "fim.b_exercito": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_exercito"
+   }
+  ]
+ },
+ "fim.b_fundo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_fundo"
+   }
+  ]
+ },
+ "fim.b_levanta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_levanta"
+   }
+  ]
+ },
+ "fim.b_palma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_palma"
+   }
+  ]
+ },
+ "fim.b_para_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_1"
+   }
+  ]
+ },
+ "fim.b_para_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_2"
+   }
+  ]
+ },
+ "fim.b_para_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_3"
+   }
+  ]
+ },
+ "fim.b_para_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_4"
+   }
+  ]
+ },
+ "fim.b_para_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_5"
+   }
+  ]
+ },
+ "fim.b_para_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_6"
+   }
+  ]
+ },
+ "fim.b_para_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_para_7"
+   }
+  ]
+ },
+ "fim.b_passo_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_1"
+   }
+  ]
+ },
+ "fim.b_passo_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_2"
+   }
+  ]
+ },
+ "fim.b_passo_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_3"
+   }
+  ]
+ },
+ "fim.b_passo_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_4"
+   }
+  ]
+ },
+ "fim.b_passo_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_5"
+   }
+  ]
+ },
+ "fim.b_passo_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_6"
+   }
+  ]
+ },
+ "fim.b_passo_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/b_passo_7"
+   }
+  ]
+ },
+ "fim.c_agacha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_agacha"
+   }
+  ]
+ },
+ "fim.c_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_cai"
+   }
+  ]
+ },
+ "fim.c_choque": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_choque"
+   }
+  ]
+ },
+ "fim.c_ergue": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_ergue"
+   }
+  ]
+ },
+ "fim.c_gente_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_gente_1"
+   }
+  ]
+ },
+ "fim.c_gente_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_gente_2"
+   }
+  ]
+ },
+ "fim.c_joga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_joga"
+   }
+  ]
+ },
+ "fim.c_muro": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_muro"
+   }
+  ]
+ },
+ "fim.c_pega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_pega"
+   }
+  ]
+ },
+ "fim.c_puxa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_puxa"
+   }
+  ]
+ },
+ "fim.c_voo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/c_voo"
+   }
+  ]
+ },
+ "fim.cq_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/cq_cai"
+   }
+  ]
+ },
+ "fim.cq_larga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/cq_larga"
+   }
+  ]
+ },
+ "fim.cq_quebra": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/cq_quebra"
+   }
+  ]
+ },
+ "fim.cq_silencio": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/cq_silencio"
+   }
+  ]
+ },
+ "fim.r_acesa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/r_acesa"
+   }
+  ]
+ },
+ "fim.r_apaga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/r_apaga"
+   }
+  ]
+ },
+ "fim.r_escreve": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/r_escreve"
+   }
+  ]
+ },
+ "fim.sb_conta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_conta"
+   }
+  ]
+ },
+ "fim.sb_devolve": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_devolve"
+   }
+  ]
+ },
+ "fim.sb_dreno": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_dreno"
+   }
+  ]
+ },
+ "fim.sb_entra_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_entra_1"
+   }
+  ]
+ },
+ "fim.sb_entra_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_entra_2"
+   }
+  ]
+ },
+ "fim.sb_entra_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_entra_3"
+   }
+  ]
+ },
+ "fim.sb_entra_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_entra_4"
+   }
+  ]
+ },
+ "fim.sb_entra_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_entra_5"
+   }
+  ]
+ },
+ "fim.sb_falha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_falha"
+   }
+  ]
+ },
+ "fim.sb_mira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_mira"
+   }
+  ]
+ },
+ "fim.sb_prende": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_prende"
+   }
+  ]
+ },
+ "fim.sb_seca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_seca"
+   }
+  ]
+ },
+ "fim.sb_tecnica_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_1"
+   }
+  ]
+ },
+ "fim.sb_tecnica_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_2"
+   }
+  ]
+ },
+ "fim.sb_tecnica_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_3"
+   }
+  ]
+ },
+ "fim.sb_tecnica_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_4"
+   }
+  ]
+ },
+ "fim.sb_tecnica_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_5"
+   }
+  ]
+ },
+ "fim.sb_tecnica_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_6"
+   }
+  ]
+ },
+ "fim.sb_tecnica_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sb_tecnica_7"
+   }
+  ]
+ },
+ "fim.sc_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_cai"
+   }
+  ]
+ },
+ "fim.sc_corre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_corre"
+   }
+  ]
+ },
+ "fim.sc_desfaz": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_desfaz"
+   }
+  ]
+ },
+ "fim.sc_mira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_mira"
+   }
+  ]
+ },
+ "fim.sc_monta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_monta"
+   }
+  ]
+ },
+ "fim.sc_passo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_passo"
+   }
+  ]
+ },
+ "fim.sc_soco": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_soco"
+   }
+  ]
+ },
+ "fim.sc_troca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sc_troca"
+   }
+  ]
+ },
+ "fim.sd_joga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sd_joga"
+   }
+  ]
+ },
+ "fim.sd_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sd_solta"
+   }
+  ]
+ },
+ "fim.sd_volta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sd_volta"
+   }
+  ]
+ },
+ "fim.sv_boia": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_boia"
+   }
+  ]
+ },
+ "fim.sv_fase": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_fase"
+   }
+  ]
+ },
+ "fim.sv_golpe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_golpe"
+   }
+  ]
+ },
+ "fim.sv_onda": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_onda"
+   }
+  ]
+ },
+ "fim.sv_parado": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_parado"
+   }
+  ]
+ },
+ "fim.sv_quebra": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_quebra"
+   }
+  ]
+ },
+ "fim.sv_racha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_racha"
+   }
+  ]
+ },
+ "fim.sv_refaz": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sv_refaz"
+   }
+  ]
+ },
+ "fim.sx_cospe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sx_cospe"
+   }
+  ]
+ },
+ "fim.sx_desce": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sx_desce"
+   }
+  ]
+ },
+ "fim.sx_falha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sx_falha"
+   }
+  ]
+ },
+ "fim.sx_fora": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sx_fora"
+   }
+  ]
+ },
+ "fim.sz_abre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_abre"
+   }
+  ]
+ },
+ "fim.sz_engole_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_1"
+   }
+  ]
+ },
+ "fim.sz_engole_10": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_10"
+   }
+  ]
+ },
+ "fim.sz_engole_11": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_11"
+   }
+  ]
+ },
+ "fim.sz_engole_12": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_12"
+   }
+  ]
+ },
+ "fim.sz_engole_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_2"
+   }
+  ]
+ },
+ "fim.sz_engole_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_3"
+   }
+  ]
+ },
+ "fim.sz_engole_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_4"
+   }
+  ]
+ },
+ "fim.sz_engole_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_5"
+   }
+  ]
+ },
+ "fim.sz_engole_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_6"
+   }
+  ]
+ },
+ "fim.sz_engole_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_7"
+   }
+  ]
+ },
+ "fim.sz_engole_8": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_8"
+   }
+  ]
+ },
+ "fim.sz_engole_9": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_engole_9"
+   }
+  ]
+ },
+ "fim.sz_escreve": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_escreve"
+   }
+  ]
+ },
+ "fim.sz_feixes": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_feixes"
+   }
+  ]
+ },
+ "fim.sz_pilar": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_pilar"
+   }
+  ]
+ },
+ "fim.sz_segura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_segura"
+   }
+  ]
+ },
+ "fim.sz_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sz_solta"
+   }
+  ]
+ },
+ "fim.tab_abre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/tab_abre"
+   }
+  ]
+ },
+ "fim.tab_aponta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/tab_aponta"
+   }
+  ]
+ },
+ "fim.tab_fecha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/tab_fecha"
+   }
+  ]
+ },
+ "fim.tab_troca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/tab_troca"
+   }
+  ]
+ },
+ "fim.v_area": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_area"
+   }
+  ]
+ },
+ "fim.v_desce_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_1"
+   }
+  ]
+ },
+ "fim.v_desce_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_2"
+   }
+  ]
+ },
+ "fim.v_desce_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_3"
+   }
+  ]
+ },
+ "fim.v_desce_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_4"
+   }
+  ]
+ },
+ "fim.v_desce_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_5"
+   }
+  ]
+ },
+ "fim.v_desce_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_6"
+   }
+  ]
+ },
+ "fim.v_desce_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_desce_7"
+   }
+  ]
+ },
+ "fim.v_engole": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_engole"
+   }
+  ]
+ },
+ "fim.v_explode": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_explode"
+   }
+  ]
+ },
+ "fim.v_feixes": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_feixes"
+   }
+  ]
+ },
+ "fim.v_funde": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_funde"
+   }
+  ]
+ },
+ "fim.v_gigante": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_gigante"
+   }
+  ]
+ },
+ "fim.v_parado": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_parado"
+   }
+  ]
+ },
+ "fim.v_pilar": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_pilar"
+   }
+  ]
+ },
+ "fim.v_portal_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_1"
+   }
+  ]
+ },
+ "fim.v_portal_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_2"
+   }
+  ]
+ },
+ "fim.v_portal_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_3"
+   }
+  ]
+ },
+ "fim.v_portal_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_4"
+   }
+  ]
+ },
+ "fim.v_portal_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_5"
+   }
+  ]
+ },
+ "fim.v_portal_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_6"
+   }
+  ]
+ },
+ "fim.v_portal_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_portal_7"
+   }
+  ]
+ },
+ "fim.v_pousa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_pousa"
+   }
+  ]
+ },
+ "fim.v_quebra": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_quebra"
+   }
+  ]
+ },
+ "fim.v_segura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_segura"
+   }
+  ]
+ },
+ "fim.v_sobe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_sobe"
+   }
+  ]
+ },
+ "fim.v_trava": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/v_trava"
+   }
+  ]
+ },
+ "fim.x_congela": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/x_congela"
+   }
+  ]
+ },
+ "fim.x_preso": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/x_preso"
+   }
+  ]
+ },
+ "fim.x_segura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/x_segura"
+   }
+  ]
+ },
+ "fim.x_volta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/x_volta"
+   }
+  ]
+ },
+ "fim.z_carga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/z_carga"
+   }
+  ]
+ },
+ "fim.z_chao": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/z_chao"
+   }
+  ]
+ },
+ "fim.z_ferrugem": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/z_ferrugem"
+   }
+  ]
+ },
+ "fim.z_tiro": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/z_tiro"
+   }
+  ]
+ },
+ "fim.zs_abre_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_abre_1"
+   }
+  ]
+ },
+ "fim.zs_abre_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_abre_2"
+   }
+  ]
+ },
+ "fim.zs_abre_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_abre_3"
+   }
+  ]
+ },
+ "fim.zs_abre_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_abre_4"
+   }
+  ]
+ },
+ "fim.zs_abre_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_abre_5"
+   }
+  ]
+ },
+ "fim.zs_abre_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_abre_6"
+   }
+  ]
+ },
+ "fim.zs_laser_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_laser_1"
+   }
+  ]
+ },
+ "fim.zs_laser_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_laser_2"
+   }
+  ]
+ },
+ "fim.zs_laser_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_laser_3"
+   }
+  ]
+ },
+ "fim.zs_laser_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_laser_4"
+   }
+  ]
+ },
+ "fim.zs_laser_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_laser_5"
+   }
+  ]
+ },
+ "fim.zs_laser_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_laser_6"
+   }
+  ]
+ },
+ "fim.zs_mao": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_mao"
+   }
+  ]
+ },
+ "fim.zs_peso_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_peso_1"
+   }
+  ]
+ },
+ "fim.zs_peso_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_peso_2"
+   }
+  ]
+ },
+ "fim.zs_peso_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_peso_3"
+   }
+  ]
+ },
+ "fim.zs_segura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_segura"
+   }
+  ]
+ },
+ "fim.zs_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_solta"
+   }
+  ]
+ },
+ "fim.zs_some": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/zs_some"
+   }
+  ]
+ },
+ "mes.b_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_bate_1"
+   }
+  ]
+ },
+ "mes.b_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_bate_2"
+   }
+  ]
+ },
+ "mes.b_bate_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_bate_3"
+   }
+  ]
+ },
+ "mes.b_bate_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_bate_4"
+   }
+  ]
+ },
+ "mes.b_bate_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_bate_5"
+   }
+  ]
+ },
+ "mes.b_bate_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_bate_6"
+   }
+  ]
+ },
+ "mes.b_cai_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_cai_1"
+   }
+  ]
+ },
+ "mes.b_cai_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_cai_2"
+   }
+  ]
+ },
+ "mes.b_cai_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_cai_3"
+   }
+  ]
+ },
+ "mes.b_cai_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_cai_4"
+   }
+  ]
+ },
+ "mes.b_giro": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_giro"
+   }
+  ]
+ },
+ "mes.b_mola": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_mola"
+   }
+  ]
+ },
+ "mes.b_para": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_para"
+   }
+  ]
+ },
+ "mes.b_salta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/b_salta"
+   }
+  ]
+ },
+ "mes.c_abre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_abre"
+   }
+  ]
+ },
+ "mes.c_afunda_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_afunda_1"
+   }
+  ]
+ },
+ "mes.c_afunda_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_afunda_2"
+   }
+  ]
+ },
+ "mes.c_afunda_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_afunda_3"
+   }
+  ]
+ },
+ "mes.c_afunda_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_afunda_4"
+   }
+  ]
+ },
+ "mes.c_afunda_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_afunda_5"
+   }
+  ]
+ },
+ "mes.c_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_cai"
+   }
+  ]
+ },
+ "mes.c_final": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_final"
+   }
+  ]
+ },
+ "mes.c_longe_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_longe_1"
+   }
+  ]
+ },
+ "mes.c_longe_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_longe_2"
+   }
+  ]
+ },
+ "mes.c_longe_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_longe_3"
+   }
+  ]
+ },
+ "mes.c_longe_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_longe_4"
+   }
+  ]
+ },
+ "mes.c_peito_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_peito_1"
+   }
+  ]
+ },
+ "mes.c_peito_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_peito_2"
+   }
+  ]
+ },
+ "mes.c_recolhe": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_recolhe"
+   }
+  ]
+ },
+ "mes.c_ricochete_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_ricochete_1"
+   }
+  ]
+ },
+ "mes.c_ricochete_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_ricochete_2"
+   }
+  ]
+ },
+ "mes.c_ricochete_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_ricochete_3"
+   }
+  ]
+ },
+ "mes.c_ricochete_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_ricochete_4"
+   }
+  ]
+ },
+ "mes.c_ricochete_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_ricochete_5"
+   }
+  ]
+ },
+ "mes.c_segura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_segura"
+   }
+  ]
+ },
+ "mes.c_tiro_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_tiro_1"
+   }
+  ]
+ },
+ "mes.c_tiro_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_tiro_2"
+   }
+  ]
+ },
+ "mes.c_tiro_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_tiro_3"
+   }
+  ]
+ },
+ "mes.c_tiro_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_tiro_4"
+   }
+  ]
+ },
+ "mes.c_tiro_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/c_tiro_5"
+   }
+  ]
+ },
+ "mes.v_abre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_abre"
+   }
+  ]
+ },
+ "mes.v_cai_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_cai_1"
+   }
+  ]
+ },
+ "mes.v_cai_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_cai_2"
+   }
+  ]
+ },
+ "mes.v_cai_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_cai_3"
+   }
+  ]
+ },
+ "mes.v_cai_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_cai_4"
+   }
+  ]
+ },
+ "mes.v_cubo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_cubo"
+   }
+  ]
+ },
+ "mes.v_explode": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_explode"
+   }
+  ]
+ },
+ "mes.v_fenda": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_fenda"
+   }
+  ]
+ },
+ "mes.v_implode": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_implode"
+   }
+  ]
+ },
+ "mes.v_joga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_joga"
+   }
+  ]
+ },
+ "mes.v_maos": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_maos"
+   }
+  ]
+ },
+ "mes.v_pousa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_pousa"
+   }
+  ]
+ },
+ "mes.v_toca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/v_toca"
+   }
+  ]
+ },
+ "mes.x_aperta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_aperta"
+   }
+  ]
+ },
+ "mes.x_arma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_arma"
+   }
+  ]
+ },
+ "mes.x_cabecada": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_cabecada"
+   }
+  ]
+ },
+ "mes.x_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_cai"
+   }
+  ]
+ },
+ "mes.x_encaixa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_encaixa"
+   }
+  ]
+ },
+ "mes.x_laca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_laca"
+   }
+  ]
+ },
+ "mes.x_pescoco": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_pescoco"
+   }
+  ]
+ },
+ "mes.x_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_solta"
+   }
+  ]
+ },
+ "mes.x_vem": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_vem"
+   }
+  ]
+ },
+ "mes.x_volta_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_volta_1"
+   }
+  ]
+ },
+ "mes.x_volta_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_volta_2"
+   }
+  ]
+ },
+ "mes.x_volta_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_volta_3"
+   }
+  ]
+ },
+ "mes.x_volta_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_volta_4"
+   }
+  ]
+ },
+ "mes.x_volta_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/x_volta_5"
+   }
+  ]
+ },
+ "mes.z_carga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/z_carga"
+   }
+  ]
+ },
+ "mes.z_dispara": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/z_dispara"
+   }
+  ]
+ },
+ "mes.z_firma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/z_firma"
+   }
+  ]
+ },
+ "mes.z_puxa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/z_puxa"
+   }
+  ]
+ },
+ "mes.z_soco": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/z_soco"
+   }
+  ]
+ },
+ "mes.z_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/z_solta"
+   }
+  ]
+ },
+ "mes.zg_chega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/zg_chega"
+   }
+  ]
+ },
+ "mes.zg_puxa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:mes/zg_puxa"
+   }
+  ]
+ },
+ "tela.aco": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/aco"
+   }
+  ]
+ },
+ "tela.clica": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/clica"
+   }
+  ]
+ },
+ "tela.fecha": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/fecha"
+   }
+  ]
+ },
+ "tela.forca": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/forca"
+   }
+  ]
+ },
+ "tela.forcadv": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/forcadv"
+   }
+  ]
+ },
+ "tela.leque": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/leque"
+   }
+  ]
+ },
+ "tela.liga": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/liga"
+   }
+  ]
+ },
+ "tela.passa": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/passa"
+   }
+  ]
+ },
+ "tela.skill": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/skill"
+   }
+  ]
+ },
+ "tela.sobe": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/sobe"
+   }
+  ]
+ },
+ "tra.b_ar_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_ar_1"
+   }
+  ]
+ },
+ "tra.b_ar_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_ar_2"
+   }
+  ]
+ },
+ "tra.b_ar_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_ar_3"
+   }
+  ]
+ },
+ "tra.b_ar_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_ar_4"
+   }
+  ]
+ },
+ "tra.b_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_cai"
+   }
+  ]
+ },
+ "tra.b_cerca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_cerca"
+   }
+  ]
+ },
+ "tra.b_divide": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_divide"
+   }
+  ]
+ },
+ "tra.b_estalo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_estalo"
+   }
+  ]
+ },
+ "tra.b_nuvem": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_nuvem"
+   }
+  ]
+ },
+ "tra.b_quebra_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_quebra_1"
+   }
+  ]
+ },
+ "tra.b_quebra_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_quebra_2"
+   }
+  ]
+ },
+ "tra.b_quebra_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_quebra_3"
+   }
+  ]
+ },
+ "tra.b_quebra_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_quebra_4"
+   }
+  ]
+ },
+ "tra.b_quebra_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_quebra_5"
+   }
+  ]
+ },
+ "tra.b_soco_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_soco_1"
+   }
+  ]
+ },
+ "tra.b_soco_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_soco_2"
+   }
+  ]
+ },
+ "tra.b_soco_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_soco_3"
+   }
+  ]
+ },
+ "tra.b_soco_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_soco_4"
+   }
+  ]
+ },
+ "tra.b_soco_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_soco_5"
+   }
+  ]
+ },
+ "tra.b_tic_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_tic_1"
+   }
+  ]
+ },
+ "tra.b_tic_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_tic_2"
+   }
+  ]
+ },
+ "tra.b_trinca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_trinca"
+   }
+  ]
+ },
+ "tra.b_volta_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_volta_1"
+   }
+  ]
+ },
+ "tra.b_volta_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_volta_2"
+   }
+  ]
+ },
+ "tra.b_volta_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_volta_3"
+   }
+  ]
+ },
+ "tra.b_volta_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_volta_4"
+   }
+  ]
+ },
+ "tra.b_volta_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/b_volta_5"
+   }
+  ]
+ },
+ "tra.c_ativa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_ativa"
+   }
+  ]
+ },
+ "tra.c_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_cai"
+   }
+  ]
+ },
+ "tra.c_chega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_chega"
+   }
+  ]
+ },
+ "tra.c_cura": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_cura"
+   }
+  ]
+ },
+ "tra.c_pulso": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_pulso"
+   }
+  ]
+ },
+ "tra.c_puxa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_puxa"
+   }
+  ]
+ },
+ "tra.c_soco_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_soco_1"
+   }
+  ]
+ },
+ "tra.c_soco_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_soco_2"
+   }
+  ]
+ },
+ "tra.c_soco_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_soco_3"
+   }
+  ]
+ },
+ "tra.c_vazio": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/c_vazio"
+   }
+  ]
+ },
+ "tra.v_dreno": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_dreno"
+   }
+  ]
+ },
+ "tra.v_lanca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_lanca"
+   }
+  ]
+ },
+ "tra.v_liga": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_liga"
+   }
+  ]
+ },
+ "tra.v_pega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_pega"
+   }
+  ]
+ },
+ "tra.v_prende": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_prende"
+   }
+  ]
+ },
+ "tra.v_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_solta"
+   }
+  ]
+ },
+ "tra.v_tear": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/v_tear"
+   }
+  ]
+ },
+ "tra.x_cai": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_cai"
+   }
+  ]
+ },
+ "tra.x_crava_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_crava_1"
+   }
+  ]
+ },
+ "tra.x_crava_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_crava_2"
+   }
+  ]
+ },
+ "tra.x_crava_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_crava_3"
+   }
+  ]
+ },
+ "tra.x_crava_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_crava_4"
+   }
+  ]
+ },
+ "tra.x_crava_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_crava_5"
+   }
+  ]
+ },
+ "tra.x_critico": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_critico"
+   }
+  ]
+ },
+ "tra.x_gira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_gira"
+   }
+  ]
+ },
+ "tra.x_nasce_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_nasce_1"
+   }
+  ]
+ },
+ "tra.x_nasce_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_nasce_2"
+   }
+  ]
+ },
+ "tra.x_nasce_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_nasce_3"
+   }
+  ]
+ },
+ "tra.x_nasce_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_nasce_4"
+   }
+  ]
+ },
+ "tra.x_nasce_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_nasce_5"
+   }
+  ]
+ },
+ "tra.x_prende": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_prende"
+   }
+  ]
+ },
+ "tra.x_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_solta"
+   }
+  ]
+ },
+ "tra.x_voa_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_voa_1"
+   }
+  ]
+ },
+ "tra.x_voa_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_voa_2"
+   }
+  ]
+ },
+ "tra.x_voa_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_voa_3"
+   }
+  ]
+ },
+ "tra.x_voa_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_voa_4"
+   }
+  ]
+ },
+ "tra.x_voa_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/x_voa_5"
+   }
+  ]
+ },
+ "tra.z_divide": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/z_divide"
+   }
+  ]
+ },
+ "tra.z_nuvem": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/z_nuvem"
+   }
+  ]
+ },
+ "tra.z_oculto": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/z_oculto"
+   }
+  ]
+ },
+ "tra.z_quebra": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/z_quebra"
+   }
+  ]
+ },
+ "tra.z_trinca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/z_trinca"
+   }
+  ]
+ },
+ "tra.z_volta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:tra/z_volta"
+   }
+  ]
+ },
+ "van.b_apanha_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_apanha_1"
+   }
+  ]
+ },
+ "van.b_apanha_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_apanha_2"
+   }
+  ]
+ },
+ "van.b_apanha_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_apanha_3"
+   }
+  ]
+ },
+ "van.b_apanha_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_apanha_4"
+   }
+  ]
+ },
+ "van.b_apanha_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_apanha_5"
+   }
+  ]
+ },
+ "van.b_apanha_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_apanha_6"
+   }
+  ]
+ },
+ "van.b_arma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_arma"
+   }
+  ]
+ },
+ "van.b_baixa": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_baixa"
+   }
+  ]
+ },
+ "van.b_bate": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_bate"
+   }
+  ]
+ },
+ "van.b_cai_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_cai_1"
+   }
+  ]
+ },
+ "van.b_cai_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_cai_2"
+   }
+  ]
+ },
+ "van.b_dash": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_dash"
+   }
+  ]
+ },
+ "van.b_ergue": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_ergue"
+   }
+  ]
+ },
+ "van.b_forte_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_forte_1"
+   }
+  ]
+ },
+ "van.b_forte_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_forte_2"
+   }
+  ]
+ },
+ "van.b_onda": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_onda"
+   }
+  ]
+ },
+ "van.b_treme": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/b_treme"
+   }
+  ]
+ },
+ "van.c_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_bate_1"
+   }
+  ]
+ },
+ "van.c_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_bate_2"
+   }
+  ]
+ },
+ "van.c_bate_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_bate_3"
+   }
+  ]
+ },
+ "van.c_corre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_corre"
+   }
+  ]
+ },
+ "van.c_ergue": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_ergue"
+   }
+  ]
+ },
+ "van.c_freia": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_freia"
+   }
+  ]
+ },
+ "van.c_passo_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_passo_1"
+   }
+  ]
+ },
+ "van.c_passo_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_passo_2"
+   }
+  ]
+ },
+ "van.c_passo_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_passo_3"
+   }
+  ]
+ },
+ "van.c_passo_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_passo_4"
+   }
+  ]
+ },
+ "van.c_passo_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_passo_5"
+   }
+  ]
+ },
+ "van.c_passo_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/c_passo_6"
+   }
+  ]
+ },
+ "van.v_chega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_chega"
+   }
+  ]
+ },
+ "van.v_chute": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_chute"
+   }
+  ]
+ },
+ "van.v_corre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_corre"
+   }
+  ]
+ },
+ "van.v_costas": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_costas"
+   }
+  ]
+ },
+ "van.v_final": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_final"
+   }
+  ]
+ },
+ "van.v_gira": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_gira"
+   }
+  ]
+ },
+ "van.v_muro": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_muro"
+   }
+  ]
+ },
+ "van.v_passa_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_passa_1"
+   }
+  ]
+ },
+ "van.v_passa_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_passa_2"
+   }
+  ]
+ },
+ "van.v_passa_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_passa_3"
+   }
+  ]
+ },
+ "van.v_pega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_pega"
+   }
+  ]
+ },
+ "van.v_soco_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_1"
+   }
+  ]
+ },
+ "van.v_soco_10": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_10"
+   }
+  ]
+ },
+ "van.v_soco_11": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_11"
+   }
+  ]
+ },
+ "van.v_soco_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_2"
+   }
+  ]
+ },
+ "van.v_soco_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_3"
+   }
+  ]
+ },
+ "van.v_soco_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_4"
+   }
+  ]
+ },
+ "van.v_soco_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_5"
+   }
+  ]
+ },
+ "van.v_soco_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_6"
+   }
+  ]
+ },
+ "van.v_soco_7": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_7"
+   }
+  ]
+ },
+ "van.v_soco_8": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_8"
+   }
+  ]
+ },
+ "van.v_soco_9": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_soco_9"
+   }
+  ]
+ },
+ "van.v_solta": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_solta"
+   }
+  ]
+ },
+ "van.v_torre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_torre"
+   }
+  ]
+ },
+ "van.v_traz": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_traz"
+   }
+  ]
+ },
+ "van.v_vazio": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_vazio"
+   }
+  ]
+ },
+ "van.v_vento_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_vento_1"
+   }
+  ]
+ },
+ "van.v_vento_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_vento_2"
+   }
+  ]
+ },
+ "van.v_vento_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/v_vento_3"
+   }
+  ]
+ },
+ "van.x_abre": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_abre"
+   }
+  ]
+ },
+ "van.x_arma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_arma"
+   }
+  ]
+ },
+ "van.x_campo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_campo"
+   }
+  ]
+ },
+ "van.x_crava": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_crava"
+   }
+  ]
+ },
+ "van.x_devolve_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_devolve_1"
+   }
+  ]
+ },
+ "van.x_devolve_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_devolve_2"
+   }
+  ]
+ },
+ "van.x_devolve_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_devolve_3"
+   }
+  ]
+ },
+ "van.x_guarda_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_guarda_1"
+   }
+  ]
+ },
+ "van.x_guarda_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_guarda_2"
+   }
+  ]
+ },
+ "van.x_guarda_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_guarda_3"
+   }
+  ]
+ },
+ "van.x_guarda_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_guarda_4"
+   }
+  ]
+ },
+ "van.x_guarda_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_guarda_5"
+   }
+  ]
+ },
+ "van.x_guarda_6": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_guarda_6"
+   }
+  ]
+ },
+ "van.x_tiro": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/x_tiro"
+   }
+  ]
+ },
+ "van.z_arma": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_arma"
+   }
+  ]
+ },
+ "van.z_bate_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_bate_1"
+   }
+  ]
+ },
+ "van.z_bate_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_bate_2"
+   }
+  ]
+ },
+ "van.z_bate_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_bate_3"
+   }
+  ]
+ },
+ "van.z_bate_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_bate_4"
+   }
+  ]
+ },
+ "van.z_lanca": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_lanca"
+   }
+  ]
+ },
+ "van.z_pega": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_pega"
+   }
+  ]
+ },
+ "van.z_voo": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:van/z_voo"
+   }
+  ]
+ }
+}

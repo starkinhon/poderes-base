@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.starkinhon.soulsend.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EntityMixin",
+    "PeleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
