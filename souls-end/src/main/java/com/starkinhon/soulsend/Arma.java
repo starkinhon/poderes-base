@@ -103,9 +103,12 @@ public final class Arma extends Item {
             // a que não se empresta não sai da mão: o item some aqui e volta pro lugar no próximo tick
             if (e.getEntity().getItem().getItem() instanceof Arma a && !a.presta && e.getEntity().getItem().has(SELO)) e.setCanceled(true);
         });
-        // a tecla de defender é a mesma de trocar de mão do Minecraft: sem isto, cada defesa jogava a arma pra outra mão
+        // F é defender e também trocar de mão. Com o escudo, o primeiro F leva ele pra mão esquerda e ele fica lá (a direita livre pra outra
+        // arma); agachado + F traz de volta. O machado grande não troca de mão
         jogo.addListener((LivingSwapItemsEvent.Hands e) -> {
-            if (e.getItemSwappedToMainHand().has(SELO) || e.getItemSwappedToOffHand().has(SELO)) e.setCanceled(true);
+            ItemStack esquerda = e.getItemSwappedToOffHand(), direita = e.getItemSwappedToMainHand();
+            boolean volta = direita.getItem() == ESCUDO.get() && !e.getEntity().isShiftKeyDown();
+            if (esquerda.has(SELO) && esquerda.getItem() != ESCUDO.get() || direita.has(SELO) && volta) e.setCanceled(true);
         });
         jogo.addListener((EntityJoinLevelEvent e) -> {
             if (e.getLevel().isClientSide() || !(e.getEntity() instanceof ItemEntity i) || !(i.getItem().getItem() instanceof Arma a) || !i.getItem().has(SELO)) return;

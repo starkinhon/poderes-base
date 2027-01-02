@@ -127,11 +127,15 @@ public final class Intangible {
     // Ends the holds the move running now (Tasks.owner()) put on entity, right away; holds from other moves (another
     // cutscene still playing) go on. With no known owner running, every hold ends.
     public static void free(Entity entity) {
+        free(entity, Tasks.owner());
+    }
+
+    // The holds owner put on entity; null = all of them.
+    public static void free(Entity entity, Entity owner) {
         State state = HELD.get(entity);
         if (state == null) {
             return;
         }
-        Entity owner = Tasks.owner();
         if (owner != null) {
             state.owners.remove(owner);
             state.owners.remove(NOBODY);

@@ -73,11 +73,14 @@ final class HudLuta {
         for (int i = 0; i < 5; i++) {
             double ha = deles == null ? -1 : chegou(deles, SLOTS[i], cena), hb = deles == null ? -1 : chegou(deles, VIRADO[i], cena);
             Golpe a = (ha >= 0 ? deles : c).golpe(SLOTS[i]), b = (hb >= 0 ? deles : c).golpe(VIRADO[i]), q = lado && b != null ? b : a;
+            // com a vida no fim, a tecla da ult do Fim vira a Recusa, com ou sem Shift apertado, e o nome fica escrito
+            boolean recusa = i == 4 && Kit.naRecusa(mc.player);
+            if (recusa) q = b = c.golpes().get(c.golpes().size() - 1);
             double brilho = ha >= 0 && hb >= 0 ? Math.min(ha, hb) : Math.max(ha, hb);
             if (q == null) continue;
             boolean ul = i == 4, daUlt = ul && q == a && !dados.noCooldown;
             double t = ul ? 36 : 27, x = x1 - t - (ul ? 0 : 4.5), w = t * (b != null ? cs : 1), x0 = x + (t - w) / 2;
-            int f = dados.cooldowns[q.slot()];
+            int f = recusa ? 0 : dados.cooldowns[q.slot()];
             boolean gasta = f > PowerData.SPENT / 2, ok = f <= 0 && (!daUlt || ult >= 1);
             double falta = f <= 0 ? 0 : gasta ? 1 : lim((double) f / Math.max(1, TOTAL[q.slot()])), apaga = daUlt && ult < 1 ? Math.max(1 - ult, falta) : falta;
             p.cx(TINTA, x0 - 2.4, y - 2.4, w + 4.8, t + 4.8);
@@ -89,7 +92,7 @@ final class HudLuta {
                 if (!gasta) p.cx(r[6], x0, y + t * apaga, w, .8);
                 if (w > t * .7 && !gasta) p.escreve(falta > 0 ? (f + 19) / 20 + "" : (int) (ult * 100) + "%", x + t / 2 + .5, y + t / 2 - 3.5, BRANCO, 0, 1, TINTA);
             }
-            String tecla = Keybinds.nome(SLOTS[i]);
+            String tecla = (recusa ? "Shift+" : "") + Keybinds.nome(SLOTS[i]);
             double lt = Math.max(13, p.larg(tecla) + 7), kx = x - 2 - lt;
             p.tecla(tecla, kx, y + t / 2 - 7, ok ? PAPEL : CINZA);
             if (b != null) {
@@ -97,7 +100,7 @@ final class HudLuta {
                 p.cx(TINTA, m, y + t / 2 + 9, 6.5, 5);
                 for (int j = 0; j < 3; j++) p.cx(lado ? r[5] : PAPEL, m + 2.7 - j, y + t / 2 + 9.8 + j, 1.2 + j * 2, 1);
             }
-            if (shift && b != null && vv > .6 || qual == q.slot() && p.t - usou < 900) {
+            if (recusa || shift && b != null && vv > .6 || qual == q.slot() && p.t - usou < 900) {
                 String n = q.nome().getString();
                 double lw = p.larg(n) + 12;
                 p.cx(TINTA, kx - 6 - lw, y + t / 2 - 7, lw, 14, .85);

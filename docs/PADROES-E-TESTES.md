@@ -49,6 +49,7 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 `Arma.java`. O Vanguarda ganha o escudo e o Clarão o machado, no primeiro lugar da barra; o que estava lá vai pra um lugar vazio.
 
 - Golpe que usa a arma: se ela não está na mão, a barra pula pra ela sozinha.
+- F leva o escudo pra mão esquerda e ele fica lá; agachado + F traz de volta. Os golpes dele funcionam nas duas mãos.
 - Escudo emprestado: agachado + botão direito em alguém do grupo, ou jogar no chão (só o grupo pega; em 12 s volta). Agachado + qualquer golpe chama de volta. Quem pegou morreu, saiu do jogo ou do grupo: volta sozinho.
 - Sem o escudo, o Vanguarda só usa o C, que vira corrida de ombro. Os outros quatro dependem dele do começo ao fim.
 - Defender com o escudo na mão (tecla de defender ou botão direito): a barra gasta 35% e passa 40% do dano que passaria. Vale pra quem estiver com ele.
@@ -56,6 +57,14 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 - Cada arma tem um número; só vale o último entregue. Cópia ou arma velha some quando alguém pega nela, então não tem como ficar com duas nem perder de vez.
 - Os modelos saem de `node souls-end/ferramentas/armas.js`, do mesmo desenho das prévias.
 - Teste com bots: `/bot empresta`, `joga`, `dobra`, `bau`, `guarda`, `armas`.
+
+### Shift+V do Fim
+
+`Casca.java` e `Recusa.java`. Normal é a Casca Partida, a explosão evasiva: sai atordoado, congelado ou agarrado. Com 5% de vida ou menos a mesma tecla é a Recusar a Morte; depois de usada, volta a ser a Casca. A Recusa continua saindo sozinha no golpe que mataria.
+
+- Quem segurava o Fim tem o golpe cortado inteiro (`Ato.segura`), senão os socos que faltavam ainda doíam.
+- Quem acabou de escapar não é agarrado (`Regras.perto`).
+- Golpe de fuga não pode aparecer atrasado: a conta pesada que dá sempre o mesmo resultado passa por `THREE.guarda` nos ajustes e é feita uma vez só.
 
 ### Modo chefe
 

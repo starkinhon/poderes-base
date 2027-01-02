@@ -214,7 +214,7 @@ public final class Golpes_pretos {
         inicio3();
     }
 
-    private static final class Q7264 {
+    private static final class Q7491 {
         Object eu_;
         Jo P_1930;
         double INI_1931;
@@ -230,7 +230,7 @@ public final class Golpes_pretos {
         Arr N_1942;
     }
 
-    private static final class Q7266 {
+    private static final class Q7493 {
         Object eu_;
         Jo P_2051;
         Arr ar_2052;
@@ -264,7 +264,7 @@ public final class Golpes_pretos {
         Jo kb_2113;
     }
 
-    private static final class Q7950 {
+    private static final class Q8201 {
         Object eu_;
         Arr L_1997;
         Arr GS_1998;
@@ -278,31 +278,31 @@ public final class Golpes_pretos {
         Tex q_2049;
     }
 
-    String def_7261(String s_1877, double c_1878) {
+    String def_7488(String s_1877, double c_1878) {
 return ("#define CAPA " + Js.s(c_1878) + "\n") + s_1877;
     }
 
-    Jo tiro_7264(Jo P_1930p, Object a7264_1) {
-final Q7264 q7264 = new Q7264();
-q7264.eu_ = null;
-q7264.P_1930 = P_1930p;
-q7264.INI_1931 = Js.n(p22.g(a7264_1));
-q7264.T0_1932 = Js.n(p23.g(a7264_1));
-q7264.ZA_1933 = Js.n(p24.g(a7264_1));
-this.tiro_7264_1(q7264);
-return (Jo) (this.tiro_7264_2(q7264));
+    Jo tiro_7491(Jo P_1930p, Object a7491_1) {
+final Q7491 q7491 = new Q7491();
+q7491.eu_ = null;
+q7491.P_1930 = P_1930p;
+q7491.INI_1931 = Js.n(p22.g(a7491_1));
+q7491.T0_1932 = Js.n(p23.g(a7491_1));
+q7491.ZA_1933 = Js.n(p24.g(a7491_1));
+this.tiro_7491_1(q7491);
+return (Jo) (this.tiro_7491_2(q7491));
     }
 
-    Jo runa_7265(Object P_1975, Object a7265_1) {
-final Object C_1976 = p29.g(a7265_1);
-final Object R_1977 = p30.g(a7265_1);
-final Object INI_1978 = p31.g(a7265_1);
-final Object MORRE_1979 = p32.g(a7265_1);
-final Jo d8963 = this.sorte_7269((Jo) (p33.g(P_1975)));
-final Object r_1980 = p34.g(d8963);
-final Object rr_1981 = p35.g(d8963);
-final Object tam_1982 = p36.g(d8963);
-final Object tipo_1983 = p37.g(d8963);
+    Jo runa_7492(Object P_1975, Object a7492_1) {
+final Object C_1976 = p29.g(a7492_1);
+final Object R_1977 = p30.g(a7492_1);
+final Object INI_1978 = p31.g(a7492_1);
+final Object MORRE_1979 = p32.g(a7492_1);
+final Jo d9239 = this.sorte_7496((Jo) (p33.g(P_1975)));
+final Object r_1980 = p34.g(d9239);
+final Object rr_1981 = p35.g(d9239);
+final Object tam_1982 = p36.g(d9239);
+final Object tipo_1983 = p37.g(d9239);
 final Arr L_1984 = new Arr();
 final Arr N_1985 = new Arr();
 {
@@ -325,88 +325,88 @@ final double k_1995 = (Js.n(R_1977)) * (Js.n(Js.ch(rr_1981, (Object) (0.95), (Ob
 N_1985.push(new Arr(new Arr(Js.soma(p41.g(C_1976), (Object) ((Js.cos(Js.n(a_1994))) * k_1995)), (Object) (Math.max(0.7, Js.n(Js.soma(p42.g(C_1976), (Object) ((Js.sin(Js.n(a_1994))) * k_1995))))), Js.soma(p43.g(C_1976), Js.ch(rr_1981, (Object) (0.5), (Object) (1.5))), Js.soma(Js.soma(INI_1978, (Object) (0.15)), (Object) (0.5 * (Js.n(Js.ch(r_1980)))))), new Arr((Object) ((Js.cos(Js.n(a_1994))) * 0.6), Js.ch(rr_1981, (Object) (0.1), (Object) (0.5)), (Object) (0.3), Js.ch(rr_1981, (Object) (6.), (Object) (7.))), new Arr(Js.ch(rr_1981, (Object) (1.1), (Object) (1.8)), Js.ch(r_1980), (Object) (((i_1993 % 4.) == 3.) ? 0.7 : 0.05), Js.ch(rr_1981, (Object) (0.5), (Object) (0.75)))));
 }
 }
-return this.junta_7946((Jo) (P_1975), L_1984, N_1985, (Object) null);
+return this.junta_8197((Jo) (P_1975), L_1984, N_1985, (Object) null);
     }
 
-    Jo mao_7266(Jo P_2051p, Object a7266_1) {
-final Q7266 q7266 = new Q7266();
-q7266.eu_ = null;
+    Jo mao_7493(Jo P_2051p, Object a7493_1) {
+final Q7493 q7493 = new Q7493();
+q7493.eu_ = null;
 Object Ot0 = null;
-q7266.P_2051 = P_2051p;
-q7266.ar_2052 = (Ot0 = p44.g(a7266_1)) == null ? (new Arr()) : ((Arr) (Ot0));
-q7266.O_2053 = (V3) (p45.g(a7266_1));
-q7266.B_2054 = (V3) (p46.g(a7266_1));
-q7266.O1_2055 = (V3) (p47.g(a7266_1));
-q7266.D_2056 = (V3) (p48.g(a7266_1));
-q7266.po_2057 = (V3) (p49.g(a7266_1));
-q7266.pp_2058 = (V3) (p50.g(a7266_1));
-q7266.tp_2059 = Js.n(p51.g(a7266_1));
-q7266.INI_2060 = Js.n(p52.g(a7266_1));
-q7266.T0_2061 = Js.n(p53.g(a7266_1));
-q7266.T1_2062 = Js.n(p54.g(a7266_1));
-q7266.FIM_2063 = Js.n(p55.g(a7266_1));
-this.mao_7266_1(q7266);
-this.mao_7266_2(q7266);
-this.mao_7266_3(q7266);
-return (Jo) (this.mao_7266_4(q7266));
+q7493.P_2051 = P_2051p;
+q7493.ar_2052 = (Ot0 = p44.g(a7493_1)) == null ? (new Arr()) : ((Arr) (Ot0));
+q7493.O_2053 = (V3) (p45.g(a7493_1));
+q7493.B_2054 = (V3) (p46.g(a7493_1));
+q7493.O1_2055 = (V3) (p47.g(a7493_1));
+q7493.D_2056 = (V3) (p48.g(a7493_1));
+q7493.po_2057 = (V3) (p49.g(a7493_1));
+q7493.pp_2058 = (V3) (p50.g(a7493_1));
+q7493.tp_2059 = Js.n(p51.g(a7493_1));
+q7493.INI_2060 = Js.n(p52.g(a7493_1));
+q7493.T0_2061 = Js.n(p53.g(a7493_1));
+q7493.T1_2062 = Js.n(p54.g(a7493_1));
+q7493.FIM_2063 = Js.n(p55.g(a7493_1));
+this.mao_7493_1(q7493);
+this.mao_7493_2(q7493);
+this.mao_7493_3(q7493);
+return (Jo) (this.mao_7493_4(q7493));
     }
 
-    Jo solta_7267(Jo P_2118, Arr S_2119, Arr GS_2120, double FIM_2121, Object pe_2122p) {
+    Jo solta_7494(Jo P_2118, Arr S_2119, Arr GS_2120, double FIM_2121, Object pe_2122p) {
 final double pe_2122 = pe_2122p == null ? 1. : (Js.n(pe_2122p));
-final Jo d8965 = this.sorte_7269(this.m_mundo.Mundo_166);
-final Object r_2123 = p109.g(d8965);
-final Arr L_2124 = S_2119.map(((Fn) (eu7954, a7954) -> {
-final Object s_2125 = Js.arg(a7954, 0);
+final Jo d9241 = this.sorte_7496(this.m_mundo.Mundo_166);
+final Object r_2123 = p109.g(d9241);
+final Arr L_2124 = S_2119.map(((Fn) (eu8205, a8205) -> {
+final Object s_2125 = Js.arg(a8205, 0);
 return (new Jo().com("c", (Object) (1.)).com("w", (Object) ((-9.) + (18. * (Js.n(Js.ch(r_2123)))))).com("m", (Object) (Math.min(1., 0.1 + ((p110.d(s_2125)) * 22.)))).com("x", (Object) (p111.d(s_2125))).copiaDe(s_2125));
 }));
-final Jo l_2126 = Js.novo(this.Peca_1879, P_2118, S_2119.map(((Fn) (eu7955, a7955) -> {
-final Object s_2127 = Js.arg(a7955, 0);
+final Jo l_2126 = Js.novo(this.Peca_1879, P_2118, S_2119.map(((Fn) (eu8206, a8206) -> {
+final Object s_2127 = Js.arg(a8206, 0);
 return new Arr(new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (p112.d(s_2127))), new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) ((p113.d(s_2127)) - (p114.d(s_2127)))), new Arr((Object) (p115.d(s_2127)), (Object) (Js.n(Js.ch(r_2123))), (Object) (p116.d(s_2127)), (Object) (99.)));
 })), Geo.icosaedro(1., 1.), ("#define SIM\n#define AR 1.\n") + ((String) (p117.g(this.G_1874))), (String) (p118.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (3.), new Jo().copiaDe(this.m_palco.ALFA_966).com("depthWrite", (Object) (true)))));
-Js.nada((Tex) (p121.p((Jo) (p120.g((Jo) (p119.g(l_2126)))), this.simula_7950(L_2124, GS_2120, FIM_2121))));
+Js.nada((Tex) (p121.p((Jo) (p120.g((Jo) (p119.g(l_2126)))), this.simula_8201(L_2124, GS_2120, FIM_2121))));
 p124.pd((Jo) (p123.g((Jo) (p122.g(l_2126)))), pe_2122);
-return new Jo(F8, l_2126, ((Fn) (eu7956, a7956) -> {
-final Object t_2128 = Js.arg(a7956, 0);
+return new Jo(F8, l_2126, ((Fn) (eu8207, a8207) -> {
+final Object t_2128 = Js.arg(a8207, 0);
 p125.c(l_2126, t_2128, (Object) (true));
 return null;
 }));
     }
 
-    Jo fumo_7268(Jo P_2130, Arr N_2131, Object pe_2132p, Object rapida_2133) {
+    Jo fumo_7495(Jo P_2130, Arr N_2131, Object pe_2132p, Object rapida_2133) {
 final double pe_2132 = pe_2132p == null ? 1. : (Js.n(pe_2132p));
 final Jo f_2134 = Js.novo(this.Peca_1879, P_2130, N_2131, Geo.esfera(1., 20., 14.), (((Js.b(rapida_2133)) ? ("#define RAP\n") : (""))) + ((String) (p126.g(this.G_1874))), (String) (p127.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (2.), this.m_palco.ALFA_966)));
 p130.pd((Jo) (p129.g((Jo) (p128.g(f_2134)))), pe_2132);
-final Jo k_2135 = this.m_golpes_mistica.camadas_7252(P_2130, N_2131, (Object) (pe_2132));
-return new Jo(F9, f_2134, k_2135, ((Fn) (eu7957, a7957) -> {
-final Object t_2136 = Js.arg(a7957, 0);
+final Jo k_2135 = this.m_golpes_mistica.camadas_7479(P_2130, N_2131, (Object) (pe_2132));
+return new Jo(F9, f_2134, k_2135, ((Fn) (eu8208, a8208) -> {
+final Object t_2136 = Js.arg(a8208, 0);
 p131.c(f_2134, t_2136, (Object) (true));
 p132.c(k_2135, t_2136);
 return null;
 }));
     }
 
-    Jo sorte_7269(Jo M_1914) {
-final Fn r_1915 = this.m_mundo.semente_7068((Object) (4099.));
-return new Jo(F10, r_1915, ((Fn) (eu7958, a7958) -> {
-final Object a_1916 = Js.arg(a7958, 0);
-final Object b_1917 = Js.arg(a7958, 1);
+    Jo sorte_7496(Jo M_1914) {
+final Fn r_1915 = this.m_mundo.semente_7295((Object) (4099.));
+return new Jo(F10, r_1915, ((Fn) (eu8209, a8209) -> {
+final Object a_1916 = Js.arg(a8209, 0);
+final Object b_1917 = Js.arg(a8209, 1);
 return Js.soma(a_1916, (Object) ((((Js.n(b_1917)) - (Js.n(a_1916)))) * (Js.n(Js.ch(r_1915)))));
-}), ((Fn) (eu7959, a7959) -> {
+}), ((Fn) (eu8210, a8210) -> {
 final double u_1918 = Js.n(Js.ch(r_1915));
 return (Object) (((0.012 + (0.03 * (Js.n(Js.ch(r_1915))))) + (0.085 * (Js.pow(u_1918, 9.)))) + (0.035 * (Js.pow(u_1918, 4.))));
-}), ((Fn) (eu7960, a7960) -> {
+}), ((Fn) (eu8211, a8211) -> {
 final double u_1919 = Js.n(Js.ch(r_1915));
 return (Object) ((u_1919 < 0.7) ? 0. : ((u_1919 < 0.88) ? 1. : 2.));
 }));
     }
 
-    Jo junta_7946(Jo P_1921, Arr L_1922, Arr F_1923, Object ar_1924p) {
+    Jo junta_8197(Jo P_1921, Arr L_1922, Arr F_1923, Object ar_1924p) {
 final double ar_1924 = ar_1924p == null ? 1. : (Js.n(ar_1924p));
 final Jo l_1925 = Js.novo(this.Peca_1879, P_1921, L_1922, Geo.icosaedro(1., 1.), ("#define AR " + (Js.fixo(ar_1924, 2.)) + "\n") + ((String) (p133.g(this.G_1874))), (String) (p134.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (3.), new Jo().copiaDe(this.m_palco.ALFA_966).com("depthWrite", (Object) (true)))));
 final Jo f_1926 = Js.novo(this.Peca_1879, P_1921, F_1923, Geo.esfera(1., 20., 14.), (String) (p135.g(this.G_1874)), (String) (p136.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (2.), this.m_palco.ALFA_966)));
-final Jo k_1927 = this.m_golpes_mistica.camadas_7252(P_1921, F_1923, (Object) null);
-return new Jo(F11, new Arr((Jo) (p137.g(l_1925)), (Jo) (p138.g(f_1926))), ((Fn) (eu8323, a8323) -> {
-final Object t_1928 = Js.arg(a8323, 0);
+final Jo k_1927 = this.m_golpes_mistica.camadas_7479(P_1921, F_1923, (Object) null);
+return new Jo(F11, new Arr((Jo) (p137.g(l_1925)), (Jo) (p138.g(f_1926))), ((Fn) (eu8592, a8592) -> {
+final Object t_1928 = Js.arg(a8592, 0);
 p139.c(l_1925, t_1928, (Object) (true));
 p140.c(f_1926, t_1928, (Object) (true));
 p141.c(k_1927, t_1928);
@@ -414,77 +414,77 @@ return null;
 }));
     }
 
-    Tex simula_7950(Arr L_1997p, Arr GS_1998p, double FIM_1999p) {
-final Q7950 q7950 = new Q7950();
-q7950.eu_ = null;
-q7950.L_1997 = L_1997p;
-q7950.GS_1998 = GS_1998p;
-q7950.FIM_1999 = FIM_1999p;
-this.simula_7950_1(q7950);
-this.simula_7950_2(q7950);
-return (Tex) (this.simula_7950_3(q7950));
+    Tex simula_8201(Arr L_1997p, Arr GS_1998p, double FIM_1999p) {
+final Q8201 q8201 = new Q8201();
+q8201.eu_ = null;
+q8201.L_1997 = L_1997p;
+q8201.GS_1998 = GS_1998p;
+q8201.FIM_1999 = FIM_1999p;
+this.simula_8201_1(q8201);
+this.simula_8201_2(q8201);
+return (Tex) (this.simula_8201_3(q8201));
     }
 
-    private Object tiro_7264_1(final Q7264 q7264) {
+    private Object tiro_7491_1(final Q7491 q7491) {
 
-final Jo d8960 = this.sorte_7269(this.m_mundo.Mundo_166);
-q7264.r_1934 = p25.g(d8960);
-q7264.rr_1935 = p26.g(d8960);
-q7264.tam_1936 = p27.g(d8960);
-q7264.tipo_1937 = p28.g(d8960);
-q7264.esc_1938 = ((Fn) (eu7943, a7943) -> {
-final Object z_1939 = Js.arg(a7943, 0);
+final Jo d9236 = this.sorte_7496(this.m_mundo.Mundo_166);
+q7491.r_1934 = p25.g(d9236);
+q7491.rr_1935 = p26.g(d9236);
+q7491.tam_1936 = p27.g(d9236);
+q7491.tipo_1937 = p28.g(d9236);
+q7491.esc_1938 = ((Fn) (eu8194, a8194) -> {
+final Object z_1939 = Js.arg(a8194, 0);
 return (Object) (1. + (0.05 * (Js.n(z_1939))));
 });
-q7264.batidas_1940 = new Arr(new Arr((Object) (q7264.ZA_1933), (Object) (1.4), (Object) (1.)), new Arr((Object) (30.5), (Object) (2.), (Object) (1.9)), new Arr((Object) (57.), (Object) (3.), (Object) (3.1)));
-q7264.L_1941 = new Arr();
-q7264.N_1942 = new Arr();
+q7491.batidas_1940 = new Arr(new Arr((Object) (q7491.ZA_1933), (Object) (1.4), (Object) (1.)), new Arr((Object) (30.5), (Object) (2.), (Object) (1.9)), new Arr((Object) (57.), (Object) (3.), (Object) (3.1)));
+q7491.L_1941 = new Arr();
+q7491.N_1942 = new Arr();
 {
 double i_1943 = 0.;
 for (; (i_1943 < 1500.); i_1943 = i_1943 + 1.) {
-final double a_1944 = (Js.n(Js.ch(q7264.r_1934))) * this.TAU_1871;
-final double k_1945 = 1.5 + (8.5 * (Math.sqrt(Js.n(Js.ch(q7264.r_1934)))));
+final double a_1944 = (Js.n(Js.ch(q7491.r_1934))) * this.TAU_1871;
+final double k_1945 = 1.5 + (8.5 * (Math.sqrt(Js.n(Js.ch(q7491.r_1934)))));
 final double x_1946 = (Js.cos(a_1944)) * k_1945;
 final double z_1947 = 1. + ((Js.sin(a_1944)) * k_1945);
-final double y_1948 = 0.1 + (5.2 * (Js.pow((Js.n(Js.ch(q7264.r_1934))), 1.3)));
+final double y_1948 = 0.1 + (5.2 * (Js.pow((Js.n(Js.ch(q7491.r_1934))), 1.3)));
 final double f_1949 = (Js.hypot(x_1946, y_1948 - 1.5)) + 0.4;
-final double ty_1950 = Js.n(Js.ch(q7264.tipo_1937));
+final double ty_1950 = Js.n(Js.ch(q7491.tipo_1937));
 final double e_1951 = 2.1 / f_1949;
-q7264.L_1941.push(new Arr(new Arr((Object) (x_1946), (Object) (y_1948), (Object) (z_1947), (Object) ((q7264.INI_1931 + 0.05) + (0.8 * (Js.n(Js.ch(q7264.r_1934)))))), new Arr((Object) ((x_1946 / f_1949) * e_1951), (Object) (((((y_1948 - 1.5) / f_1949) * e_1951) * 0.8) + 0.1), (Object) (0.5 * (Js.n(Js.ch(q7264.r_1934)))), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (4.8), (Object) (6.6))))), new Arr((Object) ((ty_1950 > 1.) ? (0.01 + (0.012 * (Js.n(Js.ch(q7264.r_1934))))) : (Js.n(Js.ch(q7264.tam_1936)))), (Object) (Js.n(Js.ch(q7264.r_1934))), (Object) (ty_1950), (Object) (q7264.T0_1932 + ((Math.max(z_1947, 0.)) / 300.)))));
+q7491.L_1941.push(new Arr(new Arr((Object) (x_1946), (Object) (y_1948), (Object) (z_1947), (Object) ((q7491.INI_1931 + 0.05) + (0.8 * (Js.n(Js.ch(q7491.r_1934)))))), new Arr((Object) ((x_1946 / f_1949) * e_1951), (Object) (((((y_1948 - 1.5) / f_1949) * e_1951) * 0.8) + 0.1), (Object) (0.5 * (Js.n(Js.ch(q7491.r_1934)))), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (4.8), (Object) (6.6))))), new Arr((Object) ((ty_1950 > 1.) ? (0.01 + (0.012 * (Js.n(Js.ch(q7491.r_1934))))) : (Js.n(Js.ch(q7491.tam_1936)))), (Object) (Js.n(Js.ch(q7491.r_1934))), (Object) (ty_1950), (Object) (q7491.T0_1932 + ((Math.max(z_1947, 0.)) / 300.)))));
 }
 }
 {
 double i_1952 = 0.;
 for (; (i_1952 < 2500.); i_1952 = i_1952 + 1.) {
-final double z_1953 = 7. + (95. * (Js.pow((Js.n(Js.ch(q7264.r_1934))), 1.35)));
-final double e_1954 = Js.n(Js.ch(q7264.esc_1938, (Object) (z_1953)));
-final double a_1955 = Js.n(Js.ch(q7264.rr_1935, (Object) (-0.25), (Object) (Math.PI + 0.25)));
-final double k_1956 = e_1954 * ((0.3 + (1.1 * (Js.n(Js.ch(q7264.r_1934))))));
-final double t_1957 = ((q7264.T0_1932 + 0.02) + (z_1953 / 620.)) + ((0.25 * (Js.n(Js.ch(q7264.r_1934)))) * (Js.n(Js.ch(q7264.r_1934))));
-final double ty_1958 = Js.n(Js.ch(q7264.tipo_1937));
-final double l_1959 = e_1954 * (Js.n(Js.ch(q7264.rr_1935, (Object) (0.6), (Object) (4.2))));
-q7264.L_1941.push(new Arr(new Arr((Object) ((Js.cos(a_1955)) * k_1956), (Object) (Math.max(0.2, 1.5 + ((Js.sin(a_1955)) * k_1956))), (Object) (z_1953), (Object) (t_1957)), new Arr((Object) ((Js.cos(a_1955)) * l_1959), (Object) ((((Math.abs(Js.sin(a_1955))) * l_1959) * 0.9) + 0.2), (Object) ((Js.n(Js.ch(q7264.rr_1935, (Object) (-0.5), (Object) (2.)))) * e_1954), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (4.), (Object) (5.7))))), new Arr((Object) ((((ty_1958 > 1.) ? (0.012 + (0.014 * (Js.n(Js.ch(q7264.r_1934))))) : ((Js.n(Js.ch(q7264.tam_1936))) * 1.25))) * (Js.pow(e_1954, 0.9))), (Object) (Js.n(Js.ch(q7264.r_1934))), (Object) (ty_1958), (Object) (t_1957))));
+final double z_1953 = 7. + (95. * (Js.pow((Js.n(Js.ch(q7491.r_1934))), 1.35)));
+final double e_1954 = Js.n(Js.ch(q7491.esc_1938, (Object) (z_1953)));
+final double a_1955 = Js.n(Js.ch(q7491.rr_1935, (Object) (-0.25), (Object) (Math.PI + 0.25)));
+final double k_1956 = e_1954 * ((0.3 + (1.1 * (Js.n(Js.ch(q7491.r_1934))))));
+final double t_1957 = ((q7491.T0_1932 + 0.02) + (z_1953 / 620.)) + ((0.25 * (Js.n(Js.ch(q7491.r_1934)))) * (Js.n(Js.ch(q7491.r_1934))));
+final double ty_1958 = Js.n(Js.ch(q7491.tipo_1937));
+final double l_1959 = e_1954 * (Js.n(Js.ch(q7491.rr_1935, (Object) (0.6), (Object) (4.2))));
+q7491.L_1941.push(new Arr(new Arr((Object) ((Js.cos(a_1955)) * k_1956), (Object) (Math.max(0.2, 1.5 + ((Js.sin(a_1955)) * k_1956))), (Object) (z_1953), (Object) (t_1957)), new Arr((Object) ((Js.cos(a_1955)) * l_1959), (Object) ((((Math.abs(Js.sin(a_1955))) * l_1959) * 0.9) + 0.2), (Object) ((Js.n(Js.ch(q7491.rr_1935, (Object) (-0.5), (Object) (2.)))) * e_1954), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (4.), (Object) (5.7))))), new Arr((Object) ((((ty_1958 > 1.) ? (0.012 + (0.014 * (Js.n(Js.ch(q7491.r_1934))))) : ((Js.n(Js.ch(q7491.tam_1936))) * 1.25))) * (Js.pow(e_1954, 0.9))), (Object) (Js.n(Js.ch(q7491.r_1934))), (Object) (ty_1958), (Object) (t_1957))));
 }
 }
 return Js.SEGUE;
     }
 
-    private Object tiro_7264_2(final Q7264 q7264) {
+    private Object tiro_7491_2(final Q7491 q7491) {
 
 {
-final Arr l8961 = q7264.batidas_1940;
-for (int i8961 = 0; i8961 < l8961.n; i8961++) {
-final Object d8962 = l8961.a[i8961];
-final double z_1960 = Js.n(Js.get(d8962, 0.));
-final double y_1961 = Js.n(Js.get(d8962, 1.));
-final double e_1962 = Js.n(Js.get(d8962, 2.));
+final Arr l9237 = q7491.batidas_1940;
+for (int i9237 = 0; i9237 < l9237.n; i9237++) {
+final Object d9238 = l9237.a[i9237];
+final double z_1960 = Js.n(Js.get(d9238, 0.));
+final double y_1961 = Js.n(Js.get(d9238, 1.));
+final double e_1962 = Js.n(Js.get(d9238, 2.));
 {
 double i_1963 = 0.;
 for (; (i_1963 < 130.); i_1963 = i_1963 + 1.) {
-final double a_1964 = (Js.n(Js.ch(q7264.r_1934))) * this.TAU_1871;
-final double l_1965 = e_1962 * (Js.n(Js.ch(q7264.rr_1935, (Object) (1.), (Object) (5.))));
-final double t_1966 = (q7264.T0_1932 + 0.03) + (z_1960 / 620.);
-q7264.L_1941.push(new Arr(new Arr((Object) ((Js.n(Js.ch(q7264.rr_1935, (Object) (-0.4), (Object) (0.4)))) * e_1962), (Object) (y_1961), (Object) (z_1960), (Object) (t_1966)), new Arr((Object) ((Js.cos(a_1964)) * l_1965), (Object) ((Js.n(Js.ch(q7264.rr_1935, (Object) (0.), (Object) (0.9)))) * l_1965), (Object) ((Js.sin(a_1964)) * l_1965), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (4.), (Object) (5.7))))), new Arr((Object) (((Js.n(Js.ch(q7264.tam_1936))) * 1.7) * (Js.pow(e_1962, 0.8))), (Object) (Js.n(Js.ch(q7264.r_1934))), (Object) (((Js.n(Js.ch(q7264.r_1934))) < 0.3) ? 1. : 0.), (Object) (t_1966))));
+final double a_1964 = (Js.n(Js.ch(q7491.r_1934))) * this.TAU_1871;
+final double l_1965 = e_1962 * (Js.n(Js.ch(q7491.rr_1935, (Object) (1.), (Object) (5.))));
+final double t_1966 = (q7491.T0_1932 + 0.03) + (z_1960 / 620.);
+q7491.L_1941.push(new Arr(new Arr((Object) ((Js.n(Js.ch(q7491.rr_1935, (Object) (-0.4), (Object) (0.4)))) * e_1962), (Object) (y_1961), (Object) (z_1960), (Object) (t_1966)), new Arr((Object) ((Js.cos(a_1964)) * l_1965), (Object) ((Js.n(Js.ch(q7491.rr_1935, (Object) (0.), (Object) (0.9)))) * l_1965), (Object) ((Js.sin(a_1964)) * l_1965), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (4.), (Object) (5.7))))), new Arr((Object) (((Js.n(Js.ch(q7491.tam_1936))) * 1.7) * (Js.pow(e_1962, 0.8))), (Object) (Js.n(Js.ch(q7491.r_1934))), (Object) (((Js.n(Js.ch(q7491.r_1934))) < 0.3) ? 1. : 0.), (Object) (t_1966))));
 }
 }
 }
@@ -492,172 +492,172 @@ q7264.L_1941.push(new Arr(new Arr((Object) ((Js.n(Js.ch(q7264.rr_1935, (Object) 
 {
 double i_1967 = 0.;
 for (; (i_1967 < 16.); i_1967 = i_1967 + 1.) {
-final double a_1968 = ((i_1967 / 16.) * this.TAU_1871) + (Js.n(Js.ch(q7264.rr_1935, (Object) (-0.2), (Object) (0.2))));
-final double k_1969 = Js.n(Js.ch(q7264.rr_1935, (Object) (3.), (Object) (7.)));
-q7264.N_1942.push(new Arr(new Arr((Object) ((Js.cos(a_1968)) * k_1969), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (0.9), (Object) (2.6)))), (Object) (3. + ((Js.sin(a_1968)) * k_1969)), (Object) ((q7264.INI_1931 + 0.1) + (0.4 * (Js.n(Js.ch(q7264.r_1934)))))), new Arr((Object) ((Js.cos(a_1968)) * 0.9), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (0.3), (Object) (1.)))), (Object) ((Js.sin(a_1968)) * 0.6), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (4.), (Object) (5.8))))), new Arr((Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (2.8), (Object) (4.6)))), (Object) (Js.n(Js.ch(q7264.r_1934))), (Object) (((i_1967 % 4.) == 3.) ? 0.75 : 0.05), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (0.7), (Object) (1.)))))));
+final double a_1968 = ((i_1967 / 16.) * this.TAU_1871) + (Js.n(Js.ch(q7491.rr_1935, (Object) (-0.2), (Object) (0.2))));
+final double k_1969 = Js.n(Js.ch(q7491.rr_1935, (Object) (3.), (Object) (7.)));
+q7491.N_1942.push(new Arr(new Arr((Object) ((Js.cos(a_1968)) * k_1969), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (0.9), (Object) (2.6)))), (Object) (3. + ((Js.sin(a_1968)) * k_1969)), (Object) ((q7491.INI_1931 + 0.1) + (0.4 * (Js.n(Js.ch(q7491.r_1934)))))), new Arr((Object) ((Js.cos(a_1968)) * 0.9), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (0.3), (Object) (1.)))), (Object) ((Js.sin(a_1968)) * 0.6), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (4.), (Object) (5.8))))), new Arr((Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (2.8), (Object) (4.6)))), (Object) (Js.n(Js.ch(q7491.r_1934))), (Object) (((i_1967 % 4.) == 3.) ? 0.75 : 0.05), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (0.7), (Object) (1.)))))));
 }
 }
 {
 double i_1970 = 0.;
 for (; (i_1970 < 24.); i_1970 = i_1970 + 1.) {
 final double z_1971 = 7. + (92. * (Js.pow((i_1970 / 24.), 1.2)));
-final double e_1972 = Js.n(Js.ch(q7264.esc_1938, (Object) (z_1971)));
+final double e_1972 = Js.n(Js.ch(q7491.esc_1938, (Object) (z_1971)));
 final double s_1973 = (Js.b(i_1970 % 2.)) ? 1. : (-1.);
-q7264.N_1942.push(new Arr(new Arr((Object) ((s_1973 * (Js.n(Js.ch(q7264.rr_1935, (Object) (0.2), (Object) (1.1))))) * e_1972), (Object) (1.6 + ((Js.n(Js.ch(q7264.rr_1935, (Object) (0.), (Object) (0.8)))) * e_1972)), (Object) (z_1971), (Object) ((q7264.T0_1932 + 0.04) + (z_1971 / 620.))), new Arr((Object) ((s_1973 * (Js.n(Js.ch(q7264.rr_1935, (Object) (0.5), (Object) (1.8))))) * e_1972), (Object) ((Js.n(Js.ch(q7264.rr_1935, (Object) (0.5), (Object) (1.6)))) * e_1972), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (-1.), (Object) (2.)))), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (4.), (Object) (5.7))))), new Arr((Object) ((Js.n(Js.ch(q7264.rr_1935, (Object) (2.3), (Object) (3.5)))) * e_1972), (Object) (Js.n(Js.ch(q7264.r_1934))), (Object) (((i_1970 % 4.) == 3.) ? 0.75 : 0.05), (Object) (Js.n(Js.ch(q7264.rr_1935, (Object) (0.8), (Object) (1.1)))))));
+q7491.N_1942.push(new Arr(new Arr((Object) ((s_1973 * (Js.n(Js.ch(q7491.rr_1935, (Object) (0.2), (Object) (1.1))))) * e_1972), (Object) (1.6 + ((Js.n(Js.ch(q7491.rr_1935, (Object) (0.), (Object) (0.8)))) * e_1972)), (Object) (z_1971), (Object) ((q7491.T0_1932 + 0.04) + (z_1971 / 620.))), new Arr((Object) ((s_1973 * (Js.n(Js.ch(q7491.rr_1935, (Object) (0.5), (Object) (1.8))))) * e_1972), (Object) ((Js.n(Js.ch(q7491.rr_1935, (Object) (0.5), (Object) (1.6)))) * e_1972), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (-1.), (Object) (2.)))), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (4.), (Object) (5.7))))), new Arr((Object) ((Js.n(Js.ch(q7491.rr_1935, (Object) (2.3), (Object) (3.5)))) * e_1972), (Object) (Js.n(Js.ch(q7491.r_1934))), (Object) (((i_1970 % 4.) == 3.) ? 0.75 : 0.05), (Object) (Js.n(Js.ch(q7491.rr_1935, (Object) (0.8), (Object) (1.1)))))));
 }
 }
-return (Object) (this.junta_7946(q7264.P_1930, q7264.L_1941, q7264.N_1942, (Object) null));
+return (Object) (this.junta_8197(q7491.P_1930, q7491.L_1941, q7491.N_1942, (Object) null));
 
     }
 
-    private Object mao_7266_1(final Q7266 q7266) {
+    private Object mao_7493_1(final Q7493 q7493) {
 
-final Jo d8964 = this.sorte_7269(this.m_mundo.Mundo_166);
-q7266.r_2064 = p56.g(d8964);
-q7266.rr_2065 = p57.g(d8964);
-q7266.tam_2066 = p58.g(d8964);
-q7266.tipo_2067 = p59.g(d8964);
-q7266.N_2068 = new Arr();
-q7266.N2_2069 = new Arr();
-q7266.seg_2070 = q7266.T0_2061 - q7266.INI_2060;
-q7266.I_2071 = new Arr();
-q7266.S_2072 = new Arr();
+final Jo d9240 = this.sorte_7496(this.m_mundo.Mundo_166);
+q7493.r_2064 = p56.g(d9240);
+q7493.rr_2065 = p57.g(d9240);
+q7493.tam_2066 = p58.g(d9240);
+q7493.tipo_2067 = p59.g(d9240);
+q7493.N_2068 = new Arr();
+q7493.N2_2069 = new Arr();
+q7493.seg_2070 = q7493.T0_2061 - q7493.INI_2060;
+q7493.I_2071 = new Arr();
+q7493.S_2072 = new Arr();
 {
 double i_2073 = 0.;
 for (; (i_2073 < 900.); i_2073 = i_2073 + 1.) {
-final double a_2074 = (Js.n(Js.ch(q7266.r_2064))) * this.TAU_1871;
+final double a_2074 = (Js.n(Js.ch(q7493.r_2064))) * this.TAU_1871;
 final boolean nb_2075 = (i_2073 % 5.) < 2.;
-final double ty_2076 = Js.n(Js.ch(q7266.tipo_2067));
+final double ty_2076 = Js.n(Js.ch(q7493.tipo_2067));
 final double x_2077 = Js.cos(a_2074);
 final double y_2078 = Js.sin(a_2074);
-final double t_2079 = (q7266.INI_2060 + 0.05) + (q7266.seg_2070 * (Js.pow((Js.n(Js.ch(q7266.r_2064))), 1.2)));
-final double g_2080 = (ty_2076 > 1.) ? 0.005 : (((Js.b(i_2073 % 4.)) || nb_2075) ? (0.005 + (0.012 * (Js.n(Js.ch(q7266.r_2064))))) : ((Js.n(Js.ch(q7266.tam_2066))) * 0.55));
-final double m_2081 = Math.min(1., 0.1 + ((g_2080 * 22.) * ((0.7 + (0.6 * (Js.n(Js.ch(q7266.r_2064))))))));
+final double t_2079 = (q7493.INI_2060 + 0.05) + (q7493.seg_2070 * (Js.pow((Js.n(Js.ch(q7493.r_2064))), 1.2)));
+final double g_2080 = (ty_2076 > 1.) ? 0.005 : (((Js.b(i_2073 % 4.)) || nb_2075) ? (0.005 + (0.012 * (Js.n(Js.ch(q7493.r_2064))))) : ((Js.n(Js.ch(q7493.tam_2066))) * 0.55));
+final double m_2081 = Math.min(1., 0.1 + ((g_2080 * 22.) * ((0.7 + (0.6 * (Js.n(Js.ch(q7493.r_2064))))))));
 Arr o_2082 = null;
 if (nb_2075) {
-final double u_2083 = (0.78 * (Js.n(Js.ch(q7266.r_2064)))) - 1.;
-final double k_2084 = 0.17 + (0.2 * (Js.n(Js.ch(q7266.r_2064))));
-o_2082 = new Arr((Object) (((q7266.O_2053.x - q7266.B_2054.x) * u_2083) + (x_2077 * k_2084)), (Object) (((q7266.O_2053.y - q7266.B_2054.y) * u_2083) + (y_2078 * k_2084)), (Object) (((q7266.O_2053.z - q7266.B_2054.z) * u_2083) + (Js.n(Js.ch(q7266.rr_2065, (Object) (-0.15), (Object) (0.15))))));
+final double u_2083 = (0.78 * (Js.n(Js.ch(q7493.r_2064)))) - 1.;
+final double k_2084 = 0.17 + (0.2 * (Js.n(Js.ch(q7493.r_2064))));
+o_2082 = new Arr((Object) (((q7493.O_2053.x - q7493.B_2054.x) * u_2083) + (x_2077 * k_2084)), (Object) (((q7493.O_2053.y - q7493.B_2054.y) * u_2083) + (y_2078 * k_2084)), (Object) (((q7493.O_2053.z - q7493.B_2054.z) * u_2083) + (Js.n(Js.ch(q7493.rr_2065, (Object) (-0.15), (Object) (0.15))))));
 } else {
-final double k_2085 = 0.4 + (0.16 * (Js.n(Js.ch(q7266.r_2064))));
-o_2082 = new Arr((Object) (x_2077 * k_2085), (Object) (y_2078 * k_2085), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (-0.1), (Object) (0.2)))));
+final double k_2085 = 0.4 + (0.16 * (Js.n(Js.ch(q7493.r_2064))));
+o_2082 = new Arr((Object) (x_2077 * k_2085), (Object) (y_2078 * k_2085), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (-0.1), (Object) (0.2)))));
 }
-final double gi_2086 = Js.n(Js.ch(q7266.rr_2065, (Object) (0.5), (Object) (2.2)));
-final double fo_2087 = Js.n(Js.ch(q7266.rr_2065, (Object) (0.2), (Object) (1.3)));
-q7266.S_2072.push(new Jo(F3, o_2082, new Arr((Object) (((-y_2078) * gi_2086) + (x_2077 * fo_2087)), (Object) (((x_2077 * gi_2086) + (y_2078 * fo_2087)) + (Js.n(Js.ch(q7266.rr_2065, (Object) (0.2), (Object) (1.3))))), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (-0.5), (Object) (0.9))))), (Object) (t_2079), (Object) (m_2081), (Object) (g_2080), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (-9.), (Object) (9.))))));
-q7266.I_2071.push(new Arr(new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (t_2079)), new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (((ty_2076 > 1.) ? (Js.n(Js.ch(q7266.rr_2065, (Object) (1.), (Object) (2.4)))) : ((Js.n(Js.ch(q7266.rr_2065, (Object) (q7266.FIM_2063 - 1.4), (Object) (q7266.FIM_2063 - 0.1)))) - t_2079)))), new Arr((Object) (g_2080), (Object) (Js.n(Js.ch(q7266.r_2064))), (Object) (ty_2076), (Object) (99.))));
+final double gi_2086 = Js.n(Js.ch(q7493.rr_2065, (Object) (0.5), (Object) (2.2)));
+final double fo_2087 = Js.n(Js.ch(q7493.rr_2065, (Object) (0.2), (Object) (1.3)));
+q7493.S_2072.push(new Jo(F3, o_2082, new Arr((Object) (((-y_2078) * gi_2086) + (x_2077 * fo_2087)), (Object) (((x_2077 * gi_2086) + (y_2078 * fo_2087)) + (Js.n(Js.ch(q7493.rr_2065, (Object) (0.2), (Object) (1.3))))), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (-0.5), (Object) (0.9))))), (Object) (t_2079), (Object) (m_2081), (Object) (g_2080), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (-9.), (Object) (9.))))));
+q7493.I_2071.push(new Arr(new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (t_2079)), new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (((ty_2076 > 1.) ? (Js.n(Js.ch(q7493.rr_2065, (Object) (1.), (Object) (2.4)))) : ((Js.n(Js.ch(q7493.rr_2065, (Object) (q7493.FIM_2063 - 1.4), (Object) (q7493.FIM_2063 - 0.1)))) - t_2079)))), new Arr((Object) (g_2080), (Object) (Js.n(Js.ch(q7493.r_2064))), (Object) (ty_2076), (Object) (99.))));
 }
 }
 return Js.SEGUE;
     }
 
-    private Object mao_7266_2(final Q7266 q7266) {
+    private Object mao_7493_2(final Q7493 q7493) {
 
 {
 double i_2088 = 0.;
 for (; (i_2088 < 260.); i_2088 = i_2088 + 1.) {
-final double a_2089 = (Js.n(Js.ch(q7266.r_2064))) * this.TAU_1871;
-final double k_2090 = 0.25 + (0.25 * (Js.n(Js.ch(q7266.r_2064))));
-final double ty_2091 = Js.n(Js.ch(q7266.tipo_2067));
-final double e_2092 = Js.n(Js.ch(q7266.rr_2065, (Object) (0.5), (Object) (2.4)));
-final double g_2093 = (ty_2091 > 1.) ? 0.007 : ((Js.n(Js.ch(q7266.tam_2066))) * 0.5);
-final double t_2094 = q7266.T1_2062 + (0.15 * (Js.n(Js.ch(q7266.r_2064))));
-q7266.S_2072.push(new Jo(F4, new Arr((Object) (q7266.po_2057.x + ((Js.cos(a_2089)) * k_2090)), (Object) (q7266.po_2057.y + (1.9 * (Js.n(Js.ch(q7266.r_2064))))), (Object) (q7266.po_2057.z + ((Js.sin(a_2089)) * k_2090))), new Arr((Object) ((Js.cos(a_2089)) * e_2092), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (-0.2), (Object) (1.6)))), (Object) ((Js.sin(a_2089)) * e_2092)), (Object) (t_2094), (Object) (Math.min(1., 0.1 + (g_2093 * 22.))), (Object) (g_2093), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (-9.), (Object) (9.))))));
-q7266.I_2071.push(new Arr(new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (t_2094)), new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) ((ty_2091 > 1.) ? (Js.n(Js.ch(q7266.rr_2065, (Object) (0.8), (Object) (1.6)))) : (((q7266.FIM_2063 - 0.05) - t_2094) - (0.5 * (Js.n(Js.ch(q7266.r_2064))))))), new Arr((Object) (g_2093), (Object) (Js.n(Js.ch(q7266.r_2064))), (Object) (ty_2091), (Object) (99.))));
+final double a_2089 = (Js.n(Js.ch(q7493.r_2064))) * this.TAU_1871;
+final double k_2090 = 0.25 + (0.25 * (Js.n(Js.ch(q7493.r_2064))));
+final double ty_2091 = Js.n(Js.ch(q7493.tipo_2067));
+final double e_2092 = Js.n(Js.ch(q7493.rr_2065, (Object) (0.5), (Object) (2.4)));
+final double g_2093 = (ty_2091 > 1.) ? 0.007 : ((Js.n(Js.ch(q7493.tam_2066))) * 0.5);
+final double t_2094 = q7493.T1_2062 + (0.15 * (Js.n(Js.ch(q7493.r_2064))));
+q7493.S_2072.push(new Jo(F4, new Arr((Object) (q7493.po_2057.x + ((Js.cos(a_2089)) * k_2090)), (Object) (q7493.po_2057.y + (1.9 * (Js.n(Js.ch(q7493.r_2064))))), (Object) (q7493.po_2057.z + ((Js.sin(a_2089)) * k_2090))), new Arr((Object) ((Js.cos(a_2089)) * e_2092), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (-0.2), (Object) (1.6)))), (Object) ((Js.sin(a_2089)) * e_2092)), (Object) (t_2094), (Object) (Math.min(1., 0.1 + (g_2093 * 22.))), (Object) (g_2093), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (-9.), (Object) (9.))))));
+q7493.I_2071.push(new Arr(new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) (t_2094)), new Arr((Object) (0.), (Object) (0.), (Object) (0.), (Object) ((ty_2091 > 1.) ? (Js.n(Js.ch(q7493.rr_2065, (Object) (0.8), (Object) (1.6)))) : (((q7493.FIM_2063 - 0.05) - t_2094) - (0.5 * (Js.n(Js.ch(q7493.r_2064))))))), new Arr((Object) (g_2093), (Object) (Js.n(Js.ch(q7493.r_2064))), (Object) (ty_2091), (Object) (99.))));
 }
 }
-q7266.sim_2095 = ((Fn) (eu7949, a7949) -> {
-final Object C_2096 = Js.arg(a7949, 0);
-final Object es_2097 = Js.arg(a7949, 1);
-return this.simula_7950(q7266.S_2072.map(((Fn) (eu7951, a7951) -> {
+q7493.sim_2095 = ((Fn) (eu8200, a8200) -> {
+final Object C_2096 = Js.arg(a8200, 0);
+final Object es_2097 = Js.arg(a8200, 1);
+return this.simula_8201(q7493.S_2072.map(((Fn) (eu8202, a8202) -> {
 Object Ot1 = null;
-final Object l_2098 = Js.arg(a7951, 0);
+final Object l_2098 = Js.arg(a8202, 0);
 return (new Jo().copiaDe(l_2098).com("x", (Object) ((p60.d(l_2098)) * (Js.n(es_2097)))).com("p", ((Ot1 = (Arr) (p61.g(l_2098)))) != null ? ((Arr) (Ot1)) : (new Arr((Object) ((p62.d(C_2096)) + ((Js.n(((Arr) (p63.g(l_2098))).get(0.))) * (Js.n(es_2097)))), (Object) ((p64.d(C_2096)) + ((Js.n(((Arr) (p65.g(l_2098))).get(1.))) * (Js.n(es_2097)))), (Object) ((p66.d(C_2096)) + ((Js.n(((Arr) (p67.g(l_2098))).get(2.))) * (Js.n(es_2097))))))));
-})), new Arr(Js.junta(new Jo(F5, (Object) (q7266.T0_2061), C_2096, (Object) (4.6), (Object) (3.2), q7266.D_2056), new Jo(F6, (Object) (q7266.tp_2059), q7266.pp_2058, (Object) (5.2), (Object) (5.)), Js.esp(q7266.ar_2052))), q7266.FIM_2063);
+})), new Arr(Js.junta(new Jo(F5, (Object) (q7493.T0_2061), C_2096, (Object) (4.6), (Object) (3.2), q7493.D_2056), new Jo(F6, (Object) (q7493.tp_2059), q7493.pp_2058, (Object) (5.2), (Object) (5.)), Js.esp(q7493.ar_2052))), q7493.FIM_2063);
 });
-q7266.tex_2099 = new Arr((Tex) (Js.ch(q7266.sim_2095, q7266.O_2053, (Object) (1.))), (Tex) (Js.ch(q7266.sim_2095, q7266.O1_2055, (Object) (0.62))));
+q7493.tex_2099 = new Arr((Tex) (Js.ch(q7493.sim_2095, q7493.O_2053, (Object) (1.))), (Tex) (Js.ch(q7493.sim_2095, q7493.O1_2055, (Object) (0.62))));
 {
 double i_2100 = 0.;
 for (; (i_2100 < 44.); i_2100 = i_2100 + 1.) {
-final double a_2101 = (i_2100 * 2.39996) + (Js.n(Js.ch(q7266.rr_2065, (Object) (-0.3), (Object) (0.3))));
-final double t_2102 = (q7266.INI_2060 + 0.02) + ((q7266.seg_2070 * 0.9) * (i_2100 / 44.));
-final double k_2103 = Js.n(Js.ch(q7266.rr_2065, (Object) (0.3), (Object) (0.52)));
-q7266.N_2068.push(new Arr(new Arr((Object) (q7266.O_2053.x + ((Js.cos(a_2101)) * k_2103)), (Object) (q7266.O_2053.y + ((Js.sin(a_2101)) * k_2103)), (Object) (q7266.O_2053.z + (Js.n(Js.ch(q7266.rr_2065, (Object) (-0.15), (Object) (0.12))))), (Object) (t_2102)), new Arr((Object) (((Js.cos(a_2101)) * 0.35) + 0.3), (Object) (((Js.sin(a_2101)) * 0.2) + (Js.n(Js.ch(q7266.rr_2065, (Object) (0.1), (Object) (0.6))))), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.1), (Object) (0.5)))), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.9), (Object) (1.7))))), new Arr((Object) (0.15 + (0.3 * (Js.pow((Js.n(Js.ch(q7266.r_2064))), 1.3)))), (Object) (Js.n(Js.ch(q7266.r_2064))), (Object) (((i_2100 % 3.) == 1.) ? 0.8 : 0.1), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.6), (Object) (1.05)))))));
+final double a_2101 = (i_2100 * 2.39996) + (Js.n(Js.ch(q7493.rr_2065, (Object) (-0.3), (Object) (0.3))));
+final double t_2102 = (q7493.INI_2060 + 0.02) + ((q7493.seg_2070 * 0.9) * (i_2100 / 44.));
+final double k_2103 = Js.n(Js.ch(q7493.rr_2065, (Object) (0.3), (Object) (0.52)));
+q7493.N_2068.push(new Arr(new Arr((Object) (q7493.O_2053.x + ((Js.cos(a_2101)) * k_2103)), (Object) (q7493.O_2053.y + ((Js.sin(a_2101)) * k_2103)), (Object) (q7493.O_2053.z + (Js.n(Js.ch(q7493.rr_2065, (Object) (-0.15), (Object) (0.12))))), (Object) (t_2102)), new Arr((Object) (((Js.cos(a_2101)) * 0.35) + 0.3), (Object) (((Js.sin(a_2101)) * 0.2) + (Js.n(Js.ch(q7493.rr_2065, (Object) (0.1), (Object) (0.6))))), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.1), (Object) (0.5)))), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.9), (Object) (1.7))))), new Arr((Object) (0.15 + (0.3 * (Js.pow((Js.n(Js.ch(q7493.r_2064))), 1.3)))), (Object) (Js.n(Js.ch(q7493.r_2064))), (Object) (((i_2100 % 3.) == 1.) ? 0.8 : 0.1), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.6), (Object) (1.05)))))));
 }
 }
 return Js.SEGUE;
     }
 
-    private Object mao_7266_3(final Q7266 q7266) {
+    private Object mao_7493_3(final Q7493 q7493) {
 
 {
 double i_2104 = 0.;
 for (; (i_2104 < 26.); i_2104 = i_2104 + 1.) {
-final double u_2105 = Js.n(Js.ch(q7266.rr_2065, (Object) (0.15), (Object) (1.)));
-final double a_2106 = (Js.n(Js.ch(q7266.r_2064))) * this.TAU_1871;
-final double t_2107 = q7266.INI_2060 + ((q7266.seg_2070 * 0.9) * (i_2104 / 26.));
-q7266.N_2068.push(new Arr(new Arr((Object) ((q7266.B_2054.x + ((q7266.O_2053.x - q7266.B_2054.x) * u_2105)) + ((Js.cos(a_2106)) * 0.2)), (Object) ((q7266.B_2054.y + ((q7266.O_2053.y - q7266.B_2054.y) * u_2105)) + ((Js.sin(a_2106)) * 0.2)), (Object) (q7266.B_2054.z + ((q7266.O_2053.z - q7266.B_2054.z) * u_2105)), (Object) (t_2107)), new Arr((Object) (((Js.cos(a_2106)) * 0.2) + 0.25), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.15), (Object) (0.5)))), (Object) (0.2), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.8), (Object) (1.4))))), new Arr((Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.14), (Object) (0.32)))), (Object) (Js.n(Js.ch(q7266.r_2064))), (Object) (((i_2104 % 3.) == 1.) ? 0.8 : 0.1), (Object) (Js.n(Js.ch(q7266.rr_2065, (Object) (0.6), (Object) (1.)))))));
+final double u_2105 = Js.n(Js.ch(q7493.rr_2065, (Object) (0.15), (Object) (1.)));
+final double a_2106 = (Js.n(Js.ch(q7493.r_2064))) * this.TAU_1871;
+final double t_2107 = q7493.INI_2060 + ((q7493.seg_2070 * 0.9) * (i_2104 / 26.));
+q7493.N_2068.push(new Arr(new Arr((Object) ((q7493.B_2054.x + ((q7493.O_2053.x - q7493.B_2054.x) * u_2105)) + ((Js.cos(a_2106)) * 0.2)), (Object) ((q7493.B_2054.y + ((q7493.O_2053.y - q7493.B_2054.y) * u_2105)) + ((Js.sin(a_2106)) * 0.2)), (Object) (q7493.B_2054.z + ((q7493.O_2053.z - q7493.B_2054.z) * u_2105)), (Object) (t_2107)), new Arr((Object) (((Js.cos(a_2106)) * 0.2) + 0.25), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.15), (Object) (0.5)))), (Object) (0.2), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.8), (Object) (1.4))))), new Arr((Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.14), (Object) (0.32)))), (Object) (Js.n(Js.ch(q7493.r_2064))), (Object) (((i_2104 % 3.) == 1.) ? 0.8 : 0.1), (Object) (Js.n(Js.ch(q7493.rr_2065, (Object) (0.6), (Object) (1.)))))));
 }
 }
-q7266.N2_2069.push(new Arr(new Arr((Object) (q7266.po_2057.x), (Object) (q7266.po_2057.y + 0.9), (Object) (q7266.po_2057.z), (Object) (q7266.T1_2062)), new Arr((Object) (0.), (Object) (0.5), (Object) (0.), (Object) (1.3)), new Arr((Object) (1.15), (Object) (Js.n(Js.ch(q7266.r_2064))), (Object) (0.05), (Object) (0.5))));
-q7266.l_2108 = Js.novo(this.Peca_1879, q7266.P_2051, q7266.I_2071, Geo.icosaedro(1., 1.), ("#define SIM\n#define AR 1.\n") + ((String) (p68.g(this.G_1874))), (String) (p69.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (3.), new Jo().copiaDe(this.m_palco.ALFA_966).com("depthWrite", (Object) (true)))));
-q7266.esf_2109 = Geo.esfera(1., 20., 14.);
-q7266.f_2110 = Js.novo(this.Peca_1879, q7266.P_2051, q7266.N_2068, q7266.esf_2109, (String) (p70.g(this.G_1874)), (String) (p71.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (2.), this.m_palco.ALFA_966)));
-q7266.f2_2111 = Js.novo(this.Peca_1879, q7266.P_2051, q7266.N2_2069, q7266.esf_2109, (String) (p72.g(this.G_1874)), (String) (p73.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (2.), this.m_palco.ALFA_966)));
-q7266.ka_2112 = this.m_golpes_mistica.camadas_7252(q7266.P_2051, q7266.N_2068, (Object) null);
-q7266.kb_2113 = this.m_golpes_mistica.camadas_7252(q7266.P_2051, q7266.N2_2069, (Object) null);
+q7493.N2_2069.push(new Arr(new Arr((Object) (q7493.po_2057.x), (Object) (q7493.po_2057.y + 0.9), (Object) (q7493.po_2057.z), (Object) (q7493.T1_2062)), new Arr((Object) (0.), (Object) (0.5), (Object) (0.), (Object) (1.3)), new Arr((Object) (1.15), (Object) (Js.n(Js.ch(q7493.r_2064))), (Object) (0.05), (Object) (0.5))));
+q7493.l_2108 = Js.novo(this.Peca_1879, q7493.P_2051, q7493.I_2071, Geo.icosaedro(1., 1.), ("#define SIM\n#define AR 1.\n") + ((String) (p68.g(this.G_1874))), (String) (p69.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (3.), new Jo().copiaDe(this.m_palco.ALFA_966).com("depthWrite", (Object) (true)))));
+q7493.esf_2109 = Geo.esfera(1., 20., 14.);
+q7493.f_2110 = Js.novo(this.Peca_1879, q7493.P_2051, q7493.N_2068, q7493.esf_2109, (String) (p70.g(this.G_1874)), (String) (p71.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (2.), this.m_palco.ALFA_966)));
+q7493.f2_2111 = Js.novo(this.Peca_1879, q7493.P_2051, q7493.N2_2069, q7493.esf_2109, (String) (p72.g(this.G_1874)), (String) (p73.g(this.G_1874)), new Arr(new Arr((Object) (0.), (Object) (2.), this.m_palco.ALFA_966)));
+q7493.ka_2112 = this.m_golpes_mistica.camadas_7479(q7493.P_2051, q7493.N_2068, (Object) null);
+q7493.kb_2113 = this.m_golpes_mistica.camadas_7479(q7493.P_2051, q7493.N2_2069, (Object) null);
 return Js.SEGUE;
     }
 
-    private Object mao_7266_4(final Q7266 q7266) {
+    private Object mao_7493_4(final Q7493 q7493) {
 
-return new Jo(F7, ((Fn) (eu7952, a7952) -> {
-final Object t_2114 = Js.arg(a7952, 0);
-final Object ol_2115 = Js.arg(a7952, 1);
+return new Jo(F7, ((Fn) (eu8203, a8203) -> {
+final Object t_2114 = Js.arg(a8203, 0);
+final Object ol_2115 = Js.arg(a8203, 1);
 final double i_2116 = (Js.b(ol_2115)) ? 1. : 0.;
-p76.pd((Jo) (p75.g((Jo) (p74.g(q7266.ka_2112)))), (Js.b(ol_2115)) ? 2.1 : 1.);
-p79.pd((Jo) (p78.g((Jo) (p77.g(q7266.ka_2112)))), (Js.b(ol_2115)) ? 0.62 : 1.);
-Js.nada(((V3) (p82.g((Jo) (p81.g((Jo) (p80.g(q7266.ka_2112))))))).copy(q7266.O_2053));
-Js.nada((((V3) (p85.g((Jo) (p84.g((Jo) (p83.g(q7266.ka_2112))))))).copy((Js.b(ol_2115)) ? q7266.O1_2055 : q7266.O_2053)).sub(q7266.O_2053));
-p86.c(q7266.ka_2112, t_2114, (Object) (!((Js.b(ol_2115)))));
-p87.c(q7266.kb_2113, t_2114);
-Js.nada((Tex) (p90.p((Jo) (p89.g((Jo) (p88.g(q7266.l_2108)))), (Tex) (q7266.tex_2099.get(i_2116)))));
-p96.pd((Jo) (p92.g((Jo) (p91.g(q7266.l_2108)))), p95.pd((Jo) (p94.g((Jo) (p93.g(q7266.f_2110)))), (Js.b(ol_2115)) ? 2.1 : 1.));
-p99.pd((Jo) (p98.g((Jo) (p97.g(q7266.f_2110)))), (Js.b(ol_2115)) ? 0.62 : 1.);
-Js.nada(((V3) (p102.g((Jo) (p101.g((Jo) (p100.g(q7266.f_2110))))))).copy(q7266.O_2053));
-Js.nada((((V3) (p105.g((Jo) (p104.g((Jo) (p103.g(q7266.f_2110))))))).copy((Js.b(ol_2115)) ? q7266.O1_2055 : q7266.O_2053)).sub(q7266.O_2053));
-p106.c(q7266.l_2108, t_2114, (Object) (true));
-p107.c(q7266.f_2110, t_2114, (Object) (true));
-p108.c(q7266.f2_2111, t_2114, (Object) (true));
+p76.pd((Jo) (p75.g((Jo) (p74.g(q7493.ka_2112)))), (Js.b(ol_2115)) ? 2.1 : 1.);
+p79.pd((Jo) (p78.g((Jo) (p77.g(q7493.ka_2112)))), (Js.b(ol_2115)) ? 0.62 : 1.);
+Js.nada(((V3) (p82.g((Jo) (p81.g((Jo) (p80.g(q7493.ka_2112))))))).copy(q7493.O_2053));
+Js.nada((((V3) (p85.g((Jo) (p84.g((Jo) (p83.g(q7493.ka_2112))))))).copy((Js.b(ol_2115)) ? q7493.O1_2055 : q7493.O_2053)).sub(q7493.O_2053));
+p86.c(q7493.ka_2112, t_2114, (Object) (!((Js.b(ol_2115)))));
+p87.c(q7493.kb_2113, t_2114);
+Js.nada((Tex) (p90.p((Jo) (p89.g((Jo) (p88.g(q7493.l_2108)))), (Tex) (q7493.tex_2099.get(i_2116)))));
+p96.pd((Jo) (p92.g((Jo) (p91.g(q7493.l_2108)))), p95.pd((Jo) (p94.g((Jo) (p93.g(q7493.f_2110)))), (Js.b(ol_2115)) ? 2.1 : 1.));
+p99.pd((Jo) (p98.g((Jo) (p97.g(q7493.f_2110)))), (Js.b(ol_2115)) ? 0.62 : 1.);
+Js.nada(((V3) (p102.g((Jo) (p101.g((Jo) (p100.g(q7493.f_2110))))))).copy(q7493.O_2053));
+Js.nada((((V3) (p105.g((Jo) (p104.g((Jo) (p103.g(q7493.f_2110))))))).copy((Js.b(ol_2115)) ? q7493.O1_2055 : q7493.O_2053)).sub(q7493.O_2053));
+p106.c(q7493.l_2108, t_2114, (Object) (true));
+p107.c(q7493.f_2110, t_2114, (Object) (true));
+p108.c(q7493.f2_2111, t_2114, (Object) (true));
 return null;
 }));
 
     }
 
-    private Object simula_7950_1(final Q7950 q7950) {
+    private Object simula_8201_1(final Q8201 q8201) {
 
-q7950.H_2000 = (Math.ceil(q7950.FIM_1999 / this.PASSO_1873)) + 2.;
-q7950.W_2001 = (double) q7950.L_1997.n;
-q7950.A_2002 = new Num.F32((Object) ((q7950.W_2001 * q7950.H_2000) * 4.));
-q7950.ch_2003 = ((Fn) (e_, a_) -> (Object) (this.m_mundo.chao_7072(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)))));
-q7950.sub_2004 = 2.;
-q7950.dt_2005 = this.PASSO_1873 / q7950.sub_2004;
+q8201.H_2000 = (Math.ceil(q8201.FIM_1999 / this.PASSO_1873)) + 2.;
+q8201.W_2001 = (double) q8201.L_1997.n;
+q8201.A_2002 = new Num.F32((Object) ((q8201.W_2001 * q8201.H_2000) * 4.));
+q8201.ch_2003 = ((Fn) (e_, a_) -> (Object) (this.m_mundo.chao_7299(Js.n(Js.arg(a_, 0)),Js.n(Js.arg(a_, 1)))));
+q8201.sub_2004 = 2.;
+q8201.dt_2005 = this.PASSO_1873 / q8201.sub_2004;
 return Js.SEGUE;
     }
 
-    private Object simula_7950_2(final Q7950 q7950) {
+    private Object simula_8201_2(final Q8201 q8201) {
 
-q7950.L_1997.forEach(((Fn) (eu8324, a8324) -> {
-final Object l_2006 = Js.arg(a8324, 0);
-final Object i_2007 = Js.arg(a8324, 1);
-final Arr d9032 = (Arr) (p142.g(l_2006));
-double x_2008 = Js.n(d9032.get(0.));
-double y_2009 = Js.n(d9032.get(1.));
-double z_2010 = Js.n(d9032.get(2.));
-final Arr d9033 = (Arr) (p143.g(l_2006));
-double vx_2011 = Js.n(d9033.get(0.));
-double vy_2012 = Js.n(d9033.get(1.));
-double vz_2013 = Js.n(d9033.get(2.));
+q8201.L_1997.forEach(((Fn) (eu8593, a8593) -> {
+final Object l_2006 = Js.arg(a8593, 0);
+final Object i_2007 = Js.arg(a8593, 1);
+final Arr d9309 = (Arr) (p142.g(l_2006));
+double x_2008 = Js.n(d9309.get(0.));
+double y_2009 = Js.n(d9309.get(1.));
+double z_2010 = Js.n(d9309.get(2.));
+final Arr d9310 = (Arr) (p143.g(l_2006));
+double vx_2011 = Js.n(d9310.get(0.));
+double vy_2012 = Js.n(d9310.get(1.));
+double vz_2013 = Js.n(d9310.get(2.));
 double an_2014 = 0.;
 double w_2015 = p144.d(l_2006);
 double deita_2016 = 0.;
@@ -667,24 +667,24 @@ final double o0_2019 = (Js.b(p147.g(l_2006))) ? 0. : (0.9 - (0.75 * (p146.d(l_20
 final double ar_2020 = 2.6 - (1.5 * (p148.d(l_2006)));
 {
 double j_2021 = 0.;
-for (; (j_2021 < q7950.H_2000); j_2021 = j_2021 + 1.) {
-final double o_2022 = (Js.n((Js.soma((Object) (j_2021 * q7950.W_2001), i_2007)))) * 4.;
-q7950.A_2002.put(o_2022, x_2008);
-q7950.A_2002.put(o_2022 + 1., y_2009);
-q7950.A_2002.put(o_2022 + 2., z_2010);
-q7950.A_2002.put(o_2022 + 3., (Math.floor((an_2014 + 40.) * 50.)) + (0.48 * deita_2016));
+for (; (j_2021 < q8201.H_2000); j_2021 = j_2021 + 1.) {
+final double o_2022 = (Js.n((Js.soma((Object) (j_2021 * q8201.W_2001), i_2007)))) * 4.;
+q8201.A_2002.put(o_2022, x_2008);
+q8201.A_2002.put(o_2022 + 1., y_2009);
+q8201.A_2002.put(o_2022 + 2., z_2010);
+q8201.A_2002.put(o_2022 + 3., (Math.floor((an_2014 + 40.) * 50.)) + (0.48 * deita_2016));
 if ((((j_2021 + 1.) * this.PASSO_1873) < (p149.d(l_2006)))) {
 continue;
 }
 {
 double k_2023 = 0.;
-for (; (k_2023 < q7950.sub_2004); k_2023 = k_2023 + 1.) {
-final double t_2024 = (j_2021 * this.PASSO_1873) + (k_2023 * q7950.dt_2005);
+for (; (k_2023 < q8201.sub_2004); k_2023 = k_2023 + 1.) {
+final double t_2024 = (j_2021 * this.PASSO_1873) + (k_2023 * q8201.dt_2005);
 {
-final Arr l9034 = q7950.GS_1998;
-for (int i9034 = 0; i9034 < l9034.n; i9034++) {
-final Jo q_2025 = (Jo) (l9034.a[i9034]);
-if (((t_2024 >= (p150.d(q_2025))) && (t_2024 < ((p151.d(q_2025)) + q7950.dt_2005)))) {
+final Arr l9311 = q8201.GS_1998;
+for (int i9311 = 0; i9311 < l9311.n; i9311++) {
+final Jo q_2025 = (Jo) (l9311.a[i9311]);
+if (((t_2024 >= (p150.d(q_2025))) && (t_2024 < ((p151.d(q_2025)) + q8201.dt_2005)))) {
 final double dx_2026 = x_2008 - (((V3) (p152.g(q_2025))).x);
 final double dy_2027 = y_2009 - (((V3) (p153.g(q_2025))).y);
 final double dz_2028 = z_2010 - (((V3) (p154.g(q_2025))).z);
@@ -700,39 +700,39 @@ deita_2016 = 0.;
 }
 }
 }
-final double alt_2031 = this.m_mundo.chao_7072(x_2008, z_2010);
+final double alt_2031 = this.m_mundo.chao_7299(x_2008, z_2010);
 final boolean solo_2032 = y_2009 <= ((alt_2031 + ((p162.d(l_2006)) * 0.3)) + 0.002);
 final double n_2033 = solo_2032 ? 0.12 : 1.;
 final double tu_2034 = 1.1 - (0.7 * (p163.d(l_2006)));
 final double ux_2035 = n_2033 * ((0.55 + (tu_2034 * (((Js.sin(((y_2009 * 2.3) + (t_2024 * 1.7)) + (z_2010 * 1.1))) + (0.6 * (Js.sin(((z_2010 * 3.7) - (t_2024 * 2.3)) + s_2017))))))));
 final double uy_2036 = ((n_2033 * tu_2034) * 0.75) * (Js.sin((((x_2008 * 2.1) + (t_2024 * 1.3)) + (z_2010 * 1.9)) + (s_2017 * 0.3)));
 final double uz_2037 = n_2033 * ((0.25 + (tu_2034 * (((Js.sin(((x_2008 * 2.6) - (t_2024 * 1.5)) + (y_2009 * 1.3))) + (0.5 * (Js.sin(((x_2008 * 4.1) + (t_2024 * 2.1)) + s_2017))))))));
-final double e_2038 = 1. - (Js.exp((-(solo_2032 ? 7. : ar_2020)) * q7950.dt_2005));
+final double e_2038 = 1. - (Js.exp((-(solo_2032 ? 7. : ar_2020)) * q8201.dt_2005));
 vx_2011 = vx_2011 + ((ux_2035 - vx_2011) * e_2038);
 vz_2013 = vz_2013 + ((uz_2037 - vz_2013) * e_2038);
-vy_2012 = vy_2012 + (((uy_2036 - vy_2012) * ((1. - (Js.exp((-ar_2020) * q7950.dt_2005))))) - (g_2018 * q7950.dt_2005));
-if (((Js.b(o0_2019)) && (t_2024 < (p164.d((Jo) (q7950.GS_1998.get(0.))))))) {
-final V3 c_2039 = (V3) (p165.g((Jo) (q7950.GS_1998.get(0.))));
+vy_2012 = vy_2012 + (((uy_2036 - vy_2012) * ((1. - (Js.exp((-ar_2020) * q8201.dt_2005))))) - (g_2018 * q8201.dt_2005));
+if (((Js.b(o0_2019)) && (t_2024 < (p164.d((Jo) (q8201.GS_1998.get(0.))))))) {
+final V3 c_2039 = (V3) (p165.g((Jo) (q8201.GS_1998.get(0.))));
 final double dx_2040 = x_2008 - c_2039.x;
 final double dy_2041 = y_2009 - c_2039.y;
 final double d_2042 = (Js.hypot(dx_2040, dy_2041)) + 0.1;
-final double k_2043 = ((o0_2019 * 9.) * (Math.max(0., 1. - (d_2042 / 1.3)))) * q7950.dt_2005;
+final double k_2043 = ((o0_2019 * 9.) * (Math.max(0., 1. - (d_2042 / 1.3)))) * q8201.dt_2005;
 vx_2011 = vx_2011 + (((((-dy_2041) / d_2042) - ((0.55 * dx_2040) / d_2042))) * k_2043);
 vy_2012 = vy_2012 + (((((dx_2040 / d_2042) - ((0.55 * dy_2041) / d_2042)) + 0.35)) * k_2043);
 }
-double nx_2044 = x_2008 + (vx_2011 * q7950.dt_2005);
-double ny_2045 = y_2009 + (vy_2012 * q7950.dt_2005);
-double nz_2046 = z_2010 + (vz_2013 * q7950.dt_2005);
+double nx_2044 = x_2008 + (vx_2011 * q8201.dt_2005);
+double ny_2045 = y_2009 + (vy_2012 * q8201.dt_2005);
+double nz_2046 = z_2010 + (vz_2013 * q8201.dt_2005);
 final double r_2047 = (p166.d(l_2006)) * 0.3;
-if ((((ny_2045 < ((this.m_mundo.chao_7072(nx_2044, z_2010)) + r_2047)) && (y_2009 > alt_2031)) && ((this.m_mundo.chao_7072(nx_2044, z_2010)) > y_2009))) {
+if ((((ny_2045 < ((this.m_mundo.chao_7299(nx_2044, z_2010)) + r_2047)) && (y_2009 > alt_2031)) && ((this.m_mundo.chao_7299(nx_2044, z_2010)) > y_2009))) {
 vx_2011 = vx_2011 * (-0.35);
 nx_2044 = x_2008;
 }
-if (((ny_2045 < ((this.m_mundo.chao_7072(nx_2044, nz_2046)) + r_2047)) && ((this.m_mundo.chao_7072(nx_2044, nz_2046)) > y_2009))) {
+if (((ny_2045 < ((this.m_mundo.chao_7299(nx_2044, nz_2046)) + r_2047)) && ((this.m_mundo.chao_7299(nx_2044, nz_2046)) > y_2009))) {
 vz_2013 = vz_2013 * (-0.35);
 nz_2046 = z_2010;
 }
-final double c_2048 = (this.m_mundo.chao_7072(nx_2044, nz_2046)) + r_2047;
+final double c_2048 = (this.m_mundo.chao_7299(nx_2044, nz_2046)) + r_2047;
 if ((ny_2045 < c_2048)) {
 ny_2045 = c_2048;
 if ((vy_2012 < (-0.9))) {
@@ -740,20 +740,20 @@ vy_2012 = vy_2012 * ((-0.34) * ((0.5 + (0.5 * (p167.d(l_2006))))));
 w_2015 = ((-w_2015) * 0.6) + (vx_2011 * 3.);
 } else {
 vy_2012 = 0.;
-w_2015 = w_2015 * (Js.exp((-9.) * q7950.dt_2005));
-deita_2016 = Math.min(1., deita_2016 + (q7950.dt_2005 * 6.));
+w_2015 = w_2015 * (Js.exp((-9.) * q8201.dt_2005));
+deita_2016 = Math.min(1., deita_2016 + (q8201.dt_2005 * 6.));
 }
 vx_2011 = vx_2011 * 0.8;
 vz_2013 = vz_2013 * 0.8;
 } else {
 if ((ny_2045 > (c_2048 + 0.05))) {
-deita_2016 = Math.max(0., deita_2016 - (q7950.dt_2005 * 8.));
+deita_2016 = Math.max(0., deita_2016 - (q8201.dt_2005 * 8.));
 }
 }
 x_2008 = nx_2044;
 y_2009 = ny_2045;
 z_2010 = nz_2046;
-an_2014 = an_2014 + (w_2015 * q7950.dt_2005);
+an_2014 = an_2014 + (w_2015 * q8201.dt_2005);
 }
 }
 }
@@ -763,11 +763,11 @@ return null;
 return Js.SEGUE;
     }
 
-    private Object simula_7950_3(final Q7950 q7950) {
+    private Object simula_8201_3(final Q8201 q8201) {
 
-q7950.q_2049 = Tex.dados(q7950.A_2002, q7950.W_2001, q7950.H_2000, Tc.RGBAFormat, Tc.FloatType);
-q7950.q_2049.needsUpdate = true;
-return (Object) (q7950.q_2049);
+q8201.q_2049 = Tex.dados(q8201.A_2002, q8201.W_2001, q8201.H_2000, Tc.RGBAFormat, Tc.FloatType);
+q8201.q_2049.needsUpdate = true;
+return (Object) (q8201.q_2049);
 
     }
 
@@ -813,71 +813,71 @@ Js.nada((String) (p6.p(this.G_1874, this.BASE_1860 + ((String) (Js.texto("unifor
     private void inicio3() {
 {
 this.Peca_1879 = new Classe(null)
-.faz(((Fn) (eu7253, a7253) -> {
-final Object P_1880 = Js.arg(a7253, 0);
-final Object L_1881 = Js.arg(a7253, 1);
-final Object geo_1882 = Js.arg(a7253, 2);
-final Object V_1883 = Js.arg(a7253, 3);
-final Object F_1884 = Js.arg(a7253, 4);
-final Arr capas_1885 = Js.arg(a7253, 5) == null ? (new Arr(new Arr((Object) (0.), (Object) (0.), new Jo()))) : ((Arr) (Js.arg(a7253, 5)));
-final Object tiro_1886 = Js.arg(a7253, 6);
+.faz(((Fn) (eu7480, a7480) -> {
+final Object P_1880 = Js.arg(a7480, 0);
+final Object L_1881 = Js.arg(a7480, 1);
+final Object geo_1882 = Js.arg(a7480, 2);
+final Object V_1883 = Js.arg(a7480, 3);
+final Object F_1884 = Js.arg(a7480, 4);
+final Arr capas_1885 = Js.arg(a7480, 5) == null ? (new Arr(new Arr((Object) (0.), (Object) (0.), new Jo()))) : ((Arr) (Js.arg(a7480, 5)));
+final Object tiro_1886 = Js.arg(a7480, 6);
 final Jo A_1887 = new Jo();
 final double n_1888 = Js.tam(L_1881);
 {
-final Arr l8886 = new Arr(new Arr("iA", (Object) (0.)), new Arr("iB", (Object) (1.)), new Arr("iC", (Object) (2.)));
-for (int i8886 = 0; i8886 < l8886.n; i8886++) {
-final Object d8887 = l8886.a[i8886];
-final String k_1889 = (String) (Js.get(d8887, 0.));
-final double i_1890 = Js.n(Js.get(d8887, 1.));
+final Arr l9161 = new Arr(new Arr("iA", (Object) (0.)), new Arr("iB", (Object) (1.)), new Arr("iC", (Object) (2.)));
+for (int i9161 = 0; i9161 < l9161.n; i9161++) {
+final Object d9162 = l9161.a[i9161];
+final String k_1889 = (String) (Js.get(d9162, 0.));
+final double i_1890 = Js.n(Js.get(d9162, 1.));
 Js.nada((Num.F32) (Js.put(A_1887, k_1889, new Num.F32((Object) (n_1888 * 4.)))));
-p7.c(L_1881, ((Fn) (eu7256, a7256) -> {
-final Object l_1891 = Js.arg(a7256, 0);
-final Object j_1892 = Js.arg(a7256, 1);
+p7.c(L_1881, ((Fn) (eu7483, a7483) -> {
+final Object l_1891 = Js.arg(a7483, 0);
+final Object j_1892 = Js.arg(a7483, 1);
 return ((Num.F32) (Js.get(A_1887, k_1889))).set((Arr) (Js.get(l_1891, i_1890)), (Js.n(j_1892)) * 4.);
 }));
 }
 }
-p9.pd(eu7253, Js.minDe(Js.junta(Js.esp((Arr) (p8.c(L_1881, ((Fn) (eu7257, a7257) -> {
-final Object l_1893 = Js.arg(a7257, 0);
+p9.pd(eu7480, Js.minDe(Js.junta(Js.esp((Arr) (p8.c(L_1881, ((Fn) (eu7484, a7484) -> {
+final Object l_1893 = Js.arg(a7484, 0);
 return (Object) (Js.n(((Arr) (Js.get(l_1893, 0.))).get(3.)));
 })))))));
-Js.nada((Jo) (p10.p(eu7253, new Jo(F0, new Jo(F1, (Object) (-9.)), new Jo(F1, tiro_1886), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (1.)), new Jo(F1, new V3()), new Jo(F1, new V3()), new Jo(F1, (Object) null)))));
-Js.nada((Arr) (p15.p(eu7253, capas_1885.map(((Fn) (eu7258, a7258) -> {
-final Object a7258_0 = Js.arg(a7258, 0);
-final double c_1894 = Js.n(Js.get(a7258_0, 0.));
-final double ord_1895 = Js.n(Js.get(a7258_0, 1.));
-final Jo o_1896 = (Jo) (Js.get(a7258_0, 2.));
-final Object g0_1897 = Js.get(a7258_0, 3.);
+Js.nada((Jo) (p10.p(eu7480, new Jo(F0, new Jo(F1, (Object) (-9.)), new Jo(F1, tiro_1886), new Jo(F1, (Object) (1.)), new Jo(F1, (Object) (1.)), new Jo(F1, new V3()), new Jo(F1, new V3()), new Jo(F1, (Object) null)))));
+Js.nada((Arr) (p15.p(eu7480, capas_1885.map(((Fn) (eu7485, a7485) -> {
+final Object a7485_0 = Js.arg(a7485, 0);
+final double c_1894 = Js.n(Js.get(a7485_0, 0.));
+final double ord_1895 = Js.n(Js.get(a7485_0, 1.));
+final Jo o_1896 = (Jo) (Js.get(a7485_0, 2.));
+final Object g0_1897 = Js.get(a7485_0, 3.);
 final Object b_1898 = Js.b(g0_1897) ? g0_1897 : geo_1882;
 final Geo g_1899 = Geo.copias();
 g_1899.index = (At) (p11.g(b_1898));
-for (String s8888 : Js.nomes((Jo) (p12.g(b_1898)))) {
-final String k_1900 = s8888;
+for (String s9163 : Js.nomes((Jo) (p12.g(b_1898)))) {
+final String k_1900 = s9163;
 g_1899.setAttribute(k_1900, (At) (Js.get((Jo) (p13.g(b_1898)), k_1900)));
 }
-for (String s8889 : Js.nomes(A_1887)) {
-final String k_1901 = s8889;
+for (String s9164 : Js.nomes(A_1887)) {
+final String k_1901 = s9164;
 g_1899.setAttribute(k_1901, At.copia((Num.F32) (Js.get(A_1887, k_1901)), 4.));
 }
 g_1899.instanceCount = n_1888;
-return this.m_palco.bota_7153(g_1899, this.m_fx.mat_7130(new Jo().com("vertexShader", this.def_7261((String) (V_1883), c_1894)).com("fragmentShader", this.def_7261((String) (F_1884), c_1894)).com("uniforms", (Jo) (p14.g(eu7253))).copiaDe(o_1896)), (Object) (ord_1895), (Object) null);
+return this.m_palco.bota_7380(g_1899, this.m_fx.mat_7357(new Jo().com("vertexShader", this.def_7488((String) (V_1883), c_1894)).com("fragmentShader", this.def_7488((String) (F_1884), c_1894)).com("uniforms", (Jo) (p14.g(eu7480))).copiaDe(o_1896)), (Object) (ord_1895), (Object) null);
 })))));
 return null;
 }))
-.m("em", ((Fn) (eu7262, a7262) -> {
-final Object t_1902 = Js.arg(a7262, 0);
-final Object vê_1903 = Js.arg(a7262, 1);
-p18.p((Jo) (p17.g((Jo) (p16.g(eu7262)))), t_1902);
-Js.nada(((Arr) (p19.g(eu7262))).forEach(((Fn) (eu7263, a7263) -> {
+.m("em", ((Fn) (eu7489, a7489) -> {
+final Object t_1902 = Js.arg(a7489, 0);
+final Object vê_1903 = Js.arg(a7489, 1);
+p18.p((Jo) (p17.g((Jo) (p16.g(eu7489)))), t_1902);
+Js.nada(((Arr) (p19.g(eu7489))).forEach(((Fn) (eu7490, a7490) -> {
 Object Ot0 = null;
-final Object m_1904 = Js.arg(a7263, 0);
-return p21.p(m_1904, Js.b((Ot0 = vê_1903)) ? ((Object) ((Js.n(t_1902)) > (p20.d(eu7262)))) : Ot0);
+final Object m_1904 = Js.arg(a7490, 0);
+return p21.p(m_1904, Js.b((Ot0 = vê_1903)) ? ((Object) ((Js.n(t_1902)) > (p20.d(eu7489)))) : Ot0);
 })));
 return null;
 }));
 }
 {
-this.Pretos_2137 = new Jo(F2, ((Fn) (e_, a_) -> this.tiro_7264((Jo) (Js.arg(a_, 0)),Js.arg(a_, 1))), ((Fn) (e_, a_) -> this.runa_7265(Js.arg(a_, 0),Js.arg(a_, 1))), ((Fn) (e_, a_) -> this.mao_7266((Jo) (Js.arg(a_, 0)),Js.arg(a_, 1))), ((Fn) (e_, a_) -> this.solta_7267((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)),(Arr) (Js.arg(a_, 2)),Js.n(Js.arg(a_, 3)),Js.arg(a_, 4))), ((Fn) (e_, a_) -> this.fumo_7268((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)),Js.arg(a_, 2),Js.arg(a_, 3))), ((Fn) (e_, a_) -> this.sorte_7269((Jo) (Js.arg(a_, 0)))), this.G_1874);
+this.Pretos_2137 = new Jo(F2, ((Fn) (e_, a_) -> this.tiro_7491((Jo) (Js.arg(a_, 0)),Js.arg(a_, 1))), ((Fn) (e_, a_) -> this.runa_7492(Js.arg(a_, 0),Js.arg(a_, 1))), ((Fn) (e_, a_) -> this.mao_7493((Jo) (Js.arg(a_, 0)),Js.arg(a_, 1))), ((Fn) (e_, a_) -> this.solta_7494((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)),(Arr) (Js.arg(a_, 2)),Js.n(Js.arg(a_, 3)),Js.arg(a_, 4))), ((Fn) (e_, a_) -> this.fumo_7495((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)),Js.arg(a_, 2),Js.arg(a_, 3))), ((Fn) (e_, a_) -> this.sorte_7496((Jo) (Js.arg(a_, 0)))), this.G_1874);
 }
     }
 }

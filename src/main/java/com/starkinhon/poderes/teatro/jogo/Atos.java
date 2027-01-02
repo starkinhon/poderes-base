@@ -3,7 +3,9 @@ package com.starkinhon.poderes.teatro.jogo;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.DoubleConsumer;
@@ -63,6 +65,7 @@ public final class Atos {
         private double soltaEm = -1;
         private Runnable solta;
         private final List<Runnable> larguem = new ArrayList<>();
+        private final Set<LivingEntity> presos = new HashSet<>();
         private final List<java.util.function.Consumer<Ato>> prontos = new ArrayList<>();
 
         private Ato(Cena cena, ServerLevel mundo, LivingEntity dono, LivingEntity alvo, double certo) {
@@ -119,8 +122,7 @@ public final class Atos {
                 if (livre) return;
                 // a folga cobre as paradas de impacto; quem solta é a hora t1
                 Runnable larga = Freeze.holdLookFree(alvo, (int) Math.ceil((t1 - t0) * 20) + 60, age -> firme(alvo, lugarAlvo()));
-                larguem.add(larga);
-                em(t1, larga);
+                segura(alvo, larga, t1);
             });
             return this;
         }
@@ -132,10 +134,17 @@ public final class Atos {
                     Vec3 l = onde.apply(Math.min(agora(), t1));
                     return firme(quem, ponto(l.x, l.y, l.z));
                 });
-                larguem.add(larga);
-                em(t1, larga);
+                segura(quem, larga, t1);
             });
         }
+        private void segura(LivingEntity quem, Runnable larga, double ate) {
+            presos.add(quem);
+            Runnable tudo = () -> { larga.run(); presos.remove(quem); };
+            larguem.add(tudo);
+            em(ate, tudo);
+        }
+        /** O corpo dessa pessoa está na mão deste golpe agora. */
+        public boolean segura(LivingEntity quem) { return presos.contains(quem); }
 
         public double agora() {
             double s = tick() / 20.;

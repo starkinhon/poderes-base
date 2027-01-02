@@ -263,7 +263,7 @@ final class Bots {
                 .then(Commands.literal("armas").then(Commands.argument("nota", StringArgumentType.greedyString()).executes(c -> {
                     StringBuilder t = new StringBuilder();
                     for (Bot b : BOTS.values()) {
-                        t.append(" | ").append(b.nome).append(' ').append(Math.round(b.p.getHealth())).append(b.p.isAlive() ? "" : " morto").append(" mao=").append(b.p.getInventory().selected).append(':');
+                        t.append(" | ").append(b.nome).append(' ').append(Math.round(b.p.getHealth())).append(" @").append(b.p.blockPosition().toShortString().replace(" ", "")).append(b.p.isAlive() ? "" : " morto").append(" mao=").append(b.p.getInventory().selected).append(':');
                         for (int i = 0; i < b.p.getInventory().getContainerSize(); i++) if (!b.p.getInventory().getItem(i).isEmpty()) t.append(' ').append(i).append('=').append(b.p.getInventory().getItem(i).getItem());
                     }
                     for (var i : c.getSource().getServer().overworld().getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.item.ItemEntity.class), q -> true)) t.append(" | chão ").append(i.getItem().getItem());

@@ -56,7 +56,7 @@ public final class SoulsEnd {
         Elenco.registra(ID, "rtra", "tra", () -> { var t = new com.starkinhon.soulsend.gerado.rtra.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "rdama", "dama", () -> { var t = new com.starkinhon.soulsend.gerado.rdama.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         com.starkinhon.poderes.teatro.jogo.Atos.cara = (c, q) -> !q.equals("fim") && Estoque.ehFim(c) ? "r" + q : q;
-        com.starkinhon.poderes.power.PowerLogic.before = (p, tecla) -> Estoque.travado(p, tecla) || Arma.falta(p, tecla);
+        com.starkinhon.poderes.power.PowerLogic.before = (p, tecla) -> Estoque.travado(p, tecla) || Casca.tecla(p, tecla) || Arma.falta(p, tecla);
         Powers.register(Clarao.poder());
         Powers.register(Vanguarda.poder());
         Powers.register(Mestre.poder());
@@ -90,7 +90,7 @@ public final class SoulsEnd {
             Trapaceiro.esquece();
         });
         jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.voltou(p); Fim.devolve(p); Personagens.entrou(p); Estoque.entrou(p); } });
-        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.caiu(p); Personagens.saiu(p); Arma.saiu(p); } });
+        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.caiu(p); Personagens.saiu(p); Arma.saiu(p); Recusa.saiu(p); } });
         jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
         // quem está oculto não faz barulho nem é achado pelos bichos
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });

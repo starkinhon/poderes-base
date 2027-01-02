@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** O que as telas sabem de cada um dos seis: cor, pele, pose e golpes (na ordem da lista). */
 record Elencado(String id, double matiz, double tom, int[][] cor, boolean fino, Pose pose, List<Golpe> golpes) {
-    /** slot = o da base (0-3 Z X C V, 7 B, 8-12 com Shift); segura = o jeito segurado da mesma tecla. */
+    /** slot = o da base (0-3 Z X C V, 7 B, 8-12 com Shift); segura = o outro jeito da mesma tecla: segurando, ou (com Shift) a Recusa do Fim quando a vida chega no fim. */
     record Golpe(String arte, int slot, boolean segura, String texto) {
         ResourceLocation icone() { return tex("ic/" + arte); }
         /** A hora em que essa técnica chega nas teclas do Fim durante o roubo, em segundos da cena. */
@@ -23,7 +23,7 @@ record Elencado(String id, double matiz, double tom, int[][] cor, boolean fino, 
 
     static final Pose PARADO = new Pose(new double[]{3, 0, 4}, new double[]{-3, 0, 4}, new double[]{-3, 2}, new double[]{3, 2}, 0);
     static final List<Elencado> TODOS = List.of(
-            um("fim", 128, .62, false, new Pose(new double[]{8, 0, 22}, new double[]{8, 0, 22}, new double[]{-5, 8}, new double[]{5, 8}, -6), "fim_canhao 0", "fim_chuva 0 s", "fim_devora 8", "fim_congela 1", "fim_apaga 9", "fim_agarra 2", "fim_passo 10", "fim_decreto 7", "fim_sifao 12", "fim_portais 3", "fim_recusa 11"),
+            um("fim", 128, .62, false, new Pose(new double[]{8, 0, 22}, new double[]{8, 0, 22}, new double[]{-5, 8}, new double[]{5, 8}, -6), "fim_canhao 0", "fim_chuva 0 s", "fim_devora 8", "fim_congela 1", "fim_apaga 9", "fim_agarra 2", "fim_passo 10", "fim_decreto 7", "fim_sifao 12", "fim_portais 3", "fim_rompe 11", "fim_recusa 11 fim"),
             um("clarao", 212, .62, false, new Pose(new double[]{50, 44, 0}, new double[]{44, -46, 0}, new double[]{-4, 5}, new double[]{4, 5}, 0), "cla_z 0", "cla_x 1", "cla_c 2", "cla_b 7", "cla_v 3"),
             um("vanguarda", 216, .24, false, new Pose(new double[]{62, 16, 0}, new double[]{76, -34, 0}, new double[]{-16, 6}, new double[]{16, 6}, 0), "van_z 0", "van_x 1", "van_c 2", "van_b 7", "van_v 3"),
             um("mestre", 224, .72, false, new Pose(new double[]{150, -20, 0}, new double[]{-6, 0, 14}, new double[]{-10, 8}, new double[]{12, 8}, 8), "mes_z 0", "mes_zg 8", "mes_x 1", "mes_c 2", "mes_b 7", "mes_v 3"),
@@ -34,7 +34,7 @@ record Elencado(String id, double matiz, double tom, int[][] cor, boolean fino, 
         return new Elencado(id, h, s, Papel.rampa(h, s), fino, pose, java.util.Arrays.stream(golpes).map(g -> {
             String[] q = g.split(" ");
             boolean segura = q.length > 2;
-            return new Golpe(q[0], Integer.parseInt(q[1]), segura, "soulsend.golpe." + id + "." + (segura ? "segura_" : "") + q[1]);
+            return new Golpe(q[0], Integer.parseInt(q[1]), segura, "soulsend.golpe." + id + "." + (segura ? q[2].equals("s") ? "segura_" : q[2] + "_" : "") + q[1]);
         }).toList());
     }
     static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, "textures/telas/" + n + ".png"); }

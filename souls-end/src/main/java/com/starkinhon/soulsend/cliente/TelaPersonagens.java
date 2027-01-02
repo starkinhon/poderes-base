@@ -139,7 +139,7 @@ final class TelaPersonagens extends Screen {
     }
     private static String teclas(Golpe q) {
         String s = Keybinds.nome(q.slot());
-        return q.segura() ? txt("segurar", s) : q.slot() >= 8 ? "Shift+" + s : s;
+        return q.slot() >= 8 ? "Shift+" + s : q.segura() ? txt("segurar", s) : s;
     }
 
     private void escolher() {

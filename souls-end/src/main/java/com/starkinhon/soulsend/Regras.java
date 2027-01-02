@@ -119,9 +119,9 @@ final class Regras {
 
     static void lento(LivingEntity v, int ticks, int nivel) { v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, nivel, false, false)); }
 
-    /** O alvo ainda está a essa distância do lugar onde o golpe o espera (no chão, sem contar a altura até 3). */
+    /** O alvo ainda está a essa distância do lugar onde o golpe o espera (no chão, sem contar a altura até 3), e pode ser pego: quem acabou de escapar não é agarrado. */
     static boolean perto(Ato a, Vec3 onde, double folga) {
-        if (a.alvo == null || !a.alvo.isAlive() || !Combat.isTarget(a.alvo, a.dono)) return false;
+        if (a.alvo == null || !a.alvo.isAlive() || !Combat.isTarget(a.alvo, a.dono) || com.starkinhon.poderes.combat.Intangible.untouchableBy(a.alvo, a.dono)) return false;
         Vec3 d = a.alvo.position().subtract(onde);
         return Math.hypot(d.x, d.z) <= folga && Math.abs(d.y) < 3.5;
     }

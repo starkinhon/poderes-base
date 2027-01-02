@@ -1927,6 +1927,62 @@
    }
   ]
  },
+ "fim.sr_apanha_1": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_apanha_1"
+   }
+  ]
+ },
+ "fim.sr_apanha_2": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_apanha_2"
+   }
+  ]
+ },
+ "fim.sr_apanha_3": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_apanha_3"
+   }
+  ]
+ },
+ "fim.sr_apanha_4": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_apanha_4"
+   }
+  ]
+ },
+ "fim.sr_apanha_5": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_apanha_5"
+   }
+  ]
+ },
+ "fim.sr_fecha": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_fecha"
+   }
+  ]
+ },
+ "fim.sr_parte": {
+  "sounds": [
+   {
+    "attenuation_distance": 80,
+    "name": "soulsend:fim/sr_parte"
+   }
+  ]
+ },
  "fim.sv_boia": {
   "sounds": [
    {

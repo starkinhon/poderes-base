@@ -13,7 +13,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.starkinhon.poderes.client.teatro.Teatro;
 import com.starkinhon.soulsend.Personagens;
 import com.starkinhon.soulsend.Dupla;
-import com.starkinhon.poderes.client.TeclasDoAnfitriao;
 import com.starkinhon.poderes.power.Anfitriao;
 
 import net.minecraft.client.KeyMapping;
@@ -48,8 +47,8 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class NoCliente {
     // antes de qualquer tecla existir: junto do Souls são as dele
     static { if (Dupla.junto()) LivroDoSouls.entra(); }
-    /** Junto do Souls é a tecla da alma dele (H), que pros seis não faria nada. */
-    static final KeyMapping TELA = Dupla.junto() ? TeclasDoAnfitriao.de.apply("stretch_sword") : new KeyMapping("key.soulsend.personagens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.soulsend");
+    /** P de personagem: o H é do mini machado. É a única letra que nem o mod nem o Souls usam; no jogo puro abre a tela social, que aqui fica quieta. */
+    static final KeyMapping TELA = new KeyMapping("key.soulsend.tela", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, "key.categories.soulsend");
 
     /** O nome que os golpes de cada poder têm no Elenco; os roubados são os mesmos, com um r na frente. */
     private static String palco(String poder) {
@@ -59,7 +58,7 @@ public final class NoCliente {
     private static ResourceLocation id(String n) { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, n); }
 
     public NoCliente(IEventBus bus) {
-        bus.addListener((RegisterKeyMappingsEvent e) -> { if (!Dupla.junto()) e.register(TELA); e.register(Roda.TAB); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(TELA); e.register(Roda.TAB); });
         // quem está defendendo segura o escudo de outro jeito (models/item/escudo.json)
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(com.starkinhon.soulsend.Arma.ESCUDO.get(), id("defendendo"),
                 (s, m, q, n) -> q != null && com.starkinhon.poderes.client.GuardAnim.active(q, q.tickCount) ? 1 : 0)));
@@ -86,9 +85,17 @@ public final class NoCliente {
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(EventPriority.HIGHEST, HudLuta::camada);
         jogo.addListener(Fala::camera);
+        // antes de o jogo olhar as teclas dele
+        jogo.addListener((ClientTickEvent.Pre e) -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player != null && !Anfitriao.atual.nosso(mc.player)) return;
+            while (TELA.consumeClick()) {
+                if (TELA.same(mc.options.keySocialInteractions)) while (mc.options.keySocialInteractions.consumeClick());
+                if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
+            }
+        });
         jogo.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null || Anfitriao.atual.nosso(mc.player)) while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
             // os golpes de quem está no mesmo mundo também ficam ensaiados, pra não aparecerem atrasados
             if (mc.level != null && mc.level.getGameTime() % 20 == 0) for (var q : mc.level.players()) if (!Personagens.de(q.getUUID()).isEmpty()) Teatro.aquece(palco(Personagens.de(q.getUUID())));
             // os outros dos seis vêm depois, sem pressa: numa luta com amigos alguém troca de personagem ou chega já lutando

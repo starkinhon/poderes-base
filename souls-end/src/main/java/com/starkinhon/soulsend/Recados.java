@@ -85,6 +85,12 @@ final class Recados {
         static final StreamCodec<ByteBuf, Roubo> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Roubo::nome, ByteBufCodecs.STRING_UTF8, Roubo::dono, Roubo::new);
         @Override public Type<Roubo> type() { return TYPE; }
     }
+    /** Servidor, pro Fim: se a Recusa dele já foi usada nesta luta. */
+    record Recusou(boolean sim) implements CustomPacketPayload {
+        static final Type<Recusou> TYPE = tipo("recusou");
+        static final StreamCodec<ByteBuf, Recusou> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Recusou::sim, Recusou::new);
+        @Override public Type<Recusou> type() { return TYPE; }
+    }
     /** Cliente: o Fim troca de kit (joga = descarta esse). */
     record TrocaKit(String kit, boolean joga) implements CustomPacketPayload {
         static final Type<TrocaKit> TYPE = tipo("troca_kit");
@@ -108,6 +114,7 @@ final class Recados {
         r.playToClient(Kits.TYPE, Kits.CODEC, (p, c) -> c.enqueueWork(() -> Kit.meus = List.copyOf(p.donos)));
         r.playToClient(Selo.TYPE, Selo.CODEC, (p, c) -> c.enqueueWork(() -> Kit.selo(c.player().level(), p.quem, p.ticks)));
         r.playToClient(Roubo.TYPE, Roubo.CODEC, (p, c) -> c.enqueueWork(() -> Kit.roubo(c.player().level(), p.nome, p.dono)));
+        r.playToClient(Recusou.TYPE, Recusou.CODEC, (p, c) -> c.enqueueWork(() -> Kit.recusou = p.sim));
         r.playToServer(TrocaKit.TYPE, TrocaKit.CODEC, (p, c) -> c.enqueueWork(() -> {
             if (p.joga) Estoque.joga((ServerPlayer) c.player(), p.kit);
             else Estoque.usa((ServerPlayer) c.player(), p.kit);

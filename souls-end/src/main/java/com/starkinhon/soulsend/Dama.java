@@ -295,6 +295,7 @@ final class Dama {
             conta();
         }
     }
+    static boolean noDuelo(LivingEntity p) { return DUELOS.stream().anyMatch(d -> d.dama == p || d.outro == p); }
     static void aperta(ServerPlayer p) {
         for (Duelo d : List.copyOf(DUELOS)) if ((d.dama == p || d.outro == p) && d.venceu == 0) {
             // ninguém aperta mais de 20 vezes por segundo

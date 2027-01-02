@@ -326,7 +326,7 @@ final class Roda extends Screen {
             if (n.equals(antes)) continue;
             antes = n;
             int s = g.slot();
-            linhas.add(new String[]{(s >= 8 ? "⇧" : "") + Keybinds.nome(s) + (g.segura() ? "…" : ""), n});
+            linhas.add(new String[]{(s >= 8 ? "⇧" : "") + Keybinds.nome(s) + (g.segura() && s < 8 ? "…" : ""), n});
         }
         double passo = linhas.size() > 8 ? 8.4 : 10, y = Y - (linhas.size() > 8 ? RAIO * .385 : passo * linhas.size() / 2 + 3);
         for (String[] s : linhas) {

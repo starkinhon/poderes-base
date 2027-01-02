@@ -153,7 +153,12 @@ final class Vanguarda {
         double corre = Math.max(.12, (longe(c, alvo) - 1.875) / 16.338), z0 = -.996 - 16.338 * corre;
         UltPrep.begin(c);
         Ato a = Atos.pede(c, "van", "v").alvo(alvo).pra(alvo.position()).parte(0, 0, z0).par("corre", corre).par("muro", 0).preso(T0, 6.5).certo(T0).solta(6.95).comeca();
-        a.seCortar(() -> UltPrep.done(c));
+        a.seCortar(() -> {
+            UltPrep.done(c);
+            if (a.agora() < T0 - .06) return;
+            Intangible.free(alvo, c);
+            Intangible.free(c, c);
+        });
         a.em(T0 - .06, () -> {
             UltPrep.done(c);
             if (!perto(a, a.ponto(0, 0, .88), 4.5)) {
