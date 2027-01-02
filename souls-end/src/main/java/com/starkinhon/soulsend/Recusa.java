@@ -15,9 +15,12 @@ import com.starkinhon.poderes.combat.Combat;
 import com.starkinhon.poderes.combat.Freeze;
 import com.starkinhon.poderes.combat.Intangible;
 import com.starkinhon.poderes.combat.Stun;
+import com.starkinhon.poderes.power.PowerData;
+import com.starkinhon.poderes.power.PowerLogic;
 import com.starkinhon.poderes.teatro.jogo.Atos;
 import com.starkinhon.poderes.teatro.jogo.Atos.Ato;
 
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -71,7 +74,19 @@ final class Recusa {
         c.setHealth(1);
         c.clearFire();
         USOU.put(c.getUUID(), c.level().getGameTime());
+        // a tecla fica apagada no HUD até poder de novo
+        c.getData(ModAttachments.POWER).cooldowns[PowerData.SLOT_SHIFT_ULT] = PowerData.SPENT;
+        PowerLogic.sync(c);
         recusa(c, c.serverLevel());
+    }
+    static void tick(MinecraftServer s) {
+        if (s.getTickCount() % 20 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            int[] r = p.getData(ModAttachments.POWER).cooldowns;
+            if (r[PowerData.SLOT_SHIFT_ULT] > PAZ && !gasta(p)) {
+                r[PowerData.SLOT_SHIFT_ULT] = 0;
+                PowerLogic.sync(p);
+            }
+        }
     }
 
     private static void recusa(ServerPlayer c, ServerLevel m) {

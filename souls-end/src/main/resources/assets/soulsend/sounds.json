@@ -3231,6 +3231,76 @@
    }
   ]
  },
+ "tela.aco": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/aco"
+   }
+  ]
+ },
+ "tela.clica": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/clica"
+   }
+  ]
+ },
+ "tela.fecha": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/fecha"
+   }
+  ]
+ },
+ "tela.forca": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/forca"
+   }
+  ]
+ },
+ "tela.forcadv": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/forcadv"
+   }
+  ]
+ },
+ "tela.leque": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/leque"
+   }
+  ]
+ },
+ "tela.liga": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/liga"
+   }
+  ]
+ },
+ "tela.passa": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/passa"
+   }
+  ]
+ },
+ "tela.skill": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/skill"
+   }
+  ]
+ },
+ "tela.sobe": {
+  "sounds": [
+   {
+    "name": "soulsend:tela/sobe"
+   }
+  ]
+ },
  "tra.b_ar_1": {
   "sounds": [
    {

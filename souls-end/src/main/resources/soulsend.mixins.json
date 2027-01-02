@@ -4,7 +4,8 @@
   "package": "com.starkinhon.soulsend.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "EntityMixin"
+    "EntityMixin",
+    "PeleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

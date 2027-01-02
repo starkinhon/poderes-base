@@ -54,6 +54,19 @@ final class Recados {
     static Duelo duelo;
     static long dueloEm;
 
+    /** Servidor: quem é quem. */
+    record Quem(java.util.Map<java.util.UUID, String> quem) implements CustomPacketPayload {
+        static final Type<Quem> TYPE = tipo("quem");
+        static final StreamCodec<ByteBuf, Quem> CODEC = StreamCodec.composite(ByteBufCodecs.map(java.util.HashMap::new, net.minecraft.core.UUIDUtil.STREAM_CODEC, ByteBufCodecs.STRING_UTF8), q -> new java.util.HashMap<>(q.quem), Quem::new);
+        @Override public Type<Quem> type() { return TYPE; }
+    }
+    /** Cliente: quero jogar desse. */
+    record Escolhe(String id) implements CustomPacketPayload {
+        static final Type<Escolhe> TYPE = tipo("escolhe");
+        static final StreamCodec<ByteBuf, Escolhe> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Escolhe::id, Escolhe::new);
+        @Override public Type<Escolhe> type() { return TYPE; }
+    }
+
     static void registra(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
         r.playToClient(DoGrupo.TYPE, DoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> {
@@ -65,6 +78,8 @@ final class Recados {
             duelo = p;
             dueloEm = c.player().level().getGameTime();
         }));
+        r.playToClient(Quem.TYPE, Quem.CODEC, (p, c) -> c.enqueueWork(() -> Personagens.soube(p.quem)));
+        r.playToServer(Escolhe.TYPE, Escolhe.CODEC, (p, c) -> c.enqueueWork(() -> Personagens.escolhe((ServerPlayer) c.player(), p.id)));
         r.playToServer(Aperto.TYPE, Aperto.CODEC, (p, c) -> c.enqueueWork(() -> Dama.aperta((ServerPlayer) c.player())));
         r.playToServer(BotaoDoGrupo.TYPE, BotaoDoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> Grupo.botao((ServerPlayer) c.player(), p.o, p.nome)));
     }

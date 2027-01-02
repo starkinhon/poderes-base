@@ -3,7 +3,25 @@ package com.starkinhon.soulsend.cliente;
 import com.starkinhon.soulsend.Ocultos;
 import com.starkinhon.soulsend.SoulsEnd;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.starkinhon.poderes.client.teatro.Teatro;
+import com.starkinhon.soulsend.Personagens;
+
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import org.lwjgl.glfw.GLFW;
 
 import com.starkinhon.soulsend.Apertos;
@@ -22,14 +40,43 @@ import net.neoforged.neoforge.common.NeoForge;
 /** A parte do mod que só existe na tela. */
 @Mod(value = SoulsEnd.ID, dist = Dist.CLIENT)
 public final class NoCliente {
+    static final KeyMapping TELA = new KeyMapping("key.soulsend.personagens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.soulsend");
+
+    private static ResourceLocation id(String n) { return ResourceLocation.fromNamespaceAndPath(SoulsEnd.ID, n); }
+
     public NoCliente(IEventBus bus) {
+        bus.addListener((RegisterKeyMappingsEvent e) -> e.register(TELA));
+        bus.addListener((RegisterGuiLayersEvent e) -> {
+            e.registerAboveAll(id("luta"), HudLuta::desenha);
+            e.registerAboveAll(id("duelo"), HudDuelo::desenha);
+        });
+        bus.addListener((RegisterShadersEvent e) -> {
+            try {
+                e.registerShader(new ShaderInstance(e.getResourceProvider(), id("boneco"), DefaultVertexFormat.POSITION_TEX_COLOR), q -> Papel.boneco = q);
+            } catch (IOException erro) {
+                throw new UncheckedIOException(erro);
+            }
+        });
+        bus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) m -> Titulo.esquece()));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(SoulsEnd.tipoClone(), CloneRenderer::new));
         var jogo = NeoForge.EVENT_BUS;
+        jogo.addListener(EventPriority.HIGHEST, HudLuta::camada);
+        jogo.addListener((ClientTickEvent.Post e) -> {
+            Minecraft mc = Minecraft.getInstance();
+            while (TELA.consumeClick()) if (mc.player != null && mc.screen == null) mc.setScreen(new TelaPersonagens());
+            // os golpes de quem está no mesmo mundo também ficam ensaiados, pra não aparecerem atrasados
+            if (mc.level != null && mc.level.getGameTime() % 20 == 0) for (var q : mc.level.players()) if (!Personagens.de(q.getUUID()).isEmpty()) Teatro.aquece(Personagens.de(q.getUUID()));
+        });
         // armadura e item na mão também somem: pro inimigo não sobra nada
         jogo.addListener((RenderPlayerEvent.Pre e) -> { if (Ocultos.visto(e.getEntity()) && !Ocultos.amigo(e.getEntity(), Minecraft.getInstance().player)) e.setCanceled(true); });
         // no duelo da Dama o E é do duelo, não do inventário
         jogo.addListener((InputEvent.Key e) -> { if (e.getKey() == GLFW.GLFW_KEY_E && e.getAction() == GLFW.GLFW_PRESS && Minecraft.getInstance().screen == null) Apertos.manda(); });
         jogo.addListener((ScreenEvent.Opening e) -> { if (e.getNewScreen() instanceof EffectRenderingInventoryScreen<?> && Apertos.noDuelo()) e.setCanceled(true); });
-        jogo.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> Ocultos.esquece());
+        jogo.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            Ocultos.esquece();
+            Personagens.esquece();
+            Apertos.esqueceDuelo();
+            HudDuelo.esquece();
+        });
     }
 }

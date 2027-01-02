@@ -58,6 +58,9 @@ public final class SoulsEndDev {
                     case "olha" -> { String[] a = q[2].split(" "); mc.player.setYRot(Float.parseFloat(a[0])); mc.player.setXRot(Float.parseFloat(a[1])); }
                     case "aperta" -> mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 69, 0, 1, 0);
                     case "fim" -> mc.stop();
+                    case "fecha" -> mc.setScreen(null);
+                    // clica x y: na tela aberta, contado em 640x360
+                    case "clica" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseClicked(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360, 0); }
                     case "camera" -> mc.options.setCameraType(net.minecraft.client.CameraType.valueOf(q[2].toUpperCase(Locale.ROOT)));
                     default -> mc.player.connection.sendCommand(q.length > 2 ? q[1] + " " + q[2] : q[1]);
                 }

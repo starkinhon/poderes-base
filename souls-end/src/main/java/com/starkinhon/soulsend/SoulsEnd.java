@@ -58,14 +58,19 @@ public final class SoulsEnd {
         var jogo = NeoForge.EVENT_BUS;
         jogo.addListener(Comandos::registra);
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Regras::dano);
-        jogo.addListener((ServerTickEvent.Post e) -> Grupo.tick(e.getServer()));
+        jogo.addListener((ServerTickEvent.Post e) -> {
+            Grupo.tick(e.getServer());
+            Personagens.tick(e.getServer());
+            Recusa.tick(e.getServer());
+        });
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();
+            Personagens.limpa();
             Regras.limpa();
             Trapaceiro.esquece();
         });
-        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.conta(p); Fim.devolve(p); } });
-        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) Grupo.sai(p, false); });
+        jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.conta(p); Fim.devolve(p); Personagens.entrou(p); } });
+        jogo.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.sai(p, false); Personagens.saiu(p); } });
         jogo.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) Trapaceiro.anota(p); });
         // quem está oculto não faz barulho nem é achado pelos bichos
         jogo.addListener((PlayLevelSoundEvent.AtEntity e) -> { if (e.getEntity() instanceof LivingEntity v && Ocultos.esta(v)) e.setCanceled(true); });
