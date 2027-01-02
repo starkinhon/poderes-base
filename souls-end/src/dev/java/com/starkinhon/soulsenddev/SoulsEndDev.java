@@ -86,6 +86,7 @@ public final class SoulsEndDev {
                     case "aperta" -> mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 69, 0, 1, 0);
                     case "fim" -> mc.stop();
                     case "fecha" -> mc.setScreen(null);
+                    case "limpo" -> mc.options.hideGui = !mc.options.hideGui;
                     // clica x y: na tela aberta, contado em 640x360
                     case "clica" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseClicked(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360, 0); }
                     case "mouse" -> { String[] a = q[2].split(" "); if (mc.screen != null) mc.screen.mouseMoved(Double.parseDouble(a[0]) * mc.getWindow().getGuiScaledWidth() / 640, Double.parseDouble(a[1]) * mc.getWindow().getGuiScaledHeight() / 360); }

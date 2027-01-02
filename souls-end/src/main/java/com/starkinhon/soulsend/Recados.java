@@ -107,6 +107,12 @@ public final class Recados {
     /** No cliente: o que cada um está falando, e desde quando (tick do mundo). */
     public record Dita(String chave, long desde) {}
     public static final java.util.Map<Integer, Dita> DITAS = new java.util.HashMap<>();
+    /** Cliente: uma tecla do mini machado (Mini.CHAMA...); quem = a entidade que recebe, ou -1. */
+    record DoMini(int o, int quem) implements CustomPacketPayload {
+        static final Type<DoMini> TYPE = tipo("mini");
+        static final StreamCodec<ByteBuf, DoMini> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, DoMini::o, ByteBufCodecs.VAR_INT, DoMini::quem, DoMini::new);
+        @Override public Type<DoMini> type() { return TYPE; }
+    }
 
     static void registra(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
@@ -130,6 +136,7 @@ public final class Recados {
             if (p.joga) Estoque.joga((ServerPlayer) c.player(), p.kit);
             else Estoque.usa((ServerPlayer) c.player(), p.kit);
         }));
+        r.playToServer(DoMini.TYPE, DoMini.CODEC, (p, c) -> c.enqueueWork(() -> Mini.tecla((ServerPlayer) c.player(), p.o, p.quem)));
         r.playToServer(Aperto.TYPE, Aperto.CODEC, (p, c) -> c.enqueueWork(() -> Dama.aperta((ServerPlayer) c.player())));
         r.playToServer(BotaoDoGrupo.TYPE, BotaoDoGrupo.CODEC, (p, c) -> c.enqueueWork(() -> Grupo.botao((ServerPlayer) c.player(), p.o, p.nome)));
     }

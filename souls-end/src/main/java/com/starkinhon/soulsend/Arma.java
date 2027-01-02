@@ -181,7 +181,7 @@ public final class Arma extends Item {
         s.set(SELO, new Selo(p.getUUID(), p.getGameProfile().getName(), r.numero));
         poe(p, s, 0);
     }
-    private static void poe(ServerPlayer p, ItemStack s, int onde) {
+    static void poe(ServerPlayer p, ItemStack s, int onde) {
         Inventory inv = p.getInventory();
         ItemStack antes = inv.getItem(onde);
         inv.setItem(onde, s);
@@ -205,7 +205,8 @@ public final class Arma extends Item {
         Arma a = daPessoa(p);
         if (a == null) return false;
         // vestido de outro kit (ou sem técnicas) ele não é mais o dono: quem decide é o personagem de agora
-        if (!p.getData(ModAttachments.POWER).power.equals(a.dono)) return false;
+        String poder = p.getData(ModAttachments.POWER).power;
+        if (!poder.equals(a.dono) && !(tecla >= com.starkinhon.poderes.power.PowerData.SLOT_SHIFT && Mini.sem(poder).equals(a.dono))) return false;
         Reg r = REGS.get(new Chave(p.getUUID(), a));
         Inventory inv = p.getInventory();
         for (int i = 0; r != null && i < inv.getContainerSize(); i++) {

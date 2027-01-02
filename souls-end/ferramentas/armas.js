@@ -21,6 +21,19 @@ function voxArma() { const V = new Map(), k = (x, y, z) => x + ',' + y + ',' + z
   for (let y = -3; y <= 2; y++) for (let z = -2; z <= 1; z++) for (let x = CX - 11; x <= CX - 9; x++) if (abs(y + .5) < 3 - (CX - 9 - x) * .8 && !V.has(k(x, y, z))) bota(x, y, z, FE[floor(H(x * 3, y + z) * 3)]);
   return [...V.values()]; }
 
+// o mini machado
+const CM = 13, RM = 7.4; // centro do miolo, raio do crescente
+function voxMini() { const V = new Map(), k = (x, y, z) => x + ',' + y + ',' + z, H = (x, y) => { const s = sin(x * 91.7 + y * 213.1) * 43758.5; return s - floor(s); }, bota = (x, y, z, c, e = 0, o = 0) => V.set(k(x, y, z), { x, y, z, c, e, o });
+  const FE = [[38, 42, 56], [46, 51, 67], [31, 35, 48]], CL = [[84, 92, 114], [98, 108, 132]], PA = [[30, 27, 38], [38, 34, 47]], OU = [92, 158, 224], FIO = [170, 214, 240];
+  for (let x = -5; x <= CM - 5; x++) for (let y = -1; y <= 0; y++) for (let z = -1; z <= 0; z++) { const an = x === -4 || x === 4; bota(x, y, z, an ? OU : x < 4 ? PA[((x - y + z + 40) % 3) ? 0 : 1] : FE[floor(H(x, y + z) * 3)], 0, an ? .6 : 0); }
+  for (let y = -2; y <= 1; y++) for (let z = -2; z <= 1; z++) if (abs(y + .5) + abs(z + .5) < 2.6) bota(-6, y, z, CL[0]); bota(-7, -1, -1, OU, 0, 1); bota(-7, 0, 0, OU, 0, 1);
+  for (let x = CM - 9; x <= CM + 10; x++) for (let y = -11; y <= 9; y++) { const dx = x + .5 - CM, dy = y + .5, r = hypot(dx, dy), a = atan2(dx, -dy); if (a < -1.95 || a > 1.62) continue; const lam = max(0, cos(a * .86 + .1)), fora = RM + 2.4 * lam * lam - 1.5 * (1 - lam), den = 3.7 + .9 * (1 - lam); if (r < den || r > fora) continue; const u = (r - den) / (fora - den), fio = u > .74 && lam > .2, ou = u > .28 && u < .50 && lam > .25, gr = fio ? 1 : 2; for (let z = -1; z < gr - 1; z++) bota(x, y, z, fio ? FIO : ou ? OU : (u > .55 ? CL : FE)[floor(H(x, y) * (u > .55 ? 2 : 3))], fio ? 1 : 0, ou ? 1 : 0); }
+  [[-5, 1], [-5, 2], [-4, 3], [-3, 4], [-2, 5], [-1, 5], [-2, 6], [-3, 7], [-3, 8], [-2, 9], [-1, 10], [-1, 11]].forEach(([dx, y], i) => { const g = i < 6 ? 2 : i < 10 ? 1 : 0; for (let q = 0; q <= g; q++) for (let z = -1; z <= (i < 9 ? 0 : -1); z++) bota(CM + dx + q, y, z, i > 8 ? FIO : q ? FE[i % 3] : CL[i % 2], i > 8 ? 1 : 0, 0); });
+  for (let y = -3; y <= 2; y++) for (let z = -2; z <= 1; z++) for (let x = CM - 7; x <= CM - 5; x++) if (abs(y + .5) < 2.8 && !V.has(k(x, y, z))) bota(x, y, z, FE[floor(H(x * 3, y + z) * 3)]);
+  return [...V.values()]; }
+
+const mioloMini = []; for (let x = -2; x < 2; x++) for (let y = -2; y < 2; y++) for (let z = -2; z < 2; z++) { const r = hypot(x + .5, y + .5, z + .5); if (r < 2.2) mioloMini.push({ x: x + CM, y, z, c: r < 1.4 || (x + y + z) % 3 ? [214, 240, 255] : [120, 196, 255], e: 1 }); }
+
 // o miolo de plasma do machado: uma bola que não encosta em nada
 const miolo = []; for (let x = -3; x < 3; x++) for (let y = -3; y < 3; y++) for (let z = -3; z < 3; z++) { const r = hypot(x + .5, y + .5, z + .5); if (r < 3) miolo.push({ x: x + CX, y, z, c: r < 1.8 || (x + y + z) % 3 ? [214, 240, 255] : [120, 196, 255], e: 1 }); }
 
@@ -56,3 +69,6 @@ item('escudo', [voxEscudo()], [0, 0, 0], .9, { thirdperson_righthand: D([0, 90, 
 // defendendo, o braço vai pra frente: os punhos sobem na guarda (GuardAnim): a face do escudo continua virada pra frente
 fs.writeFileSync(R + '/models/item/escudo_defesa.json', JSON.stringify({ parent: 'soulsend:item/escudo', overrides: [], display: { thirdperson_righthand: D([102, 0, 0], [-2, -5.5, 3], 1.11), firstperson_righthand: D([0, -8, 2], [-3, -.5, 0], .5) } }));
 item('machado', [voxArma(), miolo], [CX / 2 - 1, 0, 0], .95, { thirdperson_righthand: D([0, 90, 90], [0, 8, 1], 1.05), firstperson_righthand: D([0, 80, 74], [1, 3.5, -1], .46), gui: D([0, 0, 45], [0, 0, 0], .46), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .55), head: D([0, 180, 90], [0, 10, 0], .8) });
+
+// um palmo menor que o machado: a mesma pegada nas duas mãos
+item('mini_machado', [voxMini(), mioloMini], [CM / 2, 0, 0], .95, { thirdperson_righthand: D([0, 90, 90], [0, 6, 1], 1.05), firstperson_righthand: D([0, 80, 74], [1, 2.5, -1], .46), gui: D([0, 0, 45], [0, 0, 0], .62), ground: D([0, 0, 60], [0, 4, 0], .6), fixed: D([0, 180, 45], [0, 0, 0], .7), head: D([0, 180, 90], [0, 10, 0], .8) });

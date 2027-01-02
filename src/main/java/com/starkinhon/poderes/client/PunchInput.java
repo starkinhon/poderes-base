@@ -28,6 +28,8 @@ public final class PunchInput {
     // block, not a new click.
     public static boolean continuing = false;
     private static int heldTicks = 0;
+    /** An addon is using the held attack button for something else right now: no punches come out of it. */
+    public static java.util.function.BooleanSupplier busy = () -> false;
 
     private PunchInput() {
     }
@@ -55,7 +57,7 @@ public final class PunchInput {
         LocalPlayer player = minecraft.player;
         boolean held = player != null && minecraft.screen == null && minecraft.mouseHandler.isMouseGrabbed()
                 && minecraft.options.keyAttack.isDown() && punching(player) && !player.isUsingItem() && !player.isPassenger()
-                && !CombatInput.guarding();
+                && !CombatInput.guarding() && !busy.getAsBoolean();
         if (!held) {
             heldTicks = 0;
             return;

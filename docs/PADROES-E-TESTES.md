@@ -53,10 +53,23 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 - Escudo emprestado: agachado + botão direito em alguém do grupo, ou jogar no chão (só o grupo pega; em 12 s volta). Agachado + qualquer golpe chama de volta. Quem pegou morreu, saiu do jogo ou do grupo: volta sozinho.
 - Sem o escudo, o Vanguarda só usa o C, que vira corrida de ombro. Os outros quatro dependem dele do começo ao fim.
 - Defender com o escudo na mão (tecla de defender ou botão direito): a barra gasta 35% e passa 40% do dano que passaria. Vale pra quem estiver com ele.
-- O machado grande nunca é emprestado. Pra uma segunda arma que troca de mão, é mais um item em `Arma` com `presta`.
+- O machado grande nunca é emprestado; quem troca de mão é o mini machado.
 - Cada arma tem um número; só vale o último entregue. Cópia ou arma velha some quando alguém pega nela, então não tem como ficar com duas nem perder de vez.
 - Os modelos saem de `node souls-end/ferramentas/armas.js`, do mesmo desenho das prévias.
 - Teste com bots: `/bot empresta`, `joga`, `dobra`, `bau`, `guarda`, `armas`.
+
+### O mini machado
+
+`Mini.java` (regras), `GolpesMini.java` (golpes) e `cliente/TeclaMini.java` (teclas).
+
+- H (Clarão): chama o mini do céu, na mão esquerda. Com ele na mão de um aliado, puxa de volta. Shift+H devolve pro céu.
+- Dar: segurar o botão esquerdo olhando pra alguém do grupo, a até 24 blocos. Conta onde o botão desceu: em cima do aliado é entrega e não sai soco; em qualquer outro lugar é o combo de sempre.
+- Fica com quem recebeu até o Clarão puxar. Volta sozinho se um dos dois morrer, sair do jogo ou do grupo, ou se o dono trocar de personagem. Jogado no chão ou guardado no baú, volta pra mão.
+- TAB troca entre as técnicas da pessoa e as do mini (Z rajada, X salto, C lançamento). No Fim, toque troca e segurar abre a roda dos kits roubados. As recargas de cada lado são guardadas.
+- O Vanguarda fica com o escudo na esquerda e o mini na direita, e só assim tem Shift+Z (joga os dois) e Shift+X (machadada no escudo).
+- Cada um com o mini vira o poder `mini_<personagem>`. Quem pergunta "é o Fim?" usa `Estoque.ehFim`, que conta esse também.
+- Ícones e fotos dos golpes dele saíram do jogo: no roteiro, `limpo` esconde a tela e `foto` tira.
+- Teste com bots: `/bot mini <nome> <0 chama, 1 devolve, 2 entrega, 3 troca> [pra quem]`.
 
 ### Shift+V do Fim
 

@@ -41,11 +41,11 @@ public final class Estoque {
     static void registra() {
         for (String d : DONOS) {
             Power p = Powers.get(d), fim = Powers.get("fim");
-            Powers.register(new Power("fim_" + d, fim.color(), fim.meleeMultiplier(), p.abilities(), p.shiftAbilities()));
+            Powers.register(new Power("fim_" + d, fim.color(), fim.meleeMultiplier(), p.abilities(), d.equals("vanguarda") ? List.of() : p.shiftAbilities())); // os Shifts do Vanguarda pedem o mini machado do Clarão
         }
     }
     public static boolean ehFim(String poder) { return poder.equals("fim") || poder.startsWith("fim_"); }
-    static boolean ehFim(LivingEntity e) { return ehFim(e.getData(ModAttachments.POWER).power); }
+    static boolean ehFim(LivingEntity e) { return ehFim(Mini.sem(e.getData(ModAttachments.POWER).power)); }
     /** O kit roubado que está nas teclas; "" = o dele mesmo. */
     public static String ativo(String poder) { return poder.startsWith("fim_") ? poder.substring(4) : ""; }
 
@@ -77,7 +77,7 @@ public final class Estoque {
     }
     static void entrou(ServerPlayer p) { PacketDistributor.sendToPlayer(p, new Recados.Kits(tem(p))); }
 
-    private static boolean ocupado(ServerPlayer p) {
+    static boolean ocupado(ServerPlayer p) {
         PowerData d = p.getData(ModAttachments.POWER);
         return !p.isAlive() || p.isSpectator() || d.busyTicks > 0 || Atos.vivos().stream().anyMatch(a -> a.dono == p && a.mandaNoCorpo());
     }
@@ -96,17 +96,19 @@ public final class Estoque {
         if (!kit.isEmpty()) ganha(p, kit);
         poe(p, kit);
     }
-    static void poe(LivingEntity p, String kit) {
+    static void poe(LivingEntity p, String kit) { veste(p, kit.isEmpty() ? "fim" : "fim_" + kit); }
+    /** Troca de poder guardando a recarga do que sai. */
+    static void veste(LivingEntity p, String poder) {
         PowerData d = p.getData(ModAttachments.POWER);
         long agora = p.getServer().overworld().getGameTime();
         Map<String, Recarga> m = RECARGAS.computeIfAbsent(p.getUUID(), k -> new LinkedHashMap<>());
-        m.put(ativo(d.power), new Recarga(d.cooldowns.clone(), agora));
-        Recarga r = m.get(kit);
+        m.put(d.power, new Recarga(d.cooldowns.clone(), agora));
+        Recarga r = m.get(poder);
         for (int i = 0; i < d.cooldowns.length; i++) if (!PowerLogic.isBaseAttack(i)) {
             int f = r == null ? 0 : r.falta[i];
             d.cooldowns[i] = f > PowerData.SPENT / 2 ? f : (int) Math.max(0, f - (agora - (r == null ? 0 : r.quando)));
         }
-        d.power = kit.isEmpty() ? "fim" : "fim_" + kit;
+        d.power = poder;
         if (p instanceof ServerPlayer q) PowerLogic.sync(q);
     }
     /** A cópia quebra; o dono já tinha recuperado a dele. */
@@ -117,7 +119,7 @@ public final class Estoque {
         l.remove(kit);
         guarda(p, l);
         Map<String, Recarga> m = RECARGAS.get(p.getUUID());
-        if (m != null) m.remove(kit);
+        if (m != null) m.remove("fim_" + kit);
         Sifao.descarta(p, kit);
     }
     static void morreu(LivingEntity p) { RECARGAS.remove(p.getUUID()); }

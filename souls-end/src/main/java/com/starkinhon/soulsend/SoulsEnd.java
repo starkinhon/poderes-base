@@ -85,8 +85,8 @@ public final class SoulsEnd {
         Elenco.registra(ID, "rmes", "mes", () -> { var t = new com.starkinhon.soulsend.gerado.rmes.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "rtra", "tra", () -> { var t = new com.starkinhon.soulsend.gerado.rtra.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Elenco.registra(ID, "rdama", "dama", () -> { var t = new com.starkinhon.soulsend.gerado.rdama.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
-        com.starkinhon.poderes.teatro.jogo.Atos.cara = (c, q) -> !q.equals("fim") && Estoque.ehFim(c) ? "r" + q : q;
-        com.starkinhon.poderes.power.PowerLogic.before = (p, tecla) -> Estoque.travado(p, tecla) || Casca.tecla(p, tecla) || Arma.falta(p, tecla);
+        com.starkinhon.poderes.teatro.jogo.Atos.cara = (c, q) -> !q.equals("fim") && Estoque.ehFim(c.getData(com.starkinhon.poderes.ModAttachments.POWER).power) ? "r" + q : q;
+        com.starkinhon.poderes.power.PowerLogic.before = (p, tecla) -> Estoque.travado(p, tecla) || Casca.tecla(p, tecla) || Mini.antes(p, tecla) || Arma.falta(p, tecla);
         Powers.register(Clarao.poder());
         Powers.register(Vanguarda.poder());
         Powers.register(Mestre.poder());
@@ -100,6 +100,7 @@ public final class SoulsEnd {
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;
         Arma.registra(bus, jogo);
+        Mini.registra(bus, jogo);
         jogo.addListener(Comandos::registra);
         jogo.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, Regras::dano);
         jogo.addListener((ServerTickEvent.Post e) -> {
@@ -110,6 +111,7 @@ public final class SoulsEnd {
             Estoque.tick(e.getServer());
             Time.tick(e.getServer());
             Arma.tick(e.getServer());
+            Mini.tick(e.getServer());
         });
         jogo.addListener((ServerStoppedEvent e) -> {
             Grupo.limpa();
@@ -119,6 +121,7 @@ public final class SoulsEnd {
             Regras.limpa();
             Estoque.limpa();
             Arma.limpa();
+            Mini.limpa();
             Trapaceiro.esquece();
         });
         jogo.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Grupo.voltou(p); Fim.devolve(p); Personagens.entrou(p); Estoque.entrou(p); } });

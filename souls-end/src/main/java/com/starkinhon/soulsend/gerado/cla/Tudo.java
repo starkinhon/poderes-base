@@ -21,6 +21,11 @@ public final class Tudo {
     public final Golpes_c golpes_c = new Golpes_c();
     public final Golpes_v golpes_v = new Golpes_v();
     public final Golpes_b golpes_b = new Golpes_b();
+    public final Golpes_m golpes_m = new Golpes_m();
+    public final Golpes_l golpes_l = new Golpes_l();
+    public final Golpes_h golpes_h = new Golpes_h();
+    public final Golpes_g golpes_g = new Golpes_g();
+    public final Golpes_d golpes_d = new Golpes_d();
     public Tudo() {
         mundo.liga(this);
         rig.liga(this);
@@ -38,6 +43,11 @@ public final class Tudo {
         golpes_c.liga(this);
         golpes_v.liga(this);
         golpes_b.liga(this);
+        golpes_m.liga(this);
+        golpes_l.liga(this);
+        golpes_h.liga(this);
+        golpes_g.liga(this);
+        golpes_d.liga(this);
         mundo.inicia();
         rig.inicia();
         comum.inicia();
@@ -54,8 +64,13 @@ public final class Tudo {
         golpes_c.inicia();
         golpes_v.inicia();
         golpes_b.inicia();
+        golpes_m.inicia();
+        golpes_l.inicia();
+        golpes_h.inicia();
+        golpes_g.inicia();
+        golpes_d.inicia();
     }
-    public Jo palco() { return palco.Palco_909; }
+    public Jo palco() { return palco.Palco_912; }
     public Jo mundo() { return mundo.Mundo_166; }
     interface LN_d_d_d_d { Object c(double a, double b, double c, double d); }
     interface LO_S_Arr_Arr_d { Object c(String a, Arr b, Arr c, double d); }

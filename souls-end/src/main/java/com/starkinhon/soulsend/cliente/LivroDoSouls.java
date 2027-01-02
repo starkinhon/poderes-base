@@ -21,7 +21,7 @@ final class LivroDoSouls {
     }
 
     private static Elenco.Personagem pagina(Elencado e) {
-        List<Elenco.Golpe> golpes = e.golpes().stream().filter(g -> !g.segura()).map(g -> {
+        List<Elenco.Golpe> golpes = e.golpes().stream().filter(g -> !g.segura() && g.slot() != Elencado.Golpe.MINI).map(g -> {
             // o jeito de segurar a mesma tecla não tem quadrado no livro: vai no texto do golpe dela
             String desc = g.desc().getString();
             for (Elencado.Golpe s : e.golpes()) if (s.segura() && s.slot() == g.slot()) desc += " " + (s.slot() >= 8 ? s.nome().getString() + ": " + s.desc().getString() : I18n.get("soulsend.livro.segurando", s.nome().getString(), s.desc().getString()));
