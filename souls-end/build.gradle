@@ -31,7 +31,7 @@ neoForge {
     runs {
         client {
             client()
-            gameDirectory = project.file('run/client')
+            gameDirectory = project.file('run/client' + (project.findProperty('nome') in [null, 'Dev'] ? '' : '-' + project.findProperty('nome')))
             if (project.hasProperty('mundo')) {
                 programArguments.addAll '--quickPlaySingleplayer', project.property('mundo').toString()
             }
@@ -39,6 +39,7 @@ neoForge {
             if (project.hasProperty('teste')) {
                 programArguments.addAll '--quickPlayMultiplayer', 'localhost:25565', '--username', project.findProperty('nome') ?: 'Dev'
                 systemProperty 'soulsend.teste', project.property('teste').toString()
+                systemProperty 'soulsend.gente', (project.findProperty('gente') ?: '1').toString()
             }
         }
         server {

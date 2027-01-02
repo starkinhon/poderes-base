@@ -41,6 +41,19 @@ public final class SoulsEndDev {
             mc.options.pauseOnLostFocus = false;
             if (mc.player == null || mc.level == null || mc.getOverlay() != null) return;
             if (mc.screen != null && t < 0) mc.setScreen(null);
+            // com mais de um jogador, os roteiros seguem o relógio do servidor pra andarem juntos
+            int gente = Integer.getInteger("soulsend.gente", 1);
+            if (gente > 1) {
+                long g = mc.level.getGameTime();
+                if (comeco < 0) {
+                    if (mc.getConnection().getOnlinePlayers().size() < gente) return;
+                    comeco = (g + 139) / 100 * 100;
+                }
+                while (t < g - comeco) passo(mc);
+            } else passo(mc);
+        }
+        private static long comeco = -1;
+        private static void passo(Minecraft mc) {
             t++;
             try {
                 if (linhas == null) linhas = java.nio.file.Files.readAllLines(java.nio.file.Path.of(System.getProperty("soulsend.teste")));

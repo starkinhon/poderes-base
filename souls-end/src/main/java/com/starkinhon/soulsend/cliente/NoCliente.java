@@ -69,9 +69,9 @@ public final class NoCliente {
         });
         // armadura e item na mão também somem: pro inimigo não sobra nada
         jogo.addListener((RenderPlayerEvent.Pre e) -> { if (Ocultos.visto(e.getEntity()) && !Ocultos.amigo(e.getEntity(), Minecraft.getInstance().player)) e.setCanceled(true); });
-        // no duelo da Dama o E é do duelo, não do inventário
+        // no duelo da Dama (e no fim dele, com o dedo ainda apertando) o E não abre o inventário
         jogo.addListener((InputEvent.Key e) -> { if (e.getKey() == GLFW.GLFW_KEY_E && e.getAction() == GLFW.GLFW_PRESS && Minecraft.getInstance().screen == null) Apertos.manda(); });
-        jogo.addListener((ScreenEvent.Opening e) -> { if (e.getNewScreen() instanceof EffectRenderingInventoryScreen<?> && Apertos.noDuelo()) e.setCanceled(true); });
+        jogo.addListener((ScreenEvent.Opening e) -> { if (e.getNewScreen() instanceof EffectRenderingInventoryScreen<?> && (Apertos.noDuelo() || HudDuelo.naTela())) e.setCanceled(true); });
         jogo.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             Ocultos.esquece();
             Personagens.esquece();
