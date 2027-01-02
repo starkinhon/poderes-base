@@ -61,6 +61,9 @@ public final class PowerLogic {
     /** Asked before a skill key does anything: true = this press was taken care of somewhere else (sealed techniques). */
     public static java.util.function.BiPredicate<ServerPlayer, Integer> before = (player, slot) -> false;
 
+    /** Whether this fighter can use this slot even while beaten or stunned; using it ends the stun. */
+    public static java.util.function.BiPredicate<LivingEntity, Integer> evenStunned = (caster, slot) -> false;
+
     public static void tryUse(ServerPlayer player, int slot) {
         PowerData data = player.getData(ModAttachments.POWER);
         Power power = Powers.get(data.power);
@@ -116,15 +119,15 @@ public final class PowerLogic {
 
     private static boolean canCast(LivingEntity caster, PowerData data, int slot) {
         Ability ability = ability(Powers.get(data.power), slot);
-        return ability != null && data.cooldowns[slot] <= 0 && able(caster, data, ability);
+        return ability != null && data.cooldowns[slot] <= 0 && able(caster, data, ability, slot);
     }
 
     // canCast without the slot's cooldown: nothing holding or stopping whoever casts it. Being hit (stun, Cooldown
     // effect) blocks every move but a counter (a beaten counter only out of punches, not a real stun).
-    private static boolean able(LivingEntity caster, PowerData data, Ability ability) {
+    private static boolean able(LivingEntity caster, PowerData data, Ability ability, int slot) {
         boolean counter = ability.counter() || ability.beatenCounter() && !Stun.real(caster);
         return !caster.isSpectator() && caster.isAlive() && data.busyTicks <= 0 && !Freeze.isFrozen(caster)
-                && (counter || Stun.canAttack(caster)) && !Defense.isGuarding(caster) && !sealed(caster);
+                && (counter || Stun.canAttack(caster) || evenStunned.test(caster, slot)) && !Defense.isGuarding(caster) && !sealed(caster);
     }
 
     public static boolean sealed(LivingEntity caster) {
@@ -184,6 +187,9 @@ public final class PowerLogic {
                 UltPrep.refused(caster);
             }
             return false;
+        }
+        if (!Stun.canAttack(caster) && evenStunned.test(caster, slot)) {
+            Stun.end(caster);
         }
         data.lastCastSlot = slot;
         data.lastCastTime = level.getGameTime();

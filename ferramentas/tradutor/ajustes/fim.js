@@ -1,6 +1,6 @@
 // O que o jogo manda pros golpes do Fim. real 1 = no jogo (sem os figurantes da prévia).
 // Soltar a tecla troca a cena de quem segura por outra em que t0 é aquela hora.
-const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js', B = 'golpes/decreto.js', RG = 'golpes/ragdoll.js', SF = 'golpes/sifao.js';
+const Z = 'golpes/canhao.js', ZS = 'golpes/chuva.js', X = 'golpes/congela.js', XS = 'golpes/apaga.js', C = 'golpes/agarra.js', CS = 'golpes/passo.js', ZD = 'golpes/devora.js', V = 'golpes/portais.js', VS = 'golpes/recusa.js', B = 'golpes/decreto.js', RG = 'golpes/ragdoll.js', SF = 'golpes/sifao.js', RO = 'golpes/rompe.js';
 const REAL = "REAL = THREE.par('real', 0)";
 module.exports = [
   // Z: a distância de quem ele mira
@@ -201,7 +201,7 @@ const noChao = (j, t) => { if (REAL) return v(BV[j].x, chao(BV[j].x, BV[j].z, t)
   [B, 'for (const V2 of [2]) { const V3 = V2 === 2;', `for (const V2 of [2]) { const V3 = V2 === 2, ${REAL};`],
   [B, 'const MORTOS = V2 ? [', 'const TODOS = V2 ? ['],
   [B, 'const ALVO = V2 ?', `// no jogo: as vagas são ocupadas da mais perto da câmera pra mais longe
-const ORDEM = [3, 2, 6, 0, 1, 4, 5], MORTOS = (REAL ? ORDEM.slice(0, THREE.par('n', 7)) : [0, 1, 2, 3, 4, 5, 6]).map((k, i) => { const m = TODOS[k], c = 'c' + i; return { ...m, x: THREE.par(c + 'x', m.x), z: THREE.par(c + 'z', m.z), x1: m.x, z1: m.z, cor: REAL ? 0xffffff : m.cor, w: THREE.par(c + 'w', 0), ve: [THREE.par(c + 'vx', m.ve[0]), THREE.par(c + 'vy', m.ve[1]), THREE.par(c + 'vz', m.ve[2])], giro: [THREE.par(c + 'gx', m.giro[0]), THREE.par(c + 'gy', m.giro[1]), THREE.par(c + 'gz', m.giro[2])], sem0: THREE.par(c + 's', 31 + i * 17), vira: THREE.par(c + 'o', 0), y0: THREE.par(c + 'y', 0), y1: THREE.par(c + 'p', 0), quem0: LONGE[k][4] }; });
+const ORDEM = [3, 2, 6, 0, 1, 4, 5], MORTOS = (REAL ? ORDEM.slice(0, max(1, THREE.par('n', 7))) : [0, 1, 2, 3, 4, 5, 6]).map((k, i) => { const m = TODOS[k], c = 'c' + i; return { ...m, x: THREE.par(c + 'x', m.x), z: THREE.par(c + 'z', m.z), x1: m.x, z1: m.z, cor: REAL ? 0xffffff : m.cor, w: THREE.par(c + 'w', 0), ve: [THREE.par(c + 'vx', m.ve[0]), THREE.par(c + 'vy', m.ve[1]), THREE.par(c + 'vz', m.ve[2])], giro: [THREE.par(c + 'gx', m.giro[0]), THREE.par(c + 'gy', m.giro[1]), THREE.par(c + 'gz', m.giro[2])], sem0: THREE.par(c + 's', 31 + i * 17), vira: THREE.par(c + 'o', 0), y0: THREE.par(c + 'y', 0), y1: THREE.par(c + 'p', 0), quem0: LONGE[k][4] }; });
 // o caminho de quem está do outro lado do Fim desvia dele
 const desvia = (x, z, a, b) => { const dx = a - x, dz = b - z, u = cl(-(x * dx + z * dz) / max(.01, dx * dx + dz * dz)), px = x + dx * u, pz = z + dz * u, d = hypot(px, pz), f = max(0, 2.6 - d) * 2.4 * min(1, 4 * u * (1 - u) + .3), ux = d > .05 ? px / d : 1, uz = d > .05 ? pz / d : 0; return [(x + a) / 2 + ux * f, (z + b) / 2 + uz * f]; };
 const ALVO = V2 ?`],
@@ -225,4 +225,18 @@ const deitado = (m, t) => {`],
   ['golpes/fim.js', 'em(t) { this.j = 0; for (const l of this.L)', 'em(t) { this.j = 0; if (calados.length) { for (const l of this.L) { const q = (t - l.t) / l.dura, ch = l.min ?? .03; if (q < 0 || q >= 1 || (l.min == null && l.fundo)) continue; if (l.a.y < ch) l.a.y = ch; if (l.b.y < ch) l.b.y = ch; } return; } for (const l of this.L)'],
   ['golpes/mistica.js', "st.ver = 'dono';\n  for (let i = 0; i <= n; i++)", "st.ver = 'dono'; Fim.calados.push(1);\n  for (let i = 0; i <= n; i++)"],
   ['golpes/mistica.js', 'st.ver = ver; st.t = t0; Fim.vivas.length = 0;', 'st.ver = ver; st.t = t0; Fim.vivas.length = 0; Fim.calados.length = 0;'],
+
+  // Shift+V: n = quantos estavam perto (ax/ay/az = onde cada um está), só pras valas e pros raios. Os corpos são os jogadores de verdade
+  // o recorte da casca é sempre o mesmo e pesa 70% da montagem: um golpe de fuga não pode entrar atrasado
+  [RO, 'const B = new T.IcosahedronGeometry(1, 17).attributes.position, A = {', "const A = THREE.guarda('rompe_casca' + n, () => { const B = new T.IcosahedronGeometry(1, 17).attributes.position, A = {"],
+  [RO, 'A.aE.push(max(0, e)); } }', 'A.aE.push(max(0, e)); } } return A; });'],
+  [RO, 'const TS = 1.5,', `const ${REAL}; const TS = 1.5,`],
+  [RO, 'd, p: v(sin(a / 57.2958) * d, 0, cos(a / 57.2958) * d) }));', `d, p: v(sin(a / 57.2958) * d, 0, cos(a / 57.2958) * d) })).slice(0, THREE.par('n', 5));
+if (REAL) for (const g of GE) { g.p.set(THREE.par('ax' + g.i, g.p.x), THREE.par('ay' + g.i, 0), THREE.par('az' + g.i, g.p.z)); g.an = atan2(g.p.x, g.p.z); }`],
+  [RO, 'path: () => GE[0].p }', 'path: () => GE.length ? GE[0].p : v(0, 0, 1.5) }'],
+  [RO, "marcas: [[GE[0].f, 'Apanhando']", "marcas: [[.3, 'Apanhando']"],
+  [RO, "...GE.map((g, i) => ['sr_apanha_'", "...(REAL ? [] : GE).map((g, i) => ['sr_apanha_'"],
+  [RO, 'gs = GE.map((g, i) => {', 'gs = (REAL ? [] : GE).map((g, i) => {'],
+  [RO, 'b: g.p.clone().multiplyScalar(1.35).setY(1.1)', 'b: g.p.clone().multiplyScalar(1.35).setY(g.p.y + 1.1)'],
+  [RO, 'GE.forEach((g, i) => { const m = gs[i], t0 = TE + .03;', 'GE.forEach((g, i) => { if (REAL) return; const m = gs[i], t0 = TE + .03;'],
 ];

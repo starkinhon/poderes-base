@@ -16,6 +16,13 @@ public final class Tc {
     public static Object arte(Object nome, double n) {
         return ARTE.computeIfAbsent(Js.s(nome), k -> { byte[] b = leitor.apply(k); return new Num.U8(b != null ? b : new byte[n > 0 ? (int) (n * n * 4) : 256 * 160 * 4]); });
     }
+    private static final Map<String, Object> GUARDADO = new ConcurrentHashMap<>();
+    /** Uma conta pesada que dá sempre o mesmo resultado (o recorte de uma casca): feita uma vez só. Quem usa não pode mudar o que recebe. */
+    public static Object guarda(Object nome, Object conta) {
+        Object x = GUARDADO.get(Js.s(nome));
+        if (x == null) GUARDADO.put(Js.s(nome), x = ((Fn) conta).c(null));
+        return x;
+    }
     /** Os números que o jogo manda pra um golpe antes de montar (a distância do alvo). Valem só na linha de execução que está montando. */
     public static final ThreadLocal<Map<String, Double>> PARES = new ThreadLocal<>();
     public static double par(Object nome, double daPrevia) {

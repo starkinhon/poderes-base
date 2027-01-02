@@ -4,7 +4,7 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
-version = '0.4.1'
+version = '0.7.0'
 group = 'com.starkinhon.soulsend'
 
 base {
@@ -37,6 +37,10 @@ neoForge {
             if (project.hasProperty('mundo')) {
                 programArguments.addAll '--quickPlaySingleplayer', project.property('mundo').toString()
             }
+            // -Ptela=1920x1080: o tamanho da janela
+            if (project.hasProperty('tela')) {
+                programArguments.addAll '--width', project.property('tela').toString().split('x')[0], '--height', project.property('tela').toString().split('x')[1]
+            }
             // -Pteste=<roteiro>: entra no servidor local e joga sozinho (src/dev da base). -Pnome=<jogador> pra abrir um segundo
             if (project.hasProperty('teste')) {
                 if (!project.hasProperty('mundo')) {
@@ -55,11 +59,18 @@ neoForge {
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
             // -Pmede=<pasta> anota os tempos; -Plan abre o mundo na LAN (src/dev/Medida)
+            // -Pfrio: como na primeira vez que o jogo abre naquele PC
+            if (project.hasProperty('frio')) {
+                systemProperty 'poderes.frio', 'true'
+            }
             if (project.hasProperty('mede')) {
                 systemProperty 'soulsend.mede', project.property('mede').toString()
             }
             if (project.hasProperty('oficina')) {
                 systemProperty 'soulsend.oficina', project.property('oficina').toString()
+            }
+            if (project.hasProperty('bots')) {
+                systemProperty 'soulsend.bots', project.property('bots').toString()
             }
             if (project.hasProperty('lan')) {
                 systemProperty 'soulsend.lan', 'true'

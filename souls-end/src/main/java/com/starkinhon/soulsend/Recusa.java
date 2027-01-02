@@ -29,9 +29,10 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Recusar a Morte, do Fim: ninguém aperta nada. No golpe que ia matar ele o tick para pra todo mundo em volta, o corpo dele quebra, se
+ * Recusar a Morte, do Fim: sai sozinha no golpe que ia matar ele, ou antes, na tecla, com a vida no fim ({@link Casca}). O tick para pra todo mundo em volta, o corpo dele quebra, se
  * remonta com 35% da vida, e a volta do tick joga todos pra longe. Uma vez por luta: volta a valer quando ele morre de verdade ou passa
  * dois minutos sem brigar.
  */
@@ -44,12 +45,13 @@ final class Recusa {
 
     /** Quem já usou, e a hora em que brigou pela última vez. */
     private static final Map<UUID, Long> USOU = new HashMap<>();
-    private static final Set<UUID> AGORA = new HashSet<>();
+    private static final Set<UUID> AGORA = new HashSet<>(), CONTEI = new HashSet<>();
 
     static void briga(LivingEntity e) { if (e != null) USOU.computeIfPresent(e.getUUID(), (k, v) -> e.level().getGameTime()); }
     static void limpa() {
         USOU.clear();
         AGORA.clear();
+        CONTEI.clear();
     }
     static boolean gasta(LivingEntity e) {
         Long t = USOU.get(e.getUUID());
@@ -72,17 +74,27 @@ final class Recusa {
         }
         e.setCanceled(true);
         c.setHealth(1);
+        comeca(c);
+    }
+    static boolean acontece(LivingEntity e) { return AGORA.contains(e.getUUID()); }
+    static void comeca(ServerPlayer c) {
         c.clearFire();
         USOU.put(c.getUUID(), c.level().getGameTime());
-        // a tecla fica apagada no HUD até poder de novo
-        c.getData(ModAttachments.POWER).cooldowns[PowerData.SLOT_SHIFT_ULT] = PowerData.SPENT;
-        PowerLogic.sync(c);
+        conta(c);
         recusa(c, c.serverLevel());
     }
+    /** O cliente precisa saber se ela ainda está guardada, pra trocar o ícone da tecla quando a vida chega no fim. */
+    private static void conta(ServerPlayer p) {
+        boolean g = gasta(p);
+        if (g ? CONTEI.add(p.getUUID()) : CONTEI.remove(p.getUUID())) PacketDistributor.sendToPlayer(p, new Recados.Recusou(g));
+    }
+    static void saiu(ServerPlayer p) { CONTEI.remove(p.getUUID()); }
     static void tick(MinecraftServer s) {
         if (s.getTickCount() % 20 == 0) for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            conta(p);
+            // antes da 0.7.0 a tecla ficava gasta; agora ela é da Casca Partida
             int[] r = p.getData(ModAttachments.POWER).cooldowns;
-            if (r[PowerData.SLOT_SHIFT_ULT] > PAZ && !gasta(p)) {
+            if (r[PowerData.SLOT_SHIFT_ULT] > PAZ) {
                 r[PowerData.SLOT_SHIFT_ULT] = 0;
                 PowerLogic.sync(p);
             }

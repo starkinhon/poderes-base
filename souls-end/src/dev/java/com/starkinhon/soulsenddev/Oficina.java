@@ -26,7 +26,8 @@ final class Oficina {
             Terreno t = new Terreno(m, cena("fim", "", m));
             new Thread(() -> {
                 try {
-                    conta(t, m);
+                    if ("varia".equals(System.getProperty("soulsend.oficina"))) varia(t);
+                    else conta(t, m);
                 } catch (Throwable erro) {
                     erro.printStackTrace();
                 }
@@ -35,6 +36,26 @@ final class Oficina {
         });
     }
     private static Cena cena(String quem, String g, ServerLevel m) { return new Cena(-1, quem, g, 1, 0, -1, -1, new Vec3(.5, -60, .5), 0, java.util.Map.of()); }
+    /** -Poficina=varia: cada golpe com de nenhum a oito envolvidos, perto e longe, fraco e forte. Só diz os que não montaram. */
+    private static void varia(Terreno t) {
+        int fez = 0, caiu = 0;
+        for (String quem : Elenco.nomes()) for (Object g : ((Arr) Elenco.nova(quem).palco().g("golpes")).lista()) {
+            String id = (String) ((Jo) g).g("id");
+            for (double n : new double[]{0, 1, 2, 3, 8}) for (double longe : new double[]{2, 45}) {
+                java.util.Map<String, Double> p = new java.util.HashMap<>(java.util.Map.of("n", n, "alvo", longe, "real", 1., "treino", 0.));
+                fez++;
+                try {
+                    Ensaio e = Ensaio.monta(new Cena(-1, quem, id, n > 1 ? 2 : 1, 0, -1, -1, new Vec3(.5, longe > 9 ? 40 : -60, .5), 0, p), t, new Tex(), 4, new Tex(), 4);
+                    for (double q = e.comeco; q < e.fim; q += .4) e.quadro(q, -1, 0);
+                } catch (RuntimeException | Error erro) {
+                    caiu++;
+                    StackTraceElement onde = java.util.Arrays.stream(erro.getStackTrace()).filter(x -> x.getClassName().contains("gerado")).findFirst().orElse(null);
+                    System.out.println("[VARIA] " + quem + "." + id + " n " + n + " alvo " + longe + ": " + erro + " em " + onde);
+                }
+            }
+        }
+        System.out.println("[VARIA] " + fez + " montados, " + caiu + " caíram");
+    }
     private static void conta(Terreno t, ServerLevel m) {
         String so = System.getProperty("soulsend.oficina");
         double soma = 0;

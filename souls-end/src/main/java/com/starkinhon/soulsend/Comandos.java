@@ -7,6 +7,7 @@ import com.starkinhon.poderes.teatro.jogo.Atos;
 import com.starkinhon.poderes.teatro.jogo.Elenco;
 
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -19,8 +20,15 @@ final class Comandos {
         var golpe = Commands.argument("golpe", StringArgumentType.word()).executes(c -> cena(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quem"), StringArgumentType.getString(c, "golpe"), 1, 0))
                 .then(Commands.argument("forca", IntegerArgumentType.integer(1, 2)).executes(c -> cena(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quem"), StringArgumentType.getString(c, "golpe"), IntegerArgumentType.getInteger(c, "forca"), 0))
                         .then(Commands.argument("modo", IntegerArgumentType.integer(0, 3)).executes(c -> cena(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "quem"), StringArgumentType.getString(c, "golpe"), IntegerArgumentType.getInteger(c, "forca"), IntegerArgumentType.getInteger(c, "modo")))));
+        var chefe = Commands.literal("chefe").then(Commands.argument("jogador", EntityArgument.player()).executes(c -> chefe(EntityArgument.getPlayer(c, "jogador"), Chefe.VIDAS))
+                .then(Commands.literal("desliga").executes(c -> chefe(EntityArgument.getPlayer(c, "jogador"), 0)))
+                .then(Commands.argument("vidas", IntegerArgumentType.integer(1, 10)).executes(c -> chefe(EntityArgument.getPlayer(c, "jogador"), IntegerArgumentType.getInteger(c, "vidas")))));
         e.getDispatcher().register(Grupo.comando());
-        e.getDispatcher().register(Commands.literal(SoulsEnd.ID).requires(s -> s.hasPermission(2)).then(Commands.literal("atordoa").executes(c -> atordoa(c.getSource().getPlayerOrException()))).then(Commands.literal("corpo").then(Commands.argument("personagem", StringArgumentType.word()).executes(c -> corpo(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "personagem"))))).then(Commands.literal("kit").then(Commands.argument("dono", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Estoque.DONOS, b)).executes(c -> { Estoque.treina(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "dono")); return 1; }))).then(Commands.literal("cena").then(Commands.argument("quem", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Elenco.nomes(), b)).then(golpe))));
+        e.getDispatcher().register(Commands.literal(SoulsEnd.ID).requires(s -> s.hasPermission(2)).then(chefe).then(Commands.literal("atordoa").executes(c -> atordoa(c.getSource().getPlayerOrException()))).then(Commands.literal("corpo").then(Commands.argument("personagem", StringArgumentType.word()).executes(c -> corpo(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "personagem"))))).then(Commands.literal("kit").then(Commands.argument("dono", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Estoque.DONOS, b)).executes(c -> { Estoque.treina(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "dono")); return 1; }))).then(Commands.literal("cena").then(Commands.argument("quem", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Elenco.nomes(), b)).then(golpe))));
+    }
+    private static int chefe(ServerPlayer p, int vidas) {
+        Chefe.liga(p, vidas);
+        return 1;
     }
     /** Atordoa de verdade por 8 s quem estiver perto: serve pra treinar o que só pega em atordoado. */
     private static int atordoa(ServerPlayer p) {

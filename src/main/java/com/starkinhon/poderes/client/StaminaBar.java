@@ -130,6 +130,9 @@ public final class StaminaBar {
         double radius = spec.distancia() * scale;
         double half = spec.espessura() * scale / 2;
         double span = Math.toRadians(spec.arcoGraus());
+        if (!beside(graphics, player, center, radius, span)) {
+            return;
+        }
         double outline = Math.max(half * 0.35, 0.01 * scale);
         float[][] inner = new float[SEGMENTS + 1][];
         float[][] outer = new float[SEGMENTS + 1][];
@@ -216,6 +219,25 @@ public final class StaminaBar {
         }
     }
 
+    // How far the curves go up, in GUI pixels, so their feet don't cross the attack tags, the hearts and the hotbar.
+    private static float lift;
+
+    // Where the curves beside the body go this frame. False: don't draw them (the body is off the screen, or a move is
+    // showing it somewhere else with its own camera, as in the previews, which have no bars).
+    static boolean beside(GuiGraphics graphics, Player player, Vec3 center, double radius, double span) {
+        return !com.starkinhon.poderes.client.teatro.Teatro.emCena(player, 1) && fits(graphics, center, radius, span);
+    }
+
+    static boolean fits(GuiGraphics graphics, Vec3 center, double radius, double span) {
+        lift = 0;
+        float[] foot = project(graphics, center, -span / 2, radius);
+        if (foot == null) {
+            return false;
+        }
+        lift = Math.max(0, foot[1] - (graphics.guiHeight() - 68));
+        return lift < graphics.guiHeight() / 3f;
+    }
+
     static float[] lerp(float[][] points, float at) {
         int i = Math.min(points.length - 2, (int) Math.floor(at));
         float t = at - i;
@@ -237,7 +259,7 @@ public final class StaminaBar {
             return null;
         }
         float x = (clip.x / clip.w * 0.5f + 0.5f) * graphics.guiWidth();
-        float y = (1 - (clip.y / clip.w * 0.5f + 0.5f)) * graphics.guiHeight();
+        float y = (1 - (clip.y / clip.w * 0.5f + 0.5f)) * graphics.guiHeight() - lift;
         return new float[] {x, y};
     }
 }

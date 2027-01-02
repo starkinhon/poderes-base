@@ -75,10 +75,12 @@ public final class Filme {
         copia = (Mat) p.g("copia");
     }
 
-    /** Adianta a compilação de tudo o que este golpe desenha. */
-    public void adianta() {
-        for (Mat m : new Mat[]{chao, ceu, vol, mist, desce, sobe, sai, copia}) Pincel.adianta(m, false);
-        ((O3) palco.g("cena")).traverse((Fn) (e, a) -> { if (a[0] instanceof Mesh m) Pincel.adianta(m.material, m instanceof Mesh.Varias); return null; });
+    /** Adianta a compilação de tudo o que este golpe desenha. true = já está tudo pronto. */
+    public boolean adianta() {
+        boolean[] ok = {true};
+        for (Mat m : new Mat[]{chao, ceu, vol, mist, desce, sobe, sai, copia}) ok[0] &= Pincel.adianta(m, false);
+        ((O3) palco.g("cena")).traverse((Fn) (e, a) -> { if (a[0] instanceof Mesh m) ok[0] &= Pincel.adianta(m.material, m instanceof Mesh.Varias); return null; });
+        return ok[0];
     }
 
     private static void poe(Mat m, String k, Object v) {

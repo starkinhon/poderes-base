@@ -24,7 +24,7 @@ final class LivroDoSouls {
         List<Elenco.Golpe> golpes = e.golpes().stream().filter(g -> !g.segura()).map(g -> {
             // o jeito de segurar a mesma tecla não tem quadrado no livro: vai no texto do golpe dela
             String desc = g.desc().getString();
-            for (Elencado.Golpe s : e.golpes()) if (s.segura() && s.slot() == g.slot()) desc += " " + I18n.get("soulsend.livro.segurando", s.nome().getString(), s.desc().getString());
+            for (Elencado.Golpe s : e.golpes()) if (s.segura() && s.slot() == g.slot()) desc += " " + (s.slot() >= 8 ? s.nome().getString() + ": " + s.desc().getString() : I18n.get("soulsend.livro.segurando", s.nome().getString(), s.desc().getString()));
             Ability a = PowerLogic.ability(Powers.get(e.id()), g.slot());
             return new Elenco.Golpe(g.slot(), g.nome().getString(), desc, a == null ? 0 : a.cooldown(), g.icone());
         }).toList();

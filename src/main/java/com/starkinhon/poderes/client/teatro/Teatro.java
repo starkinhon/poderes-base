@@ -70,8 +70,10 @@ public final class Teatro {
         CompletableFuture<Ensaio> espera;
         Ensaio e;
         Filme filme;
+        /** Até quando vale esperar a placa compilar os desenhos deste golpe; 0 = ainda não pediu. */
+        long prazo;
         Tex pele, peleAlvo;
-        double corte = -1, solta, preso0, preso1, anterior;
+        double corte = -1, solta, preso0, preso1;
         boolean alvoGente, emenda;
         /** Quem mais a cena desenha no lugar do jogo ("figura") e, com "veem", quem olha por ela enquanto está parado. */
         int[] figura = {};
@@ -230,7 +232,7 @@ public final class Teatro {
             Ato a = ATOS.get(i);
             if (TROCADOS.contains(a)) continue;
             if (a.e == null) {
-                if (!a.espera.isDone()) continue;
+                if (!a.espera.isDone() || !compilado(a)) continue;
                 if (!pronto(a)) {
                     ATOS.remove(i);
                     continue;
@@ -247,6 +249,23 @@ public final class Teatro {
         ATOS.removeAll(TROCADOS);
         TROCADOS.clear();
     }
+    /**
+     * Os desenhos do golpe já podem ser usados? Um golpe que aparece um pouco depois quase não se nota, porque começa com a pessoa se
+     * preparando; o jogo parado até a placa compilar tudo se nota muito.
+     */
+    private static boolean compilado(Ato a) {
+        if (a.espera.isCompletedExceptionally()) return true;
+        if (a.filme == null) {
+            a.filme = new Filme(a.espera.join().palco);
+            a.prazo = System.nanoTime() + 1_200_000_000L;
+        }
+        Mesa.antes();
+        try {
+            return a.filme.adianta() || System.nanoTime() > a.prazo;
+        } finally {
+            Mesa.depois();
+        }
+    }
     private static boolean pronto(Ato a) {
         try {
             a.e = a.espera.join();
@@ -257,7 +276,6 @@ public final class Teatro {
         if (a.relogio(0) > .35) PoderesMod.LOGGER.info("O golpe {} {} apareceu {} s depois", a.cena.quem(), a.cena.golpe(), a.relogio(0));
         a.solta = a.cena.pares().getOrDefault("solta", a.e.fim);
         aplica(a);
-        a.filme = new Filme(a.e.palco);
         Double troca = a.cena.pares().get("troca");
         if (troca != null) for (Ato b : List.copyOf(ATOS)) if (b.cena.id() == troca.intValue()) {
             a.emenda = true;
@@ -517,40 +535,80 @@ public final class Teatro {
         return t;
     });
     private static final java.util.Set<String> QUENTES = new java.util.HashSet<>();
-    private static final java.util.concurrent.BlockingQueue<Ensaio> PRONTOS = new java.util.concurrent.ArrayBlockingQueue<>(1);
+    private static final class Fila {
+        final String quem;
+        final Terreno terreno;
+        final Vec3 onde;
+        /** Os golpes que faltam; null = ainda não perguntei quais são. */
+        java.util.ArrayDeque<String> golpes;
+        int feitos;
+        long custou;
+        Fila(String quem, Terreno terreno, Vec3 onde) { this.quem = quem; this.terreno = terreno; this.onde = onde; }
+        Cena cena(String golpe) { return new Cena(-1, quem, golpe, 1, 0, -1, -1, onde, 0, java.util.Map.of()); }
+    }
+    /** Quem falta ensaiar: os personagens que alguém já está usando passam na frente dos outros. */
+    private static final java.util.LinkedHashMap<String, Fila> COM_PRESSA = new java.util.LinkedHashMap<>(), DEPOIS = new java.util.LinkedHashMap<>();
+    private static final java.util.concurrent.BlockingQueue<Ensaio> PRONTOS = new java.util.concurrent.ArrayBlockingQueue<>(2);
 
     /** Poder -> nome dos golpes dele no {@link Elenco}, quando não é o mesmo. */
     public static java.util.function.UnaryOperator<String> palco = p -> p;
-    public static void aquece(String quem) {
+    public static void aquece(String quem) { aquece(quem, true); }
+    /** pressa = alguém já está usando esse personagem; sem ela, fica pra quando os com pressa acabarem. */
+    public static void aquece(String quem, boolean pressa) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null || !Elenco.nomes().contains(quem) || !QUENTES.add(quem)) return;
-        java.util.function.Function<String, Cena> cena = g -> new Cena(-1, quem, g, 1, 0, -1, -1, new Vec3(mc.player.getX(), Mth.floor(mc.player.getY()), mc.player.getZ()), 0, java.util.Map.of());
-        Terreno terreno = new Terreno(mc.level, cena.apply(""));
-        AQUECE.execute(() -> {
-            long q = System.nanoTime();
-            int n = 0;
-            for (Object g : ((Arr) Elenco.nova(quem).palco().g("golpes")).lista()) {
-                String id = (String) ((Jo) g).g("id");
-                try {
-                    Ensaio e = Ensaio.monta(cena.apply(id), terreno, new Tex(), 4, new Tex(), 4);
-                    for (double t = 0; t < e.fim; t += .1) {
-                        e.quadro(t, -1, 0);
-                        e.lente(t, -1);
-                    }
-                    PRONTOS.put(e);
-                    n++;
-                } catch (InterruptedException fim) {
-                    return;
-                } catch (RuntimeException erro) {
-                    PoderesMod.LOGGER.warn("O ensaio de {} {} parou", quem, id, erro);
+        if (mc.player == null || mc.level == null || !Elenco.nomes().contains(quem)) return;
+        synchronized (COM_PRESSA) {
+            if (!QUENTES.add(quem)) {
+                if (pressa && DEPOIS.remove(quem) instanceof Fila f) COM_PRESSA.put(quem, f);
+                return;
+            }
+            Vec3 onde = new Vec3(mc.player.getX(), Mth.floor(mc.player.getY()), mc.player.getZ());
+            (pressa ? COM_PRESSA : DEPOIS).put(quem, new Fila(quem, new Terreno(mc.level, new Cena(-1, quem, "", 1, 0, -1, -1, onde, 0, java.util.Map.of())), onde));
+        }
+        AQUECE.execute(Teatro::ensaiaTudo);
+    }
+    private static void ensaiaTudo() {
+        while (true) {
+            Fila f;
+            synchronized (COM_PRESSA) {
+                var daVez = COM_PRESSA.isEmpty() ? DEPOIS : COM_PRESSA;
+                if (daVez.isEmpty()) return;
+                f = daVez.values().iterator().next();
+                if (f.golpes != null && f.golpes.isEmpty()) {
+                    daVez.remove(f.quem);
+                    PoderesMod.LOGGER.info("{}: {} golpes ensaiados, {} s de conta", f.quem, f.feitos, f.custou / 1e9);
+                    continue;
                 }
             }
-            PoderesMod.LOGGER.info("{}: {} golpes ensaiados em {} s", quem, n, (System.nanoTime() - q) / 1e9);
-        });
+            long q = System.nanoTime();
+            if (f.golpes == null) {
+                f.golpes = new java.util.ArrayDeque<>();
+                for (Object g : ((Arr) Elenco.nova(f.quem).palco().g("golpes")).lista()) f.golpes.add((String) ((Jo) g).g("id"));
+                continue;
+            }
+            String id = f.golpes.poll();
+            try {
+                Ensaio e = Ensaio.monta(f.cena(id), f.terreno, new Tex(), 4, new Tex(), 4);
+                for (double t = 0; t < e.fim; t += .1) {
+                    e.quadro(t, -1, 0);
+                    e.lente(t, -1);
+                }
+                f.custou += System.nanoTime() - q;
+                PRONTOS.put(e);
+                f.feitos++;
+            } catch (InterruptedException fim) {
+                return;
+            } catch (RuntimeException erro) {
+                PoderesMod.LOGGER.warn("O ensaio de {} {} parou", f.quem, id, erro);
+            }
+        }
     }
-    /** A parte do ensaio que é da placa de vídeo: um golpe ou um desenho por vez, e só quando não tem golpe na tela. */
+    /**
+     * A parte do ensaio que é da placa de vídeo. Com golpe na tela ela só continua se a placa souber compilar ao lado, sem parar o jogo:
+     * numa luta sem descanso, esperar a tela ficar vazia deixaria metade dos personagens sem ensaio.
+     */
     private static void aquecePlaca() {
-        if (!ATOS.isEmpty() || Pincel.confere() > 0) return;
+        if (Pincel.confere() > 0 || !ATOS.isEmpty() && !Pincel.aoLado()) return;
         Ensaio e = PRONTOS.poll();
         if (e == null) return;
         Mesa.antes();

@@ -23,7 +23,9 @@ final class Fora {
     private static final MethodHandles.Lookup L = MethodHandles.lookup();
 
     private static Object campo(Object o, String k) {
-        return CAMPOS.computeIfAbsent(new Chave(o.getClass(), k), q -> {
+        Chave onde = new Chave(o.getClass(), k);
+        Object sei = CAMPOS.get(onde);
+        return sei != null ? sei : CAMPOS.computeIfAbsent(onde, q -> {
             try {
                 Field f = q.c.getField(k);
                 if (Modifier.isStatic(f.getModifiers())) return NAO;
@@ -67,12 +69,14 @@ final class Fora {
     }
 
     private static List<Jeito> jeitos(Class<?> c, String k) {
-        return JEITOS.computeIfAbsent(new Chave(c, k), q -> {
+        Chave onde = new Chave(c, k);
+        List<Jeito> sei = JEITOS.get(onde);
+        return sei != null ? sei : JEITOS.computeIfAbsent(onde, q -> {
             List<Jeito> r = new ArrayList<>();
             for (Method m : c.getMethods()) if (m.getName().equals(k) && !Modifier.isStatic(m.getModifiers()) && !m.isBridge() && m.getDeclaringClass() != Object.class) try {
                 int n = m.getParameterCount();
                 MethodHandle h = L.unreflect(m).asFixedArity();
-                h = h.asType(h.type().generic()).asSpreader(Object[].class, n);
+                h = h.asType(h.type().generic()).asSpreader(Object[].class, n).asType(MethodType.methodType(Object.class, Object.class, Object[].class));
                 r.add(new Jeito(h, m.getParameterTypes(), m.isVarArgs()));
             } catch (IllegalAccessException e) { throw new IllegalStateException(e); }
             r.sort(Comparator.comparingInt((Jeito j) -> j.p.length).thenComparing(j -> j.solto));
@@ -109,7 +113,7 @@ final class Fora {
             if (j.solto && i == x.length - 1) x[i] = a.length > i ? java.util.Arrays.copyOfRange(a, i, a.length) : new Object[0];
             else x[i] = conv(i < a.length ? a[i] : null, j.p[i]);
         }
-        try { return j.h.invoke(o, x); } catch (Throwable e) { throw lanca(e); }
+        try { return (Object) j.h.invokeExact(o, x); } catch (Throwable e) { throw lanca(e); }
     }
 
     /** Um método fixo da classe, escolhido pelo número de argumentos. */

@@ -89,51 +89,51 @@ public final class Golpes_vento {
     }
 
 
-    Jo Fios_7456(Jo P_3968, Arr L_3969) {
-return this.peca_8022(P_3968, L_3969, this.faixa_8023(18., 2., ((Fn) (eu8024, a8024) -> {
-final Object u_3970 = Js.arg(a8024, 0);
-final Object w_3971 = Js.arg(a8024, 1);
+    Jo Fios_7683(Jo P_3968, Arr L_3969) {
+return this.peca_8273(P_3968, L_3969, this.faixa_8274(18., 2., ((Fn) (eu8275, a8275) -> {
+final Object u_3970 = Js.arg(a8275, 0);
+final Object w_3971 = Js.arg(a8275, 1);
 return new Arr(u_3970, (Object) (((Js.n(w_3971)) * 2.) - 1.), (Object) (0.));
-})), new Jo(F2, ((Fn) (eu8025, a8025) -> {
-final Object l_3972 = Js.arg(a8025, 0);
+})), new Jo(F2, ((Fn) (eu8276, a8276) -> {
+final Object l_3972 = Js.arg(a8276, 0);
 return new Arr((Object) (((V3) (p8.g(l_3972))).x), (Object) (((V3) (p9.g(l_3972))).y), (Object) (((V3) (p10.g(l_3972))).z), (Object) (p11.d(l_3972)));
-}), ((Fn) (eu8026, a8026) -> {
+}), ((Fn) (eu8277, a8277) -> {
 double dt0;
-final Object l_3973 = Js.arg(a8026, 0);
+final Object l_3973 = Js.arg(a8277, 0);
 return (Js.b(p20.g(l_3973))) ? (new Arr((Object) (p12.d(l_3973)), (Object) (p13.d(l_3973)), (Object) (p14.d(l_3973)), (Object) (Js.b((dt0 = p15.d(l_3973))) ? dt0 : 0.))) : (new Arr((Object) (((V3) (p16.g(l_3973))).x), (Object) (((V3) (p17.g(l_3973))).y), (Object) (((V3) (p18.g(l_3973))).z), (Object) (p19.d(l_3973))));
-}), ((Fn) (eu8027, a8027) -> {
-final Object l_3974 = Js.arg(a8027, 0);
+}), ((Fn) (eu8278, a8278) -> {
+final Object l_3974 = Js.arg(a8278, 0);
 return new Arr((Object) (p21.d(l_3974)), (Object) (p22.d(l_3974)), (Object) (p23.d(l_3974)), (Object) ((Js.b(p24.g(l_3974))) ? 1. : 0.));
 })), (String) (p25.g(this.G_3932)), (String) (p26.g(this.G_3932)), new Jo().copiaDe(this.m_palco.ALFA_966).copiaDe(this.DE_3931), 9.);
     }
 
-    Jo Bolos_7511(Jo P_3976, Arr L_3977) {
-return this.peca_8022(P_3976, L_3977, Geo.esfera(1., 20., 14.), new Jo(F2, ((Fn) (eu8060, a8060) -> {
-final Object l_3978 = Js.arg(a8060, 0);
+    Jo Bolos_7738(Jo P_3976, Arr L_3977) {
+return this.peca_8273(P_3976, L_3977, Geo.esfera(1., 20., 14.), new Jo(F2, ((Fn) (eu8311, a8311) -> {
+final Object l_3978 = Js.arg(a8311, 0);
 return new Arr((Object) (((V3) (p27.g(l_3978))).x), (Object) (((V3) (p28.g(l_3978))).y), (Object) (((V3) (p29.g(l_3978))).z), (Object) (p30.d(l_3978)));
-}), ((Fn) (eu8061, a8061) -> {
-final Object l_3979 = Js.arg(a8061, 0);
+}), ((Fn) (eu8312, a8312) -> {
+final Object l_3979 = Js.arg(a8312, 0);
 return new Arr((Object) (((V3) (p31.g(l_3979))).x), (Object) (((V3) (p32.g(l_3979))).y), (Object) (((V3) (p33.g(l_3979))).z), (Object) (p34.d(l_3979)));
-}), ((Fn) (eu8062, a8062) -> {
-final Object l_3980 = Js.arg(a8062, 0);
-final Object i_3981 = Js.arg(a8062, 1);
+}), ((Fn) (eu8313, a8313) -> {
+final Object l_3980 = Js.arg(a8313, 0);
+final Object i_3981 = Js.arg(a8313, 1);
 return new Arr((Object) (p35.d(l_3980)), (Object) ((((Js.n(i_3981)) * 0.618)) % 1.), (Object) ((Js.b(p36.g(l_3980))) ? 1. : 0.), (Object) (0.));
 })), (String) (p37.g(this.G_3932)), (String) (p38.g(this.G_3932)), new Jo().copiaDe(this.m_palco.ALFA_966).com("side", (Object) (Tc.FrontSide)).com("depthWrite", (Object) (false)), 4.);
     }
 
-    Jo Casca_7512(Jo P_3983) {
+    Jo Casca_7739(Jo P_3983) {
 final Jo q_3984 = new Jo(F3, new Jo(F4, new V3()), new Jo(F4, new V3(0., 0., 1.)), new Jo(F4, (Object) (1.)), new Jo(F4, (Object) (6.)), new Jo(F4, (Object) (0.)));
-final Mesh m_3985 = this.m_palco.bota_7153(this.faixa_8023(30., 40., ((Fn) (eu8063, a8063) -> {
-final Object u_3986 = Js.arg(a8063, 0);
-final Object w_3987 = Js.arg(a8063, 1);
+final Mesh m_3985 = this.m_palco.bota_7380(this.faixa_8274(30., 40., ((Fn) (eu8314, a8314) -> {
+final Object u_3986 = Js.arg(a8314, 0);
+final Object w_3987 = Js.arg(a8314, 1);
 return new Arr(u_3986, (Object) ((Js.n(w_3987)) * 6.28319), (Object) (0.));
-})), this.m_fx.mat_7130(new Jo().com("vertexShader", (String) (p39.g(this.G_3932))).com("fragmentShader", (String) (p40.g(this.G_3932))).com("uniforms", q_3984).copiaDe(this.m_palco.ALFA_966).copiaDe(this.DE_3931)), (Object) (8.), (Object) null);
-return new Jo(F5, ((Fn) (eu8064, a8064) -> {
-final Object f_3988 = Js.arg(a8064, 0);
-final Object c_3989 = Js.arg(a8064, 1);
-final Object d_3990 = Js.arg(a8064, 2);
-final Object r_3991 = Js.arg(a8064, 3);
-final Object co_3992 = Js.arg(a8064, 4);
+})), this.m_fx.mat_7357(new Jo().com("vertexShader", (String) (p39.g(this.G_3932))).com("fragmentShader", (String) (p40.g(this.G_3932))).com("uniforms", q_3984).copiaDe(this.m_palco.ALFA_966).copiaDe(this.DE_3931)), (Object) (8.), (Object) null);
+return new Jo(F5, ((Fn) (eu8315, a8315) -> {
+final Object f_3988 = Js.arg(a8315, 0);
+final Object c_3989 = Js.arg(a8315, 1);
+final Object d_3990 = Js.arg(a8315, 2);
+final Object r_3991 = Js.arg(a8315, 3);
+final Object co_3992 = Js.arg(a8315, 4);
 m_3985.visible = (Js.n(f_3988)) > 0.01;
 if (!(m_3985.visible)) {
 return null;
@@ -147,26 +147,26 @@ return null;
 }));
     }
 
-    Jo peca_8022(Jo P_3952, Arr L_3953, Geo geo_3954, Jo at_3955, String V_3956, String F_3957, Jo o_3958, double ordem_3959) {
+    Jo peca_8273(Jo P_3952, Arr L_3953, Geo geo_3954, Jo at_3955, String V_3956, String F_3957, Jo o_3958, double ordem_3959) {
 final Jo q_3960 = new Jo(F6, new Jo(F4, (Object) (0.)));
-final Mesh m_3961 = this.m_palco.bota_7153(this.junta_8328(geo_3954, L_3953, at_3955), this.m_fx.mat_7130(new Jo().com("vertexShader", V_3956).com("fragmentShader", F_3957).com("uniforms", q_3960).copiaDe(o_3958)), (Object) (ordem_3959), (Object) null);
-final double t0_3962 = Js.minDe(Js.junta(Js.esp(L_3953.map(((Fn) (eu8329, a8329) -> {
-final Object l_3963 = Js.arg(a8329, 0);
+final Mesh m_3961 = this.m_palco.bota_7380(this.junta_8597(geo_3954, L_3953, at_3955), this.m_fx.mat_7357(new Jo().com("vertexShader", V_3956).com("fragmentShader", F_3957).com("uniforms", q_3960).copiaDe(o_3958)), (Object) (ordem_3959), (Object) null);
+final double t0_3962 = Js.minDe(Js.junta(Js.esp(L_3953.map(((Fn) (eu8598, a8598) -> {
+final Object l_3963 = Js.arg(a8598, 0);
 return (Object) (p51.d(l_3963));
 })))));
-final double t1_3964 = Js.maxDe(Js.junta(Js.esp(L_3953.map(((Fn) (eu8330, a8330) -> {
-final Object l_3965 = Js.arg(a8330, 0);
+final double t1_3964 = Js.maxDe(Js.junta(Js.esp(L_3953.map(((Fn) (eu8599, a8599) -> {
+final Object l_3965 = Js.arg(a8599, 0);
 return (Object) ((p52.d(l_3965)) + (p53.d(l_3965)));
 })))));
-return new Jo(F5, ((Fn) (eu8331, a8331) -> {
-final Object t_3966 = Js.arg(a8331, 0);
+return new Jo(F5, ((Fn) (eu8600, a8600) -> {
+final Object t_3966 = Js.arg(a8600, 0);
 p55.p((Jo) (p54.g(q_3960)), t_3966);
 m_3961.visible = ((Js.n(t_3966)) > t0_3962) && ((Js.n(t_3966)) < t1_3964);
 return null;
 }));
     }
 
-    Geo faixa_8023(double n_3940, double m_3941, Object f_3942) {
+    Geo faixa_8274(double n_3940, double m_3941, Object f_3942) {
 final Arr p_3943 = new Arr();
 final Arr I_3944 = new Arr();
 {
@@ -198,12 +198,12 @@ g_3950.setIndex(I_3944);
 return g_3950;
     }
 
-    Geo junta_8328(Geo geo_3934, Arr L_3935, Jo at_3936) {
+    Geo junta_8597(Geo geo_3934, Arr L_3935, Jo at_3936) {
 final Geo g_3937 = Geo.copias();
 g_3937.index = geo_3934.index;
 Js.nada((At) (p57.p(g_3937.attributes, (At) (p56.g(geo_3934.attributes)))));
-for (String s9047 : Js.nomes(at_3936)) {
-final String k_3938 = s9047;
+for (String s9324 : Js.nomes(at_3936)) {
+final String k_3938 = s9324;
 g_3937.setAttribute(k_3938, At.copia(new Num.F32(L_3935.flatMap(Js.get(at_3936, k_3938))), 4.));
 }
 g_3937.instanceCount = (double) L_3935.n;
@@ -241,7 +241,7 @@ Js.nada((String) (p6.p(this.G_3932, this.B_3929 + ("in vec4 iA,iB,iC; uniform fl
 Js.nada((String) (p7.p(this.G_3932, ((this.m_fx.COMUM_740 + this.m_fx.LUZ_741) + this.m_fx.RUIDO_742) + ("in vec3 vN,vO,vW; flat in vec3 vI; out vec4 o; void main(){ float z=gn(vO*2.1+vI.y)*.7+gn(vO*4.8+vI.y)*.45+gn(vO*10.+vI.y)*.25;  vec3 n=normalize(vN); float l=ss(-.5,.7,dot(n,normalize(vec3(-.4,.85,-.3)))+z*.24); l=mix(floor(l*5.+.5)/5.,l,.5); vec3 c=mix(mix(vec3(.60,.43,.22),vec3(.93,.75,.46),l),mix(vec3(.47,.44,.40),vec3(.80,.77,.71),l),vI.z); float q=max(dot(normalize(vO),normalize(uCam-vW)),0.), al=ss(.10,.80,q+z*.30)*.74*(1.-pow(vI.x,1.6))*ss(1.2,3.6,length(vW-uCam)); if(al<.01) discard; o=vec4(neblina(ilumina(c,vW,n,1.,1.,.3),vW)*al,al); }"))));
 }
 {
-this.Vento_3520 = new Jo(F1, ((Fn) (e_, a_) -> this.Fios_7456((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)))), ((Fn) (e_, a_) -> this.Bolos_7511((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)))), ((Fn) (e_, a_) -> this.Casca_7512((Jo) (Js.arg(a_, 0)))));
+this.Vento_3520 = new Jo(F1, ((Fn) (e_, a_) -> this.Fios_7683((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)))), ((Fn) (e_, a_) -> this.Bolos_7738((Jo) (Js.arg(a_, 0)),(Arr) (Js.arg(a_, 1)))), ((Fn) (e_, a_) -> this.Casca_7739((Jo) (Js.arg(a_, 0)))));
 }
     }
 }

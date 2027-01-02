@@ -15,4 +15,6 @@ module.exports = [
   // B: de nenhum a quatro na roda (n), cada um de onde estava (x0 z0...)
   [B, '.map(([x, z, r, h], i) => { const tc', ".slice(0, THREE.par('n', 4)).map(([x, z, r, h], i) => { x = THREE.par('x' + i, x); z = THREE.par('z' + i, z); const tc"],
   [B, "path: () => v(GENTE[0].x, 0, GENTE[0].z)", "path: () => GENTE.length ? v(GENTE[0].x, 0, GENTE[0].z) : v(0, 0, 10)"],
+  // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
+  ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

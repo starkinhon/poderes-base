@@ -24,6 +24,7 @@ public final class SoulsEndDev {
     public SoulsEndDev(IEventBus bus) {
         Medida.liga();
         Oficina.liga();
+        Bots.liga();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) p.server.getPlayerList().op(p.getGameProfile());
         });
@@ -67,6 +68,7 @@ public final class SoulsEndDev {
                 if (q.length < 2 || l.startsWith("#") || Integer.parseInt(q[0]) != t) continue;
                 switch (q[1]) {
                     case "foto" -> Screenshot.grab(mc.gameDirectory, q[2] + ".png", mc.getMainRenderTarget(), m -> {});
+                    case "solto" -> { mc.options.enableVsync().set(false); mc.options.framerateLimit().set(260); mc.options.pauseOnLostFocus = false; }
                     case "fps" -> LOG.info("[FPS] {} {}", t, mc.getFps());
                     case "tecla" -> tecla(mc, q[2], true);
                     case "solta" -> tecla(mc, q[2], false);

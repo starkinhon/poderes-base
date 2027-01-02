@@ -70,4 +70,6 @@ module.exports = [
   [X2, 'U.uLuz2.value = .42 * exp(-mg * 3.2);', 'U.uLuz2.value = .42 * DOFIM * exp(-mg * 3.2);'],
   [X2, 'lerp(v(.15, 1.42, 5.4), a)', 'lerp(v(.15, 1.42, AP.z), a)'],
   [X2, 'alvo: v(.15, 1.42, 5.4).lerp', 'alvo: v(.15, 1.42, AP.z).lerp'],
+  // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
+  ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

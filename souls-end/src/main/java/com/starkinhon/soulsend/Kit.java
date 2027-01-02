@@ -45,7 +45,12 @@ public final class Kit {
     }
     public static void usa(String kit) { PacketDistributor.sendToServer(new Recados.TrocaKit(kit, false)); }
     public static void joga(String kit) { PacketDistributor.sendToServer(new Recados.TrocaKit(kit, true)); }
+    /** No cliente: a Recusa já foi usada nesta luta. */
+    static boolean recusou;
+    /** No cliente: a tecla da explosão evasiva agora é a da Recusa. */
+    public static boolean naRecusa(net.minecraft.world.entity.player.Player p) { return !recusou && p.getHealth() <= p.getMaxHealth() * Casca.NO_FIM && p.getData(com.starkinhon.poderes.ModAttachments.POWER).power.equals("fim"); }
     public static void esquece() {
+        recusou = false;
         meus = List.of();
         SELADOS.clear();
         rouboDe = ultimo = "";

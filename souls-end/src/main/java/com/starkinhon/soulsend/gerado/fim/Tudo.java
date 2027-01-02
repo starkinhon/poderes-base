@@ -32,6 +32,7 @@ public final class Tudo {
     public final Golpes_estouro golpes_estouro = new Golpes_estouro();
     public final Golpes_portais golpes_portais = new Golpes_portais();
     public final Golpes_recusa golpes_recusa = new Golpes_recusa();
+    public final Golpes_rompe golpes_rompe = new Golpes_rompe();
     public final Golpes_sifao golpes_sifao = new Golpes_sifao();
     public final Gancho gancho = new Gancho();
     public Tudo() {
@@ -62,6 +63,7 @@ public final class Tudo {
         golpes_estouro.liga(this);
         golpes_portais.liga(this);
         golpes_recusa.liga(this);
+        golpes_rompe.liga(this);
         golpes_sifao.liga(this);
         gancho.liga(this);
         mundo.inicia();
@@ -91,6 +93,7 @@ public final class Tudo {
         golpes_estouro.inicia();
         golpes_portais.inicia();
         golpes_recusa.inicia();
+        golpes_rompe.inicia();
         golpes_sifao.inicia();
         gancho.inicia();
     }
@@ -131,5 +134,6 @@ public final class Tudo {
     interface LO_d { Object c(double a); }
     interface LArr_d_d_d { Arr c(double a, double b, double c); }
     interface LN_Arr_Arr_d { Object c(Arr a, Arr b, double c); }
+    interface LO_V3 { Object c(V3 a); }
     interface LV3_V3_Jo_O { V3 c(V3 a, Jo b, Object c); }
 }

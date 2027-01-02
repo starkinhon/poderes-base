@@ -94,6 +94,9 @@ public final class ChargeBar {
         double radius = (stamina.distancia() - spec.espacoTerceiraPessoa()) * scale;
         double half = spec.espessura() * scale / 2;
         double span = Math.toRadians(stamina.arcoGraus());
+        if (!StaminaBar.fits(graphics, center, radius, span)) {
+            return;
+        }
         double outline = Math.max(half * 0.45, 0.012 * scale);
         float[][] inner = new float[segments + 1][];
         float[][] outer = new float[segments + 1][];

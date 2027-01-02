@@ -93,6 +93,8 @@ final class Regras {
         return () -> GUARDAS.remove(e.getUUID(), g);
     }
     static void dano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        // fora do mundo o jogo tira 4 de vida por vez: com a vida dos tiers era mais de um minuto caindo no vazio
+        if (e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD) && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer) e.setAmount(Math.max(e.getAmount(), e.getEntity().getMaxHealth() * .2f));
         if (e.getSource().getEntity() instanceof LivingEntity q && q != e.getEntity()) {
             Recusa.briga(q);
             Recusa.briga(e.getEntity());
@@ -117,9 +119,9 @@ final class Regras {
 
     static void lento(LivingEntity v, int ticks, int nivel) { v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, nivel, false, false)); }
 
-    /** O alvo ainda está a essa distância do lugar onde o golpe o espera (no chão, sem contar a altura até 3). */
+    /** O alvo ainda está a essa distância do lugar onde o golpe o espera (no chão, sem contar a altura até 3), e pode ser pego: quem acabou de escapar não é agarrado. */
     static boolean perto(Ato a, Vec3 onde, double folga) {
-        if (a.alvo == null || !a.alvo.isAlive() || !Combat.isTarget(a.alvo, a.dono)) return false;
+        if (a.alvo == null || !a.alvo.isAlive() || !Combat.isTarget(a.alvo, a.dono) || com.starkinhon.poderes.combat.Intangible.untouchableBy(a.alvo, a.dono)) return false;
         Vec3 d = a.alvo.position().subtract(onde);
         return Math.hypot(d.x, d.z) <= folga && Math.abs(d.y) < 3.5;
     }

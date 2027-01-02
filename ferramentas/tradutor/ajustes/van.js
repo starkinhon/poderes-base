@@ -35,6 +35,9 @@ module.exports = [
   [C, 'AL = [v(.45, 0, 4), v(-.5, 0, 6.6), v(.1, 0, 9.2)]', "AL = [v(.45, 0, 4), v(-.5, 0, 6.6), v(.1, 0, 9.2)].map((a, i) => v(THREE.par('x' + i, a.x), 0, THREE.par('z' + i, a.z))), TEM = AL.map(a => a.z < 100 ? 1 : 0)"],
   [C, 'BT[i] - .005, [.66, .7, .88][i]]', 'BT[i] - .005, [.66, .7, .88][i] * TEM[i]]'],
   [C, 'C.baque(t, BT[0], .08, 9) + C.baque(t, BT[1], .08, 9) + C.baque(t, BT[2], .15, 7)', 'C.baque(t, BT[0], .08 * TEM[0], 9) + C.baque(t, BT[1], .08 * TEM[1], 9) + C.baque(t, BT[2], .15 * TEM[2], 7)'],
+  // C sem o escudo (emprestado): a mesma corrida de ombro, sem ele no braço e sem o som do aço
+  [C, 'livre: .85 - .85 * er });', "livre: .85 - .85 * er }); es.g.visible = THREE.par('sem', 0) < .5;"],
+  [C, "['c_ergue', INI, 1, T0, .3]", "['c_ergue', INI, 1 - THREE.par('sem', 0), T0, .3]"],
   // V: de onde ele começa a correr (corre = 1 é a corrida inteira) e o muro e a torre, que só existem na prévia
   ['luta_corre.js', 'VEL = .6 * BL', "VEL = .6 * BL * THREE.par('corre', 1)"],
   [V, "['v_muro', (FI + 9.7) * k, .7]", "['v_muro', (FI + 9.7) * k, .7 * THREE.par('muro', 1)]"],
@@ -43,4 +46,6 @@ module.exports = [
   [V, 'C.baque(t, tMuro, .12, 6)', "C.baque(t, tMuro, .12 * THREE.par('muro', 1), 6)"],
   [V, '  estado(t, e) { const T = t / k;', '  lugares(t) { const s = cenaDe().em(t / k), y = b => max(0, b.H.y - 12.5) * S; return [s.A.H.x * S, y(s.A), s.A.H.z * S, s.B.H.x * S, y(s.B), s.B.H.z * S]; },\n  estado(t, e) { const T = t / k;'],
   [B, '  estado(t, e) { const q = t / k - SO;', '  lugares(t) { const s = L.em(t / k), y = b => max(0, b.H.y - 12.5) * S; return [s.A.H.x * S, y(s.A), s.A.H.z * S, s.B.H.x * S, y(s.B), s.B.H.z * S]; },\n  estado(t, e) { const q = t / k - SO;'],
+  // uma lista sem nada (ninguém na roda, chão sem bloco pra arrancar) não desenha nada, em vez de derrubar o golpe inteiro
+  ['golpes/pecas.js', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { ', 'class Lista { constructor(P, L, geo, at, capas, vS, fS) { if (!L.length) { this.ini = 1e9; this.fim = -1e9; this.q = { uK: { value: -9 } }; this.m = []; return; } '],
 ];

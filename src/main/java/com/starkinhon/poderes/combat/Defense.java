@@ -56,6 +56,9 @@ public final class Defense {
     // Rapid hits (beams, barrages) pay the flat cost at most once every this many ticks; the proportional one always.
     private static final int FLAT_COST_EVERY = 4;
 
+    /** A shield in the fighter's hand: {how much of the guard meter's cost it still pays, how much of the damage that would get through still does}; null = none. */
+    public static java.util.function.Function<LivingEntity, double[]> shield = fighter -> null;
+
     private Defense() {
     }
 
@@ -161,7 +164,8 @@ public final class Defense {
 
     // Takes amount off the meter; true when it ran out.
     private static boolean wear(LivingEntity entity, double amount, DefesaSpec.Resistencia r) {
-        double next = METER.getOrDefault(entity, r.maximo()) - amount;
+        double[] held = shield.apply(entity);
+        double next = METER.getOrDefault(entity, r.maximo()) - (held == null ? amount : amount * held[0]);
         METER.put(entity, Math.max(0, next));
         return next <= 0;
     }
@@ -285,6 +289,10 @@ public final class Defense {
         }
         float full = event.getAmount();
         double through = ult ? spec.ult().passa() : 1 - spec.reducao();
+        double[] held = shield.apply(target);
+        if (held != null) {
+            through *= held[1];
+        }
         event.setAmount(full * (float) Math.max(0, Math.min(1, through)));
         boolean broke = false;
         if (r != null && r.maximo() > 0) {
