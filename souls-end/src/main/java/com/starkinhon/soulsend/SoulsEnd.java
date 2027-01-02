@@ -33,6 +33,7 @@ public final class SoulsEnd {
         Elenco.registra(ID, "fim", () -> { var t = new com.starkinhon.soulsend.gerado.fim.Tudo(); return new Elenco.Casa(t.palco(), t.mundo()); });
         Powers.register(Clarao.poder());
         Powers.register(Vanguarda.poder());
+        Powers.register(Mestre.poder());
         Combat.mates = Grupo::juntos;
         bus.addListener(Recados::registra);
         var jogo = NeoForge.EVENT_BUS;

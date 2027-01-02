@@ -111,6 +111,18 @@ public final class Atos {
             return this;
         }
 
+        /** Leva mais alguém junto, de t0 a t1: onde(t) é um lugar no espaço do golpe. */
+        public Ato leva(LivingEntity quem, double t0, double t1, java.util.function.DoubleFunction<Vec3> onde) {
+            return em(t0, () -> {
+                Runnable larga = Freeze.holdLookFree(quem, (int) Math.ceil((t1 - t0) * 20) + 60, age -> {
+                    Vec3 l = onde.apply(Math.min(agora(), t1));
+                    return ponto(l.x, l.y, l.z);
+                });
+                larguem.add(larga);
+                em(t1, larga);
+            });
+        }
+
         public double agora() {
             double s = tick() / 20.;
             Partitura p = partitura;

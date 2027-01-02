@@ -75,10 +75,16 @@ final class Regras {
     }
     static float giro(Vec3 de, Vec3 pra) { return (float) Math.toDegrees(Math.atan2(de.x - pra.x, pra.z - de.z)); }
 
+    static double suave(double x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    static double lento(double x) { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); }
+    static double mistura(double a, double b, double u) { return a + (b - a) * u; }
+    /** Quanto o dano de um golpe cresce com o tier dele. */
+    static double forca(LivingEntity c) { return Math.max(.001, com.starkinhon.poderes.power.Tiers.damageMultiplier(c) * Combat.strength(c)); }
+
     // ---------- guardas ----------
 
-    /** Recebe quem bateu e quanto ia doer; true = segurou tudo. */
-    interface Guarda { boolean segura(LivingEntity quem, double dano, boolean tiro); }
+    /** Recebe quem bateu, quanto ia doer e se é coisa jogada; true = segurou o golpe (o que ainda passa, ela mesma cobra). */
+    interface Guarda { boolean segura(LivingEntity quem, double dano, net.minecraft.world.entity.Entity tiro); }
     private static final Map<UUID, Guarda> GUARDAS = new HashMap<>();
     private static boolean segurou;
     static Runnable guarda(LivingEntity e, Guarda g) {
@@ -88,7 +94,7 @@ final class Regras {
     static void dano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
         Guarda g = GUARDAS.get(e.getEntity().getUUID());
         if (g == null || !(e.getSource().getEntity() instanceof LivingEntity q) || q == e.getEntity()) return;
-        if (g.segura(q, e.getAmount(), e.getSource().getDirectEntity() != q)) {
+        if (g.segura(q, e.getAmount(), e.getSource().getDirectEntity() == q ? null : e.getSource().getDirectEntity())) {
             e.setCanceled(true);
             segurou = true;
         }

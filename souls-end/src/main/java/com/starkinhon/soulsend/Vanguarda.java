@@ -16,7 +16,6 @@ import com.starkinhon.poderes.combat.Stun;
 import com.starkinhon.poderes.combat.UltPrep;
 import com.starkinhon.poderes.power.Ability;
 import com.starkinhon.poderes.power.Power;
-import com.starkinhon.poderes.power.Tiers;
 import com.starkinhon.poderes.teatro.jogo.Atos;
 import com.starkinhon.poderes.teatro.jogo.Atos.Ato;
 
@@ -113,7 +112,6 @@ final class Vanguarda {
                 fere(c, v, dano, 20, null, 1.2 + 1.2 * f, .35 + .2 * f);
         });
     }
-    private static double forca(LivingEntity c) { return Math.max(.001, Tiers.damageMultiplier(c) * Combat.strength(c)); }
     private static int forte(LivingEntity c, Bastiao b) { return b.soma / forca(c) > 70 ? 2 : 1; }
 
     private static boolean c(LivingEntity c, ServerLevel m) {
@@ -193,7 +191,7 @@ final class Vanguarda {
             if (foi[0]) return true;
             if (a.cortado() || a.agora() > 2.6) return false;
             // tiro e técnica de longe param no aço, mas só quem encosta é devolvido
-            if (tiro || longe(c, quem) > 5.5) return true;
+            if (tiro != null || longe(c, quem) > 5.5) return true;
             foi[0] = true;
             int modo = quem.getDeltaMovement().horizontalDistance() > .55 ? 2 : m.getGameTime() - ultimo[0] < 8 || dano / forca(quem) < 7 ? 0 : 1;
             devolve(c, quem, a, modo, larga);
