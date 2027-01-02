@@ -115,6 +115,7 @@ public final class Teatro {
         a.piso = Peles.cor(terreno.piso());
         a.espera = CompletableFuture.supplyAsync(() -> Ensaio.monta(cena, terreno, a.pele, braco, a.peleAlvo, bracoAlvo, figurantes.toArray(Tex[]::new)), OFICINA);
         ATOS.add(a);
+        aquece(cena.quem());
     }
     /** O golpe foi interrompido nesse segundo dele. */
     public static void corta(int id, float t) {
@@ -200,6 +201,8 @@ public final class Teatro {
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (mc.player != null) aquece(mc.player.getData(com.starkinhon.poderes.ModAttachments.POWER).power);
+        aquecePlaca();
         for (int i = ATOS.size() - 1; i >= 0; i--) {
             Ato a = ATOS.get(i);
             if (TROCADOS.contains(a)) continue;
@@ -438,6 +441,62 @@ public final class Teatro {
     }
 
     // ---------- adiantado ----------
+
+    /*
+     * A primeira vez que um golpe aparece custa caro: o Java ainda não conhece as contas dele e a placa de vídeo ainda não compilou os
+     * desenhos. Por isso, quando alguém escolhe um personagem (ou usa o primeiro golpe dele), todos os golpes dele são montados e
+     * ensaiados uma vez escondidos, um de cada vez, numa linha de pouca prioridade.
+     */
+    private static final ExecutorService AQUECE = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "Golpes, ensaio");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        return t;
+    });
+    private static final java.util.Set<String> QUENTES = new java.util.HashSet<>();
+    private static final java.util.concurrent.BlockingQueue<Ensaio> PRONTOS = new java.util.concurrent.ArrayBlockingQueue<>(1);
+
+    public static void aquece(String quem) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || !Elenco.nomes().contains(quem) || !QUENTES.add(quem)) return;
+        java.util.function.Function<String, Cena> cena = g -> new Cena(-1, quem, g, 1, 0, -1, -1, new Vec3(mc.player.getX(), Mth.floor(mc.player.getY()), mc.player.getZ()), 0, java.util.Map.of());
+        Terreno terreno = new Terreno(mc.level, cena.apply(""));
+        AQUECE.execute(() -> {
+            long q = System.nanoTime();
+            int n = 0;
+            for (Object g : ((Arr) Elenco.nova(quem).palco().g("golpes")).lista()) {
+                String id = (String) ((Jo) g).g("id");
+                try {
+                    Ensaio e = Ensaio.monta(cena.apply(id), terreno, new Tex(), 4, new Tex(), 4);
+                    for (double t = 0; t < e.fim; t += .1) {
+                        e.quadro(t, -1, 0);
+                        e.lente(t, -1);
+                    }
+                    PRONTOS.put(e);
+                    n++;
+                } catch (InterruptedException fim) {
+                    return;
+                } catch (RuntimeException erro) {
+                    PoderesMod.LOGGER.warn("O ensaio de {} {} parou", quem, id, erro);
+                }
+            }
+            PoderesMod.LOGGER.info("{}: {} golpes ensaiados em {} s", quem, n, (System.nanoTime() - q) / 1e9);
+        });
+    }
+    /** A parte do ensaio que é da placa de vídeo: um golpe ou um desenho por vez, e só quando não tem golpe na tela. */
+    private static void aquecePlaca() {
+        if (!ATOS.isEmpty() || Pincel.confere() > 0) return;
+        Ensaio e = PRONTOS.poll();
+        if (e == null) return;
+        Mesa.antes();
+        try {
+            Filme f = new Filme(e.palco);
+            f.adianta();
+            f.solta();
+        } finally {
+            Mesa.depois();
+        }
+    }
 
     /** Recursos recarregados: as texturas mudaram. */
     public static void recarrega() { Peles.esquece(); }

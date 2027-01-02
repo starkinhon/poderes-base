@@ -31,8 +31,9 @@ final class Regras {
     static LivingEntity mira(LivingEntity c, double alcance) {
         LivingEntity certo = Combat.raycastTarget(c, alcance);
         if (certo != null) return certo;
-        Vec3 olho = c.getEyePosition(), fim = Combat.raycastPoint(c, alcance), d = c.getLookAngle();
-        return Combat.alongLine((ServerLevel) c.level(), olho, fim, 1.4, c).stream().min(Comparator.comparingDouble(e -> {
+        Vec3 olho = c.getEyePosition(), d = c.getLookAngle(), fim = olho.add(d.scale(alcance));
+        // a mira que bate no chão logo antes do alvo também vale; parede no meio, não
+        return Combat.alongLine((ServerLevel) c.level(), olho, fim, 1.4, c).stream().filter(c::hasLineOfSight).min(Comparator.comparingDouble(e -> {
             Vec3 v = Combat.center(e).subtract(olho);
             return v.cross(d).lengthSqr();
         })).orElse(null);
