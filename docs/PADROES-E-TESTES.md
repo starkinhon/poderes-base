@@ -50,7 +50,7 @@ Um golpe não lê a hora do mundo pra se desenhar: o servidor acerta essa hora a
 
 ### Contador de efeito
 
-Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe deviam estar na tela e quantas foram pra placa de vídeo (`efeitos.csv`), e fecha com um `resumo.csv`: montagem, FPS, pior quadro e atraso dos sons de cada golpe. `node ferramentas/tradutor/contagem.js compara` põe isso ao lado da contagem da prévia. Roteiros prontos pro PC em `ferramentas/lan/pc`.
+Com `-Pmede=<pasta>`, o jogo conta em cada quadro quantas peças de cada golpe deviam estar na tela e quantas foram pra placa de vídeo (`efeitos.csv`), e fecha com um `resumo.csv`: montagem, FPS, pior quadro e atraso dos sons de cada golpe. `node ferramentas/tradutor/contagem.js compara` põe isso ao lado da contagem da prévia. Roteiros prontos pro PC em `ferramentas/lan/pc`. `-Pfrio` mede como na primeira vez que o jogo abre naquele PC: a placa não acha nada pronto.
 
 ### Lista
 

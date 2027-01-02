@@ -108,9 +108,11 @@ public final class Pincel {
 
     // ---------- programas ----------
 
+    /** Medida de desenvolvimento (-Pfrio): um comentário novo em cada abertura, pra placa não reaproveitar o que já compilou antes. */
+    private static final String FRIO = Boolean.getBoolean("poderes.frio") ? "\n// " + System.nanoTime() + "\n" : null;
     private static int parte(int tipo, String fonte) {
         int id = GL20.glCreateShader(tipo);
-        GL20.glShaderSource(id, fonte);
+        GL20.glShaderSource(id, FRIO == null ? fonte : fonte + FRIO);
         GL20.glCompileShader(id);
         return id;
     }
